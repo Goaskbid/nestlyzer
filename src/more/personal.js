@@ -185,26 +185,8 @@ function ptCleanList(l) {
     return o;
   });
 }
-/* NZ11-01: an own profile is restored with everything that defines it (thresholds, must-haves, avoids, base profile), or not at all */
-function ptCleanProfile(c) {
-  if (!c || typeof c !== 'object' || !c.weights || typeof c.weights !== 'object') return null;
-  var K = /^[a-z_]{2,30}$/, num = function (v, lo, hi) { v = +v; return fin(v) ? Math.max(lo, Math.min(hi, v)) : null; }, o = {};
-  o.name = String(c.name || 'My guided fit').slice(0, 60); o.desc = String(c.desc || '').slice(0, 400); o.intro = String(c.intro || '').slice(0, 400);
-  o.weights = {}; Object.keys(c.weights).slice(0, 30).forEach(function (k) { var v = num(c.weights[k], 0, 50); if (K.test(k) && v != null) o.weights[k] = v; });
-  if (!Object.keys(o.weights).length) return null;
-  o.strict = {}; if (c.strict && typeof c.strict === 'object') Object.keys(c.strict).slice(0, 30).forEach(function (k) { var v = num(c.strict[k], 0, 100); if (K.test(k) && v != null) o.strict[k] = v; });
-  if (c.softFloors && typeof c.softFloors === 'object') { o.softFloors = {}; Object.keys(c.softFloors).slice(0, 30).forEach(function (k) { var v = num(c.softFloors[k], 0, 100); if (K.test(k) && v != null) o.softFloors[k] = v; }); }
-  if (c.focus && typeof c.focus === 'object') { o.focus = {}; Object.keys(c.focus).slice(0, 40).forEach(function (k) { var v = num(c.focus[k], -50, 50); if (/^[a-z0-9_]{2,40}$/.test(k) && v != null) o.focus[k] = v; }); }
-  if (Array.isArray(c.must)) { o.must = c.must.slice(0, 12).filter(function (m) { return m && /^[a-z0-9_]{2,40}$/.test(m.k) && ['<=', '>=', '<', '>', '=='].indexOf(m.op) >= 0 && fin(+m.v); }).map(function (m) { return { k: m.k, op: m.op, v: +m.v, label: String(m.label || '').slice(0, 120), unit: String(m.unit || '').slice(0, 12) }; }); if (o.must.length !== c.must.length) return null; }
-  if (Array.isArray(c.avoid)) { o.avoid = c.avoid.filter(function (a) { return typeof a === 'string' && /^[a-z0-9_]{2,30}$/.test(a); }).slice(0, 20); if (o.avoid.length !== c.avoid.length) return null; }
-  if (Array.isArray(c.needs)) o.needs = c.needs.filter(function (a) { return Array.isArray(a) && typeof a[0] === 'string' && Array.isArray(a[1]) && a[1].every(function (x) { return typeof x === 'string' && K.test(x); }); }).slice(0, 20).map(function (a) { return [a[0].slice(0, 120), a[1].slice(0, 10)].concat(typeof a[2] === 'string' ? [a[2].slice(0, 300)] : []); });
-  ['base', 'baseProfile'].forEach(function (k) { if (c[k] != null) { if (typeof c[k] === 'string' && ENGINE.profiles[c[k]]) o[k] = c[k]; else o._bad = 1; } });
-  if (o._bad) return null;
-  if (c.custom) o.custom = true; if (c.derivedAccess) o.derivedAccess = !!c.derivedAccess;
-  if (c.unknownMust === 'flag' || c.unknownMust === 'exclude') o.unknownMust = c.unknownMust;
-  o.minPop = num(c.minPop, 0, 100000); if (o.minPop == null) o.minPop = 1200;
-  return o;
-}
+/* NZ12-05: one schema for every own profile: the validator lives in the core (cleanProfile) and serves links, restore and saving alike */
+function ptCleanProfile(c) { return cleanProfile(c); }
 function myDataRestore(file) {
   var st = document.getElementById('pt-mystatus');
   var fr = new FileReader();

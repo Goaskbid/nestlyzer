@@ -1,299 +1,299 @@
 {
  "total": {
-  "files": 156193,
-  "bytes": 803358104,
-  "headroom": 46641896
+  "files": 156319,
+  "bytes": 800369029,
+  "headroom": 49630971
  },
  "budget_bytes": 850000000,
  "github_hard_limit_bytes": 1000000000,
  "by_directory": {
   "places": {
-   "files": 129977,
-   "bytes": 242503670
+   "files": 129976,
+   "bytes": 242501875
   },
   "data": {
    "files": 1548,
-   "bytes": 101564571
+   "bytes": 101564229
   },
   "rankings": {
    "files": 5874,
-   "bytes": 54103515
+   "bytes": 54103501
   },
   "switzerland": {
-   "files": 2204,
-   "bytes": 44533284
+   "files": 2206,
+   "bytes": 44382115
   },
   "united-states": {
-   "files": 1820,
-   "bytes": 39092462
+   "files": 1822,
+   "bytes": 39401850
   },
   "india": {
-   "files": 1987,
-   "bytes": 36955998
+   "files": 1989,
+   "bytes": 36720274
   },
   "china": {
-   "files": 1640,
-   "bytes": 30256988
+   "files": 1642,
+   "bytes": 30295460
   },
   "brazil": {
-   "files": 1309,
-   "bytes": 24565328
+   "files": 1311,
+   "bytes": 24439477
   },
   "japan": {
-   "files": 951,
-   "bytes": 19013353
+   "files": 953,
+   "bytes": 18898902
   },
   "russia": {
-   "files": 671,
-   "bytes": 14071195
+   "files": 673,
+   "bytes": 14010040
   },
   "germany": {
-   "files": 464,
-   "bytes": 11298484
+   "files": 466,
+   "bytes": 11072128
   },
   "france": {
-   "files": 310,
-   "bytes": 10427362
-  },
-  "italy": {
-   "files": 345,
-   "bytes": 8486131
+   "files": 312,
+   "bytes": 10912867
   },
   "philippines": {
-   "files": 443,
-   "bytes": 8456260
+   "files": 445,
+   "bytes": 8447434
+  },
+  "italy": {
+   "files": 347,
+   "bytes": 8261941
   },
   "united-kingdom": {
-   "files": 407,
-   "bytes": 8235875
+   "files": 409,
+   "bytes": 8217375
   },
   "indonesia": {
-   "files": 416,
-   "bytes": 7937214
-  },
-  "spain": {
-   "files": 300,
-   "bytes": 7632887
+   "files": 418,
+   "bytes": 7930584
   },
   "mexico": {
-   "files": 377,
-   "bytes": 7511968
+   "files": 379,
+   "bytes": 7499564
+  },
+  "spain": {
+   "files": 302,
+   "bytes": 7400259
   },
   "turkiye": {
-   "files": 355,
-   "bytes": 7239333
+   "files": 357,
+   "bytes": 7213537
   },
   "insights": {
    "files": 145,
    "bytes": 6813384
   },
   "vietnam": {
-   "files": 297,
-   "bytes": 5807259
+   "files": 299,
+   "bytes": 5793793
   },
   "canada": {
-   "files": 257,
-   "bytes": 5616325
+   "files": 259,
+   "bytes": 5533038
   },
   "poland": {
-   "files": 225,
-   "bytes": 5296589
+   "files": 227,
+   "bytes": 5125311
   },
   "thailand": {
-   "files": 268,
-   "bytes": 5125581
+   "files": 270,
+   "bytes": 5110519
   },
   "malaysia": {
-   "files": 236,
-   "bytes": 4685866
+   "files": 238,
+   "bytes": 4655403
   },
   "egypt": {
-   "files": 230,
-   "bytes": 4536501
+   "files": 232,
+   "bytes": 4528890
   },
   "argentina": {
-   "files": 216,
-   "bytes": 4508103
+   "files": 218,
+   "bytes": 4464987
   },
   "netherlands": {
-   "files": 213,
-   "bytes": 4396714
+   "files": 215,
+   "bytes": 4373239
   },
   "colombia": {
-   "files": 212,
-   "bytes": 4337945
+   "files": 214,
+   "bytes": 4307804
   },
   "south-africa": {
-   "files": 202,
-   "bytes": 3991206
-  },
-  "greece": {
-   "files": 93,
-   "bytes": 3404720
+   "files": 204,
+   "bytes": 3967792
   },
   "assets": {
    "files": 143,
-   "bytes": 3289628
+   "bytes": 3310495
+  },
+  "greece": {
+   "files": 95,
+   "bytes": 3048810
   },
   "south-korea": {
-   "files": 147,
-   "bytes": 2969172
+   "files": 149,
+   "bytes": 2958167
   },
   "morocco": {
-   "files": 138,
-   "bytes": 2864748
-  },
-  "romania": {
-   "files": 96,
-   "bytes": 2822079
+   "files": 140,
+   "bytes": 2849433
   },
   "districts": {
    "files": 46,
    "bytes": 2717056
   },
-  "portugal": {
-   "files": 75,
-   "bytes": 2444299
-  },
-  "belgium": {
-   "files": 104,
-   "bytes": 2437695
+  "romania": {
+   "files": 98,
+   "bytes": 2611856
   },
   "(root files)": {
    "files": 19,
-   "bytes": 2411530
+   "bytes": 2411514
+  },
+  "belgium": {
+   "files": 106,
+   "bytes": 2402932
+  },
+  "portugal": {
+   "files": 77,
+   "bytes": 2229963
   },
   "czechia": {
-   "files": 48,
-   "bytes": 2409470
+   "files": 50,
+   "bytes": 2132001
   },
   "sweden": {
-   "files": 101,
-   "bytes": 2111501
+   "files": 103,
+   "bytes": 2106398
   },
   "australia": {
-   "files": 72,
-   "bytes": 1912817
+   "files": 74,
+   "bytes": 1842796
   },
   "denmark": {
-   "files": 83,
-   "bytes": 1701303
-  },
-  "hungary": {
-   "files": 42,
-   "bytes": 1697000
+   "files": 85,
+   "bytes": 1693409
   },
   "ireland": {
-   "files": 80,
-   "bytes": 1657780
+   "files": 82,
+   "bytes": 1648793
   },
   "saudi-arabia": {
-   "files": 80,
-   "bytes": 1623901
-  },
-  "israel": {
-   "files": 66,
-   "bytes": 1623538
+   "files": 82,
+   "bytes": 1625893
   },
   "serbia": {
-   "files": 76,
-   "bytes": 1609953
+   "files": 78,
+   "bytes": 1596526
+  },
+  "israel": {
+   "files": 68,
+   "bytes": 1572552
   },
   "taiwan": {
-   "files": 75,
-   "bytes": 1541037
+   "files": 77,
+   "bytes": 1531622
   },
   "business": {
    "files": 17,
    "bytes": 1516511
   },
-  "slovakia": {
-   "files": 32,
-   "bytes": 1454605
+  "hungary": {
+   "files": 44,
+   "bytes": 1514872
   },
   "hong-kong": {
-   "files": 62,
-   "bytes": 1391387
+   "files": 64,
+   "bytes": 1377912
   },
-  "austria": {
-   "files": 28,
-   "bytes": 1242234
+  "slovakia": {
+   "files": 34,
+   "bytes": 1259042
   },
   "new-zealand": {
-   "files": 46,
-   "bytes": 1199235
+   "files": 48,
+   "bytes": 1169217
   },
   "bulgaria": {
-   "files": 52,
-   "bytes": 1176280
-  },
-  "united-arab-emirates": {
-   "files": 53,
-   "bytes": 1149445
+   "files": 54,
+   "bytes": 1159493
   },
   "best": {
    "files": 28,
    "bytes": 1142960
   },
+  "united-arab-emirates": {
+   "files": 55,
+   "bytes": 1140360
+  },
+  "austria": {
+   "files": 30,
+   "bytes": 1110255
+  },
   "singapore": {
-   "files": 46,
-   "bytes": 1049538
+   "files": 48,
+   "bytes": 1034048
   },
   "finland": {
-   "files": 45,
-   "bytes": 1033078
+   "files": 47,
+   "bytes": 1024500
   },
   "norway": {
-   "files": 45,
-   "bytes": 1027045
+   "files": 47,
+   "bytes": 1014744
+  },
+  "atlas": {
+   "files": 2,
+   "bytes": 984966
   },
   "vendor": {
    "files": 4,
    "bytes": 881773
   },
-  "atlas": {
-   "files": 1,
-   "bytes": 880642
-  },
   "method": {
    "files": 1,
    "bytes": 872714
   },
-  "croatia": {
-   "files": 24,
-   "bytes": 669331
-  },
   "lithuania": {
-   "files": 29,
-   "bytes": 665285
+   "files": 31,
+   "bytes": 654034
   },
   "albania": {
-   "files": 30,
-   "bytes": 645003
+   "files": 32,
+   "bytes": 637077
+  },
+  "croatia": {
+   "files": 26,
+   "bytes": 636605
   },
   "north-macedonia": {
-   "files": 25,
-   "bytes": 513435
+   "files": 27,
+   "bytes": 504607
   },
   "latvia": {
-   "files": 23,
-   "bytes": 474839
+   "files": 25,
+   "bytes": 467212
   },
   "slovenia": {
-   "files": 15,
-   "bytes": 396376
-  },
-  "cyprus": {
-   "files": 8,
-   "bytes": 274054
+   "files": 17,
+   "bytes": 383326
   },
   "incentives": {
    "files": 1,
    "bytes": 252619
   },
+  "cyprus": {
+   "files": 10,
+   "bytes": 227789
+  },
   "estonia": {
-   "files": 9,
-   "bytes": 210562
+   "files": 11,
+   "bytes": 202498
   },
   "world": {
    "files": 1,
@@ -303,25 +303,25 @@
    "files": 1,
    "bytes": 176974
   },
-  "luxembourg": {
-   "files": 5,
-   "bytes": 130719
-  },
   "sources": {
    "files": 64,
-   "bytes": 124378
+   "bytes": 124097
+  },
+  "luxembourg": {
+   "files": 7,
+   "bytes": 121146
   },
   "malta": {
-   "files": 4,
-   "bytes": 114613
+   "files": 6,
+   "bytes": 104226
   },
   "iceland": {
-   "files": 4,
-   "bytes": 103802
+   "files": 6,
+   "bytes": 99305
   },
   "liechtenstein": {
-   "files": 2,
-   "bytes": 48751
+   "files": 4,
+   "bytes": 47021
   },
   "about": {
    "files": 1,

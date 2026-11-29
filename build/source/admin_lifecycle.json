@@ -1,0 +1,9 @@
+{
+ "note": "NZ13-11: dated administrative changes. A unit listed here is kept as a historical record and leaves current rankings from the date it ceased to exist.",
+ "units": [
+  {"id": "PL:1002321640304", "name": "Ostrowice", "type": "gmina (rural municipality)", "valid_to": "2018-12-31",
+   "change": "abolished on 1 January 2019; its territory was divided between Gmina Drawsko Pomorskie and Gmina Złocieniec",
+   "successors": ["Drawsko Pomorskie", "Złocieniec"],
+   "source": "Ministry of the Interior and Administration of Poland, 'Gmina Ostrowice zostanie zniesiona'", "url": "https://www.gov.pl/web/mswia/gmina-ostrowice-zostanie-zniesiona"}
+ ]
+}

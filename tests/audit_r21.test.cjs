@@ -25,7 +25,8 @@ test('NZ11-01: What-if applies the whole profile (base, rules) and restore keeps
   const p = src('src/more/personal.js');
   assert.match(p, /JSON\.parse\(JSON\.stringify\(ENGINE\.profiles\[WI\.key\]/); assert.match(p, /base: p\.base \|\| p\.baseProfile \|\| WI\.key/);
   assert.doesNotMatch(p, /weights: Object\.assign\(\{\}, WI\.w\), strict: \{\}/);
-  const fn = new Function('fin', 'ENGINE', /function ptCleanProfile\(c\) \{[\s\S]*?\n\}/.exec(p)[0] + '; return ptCleanProfile;')(Number.isFinite, { profiles: { coastal: {} } });
+  const fn = new Function('fin', 'ENGINE', /function cleanProfile\(c\) \{[\s\S]*?\n\}/.exec(src('src/js/00-core.js'))[0] + '; return cleanProfile;')(Number.isFinite, { profiles: { coastal: {} } });
+  assert.match(p, /function ptCleanProfile\(c\) \{ return cleanProfile\(c\); \}/, 'restore uses the one core schema');
   const prof = { name: 'Mine', weights: { coast: 30, foundation: 20 }, strict: { coast: 40, foundation: 45 }, must: [{ k: 'shore_km', op: '<=', v: 15, label: 'shore within 15 km', unit: 'km' }], avoid: ['air'], base: 'coastal', minPop: 1000 };
   const back = fn(JSON.parse(JSON.stringify(prof)));
   assert.deepStrictEqual(back.strict, prof.strict); assert.deepStrictEqual(back.must, prof.must); assert.deepStrictEqual(back.avoid, prof.avoid); assert.strictEqual(back.base, 'coastal');
@@ -83,11 +84,15 @@ test('NZ11-13/14/16: one registry for export and delete; shortlists merge across
   const p = src('src/more/personal.js'), c = src('src/js/00-core.js'), u = src('src/js/30-ui.js');
   assert.match(p, /'business-priority'\]/); assert.match(p, /data-mypick/); assert.doesNotMatch(p, /<label class="btn btn-sm">Restore from file/);
   assert.match(u, /Saved, remove from/); assert.doesNotMatch(u, /\? 'Remove from' :/);
-  const merge = new Function(/function mergeList\(base, mine, theirs, idOf\) \{[\s\S]*?\n\}/.exec(c)[0] + '; return mergeList;')();
+  const merge = new Function(/function mergeEntry\(b, m, t\) \{[\s\S]*?\n\}/.exec(c)[0] + /function mergeList\(base, mine, theirs, idOf\) \{[\s\S]*?\n\}/.exec(c)[0] + '; return mergeList;')();
   const K = { id: 'CH:1059' }, B = { id: 'CH:4021' };
   assert.deepStrictEqual(merge([], [B], [K]).map((e) => e.id).sort(), ['CH:1059', 'CH:4021'], 'a stale tab keeps the other tab\'s addition');
   assert.deepStrictEqual(merge([K, B], [K], [K, B]).map((e) => e.id), ['CH:1059'], 'a deletion here is kept');
   assert.deepStrictEqual(merge([K, B], [K, B], [B]).map((e) => e.id), ['CH:4021'], 'a deletion elsewhere is kept');
+  const b0 = { id: 'CH:1059', note: 'original', status: 'want' };
+  const fm = merge([b0], [{ ...b0, status: 'visited' }], [{ ...b0, note: 'new note' }])[0];
+  assert.strictEqual(fm.status, 'visited', 'NZ12-07: the status edit here survives'); assert.strictEqual(fm.note, 'new note', 'NZ12-07: the note edited in the other tab survives');
+  assert.strictEqual(merge([b0], [{ ...b0, note: 'mine' }], [{ ...b0, note: 'theirs' }])[0].note, 'mine', 'same field edited in both: this tab\'s newer edit wins, predictably');
   assert.match(c, /window\.addEventListener\('storage'/);
 });
 test('NZ11-15: consent changes in another tab are applied here, withdrawal first', () => {
@@ -144,13 +149,13 @@ test('r22 design: chart labels never clip or sit on the line; the atlas frame fo
   assert.ok(/x="'\+\(CW\+26\)\+'"/.test(Wp) && /viewBox="0 0 '\+\(CW\+28\)/.test(Wp), 'score ticks sit in their own column right of the curve');
   assert.ok(/href="\/atlas\/">Explore every place on the world atlas</.test(Wp), 'world list links the atlas');
   assert.ok(/Math\.min\(W \* aspect \+ strip \+ 20, window\.innerHeight \* 0\.82, 940\)/.test(A), 'desktop frame height follows the map aspect');
-  assert.ok(/\n\s+var hm = H - strip; MAIN = \[0, 0, W, hm\];/.test(A), 'the map area is set on its own line (never inside a comment)');
+  assert.ok(/\n\s+VER\+\+; var hm = H - strip; MAIN = \[0, 0, W, hm\];/.test(A), 'the map area is set on its own line (never inside a comment)');
 });
 
 test('r22 atlas v3: ten times the cells, every cell a real place, and the analyst tool kit', () => {
   const A = src('src/atlas/atlas.js'), B = src('build/atlas.mjs');
   assert.match(B, /const target = Math\.min\(16000, Math\.max\(600, tiles\.length \* 10\)\)/, 'about ten cells per tile');
-  assert.match(B, /fine: FINE \}/, 'the mesh ships with the page data');
+  assert.match(B, /fine: FINEPAGE, rstat \}/, 'the mesh ships with the page data');
   assert.match(B, /gaps inside the land/, 'interior gaps are filled from their neighbours');
   for (const f of ['function openPlace(', 'function filterUI(', 'function cmpUI(', 'function togglePin(', 'function flyTo(', "id=\"at-q\"", "id=\"at-xs\"", 'data-csv', 'function placeNames(']) assert.ok(A.includes(f), 'tool kit: ' + f);
   assert.match(A, /BIV = \[/, 'cross lens palette');
@@ -164,4 +169,61 @@ test('r22: one header on every page and no sideways scrolling on the rankings hu
   assert.match(B, /write\('assets\/top\.js', 'window\.__NZH=' \+ JSON\.stringify\(header\(false\)/, 'top.js carries the site header');
   assert.match(T, /header\.seo-h/, 'top.js swaps the compact header for the site header');
   assert.match(S, /\.rk-ax select,\.rk-fig select\{max-width:100%;min-width:0\}/, 'chart selects shrink on phones');
+});
+
+test('Upload (12): atlas statistics from records, honest terrain wording, keyboard region list, games sized to their pool', () => {
+  const A = src('src/atlas/atlas.js'), B = src('build/atlas.mjs');
+  assert.match(B, /rstat \};/, 'country atlas ships region figures computed from records');
+  assert.match(B, /rstat: WORLD\.info\.map/, 'world atlas ships country figures from records');
+  assert.match(A, /\(D\.rstat \|\| \[\]\)\.forEach/, 'the panel reads those figures, not tile sums');
+  assert.doesNotMatch(B, /% of tiles/, 'no land-cover share claimed from tiles');
+  assert.match(B, /not measured land cover/, 'terrain is described as stylised');
+  assert.match(B, /if \(!fin\(alt\) && !kg && !fin\(shore\)\) return 12;/, 'no inputs, no claimed land type');
+  assert.match(A, /function regionList\(\)/, 'every region can be opened from a list of buttons');
+  assert.match(A, /e\.key === 'Enter' \|\| e\.key === ' '/, 'Enter on the map opens the cell in the middle');
+  assert.match(A, /var NQ = idx\.length, MX = NQ \* 100;/, 'Pinpoint has as many rounds as places');
+  assert.match(A, /if \(b\.disabled\) return; b\.disabled = true;/, 'a result button works once');
+  assert.match(A, /writeText\(t\)\.then\(/, 'a refused clipboard is handled');
+  // after a build: every region's figure equals the sum of its own records (Basel-Stadt: 196,786 in 3 places)
+  const f = path.join(__dirname, '..', '_site', 'switzerland', 'atlas', 'index.html');
+  if (fs.existsSync(f)) { const src0 = /id="?at-data"? data-src="\/([^"?]+)/.exec(fs.readFileSync(f, 'utf8'))[1], d = JSON.parse(require('zlib').gunzipSync(fs.readFileSync(path.join(__dirname, '..', '_site', src0))).toString()); const i = d.regions.indexOf('Basel-Stadt'); assert.ok(i >= 0); assert.deepStrictEqual(d.rstat[i].slice(0, 2), [196786, 3]); }
+});
+
+test('r23 world atlas: the whole Earth in fine hexagons, honest map style, wonders and facilities, deep zoom', () => {
+  const G = JSON.parse(fs.readFileSync(path.join(R, 'build/source/world_grid.json'), 'utf8')), A = src('src/atlas/atlas.js'), B = src('build/atlas.mjs');
+  assert.ok(G.n >= 80000, 'at least 80,000 land cells (' + G.n + ')');
+  assert.ok(G.whs.length >= 1260, 'World Heritage sites');
+  assert.ok(G.sources.some((s) => /Beck et al\. \(2018\)/.test(s)) && G.sources.some((s) => /Natural Earth/.test(s)) && G.sources.some((s) => /CC BY-SA 3\.0 IGO/.test(s)), 'every source is named with its licence');
+  // no country may wrap round the Earth (the antimeridian cut): Russia has no cell in the Atlantic
+  const S3 = Math.sqrt(3), ru = G.ctry.findIndex((c) => c[0] === 'RU'); let wrong = 0;
+  for (const row of G.rows) { let q = row[1]; const r = row[0]; for (let j = 2; j < row.length; j++) { const v = row[j]; if (v < 0) { q -= v; continue; } const x = S3 * G.s * (q + r / 2); if (G.pal[v][0] === ru && x > -168 && x < 18.5) wrong++; q++; } }
+  assert.strictEqual(wrong, 0, 'no Russian cell west of Kaliningrad and east of Chukotka');
+  assert.match(B, /fine: wfine, rivers: WG\.rivers, roads: wroads, plabels: WG\.labels, whs: WG\.whs, poi, fk: FK/, 'world page ships cells, rivers, names, wonders and facilities');
+  assert.match(A, /ZMAX = WORLD \? 90/, 'deep zoom on the world map');
+  assert.match(A, /function drawPoi\(/); assert.match(A, /function poiPanel\(/); assert.match(A, /data-poi|dataset\.poi/, 'wonders and facilities can be shown or hidden');
+  assert.match(A, /Not yet covered by Nestlyzer/, 'countries without data say so');
+  assert.match(A, /function drawRoads\(/, 'roads are drawn'); assert.match(A, /dataset\.poi = 'roads'/, 'roads can be switched off');
+  assert.match(B, /roads: wroads/, 'world map ships motorways and highways'); assert.match(B, /roster: ROSTER, roads \}/, 'country atlases ship their roads');
+  const rj = JSON.parse(fs.readFileSync(path.join(R, 'build/source/world_roads.json'), 'utf8')); assert.ok(rj.lines.length > 50000 && /Natural Earth/.test(rj.source), 'Natural Earth road network present');
+  assert.match(A, /var TABS = FINE && !WORLD \?/, 'the world map keeps its Overview and Country tabs; place filters and compare belong to the country atlases');
+  assert.match(B, /not measured land cover/);
+});
+
+test('Upload (13): the atlas analyses every place; honest cell wording; Ostrowice is historical; the receipt never lists itself', () => {
+  const A = src('src/atlas/atlas.js'), B = src('build/atlas.mjs');
+  assert.match(B, /const ROSTER = recs\.map\(\(_, i\) => entry\(i\)\);/, 'a complete roster of every place');
+  assert.match(B, /places\.json\.gz/, 'the roster ships beside each atlas page, compressed');
+  const sd = path.join(__dirname, '..', '_site', 'switzerland', 'atlas');
+  if (fs.existsSync(path.join(sd, 'places.json.gz'))) {
+    const j = JSON.parse(require('zlib').gunzipSync(fs.readFileSync(path.join(sd, 'places.json.gz'))).toString());
+    const nall = JSON.parse(require('zlib').gunzipSync(fs.readFileSync(path.join(sd, 'data.json.gz'))).toString()).fine.nall;
+    assert.ok(j.rows.length > 2000 && j.rows.length === nall, 'built Swiss roster is complete: ' + j.rows.length + ' / ' + nall);
+  }
+  assert.match(A, /j\.rows\.length === D\.fine\.nall/, 'the page refuses an incomplete roster');
+  for (const f of ['function rankOf(p, c) { var v = apcat(', 'NAMES = AP.map(', 'for (var p = 0; p < NAP; p++)']) assert.ok(A.includes(f), 'analysis on the full roster: ' + f);
+  assert.doesNotMatch(B + A, /belongs to the place it lies in|figures of the one place it lies in/, 'no claim of municipal containment');
+  assert.match(B, /not their municipal boundaries/);
+  const pl = JSON.parse(fs.readFileSync(path.join(R, 'data/c/PL.json'), 'utf8')), C = Object.fromEntries(pl.cols.map((k, i) => [k, i]));
+  const o = pl.rows.find((r) => String(r[C.oid]) === '1002321640304'); assert.ok(o && o[C.sup] === 1 && pl.lifecycle['1002321640304'].valid_to === '2018-12-31', 'Ostrowice (abolished 1 January 2019) is out of current rankings');
+  assert.match(src('build/collect/reduce_r20.py'), /p\.name != 'RUN_STATUS\.json'/);
 });

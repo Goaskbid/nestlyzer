@@ -110,6 +110,30 @@ with patch.object(m, 'fetch', side_effect=slow_fetch):
     c['intake: an overrunning task is stopped within its window and recorded as skipped'] = time.time() - t0 < 15 and st['tasks']['s']['status'].startswith('skipped: time budget')
     c['intake: the stopped task leaves no half-written output'] = not (T / 'r5' / 'half.csv').exists()
     c['intake: the next task still runs and is saved'] = st['tasks']['f']['status'] == 'kept' and (T / 'r5' / 'f_0').exists() and code != 0
+# NZ12-04 / NZ12-08: unusable outputs are never accepted; archive members never overwrite each other
+class _Resp(io.BytesIO):
+    def __init__(self, body, ct): super().__init__(body); self.headers = {'Content-Type': ct}
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+for nm, body, ct in [('html', b'<!DOCTYPE html><html><body>Service unavailable</body></html>', 'text/html'), ('empty', b'', 'text/csv')]:
+    (T / ('h_' + nm)).mkdir()
+    with patch.object(m.urllib.request, 'urlopen', return_value=_Resp(body, ct)):
+        code = m.run({'version': 't', 'tasks': [{'id': 'hmlr', 'urls': ['https://e.invalid/pp.csv'], 'reduce': 'hmlr'}]}, R, T / ('h_' + nm))
+    st = json.loads((T / ('h_' + nm) / 'RUN_STATUS.json').read_text())
+    c[f'intake: price paid {nm} response fails, is not accepted and leaves no table'] = code != 0 and st['tasks']['hmlr']['status'].startswith('failed') and not st['acceptance']['accepted_for_review'] and not (T / ('h_' + nm) / 'hmlr_price_paid_by_district_year.csv').exists()
+hdr = T / 'hdr.csv'; hdr.write_text('place_id,value\n'); c['intake: a header-only table counts as zero observations'] = m.check_output(hdr) == 0
+pg = T / 'pg.csv'; pg.write_text('<!doctype html><p>error</p>'); c['intake: a web page saved as a table is recognised'] = m.check_output(pg) == 'html'
+def dbf(val):
+    import struct
+    fld = b'VAL'.ljust(11, b'\0') + b'C' + b'\0' * 4 + bytes([3]) + b'\0' * 15
+    hdr0 = struct.pack('<BBBBIHH20x', 3, 26, 1, 1, 1, 32 + 32 + 1, 1 + 3)
+    return hdr0 + fld + b'\x0d' + b' ' + val.encode().ljust(3) + b'\x1a'
+zp = T / 'coll.zip'
+with zipfile.ZipFile(zp, 'w') as z: z.writestr('a/b.dbf', dbf('1')); z.writestr('a~b.dbf', dbf('2'))
+(T / 'coll').mkdir(); made = m.zip_tables(zp, T / 'coll', 'x')
+vals = sorted(gzip.open(T / 'coll' / f, 'rt').read().split()[-1] for f in made)
+c['intake: a/b.dbf and a~b.dbf become two distinct tables (1 and 2)'] = len(set(made)) == 2 and vals == ['1', '2']
+c['intake: the receipt does not list itself with a stale digest'] = 'RUN_STATUS.json' not in json.loads((T / 'r5' / 'RUN_STATUS.json').read_text()).get('files', {})
 P = m.places(R); ids = {p[0] for p in P}
 d = json.load(open(R / 'data/c/CH.json')); ci = {k: i for i, k in enumerate(d['cols'])}
 sup = {'CH:' + str(r[ci['oid']]) for r in d['rows'] if r[ci['sup']]}

@@ -87,6 +87,15 @@ var saved = store('saved') || [];
 function rawStore(k) { try { return JSON.parse(localStorage.getItem('nz:' + k)); } catch (e) { return undefined; } }
 var SL_BASE = {};
 function slBase(k, v) { SL_BASE[k] = JSON.stringify(v == null ? null : v); }
+/* NZ12-07: the same saved place edited in two tabs keeps both edits field by field (a note here, a status there);
+   only when both tabs changed the same field does this tab's newer edit win */
+function mergeEntry(b, m, t) {
+  var J = JSON.stringify;
+  if (!m || !t || typeof m !== 'object' || typeof t !== 'object' || Array.isArray(m) || Array.isArray(t)) return J(m) !== J(b) ? m : t;
+  b = b && typeof b === 'object' ? b : {}; var out = {}, keys = {}; [b, m, t].forEach(function (o) { Object.keys(o).forEach(function (k) { keys[k] = 1; }); });
+  Object.keys(keys).forEach(function (k) { var mc = J(m[k]) !== J(b[k]), v = mc ? m[k] : t[k]; if (v !== undefined) out[k] = v; });
+  return out;
+}
 function mergeList(base, mine, theirs, idOf) {
   idOf = idOf || function (e) { return e && e.id; };
   var B = {}, M = {}, T = {}; (base || []).forEach(function (e) { B[idOf(e)] = e; }); (mine || []).forEach(function (e) { M[idOf(e)] = e; }); (theirs || []).forEach(function (e) { T[idOf(e)] = e; });
@@ -99,7 +108,7 @@ function mergeList(base, mine, theirs, idOf) {
     if (inB && !inM) return;                     // deleted here
     if (inB && !inT) return;                     // deleted elsewhere
     if (!inT && !inM) return;
-    var e = inM && inT ? (JSON.stringify(M[id]) !== JSON.stringify(B[id]) ? M[id] : T[id]) : inT ? T[id] : M[id];
+    var e = inM && inT ? mergeEntry(B[id], M[id], T[id]) : inT ? T[id] : M[id];
     out.push(e); seen[id] = 1;
   });
   return out;
@@ -410,6 +419,30 @@ function languageSensitive() {
   return META.config.languageSensitive.indexOf(S.profile) >= 0;
 }
 
+/* NZ11-01 / NZ12-01 / NZ12-05: the one validated definition of an own profile, used for shared links, restore and saving.
+   It keeps everything that decides a ranking (weights, thresholds, must-haves with namespaced keys such as f:geo_coast_km,
+   avoids, needs, base profile, method-1 weights) or returns null, so a damaged definition never replaces a working one. */
+function cleanProfile(c) {
+  if (!c || typeof c !== 'object' || !c.weights || typeof c.weights !== 'object') return null;
+  var K = /^[a-z_]{2,30}$/, num = function (v, lo, hi) { v = +v; return fin(v) ? Math.max(lo, Math.min(hi, v)) : null; }, o = {};
+  o.name = String(c.name || 'My guided fit').slice(0, 60); o.desc = String(c.desc || '').slice(0, 400); o.intro = String(c.intro || '').slice(0, 400);
+  o.weights = {}; Object.keys(c.weights).slice(0, 30).forEach(function (k) { var v = num(c.weights[k], 0, 50); if (K.test(k) && v != null) o.weights[k] = v; });
+  if (!Object.keys(o.weights).length) return null;
+  o.strict = {}; if (c.strict && typeof c.strict === 'object') Object.keys(c.strict).slice(0, 30).forEach(function (k) { var v = num(c.strict[k], 0, 100); if (K.test(k) && v != null) o.strict[k] = v; });
+  if (c.softFloors && typeof c.softFloors === 'object') { o.softFloors = {}; Object.keys(c.softFloors).slice(0, 30).forEach(function (k) { var v = num(c.softFloors[k], 0, 100); if (K.test(k) && v != null) o.softFloors[k] = v; }); }
+  if (c.focus && typeof c.focus === 'object') { o.focus = {}; Object.keys(c.focus).slice(0, 40).forEach(function (k) { var v = num(c.focus[k], -50, 50); if (/^[a-z0-9_]{2,40}$/.test(k) && v != null) o.focus[k] = v; }); }
+  if (Array.isArray(c.must)) { o.must = c.must.slice(0, 12).filter(function (m) { return m && /^([a-z]{1,4}:)?[a-z0-9_]{2,40}$/.test(m.k) && ['<=', '>=', '<', '>', '=='].indexOf(m.op) >= 0 && fin(+m.v); }).map(function (m) { return { k: m.k, op: m.op, v: +m.v, label: String(m.label || '').slice(0, 120), unit: String(m.unit || '').slice(0, 12) }; }); if (o.must.length !== c.must.length) return null; }
+  if (Array.isArray(c.avoid)) { o.avoid = c.avoid.filter(function (a) { return typeof a === 'string' && /^[a-z0-9_]{2,30}$/.test(a); }).slice(0, 20); if (o.avoid.length !== c.avoid.length) return null; }
+  if (Array.isArray(c.needs)) o.needs = c.needs.filter(function (a) { return Array.isArray(a) && typeof a[0] === 'string' && Array.isArray(a[1]) && a[1].every(function (x) { return typeof x === 'string' && K.test(x); }); }).slice(0, 20).map(function (a) { return [a[0].slice(0, 120), a[1].slice(0, 10)].concat(typeof a[2] === 'string' ? [a[2].slice(0, 300)] : []); });
+  ['base', 'baseProfile'].forEach(function (k) { if (c[k] != null) { if (typeof c[k] === 'string' && ENGINE.profiles[c[k]]) o[k] = c[k]; else o._bad = 1; } });
+  if (o._bad) return null;
+  if (c.custom) o.custom = true; if (c.derivedAccess) o.derivedAccess = !!c.derivedAccess;
+  if (c.unknownMust === 'flag' || c.unknownMust === 'exclude') o.unknownMust = c.unknownMust;
+  if (c.weightsV1 && typeof c.weightsV1 === 'object') { o.weightsV1 = {}; Object.keys(c.weightsV1).slice(0, 30).forEach(function (k) { var v = num(c.weightsV1[k], 0, 50); if (K.test(k) && v != null) o.weightsV1[k] = v; }); }
+  if (c.minPopV1 != null) { o.minPopV1 = num(c.minPopV1, 0, 100000); if (o.minPopV1 == null) delete o.minPopV1; }
+  o.minPop = num(c.minPop, 0, 100000); if (o.minPop == null) o.minPop = 1200;
+  return o;
+}
 /* ---------------- routing (shareable URLs) ---------------- */
 function toHash() {
   var p = new URLSearchParams();
@@ -430,7 +463,11 @@ function toHash() {
   if (S.selected && S.selected !== S.autoSel) p.set('sel', S.selected);
   if (S.listTab && S.listTab !== 'ranking' && S.listTab !== 'saved') p.set('lt', S.listTab);
   if (S.selected && S.ptab && S.ptab !== 'overview') p.set('pt', S.ptab);
-  if (S.profile === 'self_fit' && S.custom) { p.set('w', Object.keys(S.custom.weights).map(function (k) { return k + ':' + S.custom.weights[k]; }).join(',')); if (fin(S.custom.minPop)) p.set('mp', S.custom.minPop); }
+  if (S.profile === 'self_fit' && S.custom) {   // NZ12-01: the link carries the complete own profile (version 1), not just its sliders
+    if (S.custom.weights) p.set('w', Object.keys(S.custom.weights).map(function (k) { return k + ':' + S.custom.weights[k]; }).join(',')); if (fin(S.custom.minPop)) p.set('mp', S.custom.minPop);   // readable weights and minimum, kept for older links and readers
+    var cpo = cleanProfile(S.custom);
+    if (cpo) { cpo.v = 1; p.set('cp', btoa(unescape(encodeURIComponent(JSON.stringify(cpo)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')); }
+  }
   if (S.method !== 'v2') p.set('method', S.method);
   return '#/explore?' + p.toString();
 }
@@ -466,8 +503,13 @@ function fromHash() {
   if (p.get('list')) S.pendingList = p.get('list').split(',').filter(function (x) { return /^[A-Z]{2}:/.test(x); }).slice(0, 30);
   if (p.get('cmp')) S.pendingCmp = p.get('cmp').split(',').filter(function (x) { return /^[A-Z]{2}:/.test(x); }).slice(0, 3);
   S.method = p.get('method') === 'v1' ? 'v1' : 'v2';
-  var w = p.get('w');
-  if (S.profile === 'self_fit' && w) {
+  var cp = p.get('cp'), w = p.get('w');
+  if (S.profile === 'self_fit' && cp) {
+    var cpo = null, why = 'the profile in the link is damaged';
+    try { var js = JSON.parse(decodeURIComponent(escape(atob(cp.replace(/-/g, '+').replace(/_/g, '/'))))); if (js && js.v === 1) cpo = cleanProfile(js); else why = 'the link was made by a newer or unknown version of Nestlyzer'; } catch (e) { cpo = null; }
+    if (cpo) S.custom = cpo;
+    else { S.linkError = why; if (!S.custom) S.profile = 'young_family'; }   // never replaces a working own profile
+  } else if (S.profile === 'self_fit' && w) {
     var parsed = parseSharedWeights(w), mpRaw = p.get('mp'), mp = mpRaw == null || mpRaw === '' ? 1200 : +mpRaw;
     if (!parsed.ok || !(fin(mp) && mp >= 0 && mp <= 1e7)) {
       // a malformed link never reaches the ranking and never replaces an existing custom profile (NZ-GLOBAL-048)

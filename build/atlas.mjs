@@ -6,9 +6,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 
 const LAYERS = [
-  ['terrain', 'Terrain', 'Land, coast, hills, mountains and climate zones'],
+  ['terrain', 'Terrain', 'Stylised from climate zone, altitude, coast and population density; not measured land cover'],
   ['people', 'People', 'Residents per km², from the places in each tile'],
   ['family', 'Families', 'Schools, childcare and family life'],
   ['jobs', 'Jobs', 'Work, income and the local economy'],
@@ -26,9 +27,11 @@ const CATS = LAYERS.map((l) => l[0]).filter((k) => !['terrain', 'people', 'growt
 const fin = Number.isFinite;
 const NI = 8 + LAYERS.filter((l) => !['terrain', 'people', 'growth'].includes(l[0])).length, GI = NI + 1;   // tile layout: name, then inset group
 
-/* terrain class from altitude, shore distance and climate zone: 0 coast, 1 farmland and meadows, 2 forest, 3 hills, 4 mountains,
+/* terrain class from altitude, shore distance and climate zone: 0 coast, 1 settled lowland, 2 rural lowland, 3 hills, 4 mountains,
    5 snow peaks, 6 desert, 7 steppe, 8 jungle, 9 taiga, 10 tundra, 11 lakeland */
 function terrainOf(alt, shore, kg, lake, dens) {
+  if (!fin(alt) && !kg && !fin(shore)) return 12;   // NZ12-03: no inputs, no claimed land type
+  alt = fin(alt) ? alt : 0;
   if (alt >= 2300) return 5; if (alt >= 1300) return 4;
   if (fin(shore) && shore <= 4) return 0;
   if (lake) return 11;
@@ -36,10 +39,23 @@ function terrainOf(alt, shore, kg, lake, dens) {
   if (/^BW/.test(k)) return 6; if (/^BS/.test(k)) return 7; if (/^A/.test(k)) return 8;
   if (/^E/.test(k)) return 10; if (/^D[sfw][cd]/.test(k)) return 9;
   if (alt >= 550) return 3;
-  if (/^(Cfb|Dfb|Cfc)/.test(k) && !(dens >= 110)) return 2;   // r22: temperate land is forest only where few people live; settled land is farmland
+  if (/^(Cfb|Dfb|Cfc)/.test(k) && !(dens >= 110)) return 2;   // r23: a stylised split of temperate lowland by population density (settled or rural), not a land-cover class
   return 1;
 }
 
+// r23: the road network (Natural Earth 1:10m roads, public domain; build/make_roads.py), loaded once, each line with its box
+let ROADS = null;
+function roadsIn(x0, y0, x1, y1) {
+  if (!ROADS) { ROADS = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/world_roads.json'), 'utf8')).lines.map((l) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (let j = 1; j + 1 < l.length; j += 2) { a = Math.min(a, l[j]); c = Math.max(c, l[j]); b = Math.min(b, l[j + 1]); d = Math.max(d, l[j + 1]); } return [l, a, b, c, d]; }); }
+  return ROADS.filter((o) => o[3] >= x0 && o[1] <= x1 && o[4] >= y0 && o[2] <= y1).map((o) => o[0]);
+}
+
+let LAKES = null;
+function inLake(lon, lat) {
+  if (!LAKES) { try { LAKES = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/ne_50m_lakes_simple.json'), 'utf8')).rings.map((r) => { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; r.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); return { r, x0, x1, y0, y1 }; }); } catch (e) { LAKES = []; } }
+  for (const L of LAKES) { if (lon < L.x0 || lon > L.x1 || lat < L.y0 || lat > L.y1) continue; let ins = false; const r = L.r; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { if ((r[i][1] > lat) !== (r[j][1] > lat) && lon < (r[j][0] - r[i][0]) * (lat - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) ins = !ins; } if (ins) return true; }
+  return false;
+}
 let NUTSN = null;
 function nutsNames(ROOT) {
   if (NUTSN) return NUTSN; NUTSN = {};
@@ -77,6 +93,10 @@ export function buildAtlas(H) {
   const JS = fs.readFileSync(path.join(ROOT, 'src/atlas/atlas.js'), 'utf8');
   const jsName = 'atlas.js?v=' + crypto.createHash('sha256').update(JS).digest('hex').slice(0, 10);
   H.write('assets/atlas.js', JS);
+  // r23: page data and the full roster ship gzipped beside each atlas page (GitHub Pages size budget); a content hash in
+  // the URL makes every visitor fetch the current data after a release.
+  const gzw = (dir, name, obj) => { const b = zlib.gzipSync(JSON.stringify(obj), { level: 9 }); H.write(dir + name, b); return '/' + dir + name + '?v=' + crypto.createHash('sha256').update(b).digest('hex').slice(0, 10); };
+  const dataTag = (dir, obj) => `<script type="application/json" id="at-data" data-src="${gzw(dir, 'data.json.gz', obj)}"></script>`;
   const index = []; const WORLD = { m: new Map(), countries: [], cities: [], info: [] };
   for (const c of countries) {
     let full; try { full = loadCountry(c.cc); } catch (e) { continue; }
@@ -131,7 +151,7 @@ export function buildAtlas(H) {
       const dropped = G.slice(4).reduce((a, g) => a.concat(g.ids), []);
       tiles.forEach((t, i) => { const rgi = t.pop(); t.push(dropped.includes(comp[i]) ? -1 : grp[comp[i]], rgi); });
       for (let i = tiles.length - 1; i >= 0; i--) if (tiles[i][GI] < 0) tiles.splice(i, 1); }
-    // r22: the fine mesh, about ten times as many cells as tiles. Each cell belongs to the place it lies in: the nearest place,
+    // r22: the fine mesh, about ten times as many cells as tiles. Each cell shows the nearest place,
     // measured against that place's own size (a large municipality reaches further than a small one), so the cells follow
     // the real pattern of places. A cell shows that place's own figures; nothing is interpolated or estimated.
     const FINE = (() => {
@@ -158,12 +178,35 @@ export function buildAtlas(H) {
             const cnt = new Map(); let n = 0; for (const [a2, b2] of ND) { const e = cells.get((q + a2) + ',' + (rr + b2)); if (e) { n++; cnt.set(e[0], (cnt.get(e[0]) || 0) + 1); } }
             if (n >= need) add.push([k, [[...cnt].sort((x, y) => y[1] - x[1])[0][0], 2, q, rr]]); }
           for (const [k, v] of add) cells.set(k, v); } }
-      const pal = new Map(), PL = [];
-      const rows = new Map(); for (const [, [i, , q, rr]] of cells) { if (!pal.has(i)) { pal.set(i, PL.length); const r = recs[i], x = r.x || {}, fr = r.factorRaw || {}, sh = fin(fr.geo_sea_km) ? fr.geo_sea_km : fr.geo_coast_km, cat = catOf(r), gr = fr.common_population_growth_5y, pop = r.popNow || r.population || 0;
-          PL.push([String(r.name).slice(0, 40), pop, terrainOf(fin(x.alt) ? x.alt : 0, sh, x.kg, fin(x.lake_km) && x.lake_km < 1.5, fin(r.density) ? r.density : (fin(r.area_km2) && r.area_km2 > 0 ? pop / r.area_km2 : null)), fin(x.alt) ? Math.round(x.alt) : null, fin(r.density) ? Math.round(r.density) : (fin(r.area_km2) && r.area_km2 > 0 ? Math.round(pop / r.area_km2) : -1), fin(gr) && Math.abs(gr) < 40 ? Math.round(gr * 10) / 10 : null, String(x.kg || '').slice(0, 1), Math.round(B.P[i][0] / B.s * 100) / 100, Math.round(B.P[i][1] / B.s * 100) / 100, RG.of(r), grpOf[i], PAGES[r.id] ? (PAGES[r.id] === '/places/' + c.cc.toLowerCase() + '/' + encodeURIComponent(String(r.oid)) + '/' ? String(r.oid) : PAGES[r.id]) : 0, ...CATS.map((k) => fin(cat[k]) ? Math.round(cat[k]) : -1)]); }
+      // larger enclosed gaps (no place reaches them) are land, not water, unless a lake lies there (Natural Earth lakes)
+      { const ND = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]]; let q0 = Infinity, q1 = -Infinity, r0 = Infinity, r1 = -Infinity;
+        for (const [, c] of cells) { q0 = Math.min(q0, c[2]); q1 = Math.max(q1, c[2]); r0 = Math.min(r0, c[3]); r1 = Math.max(r1, c[3]); }
+        const seen = new Set(), S3b = Math.sqrt(3);
+        for (const [, c] of [...cells]) for (const [a, b] of ND) { const sq = c[2] + a, sr = c[3] + b, sk0 = sq + ',' + sr; if (cells.has(sk0) || seen.has(sk0)) continue;
+          const comp = [], st = [[sq, sr]]; let open = false; seen.add(sk0);
+          while (st.length && comp.length <= 600) { const [q, r] = st.pop(); comp.push([q, r]); if (q <= q0 - 1 || q >= q1 + 1 || r <= r0 || r >= r1) { open = true; }
+            for (const [a2, b2] of ND) { const k2 = (q + a2) + ',' + (r + b2); if (!cells.has(k2) && !seen.has(k2)) { seen.add(k2); st.push([q + a2, r + b2]); } } }
+          if (open || comp.length > 600) continue;
+          const dry = comp.filter(([q, r]) => !inLake(sf * S3b * (q + r / 2) / B.kx, sf * 1.5 * r));
+          for (let pass = 0; pass < 40 && dry.length; pass++) for (let j = dry.length - 1; j >= 0; j--) { const [q, r] = dry[j], cnt = new Map();
+            for (const [a2, b2] of ND) { const e = cells.get((q + a2) + ',' + (r + b2)); if (e) cnt.set(e[0], (cnt.get(e[0]) || 0) + 1); }
+            if (cnt.size) { cells.set(q + ',' + r, [[...cnt].sort((x, y) => y[1] - x[1])[0][0], 3, q, r]); dry.splice(j, 1); } } } }
+      // NZ13-01: the complete roster of every place is built first and is what search, filters, ranks, look-alikes, catchments and
+      // exports use; the mesh only refers to it (fi: roster index of each drawn place). Drawing choices never remove a place from analysis.
+      const entry = (i) => { const r = recs[i], x = r.x || {}, fr = r.factorRaw || {}, sh = fin(fr.geo_sea_km) ? fr.geo_sea_km : fr.geo_coast_km, cat = catOf(r), gr = fr.common_population_growth_5y, pop = r.popNow || r.population || 0; return [String(r.name).slice(0, 40), pop, terrainOf(fin(x.alt) ? x.alt : null, sh, x.kg, fin(x.lake_km) && x.lake_km < 1.5, fin(r.density) ? r.density : (fin(r.area_km2) && r.area_km2 > 0 ? pop / r.area_km2 : null)), fin(x.alt) ? Math.round(x.alt) : null, fin(r.density) ? Math.round(r.density) : (fin(r.area_km2) && r.area_km2 > 0 ? Math.round(pop / r.area_km2) : -1), fin(gr) && Math.abs(gr) < 40 ? Math.round(gr * 10) / 10 : null, String(x.kg || '').slice(0, 1), Math.round(B.P[i][0] / B.s * 100) / 100, Math.round(B.P[i][1] / B.s * 100) / 100, RG.of(r), grpOf[i], PAGES[r.id] ? (PAGES[r.id] === '/places/' + c.cc.toLowerCase() + '/' + encodeURIComponent(String(r.oid)) + '/' ? String(r.oid) : PAGES[r.id]) : 0, ...CATS.map((k) => fin(cat[k]) ? Math.round(cat[k]) : -1)]; };
+      const ROSTER = recs.map((_, i) => entry(i));
+      const pal = new Map(), PL = [], FI = [];
+      const rows = new Map(); for (const [, [i, , q, rr]] of cells) { if (!pal.has(i)) { pal.set(i, PL.length); PL.push(ROSTER[i]); FI.push(i); }
         let row = rows.get(rr); if (!row) rows.set(rr, row = []); row.push([q, pal.get(i)]); }
       const enc = [...rows.keys()].sort((a, b) => a - b).map((rr) => { const c = rows.get(rr).sort((a, b) => a[0] - b[0]), out = [rr, c[0][0]]; let q = c[0][0]; for (const [cq, pi] of c) { if (cq > q) out.push(-(cq - q)); out.push(pi); q = cq + 1; } return out; });
-      return { f: Math.round(sf / B.s * 1e5) / 1e5, n: cells.size, rows: enc, pl: PL };
+      // r23: roads drawn only over the country's own mainland cells, in the page's map units (one unit = one tile step)
+      const onLand = (x, y) => { const e = cells.get(Math.round((S3 / 3 * x - y / 3) / sf) + ',' + Math.round((2 / 3 * y) / sf)); return !!e && grpOf[e[0]] === 0; };
+      const roads = []; { const [bx0, by0, bx1, by1] = B.bbox, q2 = (v) => Math.round(v / B.s * 100) / 100;
+        for (const l of roadsIn(bx0 / B.kx - 0.5, by0 - 0.5, bx1 / B.kx + 0.5, by1 + 0.5)) { let run = [];
+          const flush = () => { if (run.length >= 4) roads.push([l[0], ...run]); run = []; };
+          for (let j = 1; j + 1 < l.length; j += 2) { const x = l[j] * B.kx, y = l[j + 1]; if (onLand(x, y)) run.push(q2(x), q2(y)); else flush(); }
+          flush(); } }
+      return { f: Math.round(sf / B.s * 1e5) / 1e5, n: cells.size, rows: enc, pl: PL, fi: FI, nall: ROSTER.length, roster: ROSTER, roads };
     })();
     const big = recs.slice().sort((a, b) => (b.popNow || b.population || 0) - (a.popNow || a.population || 0)).slice(0, 18);
     // r21: 60 largest places with their scores, for the city markers (first 18) and the daily games
@@ -197,18 +240,21 @@ export function buildAtlas(H) {
       v('homicide') && ['shield', 'Homicides', fmt(v('homicide')[0], 1) + ' per 100,000', 'World Bank, ' + v('homicide')[1]],
     ].filter(Boolean);
     const has = (k) => k === 'terrain' || (k === 'people' ? tiles.some((t) => t[6] > 0) : k === 'growth' ? tiles.some((t) => t[7] != null) : tiles.some((t) => t[8 + CATS.indexOf(k)] >= 0));
-    WORLD.cities.push(...big.slice(0, 3).map((r) => [r.name, r.lon, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * r.lat * Math.PI / 180)) * 180 / Math.PI, r.popNow || r.population || 0, PAGES[r.id] || null]));
+    WORLD.cities.push(...big.slice(0, 10).map((r) => [r.name, r.lon, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * r.lat * Math.PI / 180)) * 180 / Math.PI, r.popNow || r.population || 0, PAGES[r.id] || null]));
     WORLD.info[ci] = { href: '/' + cslug(c.cc) + '/atlas/', n: recs.length, pop: totPop, v: { income: v('gni_pc_ppp') ? v('gni_pc_ppp')[0] : null, debt: fin(DEBT.values[c.cc]) ? DEBT.values[c.cc] : null, life: v('life_expectancy') ? v('life_expectancy')[0] : null, renew: v('renewable_power') ? v('renewable_power')[0] : null, broadband: v('broadband') ? v('broadband')[0] : null, unemp: v('unemployment') ? v('unemployment')[0] : null, homicide: v('homicide') ? v('homicide')[0] : null } };
-    const data = { regions: RG.names, cc: c.cc, name: c.name, s: B.s, kx: B.kx, gc: GC, shown: Math.min(18, cities.length), ni: NI, layers: LAYERS.filter((l) => has(l[0])).map((l) => [l[0], l[1], l[2]]), cats: CATS, tiles, cities, fine: FINE };
+    // NZ12-02: region figures come straight from the records of each region, never from the drawing grid
+    const RST = RG.names.map(() => ({ pop: 0, n: 0, s: CATS.map(() => [0, 0]) }));
+    recs.forEach((r) => { const o = RST[RG.of(r)]; if (!o) return; const pop = r.popNow || r.population || 0; o.pop += pop; o.n++; const cat = catOf(r); CATS.forEach((k, j) => { if (fin(cat[k])) { o.s[j][0] += cat[k] * pop; o.s[j][1] += pop; } }); });
+    const rstat = RST.map((o) => [Math.round(o.pop), o.n, ...o.s.map(([a, b]) => b > 0 ? Math.round(a / b * 10) / 10 : -1)]);
+    const FINEPAGE = Object.assign({}, FINE); delete FINEPAGE.roster;
+    const data = { regions: RG.names, cc: c.cc, name: c.name, s: B.s, kx: B.kx, gc: GC, shown: Math.min(18, cities.length), ni: NI, layers: LAYERS.filter((l) => has(l[0])).map((l) => [l[0], l[1], l[2]]), cats: CATS, tiles, cities, fine: FINEPAGE, rstat };
     const slug = cslug(c.cc), p = '/' + slug + '/atlas/';
+    data.fine.rsrc = gzw(p.replace(/^\//, ''), 'places.json.gz', { v: 1, cc: c.cc, n: FINE.roster.length, rows: FINE.roster }); // the complete roster
     // crawlable text: what the map shows, in figures
-    const tc = {}; tiles.forEach((t) => { tc[t[4]] = (tc[t[4]] || 0) + 1; });
-    const TN = ['coast', 'farmland and meadows', 'forest', 'hills', 'mountains', 'high peaks', 'desert', 'steppe', 'jungle', 'taiga', 'tundra', 'lakeland'];
-    const terr = Object.entries(tc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${TN[k]} (${Math.round(n / tiles.length * 100)}% of tiles)`);
-    const bestTile = (k) => { const i = 8 + CATS.indexOf(k); return tiles.filter((t) => t[i] >= 0 && t[3] >= 2).sort((a, b) => b[i] - a[i])[0]; };
-    const bf = bestTile('family'), bj = bestTile('jobs'), ba = bestTile('affordability'), TN17 = (t) => t[NI];
-    const intro = `${fmtInt(recs.length)} places in ${fmtInt(FINE.n)} map cells, home to ${fmtInt(totPop)} people. The land is mostly ${terr.join(', ')}. `
-      + [bf && `The strongest tile for families centres on ${TN17(bf)}`, bj && `the strongest for jobs on ${TN17(bj)}`, ba && `the most affordable on ${TN17(ba)}`].filter(Boolean).join(', ') + '. Switch the map to any measure below, tap a cell for its place, or filter, compare and search.';
+    const bestPlace = (k) => recs.filter((r) => (r.popNow || r.population || 0) >= 5000 && fin(catOf(r)[k])).sort((a, b) => catOf(b)[k] - catOf(a)[k])[0];
+    const bf = bestPlace('family'), bj = bestPlace('jobs'), ba = bestPlace('affordability'), TN17 = (r) => r.name;
+    const intro = `${fmtInt(recs.length)} places in ${fmtInt(FINE.n)} map cells, home to ${fmtInt(totPop)} people. Among places of 5,000 residents or more, `
+      + [bf && `${TN17(bf)} scores highest for families`, bj && `${TN17(bj)} for jobs`, ba && `${TN17(ba)} for costs`].filter(Boolean).join(', ') + '. Switch the map to any measure below, tap a cell for its place, or filter, compare and search.';
     const ico = (n) => `<svg class="at-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#at-${n}"/></svg>`;
     const SYM = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="at-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor" opacity=".7"/><path d="M3 19c0-3.5 2.7-6 6-6s6 2.5 6 6zM13.5 19c.3-2.6 1.6-4.4 3.5-4.9 2.4.3 4 2.2 4 4.9z" fill="currentColor"/></symbol>
@@ -226,19 +272,19 @@ export function buildAtlas(H) {
     const layerBtns = LAYERS.filter((l) => has(l[0])).map((l, i) => `<button type="button" class="at-l" data-layer="${l[0]}" aria-pressed="${i === 0}" title="${esc(l[2])}">${esc(l[1])}</button>`).join('');
     const body = `${SYM}<div class="at-wrap"><div class="at-head"><p class="at-kick">Country atlas</p><h1>${flagImg(c.cc, 30)} ${esc(c.name)} as a strategy map</h1><p class="lede">${esc(intro)}</p></div>
 <div class="at-ui" id="at-ui"><div class="at-top"><span class="at-title">${flagImg(c.cc, 22)} ${esc(c.name.toUpperCase())}</span><ul class="at-yields">${sheet.map((s) => `<li title="${esc(s[1] + ' (' + s[3] + ')')}">${ico(s[0])}<b>${esc(s[2])}</b><span class="at-k">${esc(s[1])}</span></li>`).join('')}</ul></div>
-<div class="at-main"><section class="at-stage" aria-label="Map of ${esc(c.name)}"><canvas id="at-canvas" role="img" tabindex="0" aria-label="Hexagon map of ${esc(c.name)}: ${fmtInt(FINE.n)} cells. Drag to move, scroll or pinch to zoom, tap a cell for its place."></canvas><div class="at-tip" id="at-tip" hidden></div>
+<div class="at-main"><section class="at-stage" aria-label="Map of ${esc(c.name)}"><canvas id="at-canvas" role="img" tabindex="0" aria-label="Hexagon map of ${esc(c.name)}: ${fmtInt(FINE.n)} cells. Drag to move, scroll or pinch to zoom, tap a cell for its place. Keyboard: arrow keys move, plus and minus zoom, Enter opens the place in the middle of the map; every region is also listed under the Place tab."></canvas><div class="at-tip" id="at-tip" hidden></div>
 <div class="at-zoom"><button type="button" data-zoom="1" aria-label="Zoom in">+</button><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="0" aria-label="Show the whole country">⤢</button></div></section>
 <aside class="at-panel" id="at-panel" aria-live="polite"><canvas class="at-mini" id="at-mini" aria-label="Overview: tap to move the map there"></canvas><div id="at-home"><p class="at-pk">Country</p><h2>${esc(c.name)}</h2><p class="small">${fmtInt(totPop)} people in ${fmtInt(recs.length)} places and ${RG.names.length} regions. Tap any cell for that place's dossier, or search for a place above the map.</p>
 <h3>National sheet</h3><ul class="at-sheet">${sheet.map((s) => `<li>${ico(s[0])}<span class="at-k">${esc(s[1])}</span><b>${esc(s[2])}</b><small>${esc(s[3])}</small></li>`).join('')}</ul>
 <h3>Wonders</h3><ul class="at-won">${W.map((w) => `<li>${ico('star')}<span><span class="at-k">${esc(w[0])}</span>${PAGES[w[1].id] ? `<a href="${PAGES[w[1].id]}">${esc(w[1].name)}</a>` : `<b>${esc(w[1].name)}</b>`}<small>${esc(w[2])}</small></span></li>`).join('')}</ul></div><div id="at-region" hidden></div></aside></div>
 <div class="at-bar"><div class="at-layers" role="group" aria-label="Lenses">${layerBtns}</div><div class="at-legend" id="at-legend" aria-live="polite"></div></div></div>
-<p class="at-note" id="at-note">The map is cut into ${fmtInt(FINE.n)} small cells. Each cell belongs to the place it lies in and shows that place's own figures, so every colour is a real place, never a blend. Dashed lines are region borders; banners mark the ${Math.min(18, cities.length)} largest places, and close in every town carries its name. Tap a cell for the place's dossier, set limits under Filter, pin places to Compare, or cross two measures in one map.</p>
+<p class="at-note" id="at-note">The map is cut into ${fmtInt(FINE.n)} small cells. Each cell shows the place whose centre is nearest, with larger places reaching further: a stylised display of where places are, not their municipal boundaries. Every colour is one real place's own figure, never a blend; search, filters, ranks and exports use all ${fmtInt(FINE.nall)} places, including those too small to win a cell of their own. Dashed lines are region borders; banners mark the ${Math.min(18, cities.length)} largest places, and close in every town carries its name. Tap a cell for the place's dossier, set limits under Filter, pin places to Compare, or cross two measures in one map.</p>
 <div class="at-play" id="at-play"><h2>Play ${esc(c.name)}</h2><p class="small muted">Three short games on the real map, new every day and the same for everyone. Your results stay on this device.</p>
 <div class="at-modes" role="group" aria-label="Games"><button type="button" class="at-l" data-game="pin">Pinpoint</button><button type="button" class="at-l" data-game="duel">Higher or lower</button><button type="button" class="at-l" data-game="lens">Map detective</button></div>
 <div class="at-game" id="at-game" aria-live="polite"><p>Pick a game. <b>Pinpoint</b>: tap where a place lies. <b>Higher or lower</b>: which of two places scores higher. <b>Map detective</b>: name the measure that colours the map.</p></div></div>
 <h2>The largest places on the map</h2><ol class="at-cities">${big.map((r) => `<li>${PAGES[r.id] ? `<a href="${PAGES[r.id]}">${esc(r.name)}</a>` : esc(r.name)} <small>${fmtInt(r.popNow || r.population)}</small></li>`).join('')}</ol>
-<p class="small muted">Scores compare each place with the other places of ${esc(c.name)} (0 = weakest, 100 = strongest); a tile shows the average of its places, weighted by residents. Terrain comes from each place's altitude, distance to the sea, lakes and climate zone. National figures: World Bank World Development Indicators (CC BY 4.0) and the IMF World Economic Outlook, April 2026. <a href="/atlas/">All country atlases</a> · <a href="/${slug}/">Best places to live in ${esc(c.name)}</a></p></div>
-<script type="application/json" id="at-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script><script defer src="/assets/${jsName}"></script>`;
+<p class="small muted">Scores compare each place with the other places of ${esc(c.name)} (0 = weakest, 100 = strongest). The terrain is a stylised picture drawn from each place's climate zone, altitude, distance to the sea and lakes, and population density; it is not measured land cover, and a place without those inputs is shown as not classified. Roads: Natural Earth 1:10m roads (public domain), motorways in gold, highways and main roads in cream, drawn where the country's own cells lie. Region figures add up the places of each region directly. National figures: World Bank World Development Indicators (CC BY 4.0) and the IMF World Economic Outlook, April 2026. <a href="/atlas/">All country atlases</a> · <a href="/${slug}/">Best places to live in ${esc(c.name)}</a></p></div>
+${dataTag(p.replace(/^\//, ''), data)}<script defer src="/assets/${jsName}"></script>`;
     page({ p, title: `${c.name} as a strategy map: terrain, people and scores | Nestlyzer`, desc: `${c.name} cut into ${fmtInt(tiles.length)} map tiles: terrain, residents and the scores of ${fmtInt(recs.length)} places for families, jobs, costs, safety, health and more, with the national sheet and the country's records.`,
       body: ATLAS_CSS + body, cc: c.cc, crumbs: [['Atlas', '/atlas/'], [c.name, p]],
       jsonld: [{ '@context': 'https://schema.org', '@type': 'Map', name: c.name + ' as a strategy map', url: SITE + p, mapType: 'https://schema.org/VenueMap', description: intro, spatialCoverage: { '@type': 'Country', name: c.name } }] });
@@ -247,25 +293,38 @@ export function buildAtlas(H) {
       return [...m.values()].map((o) => [o.x, o.y, +Object.entries(o.c).sort((a, b) => b[1] - a[1])[0][0]]); })() });
   }
   // index with a small terrain thumbnail per country (inline SVG, a sample of its tiles)
-  const TC = ['#E6D39A', '#8DBF62', '#4F8F55', '#A3A86A', '#8B8A86', '#EEF1F4', '#D9B66D', '#C9B776', '#2F7D49', '#4C7A63', '#B9C5C0', '#6BA7C8'];
+  const TC = ['#E6D39A', '#8DBF62', '#4F8F55', '#A3A86A', '#8B8A86', '#EEF1F4', '#D9B66D', '#C9B776', '#2F7D49', '#4C7A63', '#B9C5C0', '#93C4A2', '#B8B2A2'];
   const thumb = (o) => { const pts = o.mini; if (!pts.length) return ''; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; pts.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); const w = x1 - x0 + 2, h = y1 - y0 + 2, k = 100 / Math.max(w, h); return `<svg viewBox="0 0 100 100" aria-hidden="true">${pts.map(([x, y, t]) => `<circle cx="${((x - x0 + 1) * k + (100 - w * k) / 2).toFixed(1)}" cy="${(100 - ((y - y0 + 1) * k + (100 - h * k) / 2)).toFixed(1)}" r="${Math.max(1.2, Math.min(6, k * 0.95)).toFixed(1)}" fill="${TC[t]}"/>`).join('')}</svg>`; };
   // r21b: one big world map of every place Nestlyzer holds, coloured by terrain, people or national figures (country by country)
   const wt = [...WORLD.m.values()].map((o) => { const kg = Object.entries(o.kg).sort((x, y) => y[1] - x[1])[0]?.[0] || '', a = o.altN ? o.alt / o.altN : 0, cc = +Object.entries(o.cc).sort((x, y) => y[1] - x[1])[0][0];
     return [o.q, o.r, Math.round(o.pop), o.n, terrainOf(a, o.shore, kg, o.lake > o.n / 3, o.area > 0 ? o.pop / o.area : null), Math.round(a), o.area > 0 ? Math.round(o.pop / o.area) : -1, null, String(o.top).slice(0, 40), 0, cc]; });
   const NATL = [['income', 'Income', 'Income per person, PPP dollars (World Bank)', 0], ['debt', 'Public debt', 'General government debt, % of GDP (IMF, 2025); lower is lighter', 1], ['life', 'Life expectancy', 'Years at birth (World Bank)', 0], ['renew', 'Renewables', 'Renewable share of electricity (World Bank)', 0], ['broadband', 'Broadband', 'Fixed broadband per 100 people (World Bank)', 0], ['unemp', 'Unemployment', 'Share of the labour force (World Bank); lower is better', 1], ['homicide', 'Safety', 'Homicides per 100,000 (World Bank); fewer is safer', 1]];
-  const wdata = { mode: 'world', name: 'World', s: 0.55, kx: 1, cats: [], gc: [], ni: 8, shown: WORLD.cities.length, regions: WORLD.countries.map((c) => c.name), info: WORLD.info, nat: NATL,
-    layers: [['terrain', 'Terrain', 'Land, coast, hills, mountains and climate zones'], ['people', 'People', 'Residents per km² in each tile']].concat(NATL.map((n) => [n[0], n[1], n[2]])), tiles: wt, cities: WORLD.cities.sort((x, y) => y[3] - x[3]) };
+  // r23: the whole Earth as fine hexagons (build/make_world_grid.py), with rivers, physical names, World Heritage and facilities
+  const WG = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/source/world_grid.json'), 'utf8'));
+  const CCI = new Map(WORLD.countries.map((c, i) => [c.cc, i]));
+  const wfine = { f: Math.round(WG.s / 0.55 * 1e5) / 1e5, n: WG.n, rows: WG.rows, ctry: WG.ctry.map((c) => c[1]),
+    pl: WG.pal.map(([ci, t]) => { const cc = WG.ctry[ci][0], ri = CCI.has(cc) ? CCI.get(cc) : -1; return [WG.ctry[ci][1], 0, t, null, -1, null, '', 0, 0, ri, 0, 0, ci]; }) };
+  const FK = ['nuclear', 'coal', 'chemical', 'seaport', 'terminal', 'zone', 'learning'];
+  const FAC = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/facilities.json'), 'utf8'));
+  const MILLER = (lat) => Math.round(1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180)) * 180 / Math.PI * 1000) / 1000;
+  // r23: motorways and major highways on the world map (finer roads belong to the country atlases); points closer than 0.04 degrees are merged
+  const wroads = roadsIn(-180, -56, 180, 84).filter((l) => l[0] <= 1).map((l) => { const o = [l[0]]; let px = 1e9, py = 1e9; for (let j = 1; j + 1 < l.length; j += 2) { const x = l[j], y = l[j + 1]; if (j + 2 < l.length - 1 && Math.abs(x - px) + Math.abs(y - py) < 0.04) continue; o.push(Math.round(x * 100) / 100, Math.round(MILLER(y) * 100) / 100); px = x; py = y; } return o; }).filter((o) => o.length >= 5);
+  const PLB = [], plb = (t) => { t = String(t || '').slice(0, 60); let i = PLB.indexOf(t); if (i < 0) { i = PLB.length; PLB.push(t); } return i; };
+  const poi = FAC.items.filter((x) => FK.includes(x.kind) && fin(x.lat) && fin(x.lon) && x.lat > -56).map((x) => [FK.indexOf(x.kind), String(x.name).slice(0, 60), Math.round(x.lon * 100) / 100, Math.round(MILLER(x.lat) * 100) / 100, plb(x.label), String(x.detail || '').slice(0, 60)]);
+  const pbys = {}; FAC.items.forEach((x) => { if (FK.includes(x.kind)) (pbys[x.kind] = pbys[x.kind] || new Set()).add(x.by); });
+  const wdata = { mode: 'world', name: 'World', s: 0.55, kx: 1, cats: [], gc: [], ni: 8, shown: WORLD.cities.length, regions: WORLD.countries.map((c) => c.name), info: WORLD.info, nat: NATL, fine: wfine, rivers: WG.rivers, roads: wroads, plabels: WG.labels, whs: WG.whs, poi, fk: FK, plb: PLB, rstat: WORLD.info.map((i) => i ? [Math.round(i.pop), i.n] : [0, 0]),
+    layers: [['terrain', 'Terrain', 'Stylised from the climate group (Beck et al. 2018) and Natural Earth mountains, plateaus, deserts, wetlands and glaciers; not measured land cover'], ['people', 'People', 'Residents per km² where Nestlyzer holds places']].concat(NATL.map((n) => [n[0], n[1], n[2]])), tiles: wt, cities: WORLD.cities.sort((x, y) => y[3] - x[3]) };
   const wpop = WORLD.info.reduce((a2, i) => a2 + (i ? i.pop : 0), 0), wn = WORLD.info.reduce((a2, i) => a2 + (i ? i.n : 0), 0);
   const wbtn = wdata.layers.map((l, i) => `<button type="button" class="at-l" data-layer="${l[0]}" aria-pressed="${i === 0}" title="${esc(l[2])}">${esc(l[1])}</button>`).join('');
-  const ibody = `<div class="at-wrap"><p class="at-kick">Atlas</p><h1>The world of Nestlyzer as one strategy map</h1><p class="lede">${fmtInt(wn)} places in ${index.length} countries, home to ${fmtInt(wpop)} people, drawn as ${fmtInt(wt.length)} hexagon tiles. Move and zoom like a strategy game, switch lenses for terrain, people and the national figures of every country, and tap a country to open its own atlas with regions, scores and daily games.</p>
+  const ibody = `<div class="at-wrap"><p class="at-kick">Atlas</p><h1>The world of Nestlyzer as one strategy map</h1><p class="lede">${fmtInt(wn)} places in ${index.length} countries, home to ${fmtInt(wpop)} people, the whole Earth drawn as ${fmtInt(WG.n)} hexagons. Zoom from the globe down to single valleys: mountain ranges, deserts, rivers, the ${fmtInt(WG.whs.length)} UNESCO World Heritage sites as wonders, power stations, chemical parks, ports and free zones. Switch lenses for people and the national figures of every country, and tap a country to open its own atlas with regions, scores and daily games.</p>
 <div class="at-ui" id="at-ui"><div class="at-top"><span class="at-title">THE WORLD</span><ul class="at-yields"><li title="Residents in Nestlyzer's places"><svg class="at-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="currentColor"/><path d="M5 20c0-4 3-7 7-7s7 3 7 7z" fill="currentColor"/></svg><b>${fmtInt(wpop)}</b></li><li title="Places"><b>${fmtInt(wn)}</b> places</li><li title="Countries"><b>${index.length}</b> countries</li></ul></div>
-<div class="at-main"><section class="at-stage" aria-label="World map"><canvas id="at-canvas" role="img" tabindex="0" aria-label="Hexagon map of ${index.length} countries. Drag to move, scroll or pinch to zoom, tap a country."></canvas><div class="at-tip" id="at-tip" hidden></div>
+<div class="at-main"><section class="at-stage" aria-label="World map"><canvas id="at-canvas" role="img" tabindex="0" aria-label="Hexagon map of ${index.length} countries. Drag to move, scroll or pinch to zoom, tap a country. Keyboard: arrow keys move, plus and minus zoom, Enter opens the country in the middle; every country is also listed under the Country tab."></canvas><div class="at-tip" id="at-tip" hidden></div>
 <div class="at-zoom"><button type="button" data-zoom="1" aria-label="Zoom in">+</button><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="0" aria-label="Show the whole world">⤢</button></div></section>
 <aside class="at-panel" id="at-panel" aria-live="polite"><canvas class="at-mini" id="at-mini" aria-label="Overview: tap to move the map there"></canvas><div id="at-home"><p class="at-pk">Atlas</p><h2>${index.length} countries</h2><p class="small">Tap a country on the map for its figures, or pick one below. National lenses colour a whole country by one figure; place scores live in each country's own atlas, because they compare places within a country.</p></div><div id="at-region" hidden></div></aside></div>
 <div class="at-bar"><div class="at-layers" role="group" aria-label="Lenses">${wbtn}</div><div class="at-legend" id="at-legend" aria-live="polite"></div></div></div>
 <h2>Every country atlas</h2><ul class="at-idx">${index.sort((a2, b2) => a2.c.name.localeCompare(b2.c.name)).map((o) => `<li><a href="${o.p}">${thumb(o)}<span>${flagImg(o.c.cc, 20)} ${esc(o.c.name)}</span><small>${fmtInt(o.n)} places · ${fmtInt(o.tiles)} tiles</small></a></li>`).join('')}</ul>
-<p class="small muted">National figures: World Bank World Development Indicators (CC BY 4.0) and the IMF World Economic Outlook, April 2026. Terrain comes from each place's altitude, distance to the sea, lakes and climate zone.</p></div>
-<script type="application/json" id="at-data">${JSON.stringify(wdata).replace(/</g, '\\u003c')}</script><script defer src="/assets/${jsName}"></script>`;
+<p class="small muted">National figures: World Bank World Development Indicators (CC BY 4.0) and the IMF World Economic Outlook, April 2026. Map style: a stylised picture, not measured land cover, from the climate group of Beck et al. (2018), Köppen-Geiger maps at 1 km, Scientific Data 5:180214 (CC BY 4.0), and Natural Earth 1:50m mountain ranges, plateaus, deserts, wetlands, glaciers, lakes, rivers and country shapes (public domain); Antarctica is not drawn. Roads: motorways and major highways from Natural Earth 1:10m roads (public domain), shown once you zoom in. Wonders: the UNESCO World Heritage List, ${fmtInt(WG.whs.length)} sites after the 2026 session (UNESCO World Heritage Centre, CC BY-SA 3.0 IGO). Facilities: ${esc([...new Set(Object.values(pbys).flatMap((x) => [...x]))].filter(Boolean).slice(0, 8).join('; '))}. Country figures add up each country's own places.</p></div>
+${dataTag('atlas/', wdata)}<script defer src="/assets/${jsName}"></script>`;
   page({ p: '/atlas/', title: `World atlas: ${index.length} countries as one strategy map | Nestlyzer`, desc: `Every place Nestlyzer ranks, ${fmtInt(wn)} in ${index.length} countries, on one explorable hexagon map: terrain, people, income, public debt, life expectancy and more, with an atlas for each country.`, body: ATLAS_CSS + ibody, crumbs: [['Atlas', '/atlas/']] });
   return index.length;
 }
@@ -331,7 +390,7 @@ const ATLAS_CSS = `<style>
 .at-tabs .n{display:inline-grid;place-items:center;min-width:1.3em;height:1.3em;margin-left:3px;border-radius:999px;background:#0c1c2c;color:#E8B53A;font-size:.72rem}
 .at-tabs button{font:inherit;font-size:.82rem;font-weight:600;padding:7px 4px;border:0;border-radius:9px;background:transparent;color:var(--uimute);cursor:pointer;min-height:34px;white-space:nowrap}
 .at-tabs button[aria-selected="true"]{background:#E8B53A;color:#0c1c2c}
-.at-tabs button:focus-visible,.at-btn:focus-visible,.at-go:focus-visible,.at-go2:focus-visible{outline:3px solid #E8B53A;outline-offset:2px}
+.at-tabs button:focus-visible,.at-btn:focus-visible,.at-go:focus-visible,.at-go2:focus-visible,.at-go3:focus-visible,.at-panel h2:focus-visible{outline:3px solid #E8B53A;outline-offset:2px}
 .at-search{position:relative;margin-left:auto;min-width:min(260px,100%)}
 .at-search input{width:100%;font:inherit;font-size:.9rem;padding:7px 12px;border-radius:10px;border:1px solid #c9a24a88;background:#0b1825;color:#fff}
 .at-search input::placeholder{color:var(--uimute)}
@@ -361,7 +420,7 @@ const ATLAS_CSS = `<style>
 .at-panel a.at-btn{color:#0c1c2c}
 .at-btn.ghost{background:transparent;color:#f4ead0}
 .at-btn[disabled]{opacity:.5;cursor:default}
-.at-go,.at-go2{font:inherit;font-size:.9rem;padding:0;border:0;background:none;color:#9cc3f5;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.at-go,.at-go2,.at-go3{font:inherit;font-size:.9rem;padding:0;border:0;background:none;color:#9cc3f5;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
 .at-sl{display:grid;gap:6px;margin:10px 0}
 .at-sl label{display:grid;grid-template-columns:7.4em 1fr 3.6em;align-items:center;gap:8px;font-size:.84rem}
 .at-sl input{width:100%;accent-color:#E8B53A}

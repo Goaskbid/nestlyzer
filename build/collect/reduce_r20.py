@@ -85,14 +85,33 @@ def safe_member(name: str) -> str:
     import re as _re
     return _re.sub(r'[^A-Za-z0-9._-]+', '~', name.strip('/'))[-180:]
 
+def plan_names(members: list, stem: str) -> dict:
+    """NZ12-08: every supported member gets its output name before anything is written. Names that would coincide after cleaning
+    (a/b.dbf and a~b.dbf, or names differing only in case) all get a short digest of their full member path, so none overwrites another."""
+    import hashlib
+    def base(m):
+        low = m.filename.lower()
+        if low.endswith(('.csv', '.txt', '.xlsx', '.ods', '.json')): return stem + '__' + safe_member(m.filename), ('.gz' if m.file_size > LIMIT // 2 else '')
+        if low.endswith('.dbf'): return stem + '__' + safe_member(m.filename[:-4]), '.csv.gz'
+        return None
+    cand = {m.filename: base(m) for m in members if base(m)}
+    seen = {}
+    for f, (b, ext) in cand.items(): seen.setdefault((b + ext).lower(), []).append(f)
+    out = {}
+    for f, (b, ext) in cand.items():
+        out[f] = b + ('~' + hashlib.sha1(f.encode('utf-8')).hexdigest()[:8] if len(seen[(b + ext).lower()]) > 1 else '') + ext
+    if len(set(v.lower() for v in out.values())) != len(out): raise ValueError('archive members still collide after naming')
+    return out
+
 def zip_tables(src: Path, out: Path, stem: str) -> list[str]:
     """Keep the attribute tables of an archive: CSV/TXT members as they are (gzip if large), DBF members converted to CSV."""
     made = []
     with zipfile.ZipFile(src) as z:
+        names = plan_names(z.infolist(), stem)
         for m in z.infolist():
             low = m.filename.lower()
             if low.endswith(('.csv', '.txt', '.xlsx', '.ods', '.json')):
-                p = out / (stem + '__' + safe_member(m.filename) + ('.gz' if m.file_size > LIMIT // 2 else ''))
+                p = out / names[m.filename]
                 with z.open(m) as a, (gzip.open(p, 'wb') if p.suffix == '.gz' else p.open('wb')) as b:
                     while True:
                         c = a.read(1 << 20)
@@ -101,8 +120,9 @@ def zip_tables(src: Path, out: Path, stem: str) -> list[str]:
                 if p.name in made: raise ValueError('two archive members map to the same output name: ' + p.name)
                 made.append(p.name)
             elif low.endswith('.dbf'):
-                p = out / (stem + '__' + safe_member(m.filename[:-4]) + '.csv.gz')
+                p = out / names[m.filename]
                 with z.open(m) as a, gzip.open(p, 'wt', encoding='utf-8', newline='') as b: dbf_to_csv(a.read(), b)
+                if p.name in made: raise ValueError('two archive members map to the same output name: ' + p.name)
                 made.append(p.name)
     return made
 
@@ -265,7 +285,10 @@ def hmlr(url: str, out: Path) -> dict:
     """Stream the price paid file once; keep only per district and year: count, median, mean (standard sales, category A)."""
     req = urllib.request.Request(url, headers={'User-Agent': UA}); by = {}; n = 0
     with urllib.request.urlopen(req, timeout=60) as r:
+        ct = (r.headers.get('Content-Type') or '').lower()
+        if 'html' in ct: raise ValueError('the price paid address returned a web page, not the CSV file')   # NZ12-04
         for row in csv.reader(io.TextIOWrapper(r, encoding='utf-8', errors='replace')):
+            if n == 0 and row and row[0].lstrip().lower().startswith(('<!doctype', '<html')): raise ValueError('the price paid address returned a web page, not the CSV file')
             n += 1
             if n % 200000 == 0 and left() < 60: raise TimeoutError('time budget reached in price paid stream')
             if len(row) < 15: continue
@@ -273,11 +296,36 @@ def hmlr(url: str, out: Path) -> dict:
             if y < '2021' or row[14] != 'A': continue      # PPD category A = standard price paid
             try: by.setdefault((row[12], row[13], y), []).append(int(row[1]))
             except ValueError: pass
+    if not by: raise ValueError(f'no standard sales found in {n} rows read (empty or wrong file)')   # NZ12-04: header-only output is never a success
     p = out / 'hmlr_price_paid_by_district_year.csv'
     with p.open('w', encoding='utf-8', newline='') as f:
         w = csv.writer(f); w.writerow(['district', 'county', 'year', 'sales', 'median_gbp', 'mean_gbp'])
         for (d, c, y), v in sorted(by.items()): w.writerow([d, c, y, len(v), int(statistics.median(v)), round(sum(v) / len(v))])
     return {'file': p.name, 'rows_read': n, 'groups': len(by)}
+
+def check_output(p: Path, html_ok: bool = False):
+    """NZ12-04: 'empty' for a zero-byte file, 'html' for a web page where data was expected, the number of data rows (up to 10)
+    for a table (0 = header only), or 'binary' for other formats that cannot be counted here."""
+    if not p.exists() or p.stat().st_size == 0: return 'empty'
+    nm = p.name.lower()
+    try:
+        op = (lambda: gzip.open(p, 'rt', encoding='utf-8', errors='replace')) if nm.endswith('.gz') else (lambda: p.open('r', encoding='utf-8', errors='replace'))
+        if any(nm.endswith(x) for x in ('.csv', '.csv.gz', '.txt', '.txt.gz', '.tsv', '.html')) or not any(nm.endswith(x) for x in ('.zip', '.tif', '.tiff', '.gpkg', '.xlsx', '.ods', '.nc', '.parquet', '.pdf', '.gz', '.json')):
+            with op() as f:
+                head = f.read(600)
+            if not html_ok and head.lstrip().lower().startswith(('<!doctype', '<html')): return 'html'
+            if nm.endswith('.html'): return 'binary'
+            with op() as f:
+                k = -1
+                for k, line in enumerate(f):
+                    if k >= 10: break
+                rows = max(0, k)   # lines after the header
+            return rows
+        if nm.endswith('.json'):
+            with op() as f: j = json.load(f)
+            return len(j) if isinstance(j, (list, dict)) else 'binary'
+    except (OSError, ValueError, EOFError): return 'binary'
+    return 'binary'
 
 # ---------------------------------------------------------------- driver
 def _task(t: dict, raw: Path, out: Path, pts) -> dict:
@@ -325,9 +373,20 @@ def _task(t: dict, raw: Path, out: Path, pts) -> dict:
         rec['output_files'] = made
         st0 = rec.get('status', '')
         if miss and not st0.startswith('failed'): rec['status'] = f'partial: {len(miss)} of {len(t["urls"]) - len(opt)} required downloads failed'
-        if red not in ('raw_only', 'index') and st0.startswith(('kept', 'reduced')) and not made: rec['status'] = 'failed: no usable output (nothing extracted or everything dropped)'
-        if rec.get('dropped') and rec['status'].startswith(('kept', 'reduced')): rec['status'] = 'partial: ' + '; '.join(rec['dropped'])
         if red == 'zip_tables' and isinstance(rec.get('result'), list) and not rec['result']: rec['status'] = 'failed: the archive holds no supported tables'
+        # NZ12-04: the size limit is applied here, then every surviving output is checked: no web pages, no empty files, tables with observations
+        for n in list(made):
+            q = out / n
+            if q.stat().st_size > LIMIT: q.unlink(); made.remove(n); rec.setdefault('dropped', []).append(n + ' (over the 94 MB limit)')
+        rec['output_files'] = made; empty = []
+        for n in made:
+            v = check_output(out / n, html_ok=red == 'index'); rec.setdefault('rows', {})[n] = v
+            if v == 'html' or v == 0 or v == 'empty': empty.append(n)
+        if rec.get('status', '').startswith(('kept', 'reduced')):
+            if red not in ('raw_only', 'index') and not made: rec['status'] = 'failed: no usable output (nothing extracted or everything dropped)'
+            elif empty and len(empty) == len(made): rec['status'] = 'failed: no observations in ' + ', '.join(empty[:4])
+            elif empty: rec['status'] = 'partial: no observations in ' + ', '.join(empty[:4])
+            elif rec.get('dropped'): rec['status'] = 'partial: ' + '; '.join(rec['dropped'])
     except Exception as e:
         rec['status'] = 'failed: ' + str(e)[:300]
     return rec
@@ -374,8 +433,13 @@ def run(plan: dict, root: Path, out: Path) -> int:
         print(tid, rec.get('status'), round(time.time() - T0), 's', flush=True); _checkpoint(status, out)
     for p in out.iterdir():
         if p.is_file() and p.stat().st_size > LIMIT: p.unlink(); status.setdefault('dropped_over_limit', []).append(p.name)
+    # NZ12-04: acceptance is decided after every cleanup: a task whose outputs are gone is not complete
+    for tid, rec in status['tasks'].items():
+        gone = [n for n in rec.get('output_files', []) if not (out / n).exists()]
+        if gone and rec.get('status', '').startswith(('kept', 'reduced', 'partial')):
+            rec['status'] = ('failed: every output was removed after reduction (' if len(gone) == len(rec['output_files']) else 'partial: outputs removed after reduction (') + ', '.join(gone[:4]) + ')'
     status['finished_at'] = now(); status['seconds'] = round(time.time() - T0); status['pip'] = LOG
-    status['files'] = {p.name: {'bytes': p.stat().st_size, 'sha256': sha(p)} for p in sorted(out.iterdir()) if p.is_file()}
+    status['files'] = {p.name: {'bytes': p.stat().st_size, 'sha256': sha(p)} for p in sorted(out.iterdir()) if p.is_file() and p.name != 'RUN_STATUS.json'}   # NZ13-12: the receipt never lists itself
     status['note'] = 'Downloaded once from the listed official sources and reduced without estimation. Not published; folded into a release only after review and tests.'
     st = [v.get('status', '') for v in status['tasks'].values()]
     ok = sum(x.startswith(('kept', 'reduced', 'downloaded')) for x in st); bad = sum(x.startswith(('failed', 'skipped')) for x in st); part = sum(x.startswith('partial') for x in st)

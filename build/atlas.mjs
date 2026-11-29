@@ -26,9 +26,9 @@ const CATS = LAYERS.map((l) => l[0]).filter((k) => !['terrain', 'people', 'growt
 const fin = Number.isFinite;
 const NI = 8 + LAYERS.filter((l) => !['terrain', 'people', 'growth'].includes(l[0])).length, GI = NI + 1;   // tile layout: name, then inset group
 
-/* terrain class from altitude, shore distance and climate zone: 0 coast, 1 grassland, 2 forest, 3 hills, 4 mountains,
+/* terrain class from altitude, shore distance and climate zone: 0 coast, 1 farmland and meadows, 2 forest, 3 hills, 4 mountains,
    5 snow peaks, 6 desert, 7 steppe, 8 jungle, 9 taiga, 10 tundra, 11 lakeland */
-function terrainOf(alt, shore, kg, lake) {
+function terrainOf(alt, shore, kg, lake, dens) {
   if (alt >= 2300) return 5; if (alt >= 1300) return 4;
   if (fin(shore) && shore <= 4) return 0;
   if (lake) return 11;
@@ -36,7 +36,7 @@ function terrainOf(alt, shore, kg, lake) {
   if (/^BW/.test(k)) return 6; if (/^BS/.test(k)) return 7; if (/^A/.test(k)) return 8;
   if (/^E/.test(k)) return 10; if (/^D[sfw][cd]/.test(k)) return 9;
   if (alt >= 550) return 3;
-  if (/^(Cfb|Dfb|Cfc)/.test(k)) return 2;
+  if (/^(Cfb|Dfb|Cfc)/.test(k) && !(dens >= 110)) return 2;   // r22: temperate land is forest only where few people live; settled land is farmland
   return 1;
 }
 
@@ -92,6 +92,7 @@ export function buildAtlas(H) {
       const sh = fin(fr.geo_sea_km) ? fr.geo_sea_km : fr.geo_coast_km; if (fin(sh)) o.shore = Math.min(o.shore, sh); if (fin(xx.lake_km) && xx.lake_km < 1.5) o.lake++; if (xx.kg) o.kg[xx.kg] = (o.kg[xx.kg] || 0) + p;
       o.cc[ci] = (o.cc[ci] || 0) + p; if (p > o.topP) { o.topP = p; o.top = r.name; }
     }
+    const CATM = new Map(), catOf = (r) => { if (!CATM.has(r)) { let x; try { x = engine.categories(r); } catch (e) { x = {}; } CATM.set(r, x || {}); } return CATM.get(r); };
     const RG = regionOf(recs);   // r21b: regions (states, cantons, NUTS regions) for borders, names and the region panel
     const target = Math.max(60, Math.min(1800, Math.round(recs.length / 2)));
     const B = hexBin(recs, target);
@@ -107,13 +108,13 @@ export function buildAtlas(H) {
         if (fin(x.lake_km) && x.lake_km < 1.5) lake++;
         if (x.kg) kgc[x.kg] = (kgc[x.kg] || 0) + p;
         const gr = (r.factorRaw || {}).common_population_growth_5y; if (fin(gr) && Math.abs(gr) < 40) { g += gr * p; gw += p; }
-        let cat; try { cat = engine.categories(r); } catch (e) { cat = {}; }
+        const cat = catOf(r);
         for (const k of CATS) if (fin(cat[k])) { cs[k][0] += cat[k] * p; cs[k][1] += p; }
       }
       const kg = Object.entries(kgc).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
       const a = altN ? alt / altN : 0;
       const rc = {}; for (const r of rs) { const k = RG.of(r); rc[k] = (rc[k] || 0) + Math.max(1, r.popNow || r.population || 1); } const rgi = +Object.entries(rc).sort((a, b) => b[1] - a[1])[0][0];
-      tiles.push([o.q, o.r, Math.round(pop), rs.length, terrainOf(a, shore, kg, lake > rs.length / 3), Math.round(a), area > 0 ? Math.round(pop / area) : -1, gw ? Math.round(g / gw * 10) / 10 : null,
+      tiles.push([o.q, o.r, Math.round(pop), rs.length, terrainOf(a, shore, kg, lake > rs.length / 3, area > 0 ? pop / area : null), Math.round(a), area > 0 ? Math.round(pop / area) : -1, gw ? Math.round(g / gw * 10) / 10 : null,
         ...CATS.map((k) => cs[k][1] ? Math.round(cs[k][0] / cs[k][1]) : -1), String(top.name).slice(0, 40), rgi]);
     }
     // r21: tiles far from the main land (Alaska and Hawaii, overseas islands) are drawn as insets, so the main land keeps its size
@@ -130,6 +131,40 @@ export function buildAtlas(H) {
       const dropped = G.slice(4).reduce((a, g) => a.concat(g.ids), []);
       tiles.forEach((t, i) => { const rgi = t.pop(); t.push(dropped.includes(comp[i]) ? -1 : grp[comp[i]], rgi); });
       for (let i = tiles.length - 1; i >= 0; i--) if (tiles[i][GI] < 0) tiles.splice(i, 1); }
+    // r22: the fine mesh, about ten times as many cells as tiles. Each cell belongs to the place it lies in: the nearest place,
+    // measured against that place's own size (a large municipality reaches further than a small one), so the cells follow
+    // the real pattern of places. A cell shows that place's own figures; nothing is interpolated or estimated.
+    const FINE = (() => {
+      const S3 = Math.sqrt(3), tkey = new Map(tiles.map((t, i) => [t[0] + ',' + t[1], i])), grpOf = new Array(recs.length).fill(-1);
+      for (const [k, o] of B.m) { const ti = tkey.get(k); if (ti != null) for (const i of o.i) grpOf[i] = tiles[ti][GI]; }
+      const target = Math.min(16000, Math.max(600, tiles.length * 10));
+      const IDX = new Map(recs.map((r, i) => [r, i]));
+      // distance to the nearest other place: where areas are not published (or places are sparse) a place reaches part-way to its neighbours
+      const NN = new Float64Array(recs.length).fill(Infinity); { const g = B.s * 2, grid = new Map(); B.P.forEach(([x, y], i) => { const k = Math.floor(x / g) + ',' + Math.floor(y / g); (grid.get(k) || grid.set(k, []).get(k)).push(i); });
+        B.P.forEach(([x, y], i) => { const gx = Math.floor(x / g), gy = Math.floor(y / g); for (let ring = 1; ring <= 12 && NN[i] === Infinity; ring++) for (let a = -ring; a <= ring; a++) for (let b = -ring; b <= ring; b++) { const L = grid.get((gx + a) + ',' + (gy + b)); if (L) for (const j of L) if (j !== i) NN[i] = Math.min(NN[i], Math.hypot(B.P[j][0] - x, B.P[j][1] - y)); } }); }
+      const reach = (r, sf) => { const i = IDX.get(r), nn = fin(NN[i]) ? NN[i] : sf * 3, ar = fin(r.area_km2) && r.area_km2 > 0 ? Math.sqrt(r.area_km2 / Math.PI) / 111.2 * 1.3 : 0; return Math.min(150 / 111.2, Math.max(sf * 0.9, ar, nn * (ar ? 0.55 : 0.8))); };
+
+      const run = (sf) => { const cells = new Map();
+        for (let i = 0; i < recs.length; i++) { const r = recs[i]; if (grpOf[i] < 0) continue; if (cells.size > target * 4) return null; const [x, y] = B.P[i], rad = reach(r, sf), qc = Math.round((S3 / 3 * x - y / 3) / sf), rc = Math.round((2 / 3 * y) / sf), n = Math.ceil(rad / sf / 0.86) + 1;
+          for (let dr = -n; dr <= n; dr++) for (let dq = -n; dq <= n; dq++) { const q = qc + dq, rr = rc + dr, cx = sf * S3 * (q + rr / 2), cy = sf * 1.5 * rr, w = Math.hypot(cx - x, cy - y) / rad; if (w > 1) continue; const k = q + ',' + rr, e = cells.get(k); if (!e || w < e[1]) cells.set(k, [i, w, q, rr]); } }
+        return cells; };
+      let sf = B.s / Math.sqrt(10); { let A = 0; recs.forEach((r, i) => { if (grpOf[i] >= 0) A += Math.PI * reach(r, sf) ** 2; }); sf = Math.max(sf, Math.sqrt(A / (2.598 * target * 1.6))); }
+      let cells = run(sf);
+      for (let it = 0; it < 6 && (!cells || cells.size > target * 1.15); it++) { sf *= cells ? Math.sqrt(cells.size / target) : 1.8; cells = run(sf); }
+      // gaps inside the land (between the reach of neighbouring places) join the place most of their neighbours belong to
+      { const ND = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
+        for (const need of [5, 4, 4, 3, 3]) { const add = [];
+          const seen = new Set(); for (const [, c] of cells) for (const [a, b] of ND) { const q = c[2] + a, rr = c[3] + b, k = q + ',' + rr; if (cells.has(k) || seen.has(k)) continue; seen.add(k);
+            const cnt = new Map(); let n = 0; for (const [a2, b2] of ND) { const e = cells.get((q + a2) + ',' + (rr + b2)); if (e) { n++; cnt.set(e[0], (cnt.get(e[0]) || 0) + 1); } }
+            if (n >= need) add.push([k, [[...cnt].sort((x, y) => y[1] - x[1])[0][0], 2, q, rr]]); }
+          for (const [k, v] of add) cells.set(k, v); } }
+      const pal = new Map(), PL = [];
+      const rows = new Map(); for (const [, [i, , q, rr]] of cells) { if (!pal.has(i)) { pal.set(i, PL.length); const r = recs[i], x = r.x || {}, fr = r.factorRaw || {}, sh = fin(fr.geo_sea_km) ? fr.geo_sea_km : fr.geo_coast_km, cat = catOf(r), gr = fr.common_population_growth_5y, pop = r.popNow || r.population || 0;
+          PL.push([String(r.name).slice(0, 40), pop, terrainOf(fin(x.alt) ? x.alt : 0, sh, x.kg, fin(x.lake_km) && x.lake_km < 1.5, fin(r.density) ? r.density : (fin(r.area_km2) && r.area_km2 > 0 ? pop / r.area_km2 : null)), fin(x.alt) ? Math.round(x.alt) : null, fin(r.density) ? Math.round(r.density) : (fin(r.area_km2) && r.area_km2 > 0 ? Math.round(pop / r.area_km2) : -1), fin(gr) && Math.abs(gr) < 40 ? Math.round(gr * 10) / 10 : null, String(x.kg || '').slice(0, 1), Math.round(B.P[i][0] / B.s * 100) / 100, Math.round(B.P[i][1] / B.s * 100) / 100, RG.of(r), grpOf[i], PAGES[r.id] ? (PAGES[r.id] === '/places/' + c.cc.toLowerCase() + '/' + encodeURIComponent(String(r.oid)) + '/' ? String(r.oid) : PAGES[r.id]) : 0, ...CATS.map((k) => fin(cat[k]) ? Math.round(cat[k]) : -1)]); }
+        let row = rows.get(rr); if (!row) rows.set(rr, row = []); row.push([q, pal.get(i)]); }
+      const enc = [...rows.keys()].sort((a, b) => a - b).map((rr) => { const c = rows.get(rr).sort((a, b) => a[0] - b[0]), out = [rr, c[0][0]]; let q = c[0][0]; for (const [cq, pi] of c) { if (cq > q) out.push(-(cq - q)); out.push(pi); q = cq + 1; } return out; });
+      return { f: Math.round(sf / B.s * 1e5) / 1e5, n: cells.size, rows: enc, pl: PL };
+    })();
     const big = recs.slice().sort((a, b) => (b.popNow || b.population || 0) - (a.popNow || a.population || 0)).slice(0, 18);
     // r21: 60 largest places with their scores, for the city markers (first 18) and the daily games
     const GC = ['family', 'jobs', 'affordability', 'safety', 'health', 'environment'];
@@ -164,16 +199,16 @@ export function buildAtlas(H) {
     const has = (k) => k === 'terrain' || (k === 'people' ? tiles.some((t) => t[6] > 0) : k === 'growth' ? tiles.some((t) => t[7] != null) : tiles.some((t) => t[8 + CATS.indexOf(k)] >= 0));
     WORLD.cities.push(...big.slice(0, 3).map((r) => [r.name, r.lon, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * r.lat * Math.PI / 180)) * 180 / Math.PI, r.popNow || r.population || 0, PAGES[r.id] || null]));
     WORLD.info[ci] = { href: '/' + cslug(c.cc) + '/atlas/', n: recs.length, pop: totPop, v: { income: v('gni_pc_ppp') ? v('gni_pc_ppp')[0] : null, debt: fin(DEBT.values[c.cc]) ? DEBT.values[c.cc] : null, life: v('life_expectancy') ? v('life_expectancy')[0] : null, renew: v('renewable_power') ? v('renewable_power')[0] : null, broadband: v('broadband') ? v('broadband')[0] : null, unemp: v('unemployment') ? v('unemployment')[0] : null, homicide: v('homicide') ? v('homicide')[0] : null } };
-    const data = { regions: RG.names, cc: c.cc, name: c.name, s: B.s, kx: B.kx, gc: GC, shown: Math.min(18, cities.length), ni: NI, layers: LAYERS.filter((l) => has(l[0])).map((l) => [l[0], l[1], l[2]]), cats: CATS, tiles, cities };
+    const data = { regions: RG.names, cc: c.cc, name: c.name, s: B.s, kx: B.kx, gc: GC, shown: Math.min(18, cities.length), ni: NI, layers: LAYERS.filter((l) => has(l[0])).map((l) => [l[0], l[1], l[2]]), cats: CATS, tiles, cities, fine: FINE };
     const slug = cslug(c.cc), p = '/' + slug + '/atlas/';
     // crawlable text: what the map shows, in figures
     const tc = {}; tiles.forEach((t) => { tc[t[4]] = (tc[t[4]] || 0) + 1; });
-    const TN = ['coast', 'grassland', 'forest', 'hills', 'mountains', 'high peaks', 'desert', 'steppe', 'jungle', 'taiga', 'tundra', 'lakeland'];
+    const TN = ['coast', 'farmland and meadows', 'forest', 'hills', 'mountains', 'high peaks', 'desert', 'steppe', 'jungle', 'taiga', 'tundra', 'lakeland'];
     const terr = Object.entries(tc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${TN[k]} (${Math.round(n / tiles.length * 100)}% of tiles)`);
     const bestTile = (k) => { const i = 8 + CATS.indexOf(k); return tiles.filter((t) => t[i] >= 0 && t[3] >= 2).sort((a, b) => b[i] - a[i])[0]; };
     const bf = bestTile('family'), bj = bestTile('jobs'), ba = bestTile('affordability'), TN17 = (t) => t[NI];
-    const intro = `${fmtInt(recs.length)} places in ${fmtInt(tiles.length)} tiles, home to ${fmtInt(totPop)} people. The land is mostly ${terr.join(', ')}. `
-      + [bf && `The strongest tile for families centres on ${TN17(bf)}`, bj && `the strongest for jobs on ${TN17(bj)}`, ba && `the most affordable on ${TN17(ba)}`].filter(Boolean).join(', ') + '. Switch the map to any measure below; tap a tile for its places.';
+    const intro = `${fmtInt(recs.length)} places in ${fmtInt(FINE.n)} map cells, home to ${fmtInt(totPop)} people. The land is mostly ${terr.join(', ')}. `
+      + [bf && `The strongest tile for families centres on ${TN17(bf)}`, bj && `the strongest for jobs on ${TN17(bj)}`, ba && `the most affordable on ${TN17(ba)}`].filter(Boolean).join(', ') + '. Switch the map to any measure below, tap a cell for its place, or filter, compare and search.';
     const ico = (n) => `<svg class="at-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#at-${n}"/></svg>`;
     const SYM = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="at-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor" opacity=".7"/><path d="M3 19c0-3.5 2.7-6 6-6s6 2.5 6 6zM13.5 19c.3-2.6 1.6-4.4 3.5-4.9 2.4.3 4 2.2 4 4.9z" fill="currentColor"/></symbol>
@@ -191,13 +226,13 @@ export function buildAtlas(H) {
     const layerBtns = LAYERS.filter((l) => has(l[0])).map((l, i) => `<button type="button" class="at-l" data-layer="${l[0]}" aria-pressed="${i === 0}" title="${esc(l[2])}">${esc(l[1])}</button>`).join('');
     const body = `${SYM}<div class="at-wrap"><div class="at-head"><p class="at-kick">Country atlas</p><h1>${flagImg(c.cc, 30)} ${esc(c.name)} as a strategy map</h1><p class="lede">${esc(intro)}</p></div>
 <div class="at-ui" id="at-ui"><div class="at-top"><span class="at-title">${flagImg(c.cc, 22)} ${esc(c.name.toUpperCase())}</span><ul class="at-yields">${sheet.map((s) => `<li title="${esc(s[1] + ' (' + s[3] + ')')}">${ico(s[0])}<b>${esc(s[2])}</b><span class="at-k">${esc(s[1])}</span></li>`).join('')}</ul></div>
-<div class="at-main"><section class="at-stage" aria-label="Map of ${esc(c.name)}"><canvas id="at-canvas" role="img" tabindex="0" aria-label="Hexagon map of ${esc(c.name)}: ${fmtInt(tiles.length)} tiles. Drag to move, scroll or pinch to zoom, tap a tile for its region."></canvas><div class="at-tip" id="at-tip" hidden></div>
+<div class="at-main"><section class="at-stage" aria-label="Map of ${esc(c.name)}"><canvas id="at-canvas" role="img" tabindex="0" aria-label="Hexagon map of ${esc(c.name)}: ${fmtInt(FINE.n)} cells. Drag to move, scroll or pinch to zoom, tap a cell for its place."></canvas><div class="at-tip" id="at-tip" hidden></div>
 <div class="at-zoom"><button type="button" data-zoom="1" aria-label="Zoom in">+</button><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="0" aria-label="Show the whole country">⤢</button></div></section>
-<aside class="at-panel" id="at-panel" aria-live="polite"><canvas class="at-mini" id="at-mini" aria-label="Overview: tap to move the map there"></canvas><div id="at-home"><p class="at-pk">Country</p><h2>${esc(c.name)}</h2><p class="small">${fmtInt(totPop)} people in ${fmtInt(recs.length)} places and ${RG.names.length} regions. Tap a tile to open its region.</p>
+<aside class="at-panel" id="at-panel" aria-live="polite"><canvas class="at-mini" id="at-mini" aria-label="Overview: tap to move the map there"></canvas><div id="at-home"><p class="at-pk">Country</p><h2>${esc(c.name)}</h2><p class="small">${fmtInt(totPop)} people in ${fmtInt(recs.length)} places and ${RG.names.length} regions. Tap any cell for that place's dossier, or search for a place above the map.</p>
 <h3>National sheet</h3><ul class="at-sheet">${sheet.map((s) => `<li>${ico(s[0])}<span class="at-k">${esc(s[1])}</span><b>${esc(s[2])}</b><small>${esc(s[3])}</small></li>`).join('')}</ul>
 <h3>Wonders</h3><ul class="at-won">${W.map((w) => `<li>${ico('star')}<span><span class="at-k">${esc(w[0])}</span>${PAGES[w[1].id] ? `<a href="${PAGES[w[1].id]}">${esc(w[1].name)}</a>` : `<b>${esc(w[1].name)}</b>`}<small>${esc(w[2])}</small></span></li>`).join('')}</ul></div><div id="at-region" hidden></div></aside></div>
 <div class="at-bar"><div class="at-layers" role="group" aria-label="Lenses">${layerBtns}</div><div class="at-legend" id="at-legend" aria-live="polite"></div></div></div>
-<p class="at-note" id="at-note">Each hexagon is a tile of about the same size; its colour is the resident-weighted average of the places in it. Tiles without places are left out. Dashed lines are region borders; banners mark the ${Math.min(18, cities.length)} largest places.</p>
+<p class="at-note" id="at-note">The map is cut into ${fmtInt(FINE.n)} small cells. Each cell belongs to the place it lies in and shows that place's own figures, so every colour is a real place, never a blend. Dashed lines are region borders; banners mark the ${Math.min(18, cities.length)} largest places, and close in every town carries its name. Tap a cell for the place's dossier, set limits under Filter, pin places to Compare, or cross two measures in one map.</p>
 <div class="at-play" id="at-play"><h2>Play ${esc(c.name)}</h2><p class="small muted">Three short games on the real map, new every day and the same for everyone. Your results stay on this device.</p>
 <div class="at-modes" role="group" aria-label="Games"><button type="button" class="at-l" data-game="pin">Pinpoint</button><button type="button" class="at-l" data-game="duel">Higher or lower</button><button type="button" class="at-l" data-game="lens">Map detective</button></div>
 <div class="at-game" id="at-game" aria-live="polite"><p>Pick a game. <b>Pinpoint</b>: tap where a place lies. <b>Higher or lower</b>: which of two places scores higher. <b>Map detective</b>: name the measure that colours the map.</p></div></div>
@@ -216,7 +251,7 @@ export function buildAtlas(H) {
   const thumb = (o) => { const pts = o.mini; if (!pts.length) return ''; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; pts.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); const w = x1 - x0 + 2, h = y1 - y0 + 2, k = 100 / Math.max(w, h); return `<svg viewBox="0 0 100 100" aria-hidden="true">${pts.map(([x, y, t]) => `<circle cx="${((x - x0 + 1) * k + (100 - w * k) / 2).toFixed(1)}" cy="${(100 - ((y - y0 + 1) * k + (100 - h * k) / 2)).toFixed(1)}" r="${Math.max(1.2, Math.min(6, k * 0.95)).toFixed(1)}" fill="${TC[t]}"/>`).join('')}</svg>`; };
   // r21b: one big world map of every place Nestlyzer holds, coloured by terrain, people or national figures (country by country)
   const wt = [...WORLD.m.values()].map((o) => { const kg = Object.entries(o.kg).sort((x, y) => y[1] - x[1])[0]?.[0] || '', a = o.altN ? o.alt / o.altN : 0, cc = +Object.entries(o.cc).sort((x, y) => y[1] - x[1])[0][0];
-    return [o.q, o.r, Math.round(o.pop), o.n, terrainOf(a, o.shore, kg, o.lake > o.n / 3), Math.round(a), o.area > 0 ? Math.round(o.pop / o.area) : -1, null, String(o.top).slice(0, 40), 0, cc]; });
+    return [o.q, o.r, Math.round(o.pop), o.n, terrainOf(a, o.shore, kg, o.lake > o.n / 3, o.area > 0 ? o.pop / o.area : null), Math.round(a), o.area > 0 ? Math.round(o.pop / o.area) : -1, null, String(o.top).slice(0, 40), 0, cc]; });
   const NATL = [['income', 'Income', 'Income per person, PPP dollars (World Bank)', 0], ['debt', 'Public debt', 'General government debt, % of GDP (IMF, 2025); lower is lighter', 1], ['life', 'Life expectancy', 'Years at birth (World Bank)', 0], ['renew', 'Renewables', 'Renewable share of electricity (World Bank)', 0], ['broadband', 'Broadband', 'Fixed broadband per 100 people (World Bank)', 0], ['unemp', 'Unemployment', 'Share of the labour force (World Bank); lower is better', 1], ['homicide', 'Safety', 'Homicides per 100,000 (World Bank); fewer is safer', 1]];
   const wdata = { mode: 'world', name: 'World', s: 0.55, kx: 1, cats: [], gc: [], ni: 8, shown: WORLD.cities.length, regions: WORLD.countries.map((c) => c.name), info: WORLD.info, nat: NATL,
     layers: [['terrain', 'Terrain', 'Land, coast, hills, mountains and climate zones'], ['people', 'People', 'Residents per km² in each tile']].concat(NATL.map((n) => [n[0], n[1], n[2]])), tiles: wt, cities: WORLD.cities.sort((x, y) => y[3] - x[3]) };
@@ -246,7 +281,7 @@ const ATLAS_CSS = `<style>
 .at-yields{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0;padding:0}
 .at-yields li{display:inline-flex;align-items:center;gap:5px;font-size:.86rem}.at-yields .at-i{width:16px;height:16px;color:#E8B53A}.at-yields b{color:#fff;font-weight:700}
 .at-yields .at-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.at-main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.at-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
 @media (max-width:980px){.at-main{grid-template-columns:minmax(0,1fr)}}
 .at-stage{position:relative;min-width:0;background:radial-gradient(120% 90% at 30% 20%,#1d5a85 0%,#123a5a 55%,#0b2438 100%)}
 #at-canvas{display:block;width:100%;touch-action:none;cursor:grab;outline:none}#at-canvas:active{cursor:grabbing}
@@ -292,4 +327,55 @@ const ATLAS_CSS = `<style>
 .at-idx a:hover{border-color:#123a5a}
 .at-idx svg{width:100%;aspect-ratio:1;border-radius:10px;background:radial-gradient(120% 90% at 30% 20%,#1d5a85 0%,#123a5a 60%,#0b2438 100%)}
 .at-idx small{font-weight:400;color:var(--muted)}
+.at-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;margin:0 0 12px;padding:4px;border-radius:12px;background:#0f1e2e;border:1px solid var(--uiline)}
+.at-tabs .n{display:inline-grid;place-items:center;min-width:1.3em;height:1.3em;margin-left:3px;border-radius:999px;background:#0c1c2c;color:#E8B53A;font-size:.72rem}
+.at-tabs button{font:inherit;font-size:.82rem;font-weight:600;padding:7px 4px;border:0;border-radius:9px;background:transparent;color:var(--uimute);cursor:pointer;min-height:34px;white-space:nowrap}
+.at-tabs button[aria-selected="true"]{background:#E8B53A;color:#0c1c2c}
+.at-tabs button:focus-visible,.at-btn:focus-visible,.at-go:focus-visible,.at-go2:focus-visible{outline:3px solid #E8B53A;outline-offset:2px}
+.at-search{position:relative;margin-left:auto;min-width:min(260px,100%)}
+.at-search input{width:100%;font:inherit;font-size:.9rem;padding:7px 12px;border-radius:10px;border:1px solid #c9a24a88;background:#0b1825;color:#fff}
+.at-search input::placeholder{color:var(--uimute)}
+.at-search ul{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 4px);list-style:none;margin:0;padding:4px;border-radius:10px;background:#0b1825;border:1px solid #c9a24a88;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.at-search li button{display:flex;justify-content:space-between;gap:10px;width:100%;font:inherit;font-size:.88rem;text-align:left;padding:7px 9px;border:0;border-radius:7px;background:transparent;color:#fff;cursor:pointer}
+.at-search li button:hover,.at-search li button:focus-visible{background:#16293d}
+.at-search li small{color:var(--uimute)}
+.at-search li.none{padding:7px 9px;color:var(--uimute);font-size:.86rem}
+.at-x{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:var(--uimute)}
+.at-x select{font:inherit;font-size:.84rem;padding:5px 8px;border-radius:8px;border:1px solid #c9a24a77;background:#16293d;color:#f4ead0}
+.at-legend .biv{display:inline-grid;grid-template-columns:repeat(3,12px);gap:1px;vertical-align:middle;margin-right:8px}
+.at-legend .biv i{width:12px;height:12px;display:block}
+.at-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:8px 0}
+.at-facts div{background:#0f1e2e;border:1px solid var(--uiline);border-radius:10px;padding:7px 8px}
+.at-facts b{display:block;font-size:1rem;color:#fff}
+.at-facts span{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--uimute)}
+.at-facts small{display:block;font-size:.7rem;color:#E8B53A}
+.at-bars{list-style:none;margin:0;padding:0}
+.at-bars li{display:grid;grid-template-columns:7.2em 1fr 2.2em;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:4px 0}
+.at-bars li span{font-size:.84rem}
+.at-bars li i{display:block;height:8px;border-radius:4px;background:#0b1825;overflow:hidden}
+.at-bars li em{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#2f8a8f,#9fcf6e,#f2d65c)}
+.at-bars li b{text-align:right;color:#fff}
+.at-bars li small{grid-column:2/4;font-size:.7rem;color:var(--uimute)}
+.at-acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.at-btn{display:inline-flex;align-items:center;font:inherit;font-size:.86rem;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid #E8B53A;background:#E8B53A;color:#0c1c2c;cursor:pointer;text-decoration:none}
+.at-panel a.at-btn{color:#0c1c2c}
+.at-btn.ghost{background:transparent;color:#f4ead0}
+.at-btn[disabled]{opacity:.5;cursor:default}
+.at-go,.at-go2{font:inherit;font-size:.9rem;padding:0;border:0;background:none;color:#9cc3f5;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.at-sl{display:grid;gap:6px;margin:10px 0}
+.at-sl label{display:grid;grid-template-columns:7.4em 1fr 3.6em;align-items:center;gap:8px;font-size:.84rem}
+.at-sl input{width:100%;accent-color:#E8B53A}
+.at-sl b{font-size:.78rem;color:#E8B53A;text-align:right;font-weight:700}
+.at-match{padding:9px 10px;border-radius:10px;background:#0f1e2e;border:1px solid var(--uiline);font-size:.9rem}
+.at-match b{color:#fff}
+.at-cmpw{overflow-x:auto;margin:8px 0}
+.at-cmpt{width:100%;border-collapse:collapse;font-size:.8rem;table-layout:fixed}
+.at-cmpt th,.at-cmpt td{padding:5px 4px;border-bottom:1px solid var(--uiline);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.at-cmpt col.l{width:6.6em}
+.at-cmpt th:first-child{text-align:left;color:var(--uimute);font-weight:600}
+.at-cmpt thead th{color:#fff;vertical-align:bottom;white-space:normal;overflow-wrap:anywhere;font-size:.76rem;line-height:1.25}
+.at-cmpt td.best{color:#0c1c2c;background:#E8B53A;font-weight:700;border-radius:6px}
+.at-cmpt .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.at-cmpt .x{margin-left:4px;border:0;background:none;color:var(--uimute);font-size:1rem;cursor:pointer;padding:0 2px}
+@media (max-width:640px){.at-search{margin-left:0;min-width:100%}.at-bars li{grid-template-columns:6.4em 1fr 2em}.at-sl label{grid-template-columns:6.6em 1fr 3.2em}}
 </style>`;

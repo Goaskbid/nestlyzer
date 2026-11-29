@@ -21,8 +21,9 @@ from pathlib import Path
 UA = 'Nestlyzer-Official-Data-Intake/2.0 (one-off, user-initiated; bounded requests)'
 LIMIT = 94 * 1024 * 1024
 T0 = time.time()
-BUDGET = float(os.environ.get('NZ_INTAKE_BUDGET_S', 22 * 60))   # the job has 30 minutes; checkout and push need the rest
+BUDGET = float(os.environ.get('NZ_INTAKE_BUDGET_S', 20 * 60))   # the job has 30 minutes; checkout and the push need the rest (r22: every task is hard-stopped inside it)
 LOG = []
+MIN_WALL, MARGIN = 20.0, 45.0   # r22: shortest task window, and the seconds kept back for writing the status and saving
 
 def left() -> float: return BUDGET - (time.time() - T0)
 def now() -> str: return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -279,6 +280,85 @@ def hmlr(url: str, out: Path) -> dict:
     return {'file': p.name, 'rows_read': n, 'groups': len(by)}
 
 # ---------------------------------------------------------------- driver
+def _task(t: dict, raw: Path, out: Path, pts) -> dict:
+    """One plan task (download, then reduce). Runs in its own process so the parent can stop it at the time budget."""
+    tid = t['id']; rec = {'source': t.get('source'), 'licence': t.get('licence'), 'files': []}
+    before = set(p.name for p in out.iterdir() if p.is_file())
+    try:
+        red = t.get('reduce', 'keep')
+        if red == 'hmlr': rec['result'] = hmlr(t['urls'][0], out); rec['status'] = 'reduced'; return rec
+        got = []
+        for i, u in enumerate(t['urls']):
+            d = raw / f"{tid}_{i}{t.get('ext', '')}"
+            try: rec['files'].append(fetch(u, d, max_bytes=t.get('max_bytes'), html_ok=red == 'index')); got.append(d)
+            except Exception as e: rec['files'].append({'url': u, 'error': str(e)[:300]})
+        if not got: rec['status'] = 'failed: nothing downloaded'; return rec
+        if red == 'keep':
+            for d in got:
+                if d.stat().st_size <= LIMIT: d.replace(out / d.name)
+                else:
+                    g = out / (d.name + '.gz')
+                    with d.open('rb') as a, gzip.open(g, 'wb', compresslevel=9) as b: b.write(a.read())
+                    if g.stat().st_size > LIMIT: g.unlink(); rec.setdefault('dropped', []).append(d.name + ' (over 94 MB even gzipped)')
+            rec['status'] = 'kept'
+        elif red == 'raw_only':
+            rec['status'] = 'downloaded for a later task (not kept)'; return rec
+        elif red == 'zip_tables':
+            rec['result'] = sum((zip_tables(d, out, f'{tid}_{i}') for i, d in enumerate(got)), []); rec['status'] = 'reduced'
+        elif red == 'census_grid':
+            lau = raw / t['lau_from']
+            if not lau.exists(): rec['status'] = 'failed: LAU polygons missing'; return rec
+            if not zipfile.is_zipfile(got[0]): rec['status'] = 'failed: census file is not a zip archive'; return rec
+            rec['result'] = census_grid(got[0], lau, out); rec['status'] = 'reduced'
+        elif red == 'raster_multi':
+            rec['result'] = raster_multi(got[0], out, tid, pts, t.get('member'), t.get('expect_layers', 0)); rec['status'] = 'partial' if rec['result']['partial'] else 'reduced'
+        elif red == 'index':
+            for d in got: d.replace(out / (d.name + '.html')); rec['status'] = 'kept (listing page for a later request)'
+        elif red == 'raster_pts':
+            rec['result'] = raster_pts(got[0], out, tid, pts, t.get('member'), int(t.get('band', 1))); rec['status'] = 'reduced'
+        for d in got:
+            if d.exists() and red != 'keep' and not t.get('keep_raw_for'): d.unlink()
+        # NZ11-04: complete inputs and non-empty outputs, or the task is not accepted
+        opt = set(t.get('optional_urls', []))
+        miss = [i for i, f in enumerate(rec['files']) if 'error' in f and i not in opt]
+        made = sorted(set(p.name for p in out.iterdir() if p.is_file()) - before)
+        rec['output_files'] = made
+        st0 = rec.get('status', '')
+        if miss and not st0.startswith('failed'): rec['status'] = f'partial: {len(miss)} of {len(t["urls"]) - len(opt)} required downloads failed'
+        if red not in ('raw_only', 'index') and st0.startswith(('kept', 'reduced')) and not made: rec['status'] = 'failed: no usable output (nothing extracted or everything dropped)'
+        if rec.get('dropped') and rec['status'].startswith(('kept', 'reduced')): rec['status'] = 'partial: ' + '; '.join(rec['dropped'])
+        if red == 'zip_tables' and isinstance(rec.get('result'), list) and not rec['result']: rec['status'] = 'failed: the archive holds no supported tables'
+    except Exception as e:
+        rec['status'] = 'failed: ' + str(e)[:300]
+    return rec
+
+def _isolated(t: dict, raw: Path, out: Path, pts, wall: float) -> dict:
+    """r22: run a task in a child process with a hard wall-clock limit. r21's collection ran past the job's 30 minutes
+    inside a single reduction (budget checks only sat between downloads), so nothing was saved. Now a task that would
+    overrun is stopped, its half-written outputs are removed, it is recorded as skipped, and the run still saves the rest."""
+    import multiprocessing as mp, queue
+    ctx = mp.get_context('fork'); q = ctx.Queue(); before = set(p.name for p in out.iterdir() if p.is_file())
+    def child():
+        try: q.put(_task(t, raw, out, pts))
+        except BaseException as e: q.put({'source': t.get('source'), 'licence': t.get('licence'), 'files': [], 'status': 'failed: ' + str(e)[:300]})
+    pr = ctx.Process(target=child, daemon=True); pr.start(); t0 = time.time(); rec = None
+    while rec is None:
+        try: rec = q.get(timeout=1)
+        except queue.Empty:
+            if time.time() - t0 > wall or not pr.is_alive():
+                if pr.is_alive(): pr.kill()
+                pr.join(5)
+                for p in out.iterdir():
+                    if p.is_file() and p.name not in before: p.unlink()
+                for p in raw.glob('*.part'): p.unlink()
+                why = f'skipped: time budget (stopped after {round(time.time() - t0)} s)' if time.time() - t0 > wall else 'failed: the task process ended without a result'
+                rec = {'source': t.get('source'), 'licence': t.get('licence'), 'files': [], 'status': why}
+    pr.join(5)
+    return rec
+
+def _checkpoint(status: dict, out: Path) -> None:
+    (out / 'RUN_STATUS.json').write_text(json.dumps(status, indent=1), encoding='utf-8')
+
 def run(plan: dict, root: Path, out: Path) -> int:
     out.mkdir(parents=True, exist_ok=True); raw = out.parent / 'raw'; raw.mkdir(exist_ok=True)
     status = {'started_at': now(), 'plan_version': plan.get('version'), 'tasks': {}}
@@ -287,59 +367,11 @@ def run(plan: dict, root: Path, out: Path) -> int:
     if need & {'raster_pts', 'raster_multi'}: pip('numpy==2.1.3', 'rasterio==1.4.3', 'pyproj==3.7.0')
     pts = None
     for t in sorted(plan['tasks'], key=lambda t: t.get('order', 50)):
-        tid = t['id']; rec = status['tasks'][tid] = {'source': t.get('source'), 'licence': t.get('licence'), 'files': []}
-        if left() < 60: rec['status'] = 'skipped: time budget'; continue
-        before = set(p.name for p in out.iterdir() if p.is_file())
-        try:
-            red = t.get('reduce', 'keep')
-            if red == 'hmlr': rec['result'] = hmlr(t['urls'][0], out); rec['status'] = 'reduced'; continue
-            got = []
-            for i, u in enumerate(t['urls']):
-                d = raw / f"{tid}_{i}{t.get('ext', '')}"
-                try: rec['files'].append(fetch(u, d, max_bytes=t.get('max_bytes'), html_ok=red == 'index')); got.append(d)
-                except Exception as e: rec['files'].append({'url': u, 'error': str(e)[:300]})
-            if not got: rec['status'] = 'failed: nothing downloaded'; continue
-            if red == 'keep':
-                for d in got:
-                    if d.stat().st_size <= LIMIT: d.replace(out / d.name)
-                    else:
-                        g = out / (d.name + '.gz')
-                        with d.open('rb') as a, gzip.open(g, 'wb', compresslevel=9) as b: b.write(a.read())
-                        if g.stat().st_size > LIMIT: g.unlink(); rec.setdefault('dropped', []).append(d.name + ' (over 94 MB even gzipped)')
-                rec['status'] = 'kept'
-            elif red == 'raw_only':
-                rec['status'] = 'downloaded for a later task (not kept)'; continue
-            elif red == 'zip_tables':
-                rec['result'] = sum((zip_tables(d, out, f'{tid}_{i}') for i, d in enumerate(got)), []); rec['status'] = 'reduced'
-            elif red == 'census_grid':
-                lau = raw / t['lau_from']
-                if not lau.exists(): rec['status'] = 'failed: LAU polygons missing'; continue
-                if not zipfile.is_zipfile(got[0]): rec['status'] = 'failed: census file is not a zip archive'; continue
-                rec['result'] = census_grid(got[0], lau, out); rec['status'] = 'reduced'
-            elif red == 'raster_multi':
-                if pts is None: pts = places(root)
-                rec['result'] = raster_multi(got[0], out, tid, pts, t.get('member'), t.get('expect_layers', 0)); rec['status'] = 'partial' if rec['result']['partial'] else 'reduced'
-            elif red == 'index':
-                for d in got: d.replace(out / (d.name + '.html')); rec['status'] = 'kept (listing page for a later request)'
-            elif red == 'raster_pts':
-                if pts is None: pts = places(root)
-                rec['result'] = raster_pts(got[0], out, tid, pts, t.get('member'), int(t.get('band', 1))); rec['status'] = 'reduced'
-            for d in got:
-                if d.exists() and red != 'keep' and not t.get('keep_raw_for'): d.unlink()
-            # NZ11-04: complete inputs and non-empty outputs, or the task is not accepted
-            opt = set(t.get('optional_urls', []))
-            miss = [i for i, f in enumerate(rec['files']) if 'error' in f and i not in opt]
-            made = sorted(set(p.name for p in out.iterdir() if p.is_file()) - before)
-            rec['output_files'] = made
-            st0 = rec.get('status', '')
-            if miss and not st0.startswith('failed'): rec['status'] = f'partial: {len(miss)} of {len(t["urls"]) - len(opt)} required downloads failed'
-            if red not in ('raw_only', 'index') and st0.startswith(('kept', 'reduced')) and not made: rec['status'] = 'failed: no usable output (nothing extracted or everything dropped)'
-            if rec.get('dropped') and rec['status'].startswith(('kept', 'reduced')): rec['status'] = 'partial: ' + '; '.join(rec['dropped'])
-            if red == 'zip_tables' and isinstance(rec.get('result'), list) and not rec['result']: rec['status'] = 'failed: the archive holds no supported tables'
-        except Exception as e:
-            rec['status'] = 'failed: ' + str(e)[:300]
-        finally:
-            print(tid, rec.get('status'), round(time.time() - T0), 's', flush=True)
+        tid = t['id']
+        if left() < 60: status['tasks'][tid] = {'source': t.get('source'), 'licence': t.get('licence'), 'files': [], 'status': 'skipped: time budget'}; continue
+        if t.get('reduce') in ('raster_pts', 'raster_multi') and pts is None: pts = places(root)
+        status['tasks'][tid] = rec = _isolated(t, raw, out, pts, max(MIN_WALL, left() - MARGIN))
+        print(tid, rec.get('status'), round(time.time() - T0), 's', flush=True); _checkpoint(status, out)
     for p in out.iterdir():
         if p.is_file() and p.stat().st_size > LIMIT: p.unlink(); status.setdefault('dropped_over_limit', []).append(p.name)
     status['finished_at'] = now(); status['seconds'] = round(time.time() - T0); status['pip'] = LOG

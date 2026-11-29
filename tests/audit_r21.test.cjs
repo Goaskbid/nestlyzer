@@ -125,7 +125,7 @@ test('Rail and debt context: punctuality and IMF levels for all countries', () =
 });
 test('Atlas v2: strategy-map frame, world map, regions, camera, no overlap of minimap and map', () => {
   const a = src('src/atlas/atlas.js'), b = src('build/atlas.mjs');
-  assert.match(a, /function openRegion\(/); assert.match(a, /addEventListener\('wheel'/); assert.match(a, /function edges\(\)/); assert.match(a, /USED = \[\[W - 58, 0, 58, 150\]\]/, 'labels keep clear of the zoom buttons');
+  assert.match(a, /function openRegion\(/); assert.match(a, /addEventListener\('wheel'/); assert.match(a, /var CB = new Uint8Array\(M\), RB = new Uint8Array\(M\)/, 'coast and region edges are found once'); assert.match(a, /USED = \[\[W - 58, 0, 58, 150\]\]/, 'labels keep clear of the zoom buttons');
   assert.match(b, /page\(\{ p: '\/atlas\/', title: `World atlas/); assert.match(b, /<aside class="at-panel" id="at-panel" aria-live="polite"><canvas class="at-mini"/, 'the minimap sits in the panel, not on the map');
 });
 
@@ -135,4 +135,33 @@ test('Atlas canvas uses the site fonts by their declared names', () => {
   for (const m of A.matchAll(/ctx\.font = [^;]*?"([^"]+)"/g)) assert.ok(fams.has(m[1]), 'canvas font ' + m[1] + ' is declared in base.css');
   assert.ok(/document\.fonts\.load/.test(A), 'atlas redraws once the fonts have loaded');
   assert.ok(!/system-ui\}/.test(src('build/atlas.mjs').replace(/var\(--font-ui\)/g, '')), 'no bare system-ui control font');
+});
+
+test('r22 design: chart labels never clip or sit on the line; the atlas frame follows the map; the world list links the atlas', () => {
+  const Wp = src('build/world_page.mjs'), A = src('src/atlas/atlas.js');
+  const bw = +(Wp.match(/var w=Math\.round\((\d+)\*cc\[c\]\/mx\)/) || [])[1];
+  assert.ok(bw && 92 + bw + 4 + 14 <= 300, 'longest bar plus a two-digit count fits the 300-wide chart');
+  assert.ok(/x="'\+\(CW\+26\)\+'"/.test(Wp) && /viewBox="0 0 '\+\(CW\+28\)/.test(Wp), 'score ticks sit in their own column right of the curve');
+  assert.ok(/href="\/atlas\/">Explore every place on the world atlas</.test(Wp), 'world list links the atlas');
+  assert.ok(/Math\.min\(W \* aspect \+ strip \+ 20, window\.innerHeight \* 0\.82, 940\)/.test(A), 'desktop frame height follows the map aspect');
+  assert.ok(/\n\s+var hm = H - strip; MAIN = \[0, 0, W, hm\];/.test(A), 'the map area is set on its own line (never inside a comment)');
+});
+
+test('r22 atlas v3: ten times the cells, every cell a real place, and the analyst tool kit', () => {
+  const A = src('src/atlas/atlas.js'), B = src('build/atlas.mjs');
+  assert.match(B, /const target = Math\.min\(16000, Math\.max\(600, tiles\.length \* 10\)\)/, 'about ten cells per tile');
+  assert.match(B, /fine: FINE \}/, 'the mesh ships with the page data');
+  assert.match(B, /gaps inside the land/, 'interior gaps are filled from their neighbours');
+  for (const f of ['function openPlace(', 'function filterUI(', 'function cmpUI(', 'function togglePin(', 'function flyTo(', "id=\"at-q\"", "id=\"at-xs\"", 'data-csv', 'function placeNames(']) assert.ok(A.includes(f), 'tool kit: ' + f);
+  assert.match(A, /BIV = \[/, 'cross lens palette');
+  assert.ok(!/r\.__i/.test(B), 'records are not mutated');
+});
+
+test('r22: one header on every page and no sideways scrolling on the rankings hub', () => {
+  const S = src('build/seo_expand.mjs'), B = src('build/build_site.mjs'), T = src('src/top/top.js');
+  assert.match(S, /\.seo-h\{max-width:none;margin:0;/, 'the compact header is not boxed to 1,040 px');
+  assert.match(S, /body>header:not\(\.seo-h\):not\(\.site-header\)/, 'legacy header rules leave the site header alone');
+  assert.match(B, /write\('assets\/top\.js', 'window\.__NZH=' \+ JSON\.stringify\(header\(false\)/, 'top.js carries the site header');
+  assert.match(T, /header\.seo-h/, 'top.js swaps the compact header for the site header');
+  assert.match(S, /\.rk-ax select,\.rk-fig select\{max-width:100%;min-width:0\}/, 'chart selects shrink on phones');
 });

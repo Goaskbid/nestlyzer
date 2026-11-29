@@ -3,7 +3,7 @@
 synthetic inputs only. Unknown stays unknown (never zero), rasters are read only where they have data and only from the
 member the plan names, short or error downloads are refused, a partial monthly set is marked partial, an all-failed run
 fails, superseded municipalities are not sampled.   python3 tests/test_intake_r20.py"""
-import csv, gzip, importlib.util, io, json, os, pathlib, sys, tempfile, zipfile
+import time, csv, gzip, importlib.util, io, json, os, pathlib, sys, tempfile, zipfile
 from unittest.mock import patch
 R = pathlib.Path(__file__).resolve().parents[1]
 c = {}
@@ -97,6 +97,19 @@ with patch.object(m, 'fetch', side_effect=fake_fetch):
     code = m.run({'version': 't', 'tasks': [{'id': 'k', 'urls': ['https://e.invalid/big.csv'], 'reduce': 'keep'}]}, R, T / 'r4')
     m.LIMIT = old; st = json.loads((T / 'r4' / 'RUN_STATUS.json').read_text())
     c['intake: a task whose only output is dropped is not accepted'] = code != 0 and not st['tasks']['k']['status'].startswith('kept') and not st['acceptance']['accepted_for_review']
+# r22: a task that would run past the time budget is stopped; its half-written output is removed and the rest is saved
+def slow_fetch(u, d, **k):
+    if 'slow' in u:
+        d.write_bytes(b'x\n'); (d.parent.parent / 'r5' / 'half.csv').write_bytes(b'half'); time.sleep(30)
+    d.write_bytes(b'x,y\n1,2\n'); return {'url': u, 'bytes': d.stat().st_size}
+with patch.object(m, 'fetch', side_effect=slow_fetch):
+    oldw, oldm = m.MIN_WALL, m.MARGIN; m.MIN_WALL, m.MARGIN = 2.0, 10**9; t0 = time.time()
+    code = m.run({'version': 't', 'tasks': [{'id': 's', 'order': 1, 'urls': ['https://e.invalid/slow.csv'], 'reduce': 'keep'},
+                                            {'id': 'f', 'order': 2, 'urls': ['https://e.invalid/fast.csv'], 'reduce': 'keep'}]}, R, T / 'r5')
+    m.MIN_WALL, m.MARGIN = oldw, oldm; st = json.loads((T / 'r5' / 'RUN_STATUS.json').read_text())
+    c['intake: an overrunning task is stopped within its window and recorded as skipped'] = time.time() - t0 < 15 and st['tasks']['s']['status'].startswith('skipped: time budget')
+    c['intake: the stopped task leaves no half-written output'] = not (T / 'r5' / 'half.csv').exists()
+    c['intake: the next task still runs and is saved'] = st['tasks']['f']['status'] == 'kept' and (T / 'r5' / 'f_0').exists() and code != 0
 P = m.places(R); ids = {p[0] for p in P}
 d = json.load(open(R / 'data/c/CH.json')); ci = {k: i for i, k in enumerate(d['cols'])}
 sup = {'CH:' + str(r[ci['oid']]) for r in d['rows'] if r[ci['sup']]}

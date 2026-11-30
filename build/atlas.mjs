@@ -24,6 +24,8 @@ const LAYERS = [
   ['growth', 'Growth', 'Population change over about five years'],
 ];
 const CATS = LAYERS.map((l) => l[0]).filter((k) => !['terrain', 'people', 'growth'].includes(k));
+const CC_ALIAS = { UK: ['UK', 'GB'], EL: ['EL', 'GR'] };
+const ccIs = (src, cc) => (CC_ALIAS[cc] || [cc]).includes(String(src || '').toUpperCase());
 const fin = Number.isFinite;
 const NI = 8 + LAYERS.filter((l) => !['terrain', 'people', 'growth'].includes(l[0])).length, GI = NI + 1;   // tile layout: name, then inset group
 
@@ -66,6 +68,8 @@ function poiSources() {
   const ok = (v) => typeof v === 'number' && Number.isFinite(v);
   const pts = FAC.items.filter((x) => FK.includes(x.kind) && ok(x.lat) && ok(x.lon)).map((x) => ({ cc: x.cc || null, k: FK.indexOf(x.kind), name: String(x.name).slice(0, 60), lat: x.lat, lon: x.lon, label: String(x.label || '').slice(0, 60), detail: String(x.detail || '').slice(0, 60), by: x.by }));
   for (const r of AIR) if (ok(r[4]) && ok(r[5]) && (r[3] === 'large_airport' || r[3] === 'medium_airport')) pts.push({ cc: r[6] || null, k: FK.indexOf('airport'), name: String(r[2]).slice(0, 60), lat: r[4], lon: r[5], label: r[3] === 'large_airport' ? 'Large airport' : 'Airport', detail: (r[1] ? r[1] + ' · ' : '') + String(r[7] || '').slice(0, 40), big: r[3] === 'large_airport', by: 'OurAirports (public domain)' });
+  /* NZ15-03: Nestlyzer's own country codes are UK and EL; the heritage and airport sources use ISO GB and GR. Source codes stay as
+     published (provenance); they are compared through this one mapping. */
   let wcc = {}; try { wcc = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/whs_countries.json'), 'utf8')).sites; } catch (e) {}
   POIS = { WG, FAC, pts, wcc, whs: WG.whs.map((w) => ({ id: w[0], name: w[1], cat: w[2], lon: w[3], lat: unMiller(w[4]), y: w[4], year: w[5] })) };
   return POIS;
@@ -118,6 +122,7 @@ export function buildAtlas(H) {
   // the URL makes every visitor fetch the current data after a release.
   const gzw = (dir, name, obj) => { const b = zlib.gzipSync(JSON.stringify(obj), { level: 9 }); H.write(dir + name, b); return '/' + dir + name + '?v=' + crypto.createHash('sha256').update(b).digest('hex').slice(0, 10); };
   const dataTag = (dir, obj) => `<script type="application/json" id="at-data" data-src="${gzw(dir, 'data.json.gz', obj)}"></script>`;
+  const NEAR = {};   // NZ15-02: real place records for the world map's nearby lists
   const index = []; const WORLD = { m: new Map(), countries: [], cities: [], info: [] };
   for (const c of countries) {
     let full; try { full = loadCountry(c.cc); } catch (e) { continue; }
@@ -133,6 +138,7 @@ export function buildAtlas(H) {
       const sh = fin(fr.geo_sea_km) ? fr.geo_sea_km : fr.geo_coast_km; if (fin(sh)) o.shore = Math.min(o.shore, sh); if (fin(xx.lake_km) && xx.lake_km < 1.5) o.lake++; if (xx.kg) o.kg[xx.kg] = (o.kg[xx.kg] || 0) + p;
       o.cc[ci] = (o.cc[ci] || 0) + p; if (p > o.topP) { o.topP = p; o.top = r.name; }
     }
+    const EVP = {};   // r25: evidence per measure, filled while the roster is built
     const CATM = new Map(), catOf = (r) => { if (!CATM.has(r)) { let x; try { x = engine.categories(r); } catch (e) { x = {}; } CATM.set(r, x || {}); } return CATM.get(r); };
     const RG = regionOf(recs);   // r21b: regions (states, cantons, NUTS regions) for borders, names and the region panel
     const target = Math.max(60, Math.min(1800, Math.round(recs.length / 2)));
@@ -214,7 +220,16 @@ export function buildAtlas(H) {
             if (cnt.size) { cells.set(q + ',' + r, [[...cnt].sort((x, y) => y[1] - x[1])[0][0], 3, q, r]); dry.splice(j, 1); } } } }
       // NZ13-01: the complete roster of every place is built first and is what search, filters, ranks, look-alikes, catchments and
       // exports use; the mesh only refers to it (fi: roster index of each drawn place). Drawing choices never remove a place from analysis.
-      const entry = (i) => { const r = recs[i], x = r.x || {}, fr = r.factorRaw || {}, sh = fin(fr.geo_sea_km) ? fr.geo_sea_km : fr.geo_coast_km, cat = catOf(r), gr = fr.common_population_growth_5y, pop = r.popNow || r.population || 0; return [String(r.name).slice(0, 40), pop, terrainOf(fin(x.alt) ? x.alt : null, sh, x.kg, fin(x.lake_km) && x.lake_km < 1.5, fin(r.density) ? r.density : (fin(r.area_km2) && r.area_km2 > 0 ? pop / r.area_km2 : null)), fin(x.alt) ? Math.round(x.alt) : null, fin(r.density) ? Math.round(r.density) : (fin(r.area_km2) && r.area_km2 > 0 ? Math.round(pop / r.area_km2) : -1), fin(gr) && Math.abs(gr) < 40 ? Math.round(gr * 10) / 10 : null, String(x.kg || '').slice(0, 1), Math.round(B.P[i][0] / B.s * 100) / 100, Math.round(B.P[i][1] / B.s * 100) / 100, RG.of(r), grpOf[i], PAGES[r.id] ? (PAGES[r.id] === '/places/' + c.cc.toLowerCase() + '/' + encodeURIComponent(String(r.oid)) + '/' ? String(r.oid) : PAGES[r.id]) : 0, ...CATS.map((k) => fin(cat[k]) ? Math.round(cat[k]) : -1), String(r.oid)]; };   // r24: the place's own id last, for the shortlist
+      /* r25 (evidence view): what stands behind each measure of each place, read from the engine's own provenance of the
+         category: L = every input recorded as municipal, U = geographic support not recorded for its inputs (never shown as municipal),
+         P = some inputs from a region or the whole country, B = every input from a region or the whole country, E = contains an estimate or proxy, M = a model or derived score with no direct input, '-' = no score. */
+      CATS.forEach((k) => { EVP[k] = { y0: 9999, y1: 0, src: new Map(), n: { L: 0, U: 0, P: 0, B: 0, E: 0, M: 0, '-': 0 } }; });
+      const evc = (r, k, v) => { let code; if (!fin(v)) code = '-'; else { let pv = null; try { pv = engine.categoryProvenance(r, k, null); } catch (e) { pv = null; }
+          if (!pv || pv.kind === 'derived-model' || !pv.inputs || !pv.inputs.length) code = 'M';
+          else { code = pv.kind === 'contains-estimates' || pv.kind === 'proxy' ? 'E' : pv.inputs.every((x) => x.support === 'local') ? 'L' : pv.inputs.every((x) => x.support === 'regional' || x.support === 'national') ? 'B' : pv.inputs.some((x) => x.support === 'regional' || x.support === 'national') ? 'P' : 'U';
+            const ep = EVP[k]; for (const x of pv.inputs) { for (const y of String(x.period || '').match(/(19|20)\d\d/g) || []) { const n = +y; if (n < ep.y0) ep.y0 = n; if (n > ep.y1) ep.y1 = n; } if (x.sourceName) { const sn = String(x.sourceName).replace(/ \(as above\)$/, ''); ep.src.set(sn, (ep.src.get(sn) || 0) + 1); } } } }
+        EVP[k].n[code]++; return code; };
+      const entry = (i) => { const r = recs[i], x = r.x || {}, fr = r.factorRaw || {}, sh = fin(fr.geo_sea_km) ? fr.geo_sea_km : fr.geo_coast_km, cat = catOf(r), gr = fr.common_population_growth_5y, pop = r.popNow || r.population || 0; return [String(r.name).slice(0, 40), pop, terrainOf(fin(x.alt) ? x.alt : null, sh, x.kg, fin(x.lake_km) && x.lake_km < 1.5, fin(r.density) ? r.density : (fin(r.area_km2) && r.area_km2 > 0 ? pop / r.area_km2 : null)), fin(x.alt) ? Math.round(x.alt) : null, fin(r.density) ? Math.round(r.density) : (fin(r.area_km2) && r.area_km2 > 0 ? Math.round(pop / r.area_km2) : -1), fin(gr) && Math.abs(gr) < 40 ? Math.round(gr * 10) / 10 : null, String(x.kg || '').slice(0, 1), Math.round(B.P[i][0] / B.s * 100) / 100, Math.round(B.P[i][1] / B.s * 100) / 100, RG.of(r), grpOf[i], PAGES[r.id] ? (PAGES[r.id] === '/places/' + c.cc.toLowerCase() + '/' + encodeURIComponent(String(r.oid)) + '/' ? String(r.oid) : PAGES[r.id]) : 0, ...CATS.map((k) => fin(cat[k]) ? Math.round(cat[k]) : -1), String(r.oid), CATS.map((k) => evc(r, k, cat[k])).join(''), fin(r.lat) ? Math.round(r.lat * 1e4) / 1e4 : null, fin(r.lon) ? Math.round(r.lon * 1e4) / 1e4 : null]; };   // NZ15-01: true latitude and longitude, for distances (drawing coordinates are for drawing only)   // r24: the place's own id, for the shortlist; r25: then one evidence letter per measure
       const ROSTER = recs.map((_, i) => entry(i));
       const pal = new Map(), PL = [], FI = [];
       const rows = new Map(); for (const [, [i, , q, rr]] of cells) { if (!pal.has(i)) { pal.set(i, PL.length); PL.push(ROSTER[i]); FI.push(i); }
@@ -235,8 +250,8 @@ export function buildAtlas(H) {
           flush(); } }
       const inCells = (lon, lat) => { const x = lon * B.kx, y = lat, q = Math.round((S3 / 3 * x - y / 3) / sf), r0 = Math.round((2 / 3 * y) / sf); for (const [a, b] of [[0, 0], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]]) { const e = cells.get((q + a) + ',' + (r0 + b)); if (e && grpOf[e[0]] === 0) return true; } return false; };   // the mainland map (insets are drawn apart), or right beside its coast
       const PS = poiSources(), q3 = (v) => Math.round(v / B.s * 1000) / 1000, PLB = [], plb = (t) => { let i = PLB.indexOf(t); if (i < 0) { i = PLB.length; PLB.push(t); } return i; };
-      const whs = PS.whs.filter((w) => (!PS.wcc[w.id] || !PS.wcc[w.id].length || PS.wcc[w.id].includes(c.cc)) && inCells(w.lon, w.lat)).map((w) => [w.id, w.name, w.cat, q3(w.lon * B.kx), q3(w.lat), w.year]);
-      const poi = PS.pts.filter((x) => (!x.cc || x.cc === c.cc) && inCells(x.lon, x.lat)).map((x) => [x.k, x.name, q3(x.lon * B.kx), q3(x.lat), plb(x.label), x.detail]);
+      const whs = PS.whs.filter((w) => (!PS.wcc[w.id] || !PS.wcc[w.id].length || PS.wcc[w.id].some((x) => ccIs(x, c.cc))) && inCells(w.lon, w.lat)).map((w) => [w.id, w.name, w.cat, q3(w.lon * B.kx), q3(w.lat), w.year]);
+      const poi = PS.pts.filter((x) => (!x.cc || ccIs(x.cc, c.cc)) && inCells(x.lon, x.lat)).map((x) => [x.k, x.name, q3(x.lon * B.kx), q3(x.lat), plb(x.label), x.detail]);
       return { f: Math.round(sf / B.s * 1e5) / 1e5, n: cells.size, rows: enc, pl: PL, fi: FI, nall: ROSTER.length, rail, whs, poi, fk: FK, plb: PLB, roster: ROSTER, roads };
     })();
     const big = recs.slice().sort((a, b) => (b.popNow || b.population || 0) - (a.popNow || a.population || 0)).slice(0, 18);
@@ -272,13 +287,14 @@ export function buildAtlas(H) {
     ].filter(Boolean);
     const has = (k) => k === 'terrain' || (k === 'people' ? tiles.some((t) => t[6] > 0) : k === 'growth' ? tiles.some((t) => t[7] != null) : tiles.some((t) => t[8 + CATS.indexOf(k)] >= 0));
     WORLD.cities.push(...big.slice(0, 10).map((r) => [r.name, r.lon, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * r.lat * Math.PI / 180)) * 180 / Math.PI, r.popNow || r.population || 0, PAGES[r.id] || null]));
+    for (const r of recs) if (fin(r.lat) && fin(r.lon)) { const key = Math.floor(r.lon / 10) + '_' + Math.floor(r.lat / 10); (NEAR[key] = NEAR[key] || []).push([String(r.name).slice(0, 40), Math.round(r.lat * 1e4) / 1e4, Math.round(r.lon * 1e4) / 1e4, ci, String(r.oid), r.popNow || r.population || 0]); }
     WORLD.info[ci] = { href: '/' + cslug(c.cc) + '/atlas/', n: recs.length, pop: totPop, v: { income: v('gni_pc_ppp') ? v('gni_pc_ppp')[0] : null, debt: fin(DEBT.values[c.cc]) ? DEBT.values[c.cc] : null, life: v('life_expectancy') ? v('life_expectancy')[0] : null, renew: v('renewable_power') ? v('renewable_power')[0] : null, broadband: v('broadband') ? v('broadband')[0] : null, unemp: v('unemployment') ? v('unemployment')[0] : null, homicide: v('homicide') ? v('homicide')[0] : null } };
     // NZ12-02: region figures come straight from the records of each region, never from the drawing grid
     const RST = RG.names.map(() => ({ pop: 0, n: 0, s: CATS.map(() => [0, 0]) }));
     recs.forEach((r) => { const o = RST[RG.of(r)]; if (!o) return; const pop = r.popNow || r.population || 0; o.pop += pop; o.n++; const cat = catOf(r); CATS.forEach((k, j) => { if (fin(cat[k])) { o.s[j][0] += cat[k] * pop; o.s[j][1] += pop; } }); });
     const rstat = RST.map((o) => [Math.round(o.pop), o.n, ...o.s.map(([a, b]) => b > 0 ? Math.round(a / b * 10) / 10 : -1)]);
     const FINEPAGE = Object.assign({}, FINE); delete FINEPAGE.roster;
-    const data = { regions: RG.names, cc: c.cc, name: c.name, s: B.s, kx: B.kx, gc: GC, shown: Math.min(18, cities.length), ni: NI, layers: LAYERS.filter((l) => has(l[0])).map((l) => [l[0], l[1], l[2]]), cats: CATS, tiles, cities, fine: FINEPAGE, rstat };
+    const data = { regions: RG.names, cc: c.cc, name: c.name, s: B.s, kx: B.kx, gc: GC, shown: Math.min(18, cities.length), ni: NI, layers: LAYERS.filter((l) => has(l[0])).map((l) => [l[0], l[1], l[2]]), cats: CATS, tiles, cities, fine: FINEPAGE, rstat, atl: countries.filter((x) => (x.n || 0) >= 3).map((x) => [x.cc, x.name, '/' + cslug(x.cc) + '/atlas/']).sort((a, b) => a[1].localeCompare(b[1])), evp: Object.fromEntries(CATS.map((k) => { const e = EVP[k]; return [k, { y: e.y1 ? (e.y0 === e.y1 ? String(e.y1) : e.y0 + '\u2013' + e.y1) : '', src: [...e.src.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]), n: e.n }]; })) };
     const slug = cslug(c.cc), p = '/' + slug + '/atlas/';
     data.fine.rsrc = gzw(p.replace(/^\//, ''), 'places.json.gz', { v: 1, cc: c.cc, n: FINE.roster.length, rows: FINE.roster }); // the complete roster
     // crawlable text: what the map shows, in figures
@@ -363,7 +379,8 @@ ${dataTag(p.replace(/^\//, ''), data)}<script defer src="/assets/${jsName}"></sc
   // r24: main railway lines on the world map, merged like the roads
   const wrail = railIn(-180, -56, 180, 84).filter((l) => l[0] === 0).map((l) => { const o = [l[0]]; let px = 1e9, py = 1e9; for (let j = 1; j + 1 < l.length; j += 2) { const x = l[j], y = l[j + 1]; if (j + 2 < l.length - 1 && Math.abs(x - px) + Math.abs(y - py) < 0.04) continue; o.push(Math.round(x * 100) / 100, Math.round(MILLER(y) * 100) / 100); px = x; py = y; } return o; }).filter((o) => o.length >= 5);
   const pbys = {}; PS.pts.forEach((x) => { (pbys[FK[x.k]] = pbys[FK[x.k]] || new Set()).add(x.by); });
-  const wdata = { mode: 'world', name: 'World', s: 0.55, kx: 1, cats: [], gc: [], ni: 8, shown: WORLD.cities.length, regions: WORLD.countries.map((c) => c.name), info: WORLD.info, nat: NATL, fine: wfine, rivers: WG.rivers, roads: wroads, plabels: WG.labels, whs: WG.whs, poi, fk: FK, rail: wrail, plb: PLB, rstat: WORLD.info.map((i) => i ? [Math.round(i.pop), i.n] : [0, 0]),
+  const NEARU = {}; for (const k of Object.keys(NEAR).sort()) NEARU[k] = gzw('atlas/near/', k + '.json.gz', NEAR[k]);
+  const wdata = { mode: 'world', name: 'World', s: 0.55, near: NEARU, kx: 1, cats: [], gc: [], ni: 8, shown: WORLD.cities.length, regions: WORLD.countries.map((c) => c.name), info: WORLD.info, nat: NATL, fine: wfine, rivers: WG.rivers, roads: wroads, plabels: WG.labels, whs: WG.whs, poi, fk: FK, rail: wrail, plb: PLB, rstat: WORLD.info.map((i) => i ? [Math.round(i.pop), i.n] : [0, 0]),
     layers: [['terrain', 'Terrain', 'Stylised from the climate group (Beck et al. 2018) and Natural Earth mountains, plateaus, deserts, wetlands and glaciers; not measured land cover'], ['people', 'People', 'Residents per km² where Nestlyzer holds places']].concat(NATL.map((n) => [n[0], n[1], n[2]])), tiles: wt, cities: WORLD.cities.sort((x, y) => y[3] - x[3]) };
   const wpop = WORLD.info.reduce((a2, i) => a2 + (i ? i.pop : 0), 0), wn = WORLD.info.reduce((a2, i) => a2 + (i ? i.n : 0), 0);
   const wbtn = wdata.layers.map((l, i) => `<button type="button" class="at-l" data-layer="${l[0]}" aria-pressed="${i === 0}" title="${esc(l[2])}">${esc(l[1])}</button>`).join('');
@@ -537,6 +554,41 @@ html.at-embed,html.at-embed body{background:var(--surface)}
 .at-save[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);border-color:var(--line-2)}
 .at-sheetbtn{display:none}
 .at-tw{margin:8px 0 6px;max-width:100%}
+/* r25: phones. The map stays pinned in view; one of three panels (Measure, Layers, Details) shows beneath it; sideways, map and panel sit side by side */
+.at-mt{display:none}
+.at-ui.at-m{overflow:visible}
+.at-m .at-stage{position:sticky;top:var(--at-hh,0px);z-index:4;border-radius:var(--radius-l) var(--radius-l) 0 0;overflow:hidden}
+.at-m .at-mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;background:var(--surface-2);border-bottom:1px solid var(--line);position:sticky;top:calc(var(--at-hh,0px) + var(--at-sh,0px));z-index:4}
+.at-m .at-mt button{font:inherit;font-size:.9rem;font-weight:650;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--ink-2);cursor:pointer}
+.at-m .at-mt button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(19,34,56,.18)}
+.at-m .at-mt button:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.at-m[data-mt="m"] .at-panel,.at-m[data-mt="m"] .at-lp,.at-m[data-mt="l"] .at-panel,.at-m[data-mt="l"] .at-bar,.at-m[data-mt="d"] .at-bar,.at-m[data-mt="d"] .at-lp{display:none}
+.at-m .at-panel{max-height:none!important;overflow:visible}.at-m .at-sheetbtn{display:none!important}
+.at-m .at-bar,.at-m .at-lp,.at-m .at-panel{min-height:calc(100vh - var(--at-hh,0px) - var(--at-sh,0px) - 52px)}
+.at-m .at-zoom button{min-width:40px;min-height:40px}
+.at-m.at-land{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.at-m.at-land>.at-main{display:contents}
+.at-m.at-land>.at-top{grid-column:2;grid-row:1}
+.at-m.at-land .at-stage{grid-column:1;grid-row:1/span 6;border-radius:var(--radius-l) 0 0 var(--radius-l)}
+.at-m.at-land .at-mt{grid-column:2;top:var(--at-hh,0px)}
+.at-m.at-land .at-panel,.at-m.at-land .at-bar,.at-m.at-land .at-lp,.at-m.at-land .at-sheetbtn{grid-column:2;min-width:0}
+.at-m.at-land .at-bar,.at-m.at-land .at-lp,.at-m.at-land .at-panel{min-height:calc(100vh - var(--at-hh,0px) - 52px)}
+.at-m.at-land .at-top{flex-wrap:wrap}
+.at-m.at-land .at-yields li:nth-child(n+4){display:none}.at-m.at-land .at-top .at-title{display:none}.at-m.at-land .at-share .at-sx{display:none}
+.at-share .at-sx{margin-left:.3em}
+.at-cty{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:.85rem;color:var(--ink-2)}.at-cty select{font:inherit;font-weight:700;color:var(--ink);min-height:36px;max-width:min(60vw,260px);padding:4px 26px 4px 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface)}
+.at-m .at-top{flex-wrap:nowrap;align-items:center;gap:6px}.at-m .at-cty{flex:0 1 auto}.at-m .at-ctyl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.at-m .at-cty select{max-width:30vw}.at-m .at-yields{display:none}.at-m .at-top .at-search{flex:1 1 0;min-width:0}.at-m.at-land .at-top{flex-wrap:wrap}.at-m.at-land .at-cty select{max-width:none}.at-m.at-land .at-top .at-search{flex:1 1 100%;order:3}.at-m .at-top .at-title{display:none}.at-m .at-mini{display:none}
+
+/* r25: your profile, the decision card, home comparison and the evidence view */
+.at-l.at-mine{border-style:dashed}a.at-l.at-mine{text-decoration:none;display:inline-flex;align-items:center}.at-l.at-mine[aria-pressed="true"]{border-style:solid}
+.at-fit{margin:4px 0 8px;font-size:var(--step-0)}.at-fit b{font-family:var(--display,inherit);font-size:1.6rem;color:var(--brand-ink,var(--navy));margin-right:4px}.at-fit small{display:block;color:var(--ink-2)}
+.at-why{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:5px}.at-why li{padding:6px 9px;border-radius:8px;background:var(--surface-2);border-left:3px solid var(--line-2);overflow-wrap:break-word}.at-why li.up{border-left-color:#2e8b57}.at-why li.dn{border-left-color:#d98a1c}.at-why li.unk{border-left-color:#78848f}
+.at-home td.up{color:#1f7a45;font-weight:650}.at-home td.dn{color:#b3541e;font-weight:650}.at-hint{margin:6px 0}
+.at-ph{margin:8px 0;max-width:100%}.at-ph img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:10px;background:var(--surface-2)}.at-ph figcaption{font-size:.75rem;color:var(--ink-2);margin-top:4px;overflow-wrap:anywhere}
+.at-ph{margin:8px 0;max-width:100%}.at-ph img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:10px;background:var(--surface-2)}.at-ph figcaption{font-size:.75rem;color:var(--ink-2);margin-top:4px;overflow-wrap:anywhere}
+.at-evb{font:inherit;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer;min-height:32px}.at-evb[aria-pressed="true"]{background:var(--brand-ink,var(--navy));color:var(--surface);border-color:transparent}.at-evb:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.at-legl{font-size:.8rem}
+/* r25: phones open on the map: the advice note shrinks to its title and link (the full limits are one tap away), the heading is compact, search and the view link share one row */
+@media (max-width:600px),(max-height:500px) and (orientation:landscape){main:has(>.at-wrap)>.nz-note{font-size:0;max-width:none;width:auto;line-height:1.3;padding-top:6px;padding-bottom:6px;margin-bottom:8px}main:has(>.at-wrap)>.nz-note b,main:has(>.at-wrap)>.nz-note a{font-size:.78rem}main:has(>.at-wrap)>.nz-note a{margin-left:.3em}.at-wrap>.at-kick,.at-head .at-kick{display:none}.at-wrap>h1,.at-head h1{margin:0 0 4px;font-size:clamp(1.3rem,6vw,1.7rem)}.at-wrap>.lede,.at-head .lede{display:none}.at-yields{font-size:.85rem}.at-top .at-title{display:none}.at-top{flex-wrap:wrap}.at-top .at-search{flex:1 1 0}.at-share{flex:0 0 auto;white-space:nowrap}.at-share .at-sx{display:none}main:has(>.at-wrap)>.crumbs{margin-bottom:4px}}
 @media (max-width:560px){.at-tab th,.at-tab td{padding:6px 5px}.at-tab th.num{white-space:normal;overflow-wrap:normal}}.at-tab{width:100%;border-collapse:collapse;font-size:var(--step--1);overflow-wrap:anywhere}.at-tab th,.at-tab td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}.at-tab th{color:var(--ink-2);font-weight:650;border-bottom:2px solid var(--line-2)}.at-tab .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.at-tab small{color:var(--ink-2)}.at-src{padding-left:1.1em}.at-src li{margin:0 0 6px}
 @media (max-width:700px){.at-yields li:nth-child(n+4){display:none}.at-top{gap:6px 10px}.at-top .at-search{flex:1 1 55%;min-width:0;margin-left:0}.at-share{font-size:.8rem;padding:6px 10px}.at-wrap h1{font-size:clamp(1.6rem,7vw,2.2rem)}}
 .at-ui.at-full{position:fixed;inset:0;z-index:2147483000;margin:0;border-radius:0;border:0;overflow-y:auto;overscroll-behavior:contain;max-width:none;width:100%;height:100%}.at-ui:fullscreen{background:var(--surface)}html.at-fullpage,html.at-fullpage body{overflow:hidden}.at-full .at-panel{max-height:none}.at-zoom button[data-full]{display:grid;place-items:center}

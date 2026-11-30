@@ -4,7 +4,7 @@ const R = path.join(__dirname, '..'), A = fs.readFileSync(path.join(R, 'src/atla
 test('r24 atlas: overlays are separate layers on the world map and in every country atlas', () => {
   for (const k of ["['wc', 'Cultural heritage'", "['wn', 'Natural heritage'", "['wm', 'Cultural and natural'", "['airport',", "['rail', 'Railways'", "['learning', 'UNESCO Learning Cities'"]) assert.ok(A.includes(k), 'layer ' + k);
   assert.match(A, /drawPoi\(rad0\); drawRank\(\);/, 'points of interest are drawn on country maps too (no WORLD-only guard)');
-  assert.match(B, /const whs = PS\.whs\.filter\(\(w\) => \(!PS\.wcc\[w\.id\][^\n]*includes\(c\.cc\)\) && inCells/, 'country atlases carry their own World Heritage sites on their own mainland cells');
+  assert.match(B, /const whs = PS\.whs\.filter\(\(w\) => \(!PS\.wcc\[w\.id\][^\n]*ccIs\(x, c\.cc\)\)\) && inCells/, 'country atlases carry their own World Heritage sites on their own mainland cells');
   assert.match(A, /one dot per cluster/, 'small points are clustered instead of piling up');
 });
 test('r24 atlas: on brand, measures apart from overlays, legend with scope', () => {
@@ -17,8 +17,8 @@ test('r24 atlas: full screen, saved view, shortlist, nearby places', () => {
   assert.match(A, /requestFullscreen/); assert.match(B, /\.at-ui\.at-full\{position:fixed;inset:0/);
   assert.match(A, /function readView\(\)/); assert.match(A, /Copy link to this view/);
   assert.match(A, /localStorage\.setItem\('nz:saved'/, 'places join the same Nestlyzer shortlist');
-  assert.match(B, /String\(r\.oid\)\]; \};/, 'every roster row carries the place id');
-  assert.match(A, /Nestlyzer does not cover places within 60 km/, 'no invented local figures where there is no coverage');
+  assert.match(B, /String\(r\.oid\)[\],]/, 'every roster row carries the place id');
+  assert.match(A, /No place Nestlyzer covers has its reference point within 60 km of this point/, 'no invented local figures where there is no coverage');
 });
 test('r24 world page: the strategy map with the list on it', () => {
   assert.match(WP, /<iframe id="wx-atlas" src="\/atlas\/\?embed=1" allow="fullscreen"/);

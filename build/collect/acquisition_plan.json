@@ -1,6 +1,6 @@
 {
  "mode": "download_and_reduce",
- "version": "2026-11-29-r24",
+ "version": "2026-11-30-r25",
  "scope": "Nestlyzer r20 data intake: area and urbanisation per municipality (fixes missing densities), Census 2021 age, birthplace and moves per municipality, healthcare and education sites, NO2 and PM2.5, home prices (FR, England and Wales, NL, BE, AT, FI, IE), Swiss municipal mutations, French broadband and recorded crime. Also: postcode lookups (GeoNames, TERCET listing) and monthly climate normals (WorldClim 2.1) for every place.",
  "production_writes": false,
  "missing_values_must_not_be_imputed": true,
@@ -499,6 +499,23 @@
     "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
     "commercial_use_confirmed": true,
     "notes": "Items with a World Heritage Tentative List ID (P1550); positions as recorded on Wikidata."
+   }
+  },
+  {
+   "id": "de_vg250",
+   "source": "de_bkg_vg250_municipal_boundaries",
+   "order": 1,
+   "urls": [
+    "https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_0101/aktuell/vg250_01-01.utm32s.gpkg.ebenen.zip"
+   ],
+   "reduce": "keep",
+   "ext": ".zip",
+   "max_bytes": 140000000,
+   "licence": {
+    "name": "Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2-0)",
+    "url": "https://www.govdata.de/dl-de/by-2-0",
+    "commercial_use_confirmed": true,
+    "notes": "Attribution: (c) GeoBasis-DE / BKG (year). Municipal boundaries (layer vg250_gem) for the results map; geoBoundaries has no German municipality level."
    }
   }
  ],

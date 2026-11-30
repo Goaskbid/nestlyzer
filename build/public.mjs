@@ -9,7 +9,7 @@ import {slimPages,inventory} from './slim_place_pages.mjs';
 import {packRows} from './pack_place_rows.mjs';
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/meta.json'), 'utf8'));
 const slug = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const dirs = ['assets', 'vendor', 'data', 'best', 'method', 'legal', 'about', 'press', 'business', 'insights', 'world', 'incentives', 'districts', 'immigration', 'evidence-lab', 'places', 'rankings', 'sources', 'atlas', ...meta.countries.map((c) => slug(c.name))];
+const dirs = ['assets', 'vendor', 'data', 'best', 'method', 'legal', 'about', 'press', 'validation', 'business', 'insights', 'world', 'incentives', 'districts', 'immigration', 'evidence-lab', 'places', 'rankings', 'sources', 'atlas', ...meta.countries.map((c) => slug(c.name))];
 const files = ['index.html', '404.html', 'ads.txt', 'favicon.ico', 'favicon.svg', 'robots.txt', 'site.webmanifest', 'sw.js', 'offline.html', 'CNAME', '.nojekyll', 'VERSION.txt', '.well-known/tdmrep.json'];
 // Reject destructive destinations BEFORE removing any output. This command never writes outside this checkout.
 const relOut = path.relative(ROOT, OUT);
@@ -35,7 +35,8 @@ for (const f of fs.readdirSync(ROOT)) if (/^sitemap(-[a-z0-9-]+)?\.xml$/.test(f)
 // r14 engine protection: every published script ships minified, without comments (the app bundles already are). Names
 // that pages call stay intact (top-level names are not renamed); strings and behaviour are unchanged.
 { const terser=createRequire(import.meta.url)('terser');let mins=0,saved=0;
-  for(const f of fs.readdirSync(path.join(OUT,'assets'))){if(!f.endsWith('.js'))continue;const p=path.join(OUT,'assets',f),src=fs.readFileSync(p,'utf8');
+  const JS=[...fs.readdirSync(path.join(OUT,'assets')).map((f)=>['assets',f]),...(fs.existsSync(path.join(OUT,'assets/atlas-explorer'))?fs.readdirSync(path.join(OUT,'assets/atlas-explorer')).map((f)=>['assets/atlas-explorer',f]):[])];   // r25: the Atlas Explorer's nested scripts too
+  for(const [dir,f] of JS){if(!f.endsWith('.js'))continue;const p=path.join(OUT,dir,f),src=fs.readFileSync(p,'utf8');
     if(!/\/\*|(^|[^:'"\\])\/\/\s/m.test(src))continue;
     const r=await terser.minify(src,{ecma:2020,compress:false,mangle:true,format:{comments:false}});
     if(r.code&&r.code.length<src.length){fs.writeFileSync(p,r.code);mins++;saved+=src.length-r.code.length;}}
@@ -86,8 +87,8 @@ if (!fs.existsSync(path.join(OUT, 'sitemap.xml'))) { console.error('Missing requ
 // app bundles switch to the gzip loader (src/js/01-gunzip.js); the plain copies stay in the repository for the
 // single-file builds and the tests. About 95 MB of publication headroom.
 { const zlib = await import('node:zlib'); let before = 0, after = 0, nf = 0;
-  for (const d of ['c', 'x']) { const dir = path.join(OUT, 'data', d); if (!fs.existsSync(dir)) continue;
-    for (const f of fs.readdirSync(dir)) { if (!f.endsWith('.json')) continue; const fp = path.join(dir, f), raw = fs.readFileSync(fp), gz = zlib.gzipSync(raw, { level: 9, mtime: 0 });
+  for (const d of ['c', 'x', '.', 'geo', 'geo/w', 'district-evidence', 'rank']) { const dir = path.join(OUT, 'data', d); if (!fs.existsSync(dir)) continue;   // r25: also the place search and page index (5 MB each)
+    for (const f of fs.readdirSync(dir)) { if (!f.endsWith('.json') || (d === '.' && !['search.json', 'pages.json', 'facilities.json', 'zones_geo.json', 'anchors.json', 'anchors_ror.json'].includes(f))) continue;   /* geo: the topojson and world outlines (about 4 MB) */ const fp = path.join(dir, f), raw = fs.readFileSync(fp), gz = zlib.gzipSync(raw, { level: 9, mtime: 0 });
       if (gz[0] !== 0x1f || zlib.gunzipSync(gz).compare(raw) !== 0) { console.error('Stopped: gzip round trip failed for', fp); process.exit(1); }
       fs.writeFileSync(fp + '.gz', gz); fs.rmSync(fp); before += raw.length; after += gz.length; nf++; } }
   let sw = 0; for (const f of fs.readdirSync(path.join(OUT, 'assets'))) { if (!f.endsWith('.js')) continue; const fp = path.join(OUT, 'assets', f), t = fs.readFileSync(fp, 'utf8'); if (t.includes('__NZ_DATA_GZ__')) { fs.writeFileSync(fp, t.split('__NZ_DATA_GZ__').join('1')); sw++; } }

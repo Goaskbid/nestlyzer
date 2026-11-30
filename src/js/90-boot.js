@@ -87,6 +87,8 @@ function onClick(ev) {
   if ((b = t.closest('[data-cmp]'))) return toggleCompare(b.dataset.cmp);
   if (t.closest('[data-opencmp]')) { closeTools(); return openCompare(); }
   if (t.closest('[data-pickprofile]')) return openProfilePicker();
+  if (t.closest('[data-pickcountry]')) return openCountryPicker();
+  if ((b = t.closest('[data-pickcc]'))) { var pcc = b.dataset.pickcc; closeModal(); if (pcc === S.cc) return; S.region = 'ALL'; S.area = 'ALL'; var fc = $('#f-country'); if (fc) fc.value = pcc; return switchCountry(pcc); }
   if ((b = t.closest('[data-mode]'))) { if (b.getAttribute('aria-pressed') === 'true') return; if ($('#modal').classList.contains('open')) closeModal(); var mk = b.dataset.mode === 'biz' ? store('lastbiz') || 'biz_manufacturing' : store('lasthome') || 'young_family'; if (!ENGINE.profiles[mk]) mk = b.dataset.mode === 'biz' ? 'biz_manufacturing' : 'young_family'; return setProfile(mk); }
   if ((b = t.closest('[data-unknownmust]'))) { S.unknownExclude = b.dataset.unknownmust === 'exclude'; return update({}); }
   if ((b = t.closest('[data-profile]'))) { if ($('#modal').classList.contains('open')) closeModal(); return setProfile(b.dataset.profile); }

@@ -26,6 +26,7 @@ var NZEmblemIdentity=(function(){
  function decode(doc,code){if(doc.v===2){HASH.last=code.slice(0,2);code=code.slice(2);}var k=code.indexOf('~');if(k<0)return null;var i=code.slice(0,k),rest=code.slice(k+1),name=(i?doc.p[parseInt(i,36)]||'':'')+rest;return name.slice(-1)==='\u0000'?name.slice(0,-1):name+'.svg';}
  function collectedFile(cc,oid){
   if(!cc||!/^[A-Z]{2}$/.test(cc)||oid==null||typeof fetch!=='function')return Promise.resolve(null);
+  var own=typeof document!=='undefined'&&document.querySelector('[data-sarms][data-af]');if(own&&own.dataset.oid===String(oid)&&own.dataset.cc===cc){var nf=own.dataset.af;if(own.dataset.ah)HASH[nf]=own.dataset.ah;return Promise.resolve(nf);}   // speed: the page names its own arms
   if(!collected._i)collected._i=fetch('/data/arms/index.json',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});
   if(!collected[cc])collected[cc]=collected._i.then(function(ix){return ix&&ix[cc]?fetch('/data/arms/'+cc+'.json',{credentials:'same-origin'}):null;}).then(function(r){return r&&r.ok?r.json():null;}).then(function(d){return d&&(d.v===1||d.v===2)&&d.m&&Array.isArray(d.p)?d:null;}).catch(function(){collected[cc]=null;return null;});
   return collected[cc].then(function(d){var c=d&&d.m[String(oid)];if(!c)return null;var n=decode(d,c);if(n&&d.v===2)HASH[n]=HASH.last;return n;});

@@ -188,6 +188,7 @@ function loadCountry(cc) {
   return (SHARD_PENDING[cc] = loadCountry0(cc).then(function (v) { delete SHARD_PENDING[cc]; return v; }, function (e) { delete SHARD_PENDING[cc]; throw e; }));
 }
 function loadCountry0(cc) {
+  if (typeof muniPrefetch === 'function') muniPrefetch(cc);   // r25: municipal outlines download in parallel with the country data
   return Promise.all([getJSONz('/data/c/' + cc + '.json?v=' + VERSION), getJSONz('/data/x/' + cc + '.json?v=' + VERSION)]).then(function (a) {
     var sh = a[0], xs = a[1];
     var all = NestData.hydrate(sh);
@@ -397,6 +398,21 @@ function runRanking0() {
   RES.byId = {};
   RES.scored.forEach(function (x) { RES.byId[x.id] = x; });
   sortResults();
+  saveAtlasRun();
+}
+/* r25: the atlas paints your ranking of a country exactly as computed here (same engine, profile, filters and model): this
+   stores the result on this device, a list of place ids with their fit scores, and the profile's weights for the place card.
+   The atlas never scores on its own. Nothing leaves the device; notes and household details are not part of it. */
+var ATRUN_T = 0;
+function saveAtlasRun() {
+  clearTimeout(ATRUN_T); ATRUN_T = setTimeout(function () { try {
+    if (!RES || !SHARD || S.areaEncoded || isBizKey(S.profile)) return; var cc = S.cc; if (!/^[A-Z]{2}$/.test(cc || '')) return;
+    var o = [], sc = []; RES.scored.forEach(function (x) { if (!x.r || x.r.country !== cc || !fin(x.overall)) return; o.push(x.r.oid); sc.push(Math.round(x.overall * 10) / 10); });
+    var pd = profileDef(S.profile) || {}, w = pd.weights || {}, wl = {}; Object.keys(w).forEach(function (c) { wl[c] = ((META || {}).categoryLabels || {})[c] || c; });
+    var ks = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('nz:atlasrun:') === 0 && k !== 'nz:atlasrun:' + cc) ks.push(k); }
+    ks.sort(function (a, b) { var ta = 0, tb = 0; try { ta = JSON.parse(localStorage.getItem(a)).t; tb = JSON.parse(localStorage.getItem(b)).t; } catch (e) {} return tb - ta; }).slice(3).forEach(function (k) { localStorage.removeItem(k); });   // the last four countries only
+    localStorage.setItem('nz:atlasrun:' + cc, JSON.stringify({ v: 1, cc: cc, key: S.profile, name: profileName(S.profile) || 'Your profile', t: Date.now(), ver: VERSION, f: SCOPE.length < SHARD.records.length ? 1 : 0, w: w, req: pd.strict || {}, wl: wl, o: o.join(','), s: sc }));
+  } catch (e) {} }, 800);
 }
 function sortResults() {
   var arr = RES.scored.slice();

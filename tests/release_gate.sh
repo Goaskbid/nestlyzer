@@ -29,6 +29,8 @@ step worker_faults node cloudflare/test-worker-faults.mjs
 # 3. browser and artifact suites (local server on port 8787 mimics GitHub Pages)
 (node tests/serve.mjs . 8787 > "$LOG/serve.log" 2>&1 &) ; sleep 2
 for t in test_v28 split_test test_v27 test_v26 test_v25 test_v29 test_v210 test_v2103 test_v211 regress test_flat test_v2122 test_v2124 test_v213 test_v2133 test_mobile_journey test_world test_compare_upgrade data_use_trace world_benchmark test_arms test_evidence_ui test_everyday_prices test_politics test_map_picker test_context_2026_11_18 test_thumb_steps test_quick_wins test_r8_data test_r11_data test_rankings_layout test_ip_protection test_intermodal test_keep_published test_r13_arms test_r14_records boom_audit test_emblem_trail test_intake_r20; do step "$t" python3 "tests/$t.py"; done
+step explorer_data node tests/atlas_explorer/data-contracts.cjs .
+step explorer_live python3 tests/atlas_explorer/browser-live.py --base-url http://localhost:8787 --out /tmp/nz-explorer-live.json
 step smoke_repo python3 tests/smoke.py .
 step smoke_site python3 tests/smoke.py _site
 step voice python3 tests/test_r15_voice.py _site
@@ -42,6 +44,7 @@ step evidence node tests/evidence_audit.js
 step cloudflare_pack bash -c 'node cloudflare/pack.mjs _site /tmp/nz_cf_site && node cloudflare/test-worker.mjs _site /tmp/nz_cf_site'
 step cloudflare_deploy bash tests/cloudflare_deploy_check.sh
 step links python3 tests/test_release_links.py
+step brief_lint python3 tests/test_brief_lint.py _site
 step strict_crawl python3 build/validate_seo.py --site _site --registry .cache/seo/registry.json --report "$LOG/strict-crawl.json" --max-bytes 850000000
 if [ -d "${NZ_PREVIOUS_LIVE:-/nonexistent}" ]; then step livesim python3 tests/livesim.py "$NZ_PREVIOUS_LIVE" dist/site; else echo "SKIP livesim :: needs NZ_PREVIOUS_LIVE (a checkout of the live repository)" | tee -a "$LOG/results.txt"; fi
 pkill -f "[s]erve.mjs . 8787"

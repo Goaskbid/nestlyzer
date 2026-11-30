@@ -155,7 +155,7 @@ test('r22 design: chart labels never clip or sit on the line; the atlas frame fo
 test('r22 atlas v3: ten times the cells, every cell a real place, and the analyst tool kit', () => {
   const A = src('src/atlas/atlas.js'), B = src('build/atlas.mjs');
   assert.match(B, /const target = Math\.min\(16000, Math\.max\(600, tiles\.length \* 10\)\)/, 'about ten cells per tile');
-  assert.match(B, /fine: FINEPAGE, rstat \}/, 'the mesh ships with the page data');
+  assert.match(B, /fine: FINEPAGE, rstat[,}]/, 'the mesh ships with the page data');
   assert.match(B, /gaps inside the land/, 'interior gaps are filled from their neighbours');
   for (const f of ['function openPlace(', 'function filterUI(', 'function cmpUI(', 'function togglePin(', 'function flyTo(', "id=\"at-q\"", "id=\"at-xs\"", 'data-csv', 'function placeNames(']) assert.ok(A.includes(f), 'tool kit: ' + f);
   assert.match(A, /BIV = \[/, 'cross lens palette');
@@ -173,7 +173,7 @@ test('r22: one header on every page and no sideways scrolling on the rankings hu
 
 test('Upload (12): atlas statistics from records, honest terrain wording, keyboard region list, games sized to their pool', () => {
   const A = src('src/atlas/atlas.js'), B = src('build/atlas.mjs');
-  assert.match(B, /rstat \};/, 'country atlas ships region figures computed from records');
+  assert.match(B, /rstat(, [^\n]*)? \};/, 'country atlas ships region figures computed from records');
   assert.match(B, /rstat: WORLD\.info\.map/, 'world atlas ships country figures from records');
   assert.match(A, /\(D\.rstat \|\| \[\]\)\.forEach/, 'the panel reads those figures, not tile sums');
   assert.doesNotMatch(B, /% of tiles/, 'no land-cover share claimed from tiles');

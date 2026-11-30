@@ -1,0 +1,394 @@
+{
+ "version": 1,
+ "source": "geoBoundaries gbOpen (www.geoboundaries.org), simplified edition; each file keeps its own licence below",
+ "method": "A boundary is attached to a Nestlyzer place only when the place reference point lies inside it, no other place point lies inside it, the names agree and, where the official area is known, the areas agree within a factor of 0.6 to 1.67. Places without a confirmed boundary stay points.",
+ "countries": {
+  "AL": {
+   "level": "ADM2",
+   "source": "geoBoundaries, Albania districts blank 2.svg",
+   "licence": "Creative Commons Attribution 2.5 Generic",
+   "licence_url": "https//commons.wikimedia.org/wiki/File",
+   "year": null,
+   "places": 61,
+   "with_boundary": 18
+  },
+  "AT": {
+   "level": "ADM3",
+   "source": "Federal Office for Metrology and Survey, Austria, Derived from ADM4 layer",
+   "licence": "Creative Commons Attribution-ShareAlike 2.0",
+   "licence_url": "https//twitter.com/WMgeoLab/status/1253487894313959424",
+   "year": null,
+   "places": 2093,
+   "with_boundary": 2051
+  },
+  "BE": {
+   "level": "ADM4",
+   "source": "Namur Capitale, Statistics Belgium",
+   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licence_url": "https//data.namur.be/pages/licence/",
+   "year": null,
+   "places": 581,
+   "with_boundary": 573
+  },
+  "BG": {
+   "level": "ADM2",
+   "source": "geoBoundaries, Wikimedia",
+   "licence": "Public Domain",
+   "licence_url": "https//commons.wikimedia.org/wiki/File",
+   "year": null,
+   "places": 265,
+   "with_boundary": 253
+  },
+  "BR": {
+   "level": "ADM2",
+   "source": "Instituto Brasileiro de Geografia e Estatística (IBGE), OCHA ROLAC",
+   "licence": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+   "licence_url": "https//data.humdata.org/dataset/brazil-administrative-level-0-boundaries",
+   "year": null,
+   "places": 2327,
+   "with_boundary": 2159
+  },
+  "CA": {
+   "level": "ADM3",
+   "source": "Statistics Canada (StatCan)",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.statcan.gc.ca/eng/reference/licence",
+   "year": null,
+   "places": 2929,
+   "with_boundary": 1059
+  },
+  "CN": {
+   "level": "ADM2",
+   "source": "National Administration of Surveying, Mapping and Geoinformation of China, Revolutionary GIS",
+   "licence": "Open Data Commons Public Domain Dedication and License (PDDL) v1.0",
+   "licence_url": "https//revolutionarygis.wordpress.com/2014/01/18/china-prefecture-shapefile-and-china-province-shapefile/",
+   "year": null,
+   "places": 2056,
+   "with_boundary": 467
+  },
+  "CO": {
+   "level": "ADM2",
+   "source": "Departamento Administrativo Nacional de Estadistica",
+   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licence_url": "https//geoportal.dane.gov.co/?descarga-marco-geoestadistico-nacional",
+   "year": null,
+   "places": 606,
+   "with_boundary": 542
+  },
+  "CY": {
+   "level": "ADM2",
+   "source": "Wikipedia, Cyprus Department of Land Registry and Geometry",
+   "licence": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+   "licence_url": "https//commons.wikimedia.org/wiki/File",
+   "year": null,
+   "places": 615,
+   "with_boundary": 559
+  },
+  "CZ": {
+   "level": "ADM3",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 6258,
+   "with_boundary": 6152
+  },
+  "DK": {
+   "level": "ADM2",
+   "source": "geoBoundaries, Wikimedia Commons",
+   "licence": "Public Domain",
+   "licence_url": "https//commons.wikimedia.org/wiki/File",
+   "year": null,
+   "places": 99,
+   "with_boundary": 97
+  },
+  "EG": {
+   "level": "ADM2",
+   "source": "OCHA ROMENA/HDX, Central Agency for Public Mobilization and Statistics (CAPMAS)",
+   "licence": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+   "licence_url": "https//data.humdata.org/dataset/egypt-administrative-boundaries-levels-0-3",
+   "year": null,
+   "places": 229,
+   "with_boundary": 140
+  },
+  "ES": {
+   "level": "ADM3",
+   "source": "Open Data ESRI, IGN Central Registry of Cartography Area",
+   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licence_url": "https//www.ign.es/web/ign/portal/politica-datos",
+   "year": null,
+   "places": 8132,
+   "with_boundary": 8072
+  },
+  "FI": {
+   "level": "ADM3",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 310,
+   "with_boundary": 298
+  },
+  "FR": {
+   "level": "ADM5",
+   "source": "Republic of France, Regulatory Authority for Electronic Communications, Posts and Press Distribution (ARCEP)",
+   "licence": "Open Data Commons Attribution License 1.0",
+   "licence_url": "https//www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+   "year": null,
+   "places": 34999,
+   "with_boundary": 34602
+  },
+  "HR": {
+   "level": "ADM2",
+   "source": "Open Street Map, geoBoundaries",
+   "licence": "Creative Commons Attribution-ShareAlike 2.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 556,
+   "with_boundary": 509
+  },
+  "HU": {
+   "level": "ADM3",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 3155,
+   "with_boundary": 3079
+  },
+  "ID": {
+   "level": "ADM2",
+   "source": "Badan Pusat Statistik (BPS - Statistics Indonesia), World Food Programme, OCHA ROAP",
+   "licence": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+   "licence_url": "https//data.humdata.org/dataset/indonesia-administrative-boundary-polygons-lines-and-places-levels-0-4b",
+   "year": null,
+   "places": 445,
+   "with_boundary": 128
+  },
+  "IE": {
+   "level": "ADM2",
+   "source": "Ordnance Survey Ireland",
+   "licence": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https//data-osi.opendata.arcgis.com/datasets/OSi",
+   "year": null,
+   "places": 166,
+   "with_boundary": 162
+  },
+  "IN": {
+   "level": "ADM3",
+   "source": "Pathways Data Pvt. Ltd., lgdirectory.gov.in",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//geonode.pathwaysdata.com/layers/geonode",
+   "year": null,
+   "places": 3619,
+   "with_boundary": 1636
+  },
+  "IS": {
+   "level": "ADM2",
+   "source": "National Land Survey of Iceland",
+   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licence_url": "https//gatt.lmi.is/geonetwork/srv/eng/catalog.search#/metadata/%7B7CF6A33E-2588-42A8-A483-0B6F729B528A%7D",
+   "year": null,
+   "places": 66,
+   "with_boundary": 58
+  },
+  "IT": {
+   "level": "ADM4",
+   "source": "ISTAT, National Institute of Statistics",
+   "licence": "Creative Commons Attribution 3.0 License",
+   "licence_url": "https//www.istat.it/it/note-legali",
+   "year": null,
+   "places": 7924,
+   "with_boundary": 7824
+  },
+  "JP": {
+   "level": "ADM2",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Creative Commons Attribution-ShareAlike 2.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 1979,
+   "with_boundary": 1074
+  },
+  "KR": {
+   "level": "ADM2",
+   "source": "geoBoundaries, citypopulation.de",
+   "licence": "Creative Commons Attribution 3.0 License",
+   "licence_url": "https//www.citypopulation.de/en/help/termsofuse/",
+   "year": null,
+   "places": 149,
+   "with_boundary": 84
+  },
+  "LI": {
+   "level": "ADM1",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 11,
+   "with_boundary": 11
+  },
+  "LT": {
+   "level": "ADM2",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 60,
+   "with_boundary": 51
+  },
+  "LU": {
+   "level": "ADM3",
+   "source": "Le Gouvernement du Grande Duche de Luxembourg",
+   "licence": "Public Domain",
+   "licence_url": "https//data.public.lu/en/datasets/limites-administratives-du-grand-duche-de-luxembourg/",
+   "year": null,
+   "places": 100,
+   "with_boundary": 96
+  },
+  "MK": {
+   "level": "ADM2",
+   "source": "EuroGeographics, Regional IM Working Group - Europe",
+   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licence_url": "https//data.humdata.org/dataset/fyrom-administrative-levels-1-4-from-eurogeographics-and-ntes",
+   "year": null,
+   "places": 80,
+   "with_boundary": 78
+  },
+  "MT": {
+   "level": "ADM1",
+   "source": "geoBoundaries, d-maps.com",
+   "licence": "Public Domain",
+   "licence_url": "https//d-maps.com/conditions.php?lang=en",
+   "year": null,
+   "places": 68,
+   "with_boundary": 50
+  },
+  "NL": {
+   "level": "ADM2",
+   "source": "National Georegister",
+   "licence": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+   "licence_url": "https//nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/208bc283-7c66-4ce7-8ad3-1cf3e8933fb5?tab=general",
+   "year": null,
+   "places": 360,
+   "with_boundary": 300
+  },
+  "NO": {
+   "level": "ADM2",
+   "source": "Geonorge, Mapping Authority of Norway",
+   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licence_url": "https//kartkatalog.geonorge.no/metadata/kartverket/administrative-enheter/041f1e6e-bdbc-4091-b48f-8a5990f3cc5b",
+   "year": null,
+   "places": 359,
+   "with_boundary": 290
+  },
+  "PL": {
+   "level": "ADM3",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Creative Commons Attribution-ShareAlike 2.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 2477,
+   "with_boundary": 2443
+  },
+  "PT": {
+   "level": "ADM3",
+   "source": "geoBoundaries, DG Territory",
+   "licence": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+   "licence_url": "https//snig.dgterritorio.gov.pt/rndg/srv/por/catalog.search#/metadata/5e3debf1-6cde-4ff2-8301-a86799231909",
+   "year": null,
+   "places": 3092,
+   "with_boundary": 2406
+  },
+  "RO": {
+   "level": "ADM2",
+   "source": "Agentia Nationala de Cadastru si Publicitate Imobiliara",
+   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licence_url": "https//data.gov.ro/pages/licence",
+   "year": null,
+   "places": 3181,
+   "with_boundary": 3146
+  },
+  "RS": {
+   "level": "ADM2",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 169,
+   "with_boundary": 135
+  },
+  "RU": {
+   "level": "ADM2",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 2609,
+   "with_boundary": 878
+  },
+  "SA": {
+   "level": "ADM2",
+   "source": "geoBoundaries, OpenStreetMap",
+   "licence": "Creative Commons Attribution-ShareAlike 2.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 147,
+   "with_boundary": 57
+  },
+  "SE": {
+   "level": "ADM2",
+   "source": "geoBoundaries, Wikimedia Commons",
+   "licence": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+   "licence_url": "https//commons.wikimedia.org/wiki/File",
+   "year": null,
+   "places": 290,
+   "with_boundary": 250
+  },
+  "SI": {
+   "level": "ADM2",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 212,
+   "with_boundary": 205
+  },
+  "SK": {
+   "level": "ADM3",
+   "source": "OpenStreetMap, Wambacher",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 2927,
+   "with_boundary": 2859
+  },
+  "TH": {
+   "level": "ADM2",
+   "source": "Royal Thai Survey Department, OCHA ROAP",
+   "licence": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+   "licence_url": "https//data.humdata.org/dataset/thailand-administrative-boundaries",
+   "year": null,
+   "places": 447,
+   "with_boundary": 296
+  },
+  "TR": {
+   "level": "ADM2",
+   "source": "OpenStreetMap, OSM Boundaries",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "licence_url": "https//www.openstreetmap.org/copyright",
+   "year": null,
+   "places": 833,
+   "with_boundary": 564
+  },
+  "VN": {
+   "level": "ADM2",
+   "source": "OCHA ROAP, Government of Viet Nam",
+   "licence": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+   "licence_url": "https//data.humdata.org/dataset/viet-nam-administrative-boundaries-polygon-polyline",
+   "year": null,
+   "places": 329,
+   "with_boundary": 171
+  }
+ }
+}

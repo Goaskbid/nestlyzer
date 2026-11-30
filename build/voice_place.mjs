@@ -6,7 +6,8 @@
    No claim about services, prices, travel times, migration or weather that the inputs do not hold. */
 const h = (s) => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; };
 const pick = (seed, slot, arr) => arr[h(seed + '|' + slot) % arr.length];
-const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (v[k] == null ? '' : String(v[k])));
+// master brief 2026-11-29: a sentence with any empty value is dropped whole (no "with sunset at .")
+const fill = (t, v) => { let miss = false; const o = t.replace(/\{(\w+)\}/g, (m, k) => { const x = v[k]; if (x == null || String(x).trim() === '' || (typeof x === 'number' && !Number.isFinite(x))) { miss = true; return ''; } return String(x); }); return miss ? '' : o; };
 const n0 = (x) => Math.round(x).toLocaleString('en-US');
 const n1 = (x) => (Math.round(x * 10) / 10).toLocaleString('en-US');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -176,10 +177,10 @@ export function placeStoryRich(v) {
     pop10: fin(v.pop10) ? n0(Math.round(v.pop10 / 100) * 100) : '', p10x: fin(v.pop10) && v.pop > 0 ? n1(v.pop10 / v.pop) : '',
     growPct: fin(v.growPct) ? Math.round(v.growPct) : '', growTop: fin(v.growPct) ? Math.max(1, 100 - Math.round(v.growPct)) : '', growBelow: fin(v.growPct) ? Math.max(1, 100 - Math.round(v.growPct)) : '', growBottom: fin(v.growPct) ? Math.max(1, Math.round(v.growPct)) : '',
     nb1: (v.near || [])[0] ? v.near[0].name : '', nb1km: (v.near || [])[0] ? n1(v.near[0].km) : '', nb2: (v.near || [])[1] ? v.near[1].name : '', nb2km: (v.near || [])[1] ? n1(v.near[1].km) : '' };
-  const paras = [sizePara(s, v), groundPara(s, v), neighbourPara(s, v), changePara(s, v)].map((a) => a.map((t) => fill(t, V)).join(' ')).filter((t) => t.trim());
+  const paras = [sizePara(s, v), groundPara(s, v), neighbourPara(s, v), changePara(s, v)].map((a) => a.map((t) => fill(t, V)).filter(Boolean).join(' ')).filter((t) => t.trim());
   // vary the order: some portraits open with the setting or the neighbours instead of the headcount
   const o = h(s + '|order') % 4; if (paras.length >= 3 && o === 1) paras.splice(0, 2, paras[1], paras[0]); else if (paras.length >= 3 && o === 2) paras.splice(0, 3, paras[2], paras[0], paras[1]);
-  paras.push(fitPara(s, v).map((t) => fill(t, V)).join(' '));
+  paras.push(fitPara(s, v).map((t) => fill(t, V)).filter(Boolean).join(' '));
   const title = pick(s, 'h', ['The short version', 'What the numbers say', 'First impressions, by the numbers', 'The quick read', 'A portrait in figures', 'What you should know first', 'In numbers, not adjectives', 'The place at a glance']);
   return '<section class="card nz-story"><h2>' + esc(title) + '</h2>' + paras.filter((t) => t && t.trim()).map((t) => '<p>' + esc(t) + '</p>').join('') + '</section>';
 }

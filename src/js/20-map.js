@@ -1,4 +1,8 @@
 /* Map: MapLibre GL (self-hosted), OpenFreeMap basemap with offline-safe fallback */
+var MUNI_CC = ' AL AT BE BG BR CA CN CO CY CZ DK EG ES FI FR HR HU ID IE IN IS IT JP KR LI LT LU MK MT NL NO PL PT RO RS RU SA SE SI SK TH TR VN ';   // countries with confirmed municipal outlines in /data/geo/m/
+var MUNI_P = {};
+function muniPrefetch(cc) { if (MUNI_CC.indexOf(' ' + cc + ' ') < 0) return Promise.resolve(null); if (window.NZ_STANDALONE) return Promise.resolve(null);   // the upload copy carries no outline archives: places stay points
+  return MUNI_P[cc] || (MUNI_P[cc] = fetch('/data/geo/m/' + cc + '.json.gz?v=' + VERSION, { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('outlines ' + r.status); return r.arrayBuffer(); }).then(nzGunzipText).then(JSON.parse).catch(function () { delete MUNI_P[cc]; return null; })); }   // fetched together with the country's data
 var MAP = null, MAPREADY = null, MAPSTATE = { cc: null, featIdx: null, markers: [], popup: null, beforeId: undefined, nuts: null, chGeo: null, gisco: null, sel: null };
 var GEO_CACHE = {};
 function loadScript(src) { return (window.NZ_BLOB ? window.NZ_BLOB(src) : Promise.resolve(src)).then(function (u) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = u; s.async = true; s.onload = res; s.onerror = function () { rej(new Error('load ' + src)); }; document.head.appendChild(s); }); }); }
@@ -13,7 +17,7 @@ function mapProgress(pct, text) {
   if (pct >= 100) { el.hidden = true; return; }
   el.hidden = false; $('#maploading b').textContent = text || 'Loading map'; $('#maploading i').style.width = pct + '%';
 }
-function geo(url) { if (!GEO_CACHE[url]) GEO_CACHE[url] = getJSON(url); return GEO_CACHE[url]; }
+function geo(url) { if (!GEO_CACHE[url]) GEO_CACHE[url] = getJSONz(url); return GEO_CACHE[url]; }   // r25: map geometry is published gzipped
 
 function ensureMap() {
   if (MAPREADY) return MAPREADY;
@@ -32,8 +36,10 @@ function ensureMap() {
     })
     .then(function (style) {
       return new Promise(function (resolve) {
-        MAP = new maplibregl.Map({ container: 'map', style: style, center: [8.2, 46.8], zoom: 6.6, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, maxZoom: 15, minZoom: 2.5, cooperativeGestures: false });
+        MAP = new maplibregl.Map({ container: 'map', style: style, center: [8.2, 46.8], zoom: 6.6, attributionControl: { compact: true, customAttribution: 'Municipal boundaries: <a href="/method/#sources">geoBoundaries, swisstopo</a>' }, dragRotate: false, pitchWithRotate: false, maxZoom: 15, minZoom: 2.5, cooperativeGestures: false });
         MAP.touchZoomRotate.disableRotation();
+        MAP.once('idle', function () { $$('.maplibregl-ctrl-attrib.maplibregl-compact-show').forEach(function (e) { e.classList.remove('maplibregl-compact-show'); e.removeAttribute('open'); }); });   // r25: credits fold into the (i) button, never under the legend
+        MAP.on('movestart', function (e) { if (e && e.originalEvent) FIT_USER = true; });   // r25: once you move the map yourself, turning the phone keeps your view
         MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
         MAP.on('load', function () {
           MAP.resize();
@@ -83,9 +89,9 @@ function addBaseLayers() {
     MAP.addLayer({ id: 'chcantons', type: 'line', source: 'chcantons', paint: { 'line-color': cssVar('--ink-2'), 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.7, 10, 1.6], 'line-opacity': 0.55 } }, MAPSTATE.beforeId);
     MAP.addSource('gisco', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     MAP.addLayer({ id: 'gisco-fill', type: 'fill', source: 'gisco', paint: { 'fill-color': fillExpr(), 'fill-opacity': 0.85 } }, MAPSTATE.beforeId);
-    MAP.addLayer({ id: 'gisco-line', type: 'line', source: 'gisco', paint: { 'line-color': cssVar('--surface'), 'line-width': 0.5 } }, MAPSTATE.beforeId);
+    MAP.addLayer({ id: 'gisco-line', type: 'line', source: 'gisco', paint: { 'line-color': cssVar('--surface'), 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.1, 8, 0.4, 11, 1], 'line-opacity': 0.8 } }, MAPSTATE.beforeId);
     MAP.addSource('pts', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    MAP.addLayer({ id: 'pts', type: 'circle', source: 'pts', paint: {
+    MAP.addLayer({ id: 'pts', type: 'circle', source: 'pts', filter: ['!=', ['get', 'm'], 1], paint: {
       'circle-color': fillExpr(),
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, ['interpolate', ['linear'], ['get', 'p'], 0, 1.3, 20000, 2.4, 500000, 5], 8, ['interpolate', ['linear'], ['get', 'p'], 0, 2.6, 20000, 5, 500000, 11], 12, ['interpolate', ['linear'], ['get', 'p'], 0, 6, 20000, 10, 500000, 18]],
       'circle-opacity': ['case', ['boolean', ['feature-state', 'out'], false], 0.35, 0.92],
@@ -180,6 +186,20 @@ function loadCountryGeometry(cc) {
   SHARD.records.forEach(function (r, i) { if (fin(r.lat) && fin(r.lon)) feats.push({ type: 'Feature', id: i, properties: { p: r.population }, geometry: { type: 'Point', coordinates: [r.lon, r.lat] } }); });
   feats.sort(function (a, b) { return a.properties.p - b.properties.p; });
   setSource('pts', { type: 'FeatureCollection', features: feats });
+  /* r25 (owner: "real boundaries, no compromise on speed"): the real municipal outline of every place whose boundary is
+     confirmed (point inside, alone, same name, same area; build/source/boundaries_manifest.json). The points show at once;
+     the outlines (one compressed file per country, loaded in parallel) replace them as soon as they arrive. */
+  if (MUNI_CC.indexOf(' ' + cc + ' ') >= 0) {
+    var idx = {}; SHARD.records.forEach(function (r, i) { idx[String(r.oid)] = i; });
+    muniPrefetch(cc).then(function (t) {
+      if (MAPSTATE.cc !== cc || !t || !t.objects) return;
+      var fc = topojson.feature(t, t.objects[Object.keys(t.objects)[0]]), has = {};
+      fc.features = fc.features.filter(function (f) { var i = idx[String(f.id)]; if (i == null) return false; f.id = i; f.properties = {}; has[i] = 1; return true; });
+      MAPSTATE.gisco = fc; setSource('gisco', fc);
+      feats.forEach(function (f) { if (has[f.id]) f.properties.m = 1; }); setSource('pts', { type: 'FeatureCollection', features: feats });   // every place stays in the source (selection, counts); outlined ones are only hidden as dots
+      paintMap();
+    }).catch(function () {});
+  }
   if (isWorld(cc)) {  // outside Europe: state, province or prefecture outlines, one small file per country
     MAPSTATE.nutsCountry = []; setSource('nuts', { type: 'FeatureCollection', features: [] });
     return geo('/data/geo/w/' + cc + '.json?v=' + VERSION).then(function (fc) {
@@ -329,21 +349,36 @@ function scopeBounds() {
   pts.forEach(function (r) { xs.push(r.lon); ys.push(r.lat); });
   if (!xs.length) { var cm = countryMeta(S.cc); return cm.bbox; }
   xs.sort(function (a, b) { return a - b; }); ys.sort(function (a, b) { return a - b; });
-  // robust extent: ignore far-flung outliers such as overseas departments
-  var q = xs.length > 60 ? 0.01 : 0, lo = Math.floor(q * (xs.length - 1)), hi = Math.ceil((1 - q) * (xs.length - 1));
+  // robust extent: far-flung outliers such as overseas departments are dropped above (more than 900 km from the median); every other place stays in view
+  var q = 0, lo = Math.floor(q * (xs.length - 1)), hi = Math.ceil((1 - q) * (xs.length - 1));
   var b = [xs[lo], ys[lo], xs[hi], ys[hi]];
   if (b[2] - b[0] < 0.02) { b[0] -= 0.05; b[2] += 0.05; } if (b[3] - b[1] < 0.02) { b[1] -= 0.05; b[3] += 0.05; }
   return b;
 }
+/* r25: the scope always opens at the right size: the padding comes from what really covers the map (the controls, the legend,
+   the zoom buttons, an open place panel), each pushed to the side where it costs the least map; turning the phone refits it */
+function fitPadding() {
+  var m = $('#map'), mr = m && m.getBoundingClientRect(), base = window.innerWidth < 900 ? 14 : 28, pad = { top: base, bottom: base, left: base, right: base };
+  if (!mr || !mr.width) return pad;
+  var els = $$('.map-ui, #map .maplibregl-ctrl-bottom-right, #map .maplibregl-ctrl-top-right'), pl = $('#place'); if (pl && pl.classList.contains('open')) els.push(pl);
+  els.forEach(function (e) { var r = e.getBoundingClientRect(); if (!r.width || !r.height || r.right <= mr.left || r.left >= mr.right || r.bottom <= mr.top || r.top >= mr.bottom) return;
+    var c = { top: r.bottom - mr.top, bottom: mr.bottom - r.top, left: r.right - mr.left, right: mr.right - r.left }, best = null;
+    ['top', 'bottom', 'left', 'right'].forEach(function (k) { var v = c[k], vert = k === 'top' || k === 'bottom'; if (v <= 0 || v > (vert ? mr.height : mr.width) * 0.6) return; var loss = v * (vert ? mr.width : mr.height); if (!best || loss < best[1]) best = [k, loss]; });
+    if (best) pad[best[0]] = Math.max(pad[best[0]], Math.round(c[best[0]] + base * 0.6)); });
+  // never squeeze the scope below a usable window
+  if (mr.width - pad.left - pad.right < 120) { var sh = (120 - (mr.width - pad.left - pad.right)) / 2; pad.left = Math.max(0, pad.left - sh); pad.right = Math.max(0, pad.right - sh); }
+  if (mr.height - pad.top - pad.bottom < 120) { var sv = (120 - (mr.height - pad.top - pad.bottom)) / 2; pad.top = Math.max(0, pad.top - sv); pad.bottom = Math.max(0, pad.bottom - sv); }
+  return pad;
+}
+var FIT_USER = false, FIT_W = 0, FIT_H = 0;
 function fitScope(animate) {
   if (!MAP) return;
   MAP.resize();
   var b = scopeBounds(); if (!b) return;
-  var pad = window.innerWidth < 900 ? 24 : 48;
-  var right = $('#place') && $('#place').classList.contains('open') && window.innerWidth >= 900 ? 480 : 0;
-  var phone = window.innerWidth < 900;
-  MAP.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: phone ? 100 : pad + 40, bottom: phone ? 96 : pad + 40, left: pad, right: pad + right }, maxZoom: 11, duration: animate === false ? 0 : 700 });
+  FIT_USER = false; FIT_W = window.innerWidth; FIT_H = window.innerHeight;
+  MAP.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: fitPadding(), maxZoom: 11, duration: animate === false ? 0 : 700 });
 }
+window.addEventListener('resize', function () { clearTimeout(fitScope.t); fitScope.t = setTimeout(function () { if (!MAP || FIT_USER || S.view !== 'explore') return; if (Math.abs(window.innerWidth - FIT_W) > 60 || Math.abs(window.innerHeight - FIT_H) > 120) fitScope(false); }, 250); });
 function flyToRecord(r) {
   if (!MAP || !r) return;
   var c = coordOf(r); if (!c) return;

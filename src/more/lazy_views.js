@@ -100,8 +100,8 @@ function anchorPins(r, tok) {
   // and chemical parks, a lab universities and research institutions, and so on
   var AK = META.config.anchorKinds || {}, kinds = AK[S.profile] || AK['default'] || ['air', 'city'];
   var needRor = kinds.some(function (k) { return /^(uni|res)/.test(k); });
-  (ANCH = ANCH || getJSON('/data/anchors.json?v=__VERSION__').catch(function () { ANCH = null; return null; })).then(function (A) {
-    return needRor ? (ANCH_ROR = ANCH_ROR || getJSON('/data/anchors_ror.json?v=__VERSION__').catch(function () { ANCH_ROR = null; return null; })).then(function (R) { return [A, R]; }) : [A, null];
+  (ANCH = ANCH || getJSONz('/data/anchors.json?v=__VERSION__').catch(function () { ANCH = null; return null; })).then(function (A) {
+    return needRor ? (ANCH_ROR = ANCH_ROR || getJSONz('/data/anchors_ror.json?v=__VERSION__').catch(function () { ANCH_ROR = null; return null; })).then(function (R) { return [A, R]; }) : [A, null];
   }).then(function (AR) {
     var A = AR[0], R = AR[1];
     if (!A || S.selected !== r.id || !MAP || (tok && tok !== MAPSTATE.ancTok)) return;

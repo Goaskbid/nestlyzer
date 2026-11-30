@@ -65,7 +65,8 @@ if (SPLIT) { fs.rmSync(SITE, { recursive: true, force: true }); fs.mkdirSync(SIT
 const GEOW = {};
 for (const p of files) {
   if (/LICENSE|\.txt$/.test(p)) continue;
-  if (/^data\/(audit|downloads)\//.test(p)) continue;   // r8: internal collection files and audit worksheets are not published (IP)   // 2.15.30-r8: the gzipped place list stays on the website only (the upload copy carries no archives)
+  if (/^data\/(audit|downloads)\//.test(p)) continue;
+  if (SPLIT && /^data\/geo\/m\//.test(p)) continue;   // r25: municipal outlines stay on the website (gzipped archives); the upload copy shows places as points   // r8: internal collection files and audit worksheets are not published (IP)   // 2.15.30-r8: the gzipped place list stays on the website only (the upload copy carries no archives)
   if (EXTERNAL(p)) {
     const m = p.match(/^data\/(c|x)\/([A-Z]{2})\.json$/);
     if (m) {

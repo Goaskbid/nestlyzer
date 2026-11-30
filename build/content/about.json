@@ -1,11 +1,11 @@
 {
  "title": "“I wanted a ranking that changes when your priorities change.”",
- "standfirst": "A conversation with Torsten Sauter, founder of Nestlyzer, in November 2026: choosing where to live and where to locate a business, looking beyond familiar places, and what he has been building alongside it.",
+ "standfirst": "Founder Q&A: Torsten Sauter, founder of Nestlyzer, in November 2026: choosing where to live and where to locate a business, looking beyond familiar places, and what he has been building alongside it.",
  "intro": [
   "A place can finish near the top of a ranking and still be the wrong choice for the person reading it. For Torsten Sauter, that distinction became the starting point for Nestlyzer.",
   "Inspired by municipality rankings he had seen in Swiss newspapers, the Switzerland-based founder wanted to make the idea more interactive: a way to explore places, compare their characteristics and give greater importance to the things that matter to you.",
   "Nestlyzer’s focus is the municipality itself. It brings together quality-of-life measures, housing pressure, demographics, commuting and lifestyle matching to help people consider where they might want to live. The ambition is to make the alternatives easier to understand before the search narrows to a particular home.",
-  "Since autumn 2026 the same approach also serves companies. Nestlyzer now covers about 145,600 places in 63 countries, with 65 profiles for households and company sites, world and continental rankings, and a library of charts and country analyses."
+  "Since autumn 2026 the same approach also serves companies. Nestlyzer now covers about {places} places in {countries} countries, with {profiles} profiles for households and company sites, world and continental rankings, and a library of charts and country analyses."
  ],
  "photos": {
   "portrait": {
@@ -160,7 +160,7 @@
    "q": "You also build CurveScout, DipMapper and Stoffknacker. Where do they stand, and what connects them with Nestlyzer?",
    "a": [
     "They begin with different interests, but the common idea is helping someone understand a place, or a subject, before deciding what to do.",
-    "CurveScout concerns riding and discovering roads. It has grown from a few hundred scouted routes to more than 30,000 rides, each with its scenic stretches marked, a roadbook, photos and the passes along the way. The part I am proudest of is that you can bend a route yourself by pulling the road on the map, and CurveScout Ride now works as a navigator and tour guide while you ride.",
+    "CurveScout concerns riding and discovering roads. It has grown from a few hundred scouted routes to many thousands of rides, each with its scenic stretches marked, a roadbook, photos and the passes along the way. The part I am proudest of is that you can bend a route yourself by pulling the road on the map, and CurveScout Ride now works as a navigator and tour guide while you ride.",
     "DipMapper concerns swimming places. It started as a swim-spot finder and is growing into a guide for water activities in general: paddling, diving, sailing and boat trips, meant to work as well anywhere in the world as it does at home.",
     "Stoffknacker.com, which started life as mnemika, is a learning and exam trainer. It began with the Swiss Passerelle exam and is widening to the Matura and the vocational baccalaureate. It is free, needs no account and keeps your progress in your own browser. Its idea is close to Nestlyzer’s: take a large, hard-to-survey body of material and turn it into something you can work through one step at a time.",
     "Nestlyzer applies the same approach to municipalities, and now to company sites. The decision there carries more weight, so I would expect people to investigate more deeply.",
@@ -198,7 +198,7 @@
   {
    "q": "How do you know the rankings are any good?",
    "a": [
-    "We check them against rankings other people publish. The cities that the Economist Intelligence Unit rates most liveable, the logistics hubs Prologis names, the cities fDi Intelligence picks for investment and the Swiss municipalities Bilanz and IAZI rate best should come out near the top for the matching profile, and the ones those rankings place at the bottom should not.",
+    "We check them against evidence other people publish, and we show the result. For eight profiles we keep reference lists of places that independent, widely documented sources associate with them, such as where the largest companies keep their head offices, the main technology clusters, the cities the QS Best Student Cities ranking places in its top 20 and the best-documented retirement coasts. The lists never enter a score; the validation page shows, profile by profile, how many of those places Nestlyzer finds near the top on its own, and which ones it misses.",
     "They do, for the most part, and where they do not, we look at why before we change anything. A ranking that agrees with every published list would add nothing; one that disagrees with all of them would be wrong."
    ]
   },

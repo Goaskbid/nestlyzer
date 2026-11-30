@@ -59,16 +59,20 @@
   function altOf(p) { return WORLD && FINE ? HCL[PL[p][2]] || 0 : PL[p][3] || 0; }
   for (var i3 = 0; i3 < M; i3++) { var a3 = altOf(CPI[i3]), s3 = 0, n3 = 0; [2, 3].forEach(function (d) { var j = NB[i3 * 6 + d]; if (j >= 0) { s3 += altOf(CPI[j]) - a3; n3++; } }); [0, 5].forEach(function (d) { var j = NB[i3 * 6 + d]; if (j >= 0) { s3 -= altOf(CPI[j]) - a3; n3++; } }); SH[i3] = n3 ? Math.max(-0.22, Math.min(0.22, -s3 / n3 / 900)) : 0; }
   function hsh(i) { var h = (CQ[i] * 73856093) ^ (CR[i] * 19349663); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h >>> 0) % 10007) / 10007; }
-  var W, H, dpr, FR = [], cam = { z: 1, x: 0, y: 0 }, MAIN, ZMAX = WORLD ? 90 : FINE ? 40 : 14;
+  var MOBH = {}, SZ = [0, 0, 0], MOB = false, MOBAPPLY = null, W, H, dpr, FR = [], cam = { z: 1, x: 0, y: 0 }, MAIN, ZMAX = WORLD ? 90 : FINE ? 40 : 14;
   function size() {
     dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.parentNode.clientWidth;
-    var m = groups[0], aspect = (m.y1 - m.y0) / (m.x1 - m.x0), strip = insets.length ? Math.round(Math.max(90, Math.min(150, W * 0.14))) : 0;
+    var m = groups[0], aspect = (m.y1 - m.y0) / (m.x1 - m.x0), strip = insets.length ? (MOB ? 60 : Math.round(Math.max(90, Math.min(150, W * 0.14)))) : 0;
     H = W < 700 ? Math.round(Math.max(340, Math.min(W * aspect + strip + 20, window.innerHeight * 0.75))) : Math.round(Math.max(440, Math.min(W * aspect + strip + 20, window.innerHeight * 0.82, 940)));
     if (EMBED) H = Math.round(Math.max(320, Math.min(W * 0.62, W < 700 ? 420 : 600)));
+    if (MOB && !EMBED) { var uiM = document.getElementById('at-ui'), lnd = !!(uiM && uiM.classList.contains('at-land')), mk = W + (lnd ? 'L' : 'P');   // speed: the phone's address bar sliding in and out never repaints the map
+      if (MOBH[mk]) H = MOBH[mk]; else { var avail = window.innerHeight - mobTop() - 6; H = MOBH[mk] = lnd ? Math.round(Math.max(220, avail)) : Math.round(Math.max(250, Math.min(W * aspect + strip + 20, (avail - 52) * 0.64))); } }
     var uiF = document.getElementById('at-ui'); if (uiF && uiF.classList.contains('at-full')) { var tb = uiF.querySelector('.at-top'), bb = uiF.querySelector('.at-bar'); H = Math.round(Math.max(300, window.innerHeight - (tb ? tb.offsetHeight : 0) - (bb ? bb.offsetHeight : 0) - 2)); }
     var side = asideEl && asideEl.getBoundingClientRect().left > cv.getBoundingClientRect().left + 40;   // panel beside the map: map and panel share one height
     if (side && !WORLD) H = Math.max(H, Math.round(Math.min(window.innerHeight * 0.8, 860)));
     if (asideEl) asideEl.style.maxHeight = side ? H + 'px' : '';
+    if (W === SZ[0] && H === SZ[1] && dpr === SZ[2] && cv.width === Math.round(W * dpr)) return;   // speed: nothing changed, keep the painted map
+    SZ = [W, H, dpr];
     VER++; var hm = H - strip; MAIN = [0, 0, W, hm];   // r22: the frame follows the map's shape, so the land is never adrift in empty sea
     var place = function (g, rx, ry, rw, rh) { var o = groups[g], k = Math.min(rw / (o.x1 - o.x0), rh / (o.y1 - o.y0), g ? groups[0].k * 1.4 : Infinity); o.k = k; o.ox = rx + (rw - (o.x1 - o.x0) * k) / 2; o.oy = ry + (rh - (o.y1 - o.y0) * k) / 2; };
     place(0, 10, 10, W - 20, hm - 20);
@@ -81,7 +85,7 @@
   function sy(g, y) { var o = groups[g], b = o.oy + (o.y1 - y) * o.k; return g ? b : (b - MAIN[3] / 2) * cam.z + MAIN[3] / 2 + cam.y; }
   function sk(g) { return groups[g].k * (g ? 1 : cam.z); }
   function unproject(px, py) { var o = groups[0], bx = (px - cam.x - W / 2) / cam.z + W / 2, by = (py - cam.y - MAIN[3] / 2) / cam.z + MAIN[3] / 2; return [(bx - o.ox) / o.k + o.x0, o.y1 - (by - o.oy) / o.k]; }
-  function hexPath(c, cx, cy, rad) { for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 30), x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a); if (i) c.lineTo(x, y); else c.moveTo(x, y); } c.closePath(); }
+  function hexPath(c, cx, cy, rad) { if (rad < 0.9) { c.rect(cx - rad, cy - rad, rad * 2, rad * 2); return; } c.moveTo(cx + rad * VC[0], cy + rad * VS[0]); for (var i = 1; i < 6; i++) c.lineTo(cx + rad * VC[i], cy + rad * VS[i]); c.closePath(); }   // speed: precomputed corners; sub-pixel cells as squares (identical on screen)
   var VC = [], VS = []; for (var v0 = 0; v0 < 6; v0++) { var av = Math.PI / 180 * (60 * v0 - 30); VC.push(Math.cos(av)); VS.push(Math.sin(av)); }
   function hexStroke(c, cx, cy, rad, d) { var a = DIRS[d][2], b = DIRS[d][3]; c.moveTo(cx + rad * VC[a], cy + rad * VS[a]); c.lineTo(cx + rad * VC[b], cy + rad * VS[b]); }
   function hx(hex) { var A = parseInt(hex.slice(1), 16); return [A >> 16, (A >> 8) & 255, A & 255]; }
@@ -97,6 +101,7 @@
   function pcat(p, c) { var j = D.cats.indexOf(c); return j < 0 ? -1 : PL[p][12 + j]; }
   function pval(p, lay) {
     var r = PL[p];
+    if (lay === 'mine') { var mm = myOf(p); return mm && mm[0] != null ? mm[0] / 100 : null; }
     if (lay === 'people') return r[4] > 0 ? (Math.log10(r[4]) - dLo) / (dHi - dLo || 1) : null;
     if (lay === 'growth') return r[5] == null ? null : (Math.max(-10, Math.min(10, r[5])) + 10) / 20;
     if (NAT[lay]) { var inf = D.info[r[9]], v = inf && inf.v[lay], o = NAT[lay]; if (v == null) return null; var f = (v - o.lo) / ((o.hi - o.lo) || 1); return o.rev ? 1 - f : f; }
@@ -104,9 +109,10 @@
   }
   // filter: lowest score per measure; a place outside any limit is dimmed
   /* NZ13-01: the analysis roster holds every place of the country (loaded beside the page); the drawing palette refers to it */
+  var VSEL = null, CURTAB = 'home', PENDK = null, PENDT = '', PENDS = null;   // NZ15-04: one selection (place, region, heritage site or facility), the open panel and the compared places
   var PENDP = '', FI = FINE && !WORLD && D.fine.fi ? D.fine.fi : null, AP = FI ? null : PL, NAP = FI ? (D.fine.nall || 0) : NP, FIP = null, PASSA = null, WANT = -1, selM = -1;
   function apcat(p, c) { var j = D.cats.indexOf(c); return j < 0 ? -1 : AP[p][12 + j]; }
-  function useAll(rows) { AP = rows; NAP = rows.length; FIP = new Int32Array(NAP).fill(-1); FI.forEach(function (fi, p) { FIP[fi] = p; }); applyFilter(); recolor(); redraw(); var ft = document.getElementById('at-filter'); if (ft && !ft.hidden) filterUI(); if (WANT >= 0) { var w = WANT; WANT = -1; openPlace(w); } if (PENDP) { var oid = PENDP, ix = 12 + D.cats.length; PENDP = ''; for (var q = 0; q < NAP; q++) if (String(AP[q][ix]) === oid) { openPlace(q); break; } } }
+  function useAll(rows) { AP = rows; NAP = rows.length; FIP = new Int32Array(NAP).fill(-1); FI.forEach(function (fi, p) { FIP[fi] = p; }); applyFilter(); recolor(); redraw(); var ft = document.getElementById('at-filter'); if (ft && !ft.hidden) filterUI(); if (WANT >= 0) { var w = WANT; WANT = -1; openPlace(w); } if (PENDP) { var oid = PENDP, ix = 12 + D.cats.length; PENDP = ''; var hit = -1; for (var q = 0; q < NAP; q++) if (String(AP[q][ix]) === oid) { hit = q; break; } if (hit >= 0) openPlace(hit); else viewMissing(); } if (PENDK) { var ks = PENDK, ix2 = 12 + D.cats.length; PENDK = null; ks.forEach(function (o) { for (var q2 = 0; q2 < NAP; q2++) if (String(AP[q2][ix2]) === o) { if (PIN.indexOf(q2) < 0 && PIN.length < 4) togglePin(q2); break; } }); } if (PENDS) { var fS2 = PENDS; PENDS = null; fS2(); } if (PENDT) { var tt = PENDT; PENDT = ''; showTab(tt); } }
   if (FI) gunzipJSON(D.fine.rsrc || location.pathname.replace(/[^\/]*$/, '') + 'places.json.gz').then(function (j) { if (j && Array.isArray(j.rows) && j.rows.length === D.fine.nall) useAll(j.rows); else throw new Error('incomplete'); }).catch(function () { var q = document.getElementById('at-q'); if (q) q.placeholder = 'Place list unavailable; reload or update this browser'; });
   var LIM = {}, PASS = new Uint8Array(NP).fill(1), nLim = 0;
   function applyFilter() { var ks = Object.keys(LIM).filter(function (k) { return LIM[k] > 0; }); nLim = ks.length; if (!AP) return; PASSA = new Uint8Array(NAP); for (var p = 0; p < NAP; p++) { var ok = 1; for (var j = 0; j < ks.length; j++) { var v = apcat(p, ks[j]); if (!(v >= LIM[ks[j]])) { ok = 0; break; } } PASSA[p] = ok; } for (var q = 0; q < NP; q++) PASS[q] = PASSA[FI ? FI[q] : q]; }
@@ -122,6 +128,7 @@
       if (WORLD && FINE && layer === 'people') { var tt = CT[i] >= 0 ? T[CT[i]] : null; c = tt && tt[6] > 0 ? rampc(RAMP, (Math.log10(tt[6]) - dLo) / (dHi - dLo || 1)) : r[9] >= 0 ? [104, 116, 128] : [86, 96, 108]; }
       else if (layer === 'terrain') { var base = r[2] === 14 || r[2] === 2 ? (h < 0.58 ? FIELD : WOOD)[Math.floor(((h * 7.13) % 1) * (h < 0.58 ? FIELD.length : WOOD.length))] : r[2] === 8 ? TROP[Math.floor(h * TROP.length)] : r[2] === 6 ? SAND[Math.floor(h * SAND.length)] : r[2] === 7 ? STEP[Math.floor(h * STEP.length)] : r[2] === 13 ? ICE[Math.floor(h * ICE.length)] : r[2] === 10 ? TUND[Math.floor(h * TUND.length)] : r[2] === 1 ? FIELD[Math.floor(h * FIELD.length)] : r[2] === 2 ? WOOD[Math.floor(h * WOOD.length)] : r[2] === 9 ? TAIGA[Math.floor(h * TAIGA.length)] : r[2] === 0 && (r[6] === 'D' || r[6] === 'E') ? [176, 198, 150] : tc[r[2]], alt = r[3] || 0; c = alt > 600 && r[2] !== 5 ? mixc(base, [196, 188, 170], Math.min(0.35, (alt - 600) / 3000)) : base; lit *= 0.93 + Math.round(h * 4) * 0.035; }
       else if (cross && D.cats.indexOf(layer) >= 0) { var a = pcat(p, layer), b = pcat(p, cross); c = a >= 0 && b >= 0 ? hx(BIV[Math.min(2, Math.floor(b / 33.4)) * 3 + Math.min(2, Math.floor(a / 33.4))]) : [120, 132, 144]; }
+      else if (EVON && D.cats.indexOf(layer) >= 0) { var ev = evOf(r, layer); c = hx(EVCOL[ev] || EVCOL['-']); }
       else { var v = pval(p, layer); c = v == null ? [120, 132, 144] : rampc(layer === 'growth' ? DIV : RAMP, v); lit *= 0.97 + Math.round(h * 2) * 0.03; }
       if (nLim && !PASS[p]) c = mixc(c, [18, 28, 40], 0.72);
       COL[i] = rgb(c, Math.round(lit * 40) / 40);
@@ -282,21 +289,52 @@
   function unMiller(y) { return (Math.atan(Math.exp(y * Math.PI / 180 / 1.25)) - Math.PI / 4) / 0.4 * 180 / Math.PI; }
   function hkm(a1, o1, a2, o2) { var r = Math.PI / 180, d = Math.sin((a2 - a1) * r / 2), e = Math.sin((o2 - o1) * r / 2); return 12742 * Math.asin(Math.min(1, Math.sqrt(d * d + Math.cos(a1 * r) * Math.cos(a2 * r) * e * e))); }
   /* r24: the covered places nearest a point of interest, from Nestlyzer's own records (none listed where there is no coverage) */
-  function nearby(px, py) {
-    var out = [];
-    if (WORLD) { var lon = px * D.s, lat = unMiller(py * D.s); T.forEach(function (t, i) { if (!(t[2] > 0) || RG[i] < 0) return; var k = hkm(lat, lon, unMiller(Y[i] * D.s), X[i] * D.s); if (k <= 60) out.push([k, t[8] || '', t[2], RG[i]]); }); out.sort(function (a, b) { return a[0] - b[0]; }); return out.slice(0, 3); }
-    var L = AP || []; for (var q = 0; q < L.length; q++) { var k2 = Math.hypot(L[q][7] - px, L[q][8] - py) * D.s * 111.2; if (k2 <= 30) out.push([k2, L[q][0], L[q][1], q]); } out.sort(function (a, b) { return a[0] - b[0]; }); return out.slice(0, 4);
+  /* NZ15-01/02: nearby places are found by great-circle distance between true coordinates. In a country atlas the complete
+     roster is searched; on the world map the real place records are loaded for the few 10-degree cells around the point
+     (never the drawing tiles), so a missing tile can never pass for missing coverage. */
+  var NEARC = {};
+  function nearCells(lat, lon, km) { var dl = km / 111.2, dn = km / (111.2 * Math.max(0.05, Math.cos(lat * Math.PI / 180))), ks = {}; for (var a = lat - dl; a <= lat + dl + 1e-9; a += Math.min(dl, 5)) for (var o = lon - dn; o <= lon + dn + 1e-9; o += Math.min(dn, 5)) ks[Math.floor(o / 10) + '_' + Math.floor(a / 10)] = 1; [[lat - dl, lon - dn], [lat - dl, lon + dn], [lat + dl, lon - dn], [lat + dl, lon + dn]].forEach(function (c) { ks[Math.floor(c[1] / 10) + '_' + Math.floor(c[0] / 10)] = 1; }); return Object.keys(ks); }
+  function nearby(lat, lon, done) {
+    if (lat == null || lon == null || !isFinite(lat) || !isFinite(lon)) { done([]); return; }
+    if (WORLD) { var keys = nearCells(lat, lon, 60).filter(function (k) { return D.near && D.near[k]; });
+      Promise.all(keys.map(function (k) { return NEARC[k] || (NEARC[k] = gunzipJSON(D.near[k]).catch(function () { delete NEARC[k]; return null; })); })).then(function (parts) {
+        if (parts.some(function (x) { return x === null; })) { done(null); return; }
+        var out = []; parts.forEach(function (rows) { (rows || []).forEach(function (r) { var k = hkm(lat, lon, r[1], r[2]); if (k <= 60) out.push([k, r[0], r[5], r[3], r[4]]); }); }); out.sort(function (a, b) { return a[0] - b[0]; }); done(out.slice(0, 4)); });
+      return; }
+    if (!AP) { setTimeout(function () { nearby(lat, lon, done); }, 300); return; }
+    var out = [], L = AP || []; for (var q = 0; q < L.length; q++) { if (L[q][LATI] == null) continue; var k2 = hkm(lat, lon, L[q][LATI], L[q][LONI]); if (k2 <= 30) out.push([k2, L[q][0], L[q][1], q]); } out.sort(function (a, b) { return a[0] - b[0]; }); done(out.slice(0, 4));
   }
-  function nearHTML(px, py) {
-    var nb = nearby(px, py);
-    if (!nb.length) return '<h3>Nestlyzer places nearby</h3><p class="small">' + (WORLD ? 'Nestlyzer does not cover places within 60 km of this point yet, so there are no local figures to show here.' : 'No place of ' + esc(D.name) + ' has its centre within 30 km of this point.') + '</p>';
-    return '<h3>Nestlyzer places nearby</h3><ul class="at-near">' + nb.map(function (n) { return WORLD ? '<li><span>' + esc(n[1] || 'Places') + (D.info[n[3]] ? ', <a href="' + D.info[n[3]].href + '">' + esc(REG[n[3]].name) + ' atlas</a>' : '') + '</span><small>about ' + Math.max(1, Math.round(n[0])) + ' km</small></li>' : '<li><button type="button" class="at-go" data-p="' + n[3] + '">' + esc(n[1]) + '</button><small>' + Math.max(1, Math.round(n[0])) + ' km · ' + fmtPop(n[2]) + '</small></li>'; }).join('') + '</ul><p class="small">Distances are straight lines between reference points' + (WORLD ? '; each name is the largest place of the nearest map tile.' : '.') + '</p>';
+  function nearHTML(lat, lon) {
+    var id = 'at-near' + (++nearHTML.n);
+    setTimeout(function () { nearby(lat, lon, function (nb) { var el = document.getElementById(id); if (!el) return;
+      if (nb === null) { el.innerHTML = '<p class="small">The list of nearby places could not be loaded; reload the page to try again.</p>'; return; }
+      if (!nb.length) { el.innerHTML = '<p class="small">' + (WORLD ? 'No place Nestlyzer covers has its reference point within 60 km of this point, so there are no local figures to show here.' : 'No place of ' + esc(D.name) + ' has its centre within 30 km of this point.') + '</p>'; return; }
+      el.innerHTML = '<ul class="at-near">' + nb.map(function (n) { return WORLD ? '<li><span>' + (D.info[n[3]] ? '<a href="' + D.info[n[3]].href + '#p=' + encodeURIComponent(n[4]) + '">' + esc(n[1]) + '</a>, ' + esc(REG[n[3]].name) : esc(n[1])) + '</span><small>' + Math.max(1, Math.round(n[0])) + ' km' + (n[2] ? ' · ' + fmtPop(n[2]) : '') + '</small></li>' : '<li><button type="button" class="at-go" data-p="' + n[3] + '">' + esc(n[1]) + '</button><small>' + Math.max(1, Math.round(n[0])) + ' km · ' + fmtPop(n[2]) + '</small></li>'; }).join('') + '</ul><p class="small">Distances are great-circle lines between the reference points of each place, not travel distances.</p>'; }); }, 0);
+    return '<h3>Nestlyzer places nearby</h3><div id="' + id + '" aria-live="polite"><p class="small">Looking for places nearby…</p></div>';
   }
+  nearHTML.n = 0;
+  function poiLatLon(h) { var o = h[4], k = D.kx || 1; if (h[3] === 'w') return WORLD ? [unMiller(o[4]), o[3]] : [o[4] * D.s, o[3] * D.s / k]; return WORLD ? [unMiller(o[3]), o[2]] : [o[3] * D.s, o[2] * D.s / k]; }   // map units back to degrees (one tile = D.s degrees of latitude)
   function poiPanel(h) {
-    if (!panel) return; var o = h[4], out;
-    if (h[3] === 'w') out = crumb([rootCrumb(), [o[1]]]) + '<p class="at-pk">UNESCO World Heritage · ' + (o[2] === 'n' ? 'natural' : o[2] === 'm' ? 'cultural and natural' : 'cultural') + '</p><h2 tabindex="-1">' + esc(o[1]) + '</h2><p class="small">Inscribed on the UNESCO World Heritage List in ' + o[5] + '.</p><p><a class="at-btn" href="https://whc.unesco.org/en/list/' + o[0] + '" rel="noopener" target="_blank">Read about it at UNESCO</a></p>' + nearHTML(o[3] / PK, o[4] / PK) + '<p class="small">Source: UNESCO World Heritage Centre, CC BY-SA 3.0 IGO. The point marks the site\'s reference position; many sites are larger or made of several parts.</p>';
-    else { var K = POIK[o[0]]; out = crumb([rootCrumb(), [o[1]]]) + '<p class="at-pk">' + esc(K[0]) + '</p><h2 tabindex="-1">' + esc(o[1]) + '</h2>' + (PD.plb[o[4]] ? '<p class="small">' + esc(PD.plb[o[4]]) + (o[5] ? ', ' + esc(o[5]) : '') + '</p>' : '') + nearHTML(o[2] / PK, o[3] / PK) + '<p class="small">A point of reference from the named source, not a hazard, pollution or safety assessment, and not a travel time. Positions are rounded.</p>'; }
+    if (!panel) return; var o = h[4], out; selM = -1; selP = -1; VSEL = h[3] === 'w' ? { t: 'w', id: String(o[0]) } : { t: 'f', id: (PD.fk ? PD.fk[o[0]] : o[0]) + '~' + o[1] };
+    if (h[3] === 'w') out = crumb([rootCrumb(), [o[1]]]) + '<p class="at-pk">UNESCO World Heritage · ' + (o[2] === 'n' ? 'natural' : o[2] === 'm' ? 'cultural and natural' : 'cultural') + '</p><h2 tabindex="-1">' + esc(o[1]) + '</h2><p class="small">Inscribed on the UNESCO World Heritage List in ' + o[5] + '.</p><figure class="at-ph" id="at-ph" hidden></figure><p><a class="at-btn" href="https://whc.unesco.org/en/list/' + o[0] + '" rel="noopener" target="_blank">Read about it at UNESCO</a></p>' + nearHTML(poiLatLon(h)[0], poiLatLon(h)[1]) + '<p class="small">Source: UNESCO World Heritage Centre, CC BY-SA 3.0 IGO. The point marks the site\'s reference position; many sites are larger or made of several parts.</p>';
+    else { var K = POIK[o[0]]; out = crumb([rootCrumb(), [o[1]]]) + '<p class="at-pk">' + esc(K[0]) + '</p><h2 tabindex="-1">' + esc(o[1]) + '</h2>' + (PD.plb[o[4]] ? '<p class="small">' + esc(PD.plb[o[4]]) + (o[5] ? ', ' + esc(o[5]) : '') + '</p>' : '') + nearHTML(poiLatLon(h)[0], poiLatLon(h)[1]) + '<p class="small">A point of reference from the named source, not a hazard, pollution or safety assessment, and not a travel time. Positions are rounded.</p>'; }
     panel.innerHTML = out + '<div class="at-acts"><button type="button" class="at-btn ghost" data-list>' + (WORLD ? 'All countries' : 'All regions') + '</button></div>'; showTab('region'); focusHead();
+    if (h[3] === 'w') whsPhoto(o[0], o[1]);
+  }
+  /* r25: a photo of the heritage site from Wikimedia Commons (through the site's Wikidata item, World Heritage id P757), with its
+     author, licence and file page; loaded only when the card opens, cached, and left out silently if none is found */
+  var WPH = {};
+  function stripH(t) { var d = document.createElement('div'); d.innerHTML = String(t || ''); return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function whsPhoto(id, name) {
+    var key = String(id); if (!/^[0-9]+[a-z]*$/i.test(key) || !window.fetch) return;
+    var job = WPH[key] || (WPH[key] = fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent('SELECT ?img WHERE { ?i wdt:P757 "' + key + '" ; wdt:P18 ?img } LIMIT 1'), { headers: { Accept: 'application/sparql-results+json' } })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { var b = j && j.results && j.results.bindings[0]; if (!b) return null; var f = decodeURIComponent(String(b.img.value).split('/Special:FilePath/')[1] || ''); if (!f) return null;
+        return fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ action: 'query', titles: 'File:' + f, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '640', format: 'json', origin: '*' }).toString()).then(function (r) { return r.ok ? r.json() : null; }).then(function (k) {
+          var pg = k && k.query && k.query.pages, x = pg && pg[Object.keys(pg)[0]], ii = x && x.imageinfo && x.imageinfo[0]; if (!ii || !ii.thumburl) return null; var m = ii.extmetadata || {};
+          return { src: ii.thumburl, page: ii.descriptionurl, author: stripH(m.Artist && m.Artist.value).slice(0, 80), licence: stripH(m.LicenseShortName && m.LicenseShortName.value).slice(0, 40) }; }); })
+      .catch(function () { return null; }));
+    job.then(function (ph) { var fg = document.getElementById('at-ph'); if (!ph || !fg) return;
+      fg.innerHTML = '<img src="' + esc(ph.src) + '" alt="' + esc(name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>' + esc([ph.author, ph.licence, 'Wikimedia Commons'].filter(Boolean).join(' · ')) + (ph.page ? ' · <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">Photo page and licence</a>' : '') + '</figcaption>'; fg.hidden = false; });
   }
   // country names for the whole world (centre of each country's cells), and the names of mountains, deserts and plains
   var CLAB = []; if (WORLD && FINE) { var acc = {}; for (var i5 = 0; i5 < M; i5++) { var ci5 = PL[CPI[i5]][12], o5 = acc[ci5] || (acc[ci5] = [0, 0, 0]); o5[0] += CX[i5]; o5[1] += CY[i5]; o5[2]++; } Object.keys(acc).forEach(function (k) { var o = acc[k]; CLAB.push([D.fine.ctry[k], o[0] / o[2], o[1] / o[2], o[2]]); }); CLAB.sort(function (a, b) { return b[3] - a[3]; }); }
@@ -385,18 +423,42 @@
     var a = unproject(0, 0), b = unproject(W, MAIN[3]); mctx.strokeStyle = '#E8B53A'; mctx.lineWidth = 1.5; mctx.strokeRect(ox + (a[0] - o.x0) * k, oy + (o.y1 - a[1]) * k, (b[0] - a[0]) * k, (a[1] - b[1]) * k);
     mini._map = function (mx, my) { return [(mx - ox) / k + o.x0, o.y1 - (my - oy) / k]; };
   }
+  /* r25 (connection): your own Nestlyzer ranking on the map. Nestlyzer stores the result of your last ranking of a country on
+     this device (same engine, profile, filters and model); the atlas only paints that result and never scores on its own, so
+     map style, zoom or this page can never change which places rank, their scores or their eligibility. */
+  var MYRUN = null, MYS = null, EVI = 13 + D.cats.length, LATI = 14 + D.cats.length, LONI = 15 + D.cats.length, EVON = false;
+  if (!WORLD && !EMBED) { try { var mr = JSON.parse(localStorage.getItem('nz:atlasrun:' + D.cc)); if (mr && mr.v === 1 && mr.cc === D.cc && typeof mr.o === 'string' && Array.isArray(mr.s)) MYRUN = mr; } catch (e) {}
+    if (MYRUN) { MYS = {}; var mo = MYRUN.o ? MYRUN.o.split(',') : []; for (var mi = 0; mi < mo.length; mi++) MYS[mo[mi]] = [MYRUN.s[mi], mi + 1]; MYRUN.n = mo.length; D.layers.unshift(['mine', 'Your profile', 'Your last Nestlyzer ranking of ' + D.name + ': ' + MYRUN.name]); }
+    var lay0 = document.querySelector('.at-bar .at-layers');
+    if (lay0) { var mb = document.createElement(MYRUN ? 'button' : 'a'); mb.className = 'at-l at-mine';
+      if (MYRUN) { mb.type = 'button'; mb.dataset.layer = 'mine'; mb.setAttribute('aria-pressed', 'false'); mb.title = 'Your last ranking in Nestlyzer (' + MYRUN.name + '), painted on the map'; mb.textContent = 'Your profile'; }
+      else { mb.href = '/#/explore?' + new URLSearchParams({ cc: D.cc }).toString(); mb.textContent = 'Use my Nestlyzer profile'; mb.title = 'Rank ' + D.name + ' with your profile in Nestlyzer; coming back, the atlas paints that ranking'; }
+      lay0.insertBefore(mb, lay0.firstChild); }
+    window.addEventListener('pageshow', function (e) { if (!e.persisted) return; try { var n = localStorage.getItem('nz:atlasrun:' + D.cc); if (n && (!MYRUN || JSON.parse(n).t !== MYRUN.t)) location.reload(); } catch (x) {} }); }
+  /* r25: switch to another country's atlas from the map itself */
+  if (!WORLD && !EMBED && Array.isArray(D.atl) && D.atl.length > 1) { var top0 = document.querySelector('.at-top'); if (top0) { var cl = document.createElement('label'); cl.className = 'at-cty'; cl.innerHTML = '<span class="at-ctyl">Atlas of</span><select aria-label="Open the atlas of another country">' + D.atl.map(function (x) { return '<option value="' + esc(x[2]) + '"' + (x[0] === D.cc ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '<option value="/atlas/">The world</option></select>'; top0.insertBefore(cl, top0.firstChild); cl.querySelector('select').addEventListener('change', function (e) { if (e.target.value) location.href = e.target.value; }); } }
+  function myOfRow(r) { var o = r && r[12 + D.cats.length]; return MYS && o != null ? MYS[String(o)] || null : null; }
+  function myOf(p) { return myOfRow(PL[p]); }
+  /* r25 (evidence view): one letter per measure and place, from the engine's provenance of that measure */
+  var EVK = ['L', 'U', 'P', 'B', 'E', 'M', '-'], EVCOL = { L: '#0b2e5c', U: '#cdd8e3', P: '#4fb3a3', B: '#5b7fb5', E: '#e0a43a', M: '#9b7fc4', '-': '#78848f' };
+  var EVN = { L: 'Municipal: every input recorded for the place itself', U: 'Support not recorded (never shown as municipal)', P: 'Partly regional or national: some inputs cover a wider area', B: 'Regional or national: every input covers a wider area', E: 'Contains an estimate or proxy', M: 'Model or derived score, no direct input', '-': 'No figure' };
+  function evOf(row, c) { var e = row && row[EVI], j = D.cats.indexOf(c); return typeof e === 'string' && j >= 0 ? e.charAt(j) || '-' : null; }
   function lname(k) { var L = D.layers.filter(function (l) { return l[0] === k; })[0]; return L ? L[1] : (CAT[k] || k); }
   function legend() {
     var L = D.layers.filter(function (l) { return l[0] === layer; })[0] || [layer, lname(layer), ''];
     if (layer === 'terrain') { var cnt = {}; for (var i = 0; i < M; i++) { var t = PL[CPI[i]][2]; cnt[t] = (cnt[t] || 0) + 1; } leg.innerHTML = '<b>Map style</b><span>drawn from climate, altitude, coast and density; not measured land cover</span>' + Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (c) { return '<span class="sw"><i style="background:' + TCOL[c] + ';box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)"></i>' + TNAME[c] + '</span>'; }).join(''); return; }
     if (cross && D.cats.indexOf(layer) >= 0) { leg.innerHTML = '<span class="biv" role="img" aria-label="Cross lens: ' + esc(lname(layer)) + ' across, ' + esc(lname(cross)) + ' up">' + [2, 1, 0].map(function (rw) { return [0, 1, 2].map(function (cl) { return '<i style="background:' + BIV[rw * 3 + cl] + '"></i>'; }).join(''); }).join('') + '</span><span><b>' + esc(lname(layer)) + '</b> grows to the right, <b>' + esc(lname(cross)) + '</b> grows upwards; dark = strong in both</span>'; return; }
+    if (layer === 'mine' && MYRUN) { var dt = new Date(MYRUN.t), ds = isNaN(dt) ? '' : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      leg.innerHTML = '<b>Your profile: ' + esc(MYRUN.name) + '</b><span>Your last ranking in Nestlyzer' + (ds ? ', ' + ds : '') + ': ' + fmtN(MYRUN.n) + ' places scored 0 to 100 within ' + esc(D.name) + (MYRUN.f ? ', with your filters' : '') + '; the map shows that result unchanged</span><span>0, weakest fit</span><span class="ramp">' + RAMP.map(function (x) { return '<i style="background:' + x + '"></i>'; }).join('') + '</span><span>100, best fit</span><span class="sw"><i style="background:#78848f"></i>not in your ranking: filtered out, not eligible or too little data</span><a class="at-legl" href="/#/explore?' + new URLSearchParams({ cc: D.cc }).toString() + '">Change your profile in Nestlyzer</a>'; return; }
+    if (EVON && D.cats.indexOf(layer) >= 0) { var ep = (D.evp || {})[layer] || { n: {} }, nn = ep.n || {};
+      leg.innerHTML = '<b>' + esc(lname(layer)) + ': what stands behind it</b><span>' + (ep.y ? 'Inputs dated ' + esc(ep.y) : 'No input dates recorded') + (ep.src && ep.src.length ? '; sources: ' + esc(ep.src.join('; ')) : '') + '</span>' + EVK.filter(function (k) { return nn[k]; }).map(function (k) { return '<span class="sw"><i style="background:' + EVCOL[k] + '"></i>' + esc(EVN[k]) + ' <small>' + fmtN(nn[k]) + '</small></span>'; }).join('') + '<button type="button" class="at-evb" aria-pressed="true">Show the scores again</button>'; return; }
     var c = layer === 'growth' ? DIV : RAMP, lo, hi;
     if (layer === 'people') { lo = Math.round(Math.pow(10, dLo)) + ' per km²'; hi = Math.round(Math.pow(10, dHi)).toLocaleString('en-GB') + ' per km²'; }
     else if (layer === 'growth') { lo = '−10% or less'; hi = '+10% or more'; }
     else if (NAT[layer]) { var o = NAT[layer]; lo = (o.rev ? o.hi : o.lo).toLocaleString('en-GB', { maximumFractionDigits: 1 }); hi = (o.rev ? o.lo : o.hi).toLocaleString('en-GB', { maximumFractionDigits: 1 }); }
     else { lo = '0, weakest'; hi = '100, strongest'; }
     var scope = layer === 'people' ? (WORLD ? 'Residents per km² of Nestlyzer places in each map tile; grey where Nestlyzer has no places' : 'Residents per km² of each place, ' + esc(D.name)) : layer === 'growth' ? 'Population change over five years, each place, ' + esc(D.name) : NAT[layer] ? 'One figure per country, latest year published' : 'Score 0 to 100, compared within ' + esc(D.name) + ' only (not across countries)';
-    leg.innerHTML = '<b>' + L[1] + '</b><span>' + L[2] + '</span><span>' + scope + '</span><span>' + lo + '</span><span class="ramp">' + c.map(function (x) { return '<i style="background:' + x + '"></i>'; }).join('') + '</span><span>' + hi + '</span><span class="sw"><i style="background:#78848f"></i>no figure</span>';
+    leg.innerHTML = '<b>' + L[1] + '</b><span>' + L[2] + '</span><span>' + scope + '</span><span>' + lo + '</span><span class="ramp">' + c.map(function (x) { return '<i style="background:' + x + '"></i>'; }).join('') + '</span><span>' + hi + '</span><span class="sw"><i style="background:#78848f"></i>no figure</span>' + (!WORLD && D.evp && D.cats.indexOf(layer) >= 0 ? '<button type="button" class="at-evb" aria-pressed="false">Show what stands behind it</button>' : '');
   }
   function at(px, py) {
     for (var j = FR.length - 1; j >= 0; j--) { var b = FR[j]; if (px >= b[0] && px <= b[0] + b[2] && py >= b[1] && py <= b[1] + b[3]) { var best = -1, bd = Infinity; for (var i = 0; i < M; i++) { if (CG[i] !== insets[j]) continue; var d = Math.hypot(SXC[i] - px, SYC[i] - py); if (d < bd) { bd = d; best = i; } } return best >= 0 && bd <= SRC[best] * 1.1 ? best : -1; } }
@@ -435,7 +497,7 @@
   var tabBar = document.createElement('div'); tabBar.className = 'at-tabs'; tabBar.setAttribute('role', 'tablist'); tabBar.setAttribute('aria-label', 'Tools');
   TABS.forEach(function (t, k) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.tab = t[0]; b.textContent = t[1]; b.setAttribute('aria-selected', String(!k)); tabBar.appendChild(b); });
   if (asideEl) { asideEl.insertBefore(tabBar, home); ['filter', 'cmp'].forEach(function (k) { if (!FINE || WORLD) return; var d = document.createElement('div'); d.id = 'at-' + k; d.hidden = true; asideEl.appendChild(d); }); }
-  function showTab(k) { TABS.forEach(function (t) { var n = document.getElementById('at-' + t[0]); if (n) n.hidden = t[0] !== k; }); tabBar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === k)); }); if (k === 'filter') filterUI(); if (k === 'cmp') cmpUI(); if (k === 'region' && panel && !panel.innerHTML) panel.innerHTML = regionList(); }
+  function showTab(k) { CURTAB = k; if (MOB && k !== 'home') setMT('d'); TABS.forEach(function (t) { var n = document.getElementById('at-' + t[0]); if (n) n.hidden = t[0] !== k; }); tabBar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === k)); }); if (k === 'filter') filterUI(); if (k === 'cmp') cmpUI(); if (k === 'region' && panel && !panel.innerHTML) panel.innerHTML = regionList(); }
   /* NZ12-09: every region (or country) can be opened without a pointer: a list of buttons, Enter on the map opens the cell in the middle */
   function regionList() { var ix = REG.map(function (R, i) { return i; }).filter(function (i) { return REG[i].n > 0; }).sort(function (a, b) { return REG[a].name.localeCompare(REG[b].name); });
     return '<p class="at-pk">' + (WORLD ? 'Countries' : 'Regions') + '</p><h2 tabindex="-1">Open ' + (WORLD ? 'a country' : 'a region') + '</h2><p class="small">Tap the map' + (FINE && !WORLD ? ' or search for a place' : '') + ', or choose from the list.</p><ul class="at-rl at-reglist">' + ix.map(function (i) { return '<li><button type="button" class="at-go3" data-reg="' + i + '">' + esc(REG[i].name) + '</button><small>' + fmtPop(REG[i].pop) + '</small></li>'; }).join('') + '</ul>'; }
@@ -461,12 +523,28 @@
     box.appendChild(poiRow); var bar = ui.querySelector('.at-bar'); if (bar && bar.nextSibling) ui.insertBefore(box, bar.nextSibling); else ui.appendChild(box);
   })();
   // place search
-  if (FINE && !WORLD) { var top = document.querySelector('.at-top'), sw = document.createElement('div'); sw.className = 'at-search'; sw.innerHTML = '<input type="search" id="at-q" placeholder="Find a place" aria-label="Find a place on the map" autocomplete="off"><ul id="at-sug" role="listbox" hidden></ul>'; if (top) top.appendChild(sw);
+  /* NZ15-05: heritage sites and facilities are found by name too, so a keyboard opens the same card as a tap; Escape in the card
+     returns to the search that opened it */
+  var POINAMES = null, RETF = null;
+  function poiHits(q, n) { if (!POINAMES) { POINAMES = []; (PD.whs || []).forEach(function (o, i) { POINAMES.push([String(o[1]).toLowerCase(), 'w', i]); }); (PD.poi || []).forEach(function (o, i) { POINAMES.push([String(o[1]).toLowerCase(), 'f', i]); }); }
+    return POINAMES.filter(function (x) { return x[0] === q; }).concat(POINAMES.filter(function (x) { return x[0] !== q && x[0].indexOf(q) === 0; }), POINAMES.filter(function (x) { return x[0].indexOf(q) > 0; })).slice(0, n); }
+  function poiHitHTML(x) { var o = x[1] === 'w' ? PD.whs[x[2]] : PD.poi[x[2]], lab = x[1] === 'w' ? 'World Heritage · ' + (o[2] === 'n' ? 'natural' : o[2] === 'm' ? 'cultural and natural' : 'cultural') : (POIK[o[0]] ? POIK[o[0]][0] : 'Point'); return '<li role="option"><button type="button" data-poi="' + x[1] + ':' + x[2] + '">' + esc(o[1]) + '<small>' + esc(lab) + '</small></button></li>'; }
+  function poiXY(h) { var o = h[4]; return h[3] === 'w' ? [o[3] / PK, o[4] / PK] : [o[2] / PK, o[3] / PK]; }
+  function flyXY(x, y) { var o = groups[0], bx = o.ox + (x - o.x0) * o.k, by = o.oy + (o.y1 - y) * o.k; cam.z = Math.min(ZMAX, Math.max(cam.z, WORLD ? 8 : 4, 9 / (o.k * F))); cam.x = -(bx - W / 2) * cam.z; cam.y = -(by - MAIN[3] / 2) * cam.z; clamp(); redraw(); }
+  function openPoiRef(ref, from) { var a = String(ref).split(':'), o = a[0] === 'w' ? (PD.whs || [])[+a[1]] : (PD.poi || [])[+a[1]]; if (!o) return; var h = [0, 0, 0, a[0] === 'w' ? 'w' : 'f', o], xy = poiXY(h); flyXY(xy[0], xy[1]); RETF = from || null; poiPanel(h); }
+  if (panel) panel.addEventListener('keydown', function (e) { if (e.key === 'Escape' && RETF && document.contains(RETF)) { var f = RETF; RETF = null; f.focus(); } });
+  if (WORLD && !EMBED) { var topW = document.querySelector('.at-top'), swW = document.createElement('div'); swW.className = 'at-search'; swW.innerHTML = '<input type="search" id="at-q" placeholder="Find a heritage site, port, plant or airport" aria-label="Find a heritage site, port, power plant or airport on the map" autocomplete="off"><ul id="at-sug" role="listbox" hidden></ul>'; if (topW) topW.appendChild(swW);
+    var qw = document.getElementById('at-q'), sgw = document.getElementById('at-sug');
+    qw.addEventListener('input', function () { var q = qw.value.trim().toLowerCase(); if (q.length < 2) { sgw.hidden = true; return; } sgw.innerHTML = poiHits(q, 8).map(poiHitHTML).join('') || '<li class="none">Nothing of that name on the map</li>'; sgw.hidden = false; });
+    sgw.addEventListener('click', function (e) { var b = e.target.closest('[data-poi]'); if (!b) return; sgw.hidden = true; qw.value = b.firstChild.textContent; openPoiRef(b.dataset.poi, qw); });
+    qw.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = sgw.querySelector('[data-poi]'); if (b) b.click(); } if (e.key === 'Escape') sgw.hidden = true; });
+    document.addEventListener('click', function (e) { if (!swW.contains(e.target)) sgw.hidden = true; }); }
+  if (FINE && !WORLD) { var top = document.querySelector('.at-top'), sw = document.createElement('div'); sw.className = 'at-search'; sw.innerHTML = '<input type="search" id="at-q" placeholder="Find a place or site" aria-label="Find a place, heritage site or facility on the map" autocomplete="off"><ul id="at-sug" role="listbox" hidden></ul>'; if (top) top.appendChild(sw);
     var qi = document.getElementById('at-q'), sug = document.getElementById('at-sug'), NAMES = null;
     qi.addEventListener('input', function () { var q = qi.value.trim().toLowerCase(); if (q.length < 2) { sug.hidden = true; return; } if (!AP) { sug.innerHTML = '<li class="none">Loading every place…</li>'; sug.hidden = false; return; } if (!NAMES) NAMES = AP.map(function (r, p) { return [r[0].toLowerCase(), p]; }); var byPop = function (a, b) { return AP[b[1]][1] - AP[a[1]][1]; }, hits = NAMES.filter(function (n) { return n[0] === q; }).sort(byPop).concat(NAMES.filter(function (n) { return n[0] !== q && n[0].indexOf(q) === 0; }).sort(byPop), NAMES.filter(function (n) { return n[0].indexOf(q) > 0; }).sort(byPop)).slice(0, 8);   /* exact name first, then by residents */
-      sug.innerHTML = hits.map(function (n) { var r = AP[n[1]], R = REG[r[9]]; return '<li role="option"><button type="button" data-p="' + n[1] + '">' + esc(r[0]) + '<small>' + esc(R ? R.name : '') + ' · ' + fmtPop(r[1]) + '</small></button></li>'; }).join('') || '<li class="none">No place of that name here</li>'; sug.hidden = false; });
-    sug.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; sug.hidden = true; qi.value = AP[+b.dataset.p][0]; flyTo(+b.dataset.p); openPlace(+b.dataset.p); });
-    qi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = sug.querySelector('[data-p]'); if (b) b.click(); } if (e.key === 'Escape') sug.hidden = true; });
+      sug.innerHTML = hits.map(function (n) { var r = AP[n[1]], R = REG[r[9]]; return '<li role="option"><button type="button" data-p="' + n[1] + '">' + esc(r[0]) + '<small>' + esc(R ? R.name : '') + ' · ' + fmtPop(r[1]) + '</small></button></li>'; }).join('') + poiHits(q, hits.length >= 6 ? 2 : 4).map(poiHitHTML).join('') || '<li class="none">Nothing of that name here</li>'; sug.hidden = false; });
+    sug.addEventListener('click', function (e) { var bp = e.target.closest('[data-poi]'); if (bp) { sug.hidden = true; qi.value = bp.firstChild.textContent; openPoiRef(bp.dataset.poi, qi); return; } var b = e.target.closest('[data-p]'); if (!b) return; sug.hidden = true; qi.value = AP[+b.dataset.p][0]; flyTo(+b.dataset.p); RETF = qi; openPlace(+b.dataset.p); });
+    qi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = sug.querySelector('[data-p],[data-poi]'); if (b) b.click(); } if (e.key === 'Escape') sug.hidden = true; });
     document.addEventListener('click', function (e) { if (!sw.contains(e.target)) sug.hidden = true; });
     // cross lens
     var bar = document.querySelector('.at-bar'), xs2 = document.createElement('label'); xs2.className = 'at-x'; xs2.innerHTML = 'Cross with <select id="at-xs"><option value="">no second measure</option>' + D.cats.filter(function (c) { return D.layers.some(function (l) { return l[0] === c; }); }).map(function (c) { return '<option value="' + c + '">' + esc(lname(c)) + '</option>'; }).join('') + '</select>'; if (bar) bar.insertBefore(xs2, leg);
@@ -474,7 +552,7 @@
   }
   function flyTo(p) { var r = AP && AP[p]; if (!r || r[10] !== 0) return; var o = groups[0], bx = o.ox + (r[7] - o.x0) * o.k, by = o.oy + (o.y1 - r[8]) * o.k; cam.z = Math.min(ZMAX, Math.max(cam.z, 4, 9 / (o.k * F))); cam.x = -(bx - W / 2) * cam.z; cam.y = -(by - MAIN[3] / 2) * cam.z; clamp(); redraw(); }
   function rankOf(p, c) { var v = apcat(p, c); if (v < 0) return null; var above = 0, n = 0; for (var q = 0; q < NAP; q++) { var w = apcat(q, c); if (w < 0) continue; n++; if (w > v) above++; } return [above + 1, n]; }
-  function kmTo(p, q) { return Math.hypot(AP[p][7] - AP[q][7], AP[p][8] - AP[q][8]) * D.s * 111.2; }
+  function kmTo(p, q) { var a = AP[p], b = AP[q], la = a[LATI], lb = b[LATI]; return la == null || lb == null || a[LONI] == null || b[LONI] == null ? Infinity : hkm(la, a[LONI], lb, b[LONI]); }   // NZ15-01: great-circle distance between the stored reference points, independent of the drawing
   /* r24: where the selected object sits (world, country, region, place), and a link back up each step */
   function crumb(items) { return '<ol class="at-crumb" aria-label="Where you are">' + items.map(function (it, i) { var last = i === items.length - 1; return '<li>' + (last || !it[1] ? '<span' + (last ? ' aria-current="location"' : '') + '>' + esc(it[0]) + '</span>' : '<button type="button" ' + it[1] + '>' + esc(it[0]) + '</button>') + '</li>'; }).join('') + '</ol>'; }
   function rootCrumb() { return WORLD ? ['World', 'data-list'] : [D.name, 'data-list']; }
@@ -485,25 +563,62 @@
   function toggleSaved(p) { var id = placeId(p); if (!id) return false; var L = shortlist(), had = L.some(function (e) { return e && e.id === id; }); var r = AP[p], R = REG[r[9]];
     L = had ? L.filter(function (e) { return e && e.id !== id; }) : [{ id: id, name: r[0], area: (R ? R.name + ', ' : '') + D.name, profile: null, score: null, t: Date.now() }].concat(L);
     try { localStorage.setItem('nz:saved', JSON.stringify(L)); return true; } catch (e) { return false; } }
+  var EVW = { L: 'municipal', U: 'support not recorded', P: 'partly regional', B: 'regional or national', E: 'includes an estimate', M: 'model', '-': 'no figure' };
+  /* r25: the decision part of a place card: how this place meets the profile of your last ranking, and how it differs from your home */
+  function fitHTML(p) {
+    var r = AP[p], h = '';
+    if (!MYRUN) return '<p class="small at-hint"><a href="/#/explore?' + new URLSearchParams({ cc: D.cc }).toString() + '">Use my Nestlyzer profile</a> to see how ' + esc(r[0]) + ' meets your own priorities.</p>';
+    var my = myOfRow(r), w = MYRUN.w || {}, req = MYRUN.req || {}, wl = MYRUN.wl || {};
+    h += '<h3>For your priorities</h3>';
+    h += my ? '<p class="at-fit"><b>' + fmtN(my[0], 1) + '</b> fit for ' + esc(MYRUN.name) + ' <small>#' + fmtN(my[1]) + ' of ' + fmtN(MYRUN.n) + ' in your ranking of ' + esc(D.name) + '</small></p>' : '<p class="small">Not in your ranking: outside your filters, not eligible for ' + esc(MYRUN.name) + ' or too little data.</p>';
+    var vals = D.cats.filter(function (c) { return w[c] > 0; }).map(function (c) { return [c, apcat(p, c), w[c]]; }), known = vals.filter(function (v) { return v[1] >= 0; });
+    var adv = known.filter(function (v) { return v[1] >= 60; }).sort(function (a, b) { return b[2] * b[1] - a[2] * a[1]; }).slice(0, 2);
+    var comp = known.filter(function (v) { return v[1] < 50; }).sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; })[0];
+    var unk = vals.filter(function (v) { return v[1] < 0; }).sort(function (a, b) { return (req[b[0]] ? 1 : 0) - (req[a[0]] ? 1 : 0) || b[2] - a[2]; })[0];
+    var li = adv.map(function (v) { return '<li class="up">Strong on <b>' + esc(CAT[v[0]] || v[0]) + '</b> (' + v[1] + ' of 100 within ' + esc(D.name) + '), which your profile weighs</li>'; });
+    if (!adv.length) li.push('<li>No measure your profile weighs reaches 60 of 100 here.</li>');
+    if (comp) li.push('<li class="dn">Compromise: <b>' + esc(CAT[comp[0]] || comp[0]) + '</b> scores ' + comp[1] + ' of 100</li>');
+    if (unk) li.push('<li class="unk">Unknown: <b>' + esc(CAT[unk[0]] || unk[0]) + '</b> has no figure here' + (req[unk[0]] ? ', and your profile requires it' : '') + '</li>');
+    h += '<ul class="at-why">' + li.join('') + '</ul>';
+    var other = Object.keys(w).filter(function (c) { return w[c] > 0 && D.cats.indexOf(c) < 0 && wl[c]; }).map(function (c) { return wl[c].toLowerCase(); });
+    if (other.length) h += '<p class="small">Your profile also weighs ' + esc(other.slice(0, 4).join(', ')) + (other.length > 4 ? ' and more' : '') + '; the full place profile shows them.</p>';
+    return h;
+  }
+  var HOMEID = (function () { try { return JSON.parse(localStorage.getItem('nz:home')); } catch (e) { return null; } })(), HOMEP = -2;
+  function homeP() { if (HOMEP !== -2) return HOMEP; HOMEP = -1; if (typeof HOMEID === 'string' && HOMEID.indexOf(D.cc + ':') === 0 && AP) { var o = HOMEID.slice(D.cc.length + 1), ix = 12 + D.cats.length; for (var q = 0; q < NAP; q++) if (String(AP[q][ix]) === o) { HOMEP = q; break; } } return HOMEP; }
+  function homeHTML(p) {
+    if (typeof HOMEID !== 'string' || WORLD) return ''; var hp = homeP();
+    if (hp === p) return '<p class="small at-hint">This is your home in Nestlyzer.</p>';
+    if (hp < 0) { var hc = HOMEID.slice(0, 2), hn = hc; try { hn = new Intl.DisplayNames(['en'], { type: 'region' }).of(hc === 'UK' ? 'GB' : hc === 'EL' ? 'GR' : hc) || hc; } catch (e) {}
+      return hc === D.cc ? '' : '<h3>Compared with your home</h3><p class="small">Your home is in ' + esc(hn) + '. Scores rank places within one country only, so this place and your home are not compared score by score; <a href="/#/explore?' + new URLSearchParams({ cc: hc, sel: HOMEID }).toString() + '">open your home in Nestlyzer</a>.</p>'; }
+    var rows = D.cats.map(function (c) { var a = apcat(p, c), b = apcat(hp, c); if (a < 0 || b < 0) return ''; var d = a - b; return '<tr><th>' + esc(CAT[c] || c) + '</th><td class="num">' + a + '</td><td class="num">' + b + '</td><td class="num ' + (d > 4 ? 'up' : d < -4 ? 'dn' : '') + '">' + (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d) + '</td></tr>'; }).join('');
+    return rows ? '<h3>Compared with your home, ' + esc(AP[hp][0]) + '</h3><div class="at-tw"><table class="at-tab at-home"><thead><tr><th>Measure</th><th class="num">Here</th><th class="num">Home</th><th class="num">Difference</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="small">Both places are in ' + esc(D.name) + ', so their scores share one scale; a gap of a few points is within the noise of the data.</p>' : '';
+  }
   function openPlace(p) {
-    if (!panel) return; if (!AP) { panel.innerHTML = '<p class="small">Loading every place…</p>'; showTab('region'); WANT = p; return; } selM = p; selP = FIP ? FIP[p] : p; var r = AP[p], R = REG[r[9]], h = crumb([rootCrumb()].concat(R ? [[R.name, 'data-reg="' + r[9] + '"']] : [], [[r[0]]])) + '<p class="at-pk">Place</p><h2>' + (r[11] ? '<a href="' + esc(String(r[11]).charAt(0) === '/' ? r[11] : '/places/' + D.cc.toLowerCase() + '/' + encodeURIComponent(r[11]) + '/') + '">' + esc(r[0]) + '</a>' : esc(r[0])) + '</h2>';
+    if (!panel) return; if (!AP) { panel.innerHTML = '<p class="small">Loading every place…</p>'; showTab('region'); WANT = p; return; } selM = p; selP = FIP ? FIP[p] : p; VSEL = { t: 'p', id: String(AP[p][12 + D.cats.length]) }; var r = AP[p], R = REG[r[9]], h = crumb([rootCrumb()].concat(R ? [[R.name, 'data-reg="' + r[9] + '"']] : [], [[r[0]]])) + '<p class="at-pk">Place</p><h2>' + (r[11] ? '<a href="' + esc(String(r[11]).charAt(0) === '/' ? r[11] : '/places/' + D.cc.toLowerCase() + '/' + encodeURIComponent(r[11]) + '/') + '">' + esc(r[0]) + '</a>' : esc(r[0])) + '</h2>';
     h += '<div class="at-facts"><div><b>' + fmtN(r[1]) + '</b><span>residents</span></div>' + (r[4] > 0 ? '<div><b>' + fmtN(r[4]) + '</b><span>per km²</span></div>' : '') + (r[3] != null ? '<div><b>' + fmtN(r[3]) + ' m</b><span>altitude</span></div>' : '') + (r[5] != null ? '<div><b>' + (r[5] > 0 ? '+' : '') + r[5] + '%</b><span>5-year change</span></div>' : '') + '<div><b>' + TNAME[r[2]] + '</b><span>map style</span></div></div>';
-    var rows = D.cats.map(function (c) { var v = apcat(p, c); if (v < 0) return ''; var rk = rankOf(p, c); return '<li><span>' + esc(CAT[c] || c) + '</span><i><em style="width:' + v + '%"></em></i><b>' + v + '</b><small>#' + fmtN(rk[0]) + ' of ' + fmtN(rk[1]) + '</small></li>'; }).join('');
+    var rows = D.cats.map(function (c) { var v = apcat(p, c); if (v < 0) return ''; var rk = rankOf(p, c); return '<li><span>' + esc(CAT[c] || c) + '</span><i><em style="width:' + v + '%"></em></i><b>' + v + '</b><small>#' + fmtN(rk[0]) + ' of ' + fmtN(rk[1]) + (evOf(r, c) ? ' · ' + EVW[evOf(r, c)] : '') + '</small></li>'; }).join('');
+    h += fitHTML(p);
     if (rows) h += '<h3>Scores within ' + esc(D.name) + '</h3><ul class="at-bars">' + rows + '</ul>';
+    h += homeHTML(p);
     var rings = [10, 25, 50].map(function (km) { var s = 0, n = 0; for (var q = 0; q < NAP; q++) if (kmTo(p, q) <= km) { s += AP[q][1]; n++; } return '<div><b>' + fmtPop(s) + '</b><span>within ' + km + ' km</span><small>' + n + ' places</small></div>'; }).join('');
     h += '<h3>Catchment</h3><div class="at-facts">' + rings + '</div>';
     var vec = D.cats.map(function (c) { return apcat(p, c); }), sim = [];
     for (var q = 0; q < NAP; q++) { if (q === p) continue; var s2 = 0, n2 = 0; D.cats.forEach(function (c, j) { var w = apcat(q, c); if (w >= 0 && vec[j] >= 0) { s2 += (w - vec[j]) * (w - vec[j]); n2++; } }); if (n2 >= Math.max(3, vec.filter(function (x) { return x >= 0; }).length - 2)) sim.push([Math.sqrt(s2 / n2), q]); }
     sim.sort(function (a, b) { return a[0] - b[0]; });
     if (sim.length) h += '<h3>Places most like it</h3><ul class="at-rl">' + sim.slice(0, 5).map(function (x) { var o = AP[x[1]]; return '<li><button type="button" class="at-go" data-p="' + x[1] + '">' + esc(o[0]) + '</button><small>' + fmtN(Math.round(kmTo(p, x[1]))) + ' km away · ' + fmtPop(o[1]) + '</small></li>'; }).join('') + '</ul>';
+    var ja = D.cats.indexOf('affordability'), av0 = ja >= 0 ? vec[ja] : -1;
+    if (av0 >= 0) { var cheaper = sim.slice(0, 60).filter(function (x) { var a = apcat(x[1], 'affordability'); return a >= av0 + 8; }).slice(0, 3);
+      if (cheaper.length) h += '<h3>Like it, with a better cost score</h3><ul class="at-rl">' + cheaper.map(function (x) { var q = x[1], worst = null; D.cats.forEach(function (c, j) { if (c === 'affordability') return; var d = apcat(q, c) - vec[j]; if (vec[j] >= 0 && apcat(q, c) >= 0 && d < 0 && (!worst || d < worst[1])) worst = [c, d]; });
+        return '<li><button type="button" class="at-go" data-p="' + q + '">' + esc(AP[q][0]) + '</button><small>Costs ' + apcat(q, 'affordability') + ' vs ' + av0 + (worst && worst[1] <= -5 ? '; gives up ' + esc(CAT[worst[0]] || worst[0]) + ' (' + worst[1] + ')' : '') + ' · ' + fmtN(Math.round(kmTo(p, q))) + ' km</small></li>'; }).join('') + '</ul><p class="small">A better cost score is a ranking within ' + esc(D.name) + ', not a promise of lower prices.</p>'; }
     var pid = placeId(p), sv = pid && isSavedId(pid);
-    h = h.replace('<div class="at-facts">', (pid ? '<div class="at-acts"><button type="button" class="at-btn at-save" data-save="' + p + '" aria-pressed="' + !!sv + '">' + (sv ? 'Saved to your shortlist' : 'Save to your shortlist') + '</button><a class="at-btn ghost" href="/#/explore?' + new URLSearchParams({ cc: D.cc, sel: pid }).toString() + '">Open in the ranking</a></div>' : '') + '<div class="at-facts">');
+    h = h.replace('<div class="at-facts">', (pid ? '<div class="at-acts"><button type="button" class="at-btn at-save" data-save="' + p + '" aria-pressed="' + !!sv + '">' + (sv ? 'Saved to your shortlist' : 'Save to your shortlist') + '</button><a class="at-btn ghost" href="/#/explore?' + new URLSearchParams(MYRUN ? { cc: D.cc, p: MYRUN.key, sel: pid } : { cc: D.cc, sel: pid }).toString() + '">Open in the ranking</a></div>' : '') + '<div class="at-facts">');
     h += '<div class="at-acts"><button type="button" class="at-btn ghost" data-pin="' + p + '">' + (PIN.indexOf(p) >= 0 ? 'Pinned to compare on the map' : 'Pin to compare on the map') + '</button>' + (R ? '<button type="button" class="at-btn ghost" data-reg="' + r[9] + '">Region overview</button>' : '') + '</div>';
     h += '<details class="small"><summary>How these figures are built</summary><p>Scores compare all ' + fmtN(NAP) + ' places of ' + esc(D.name) + ' (0 to 100), so they rank places within this country, not across countries. Catchments add up whole places whose centre lies within the distance, a centre-point approximation rather than a count of residents inside the circle. On the map, each cell shows the place whose centre is nearest, scaled by the place\'s size: a stylised display, not municipal boundaries. Saved places stay on this device and appear in your Nestlyzer shortlist.</p></details>';
     panel.innerHTML = h; showTab('region'); redraw();
   }
   function openRegion(ri) {
-    if (!panel || ri < 0 || !REG[ri]) return; sel = ri; var R = REG[ri], h = crumb([rootCrumb(), [R.name]]) + '<p class="at-pk">' + (WORLD ? 'Country' : 'Region') + '</p><h2>' + esc(R.name) + '</h2>';
+    if (!panel || ri < 0 || !REG[ri]) return; sel = ri; selM = -1; selP = -1; VSEL = { t: 'r', id: String(ri) }; var R = REG[ri], h = crumb([rootCrumb(), [R.name]]) + '<p class="at-pk">' + (WORLD ? 'Country' : 'Region') + '</p><h2>' + esc(R.name) + '</h2>';
     h += '<p class="small">' + fmtN(R.pop) + ' people in ' + fmtN(R.n) + ' places</p>';
     if (WORLD) {
       var inf = D.info[ri]; h += '<h3>National figures</h3><div class="at-yg">' + (D.nat || []).map(function (n) { var x = inf && inf.v[n[0]]; return x == null ? '' : '<div><b>' + fmtN(x, 1) + '</b><span>' + esc(n[1]) + '</span></div>'; }).join('') + '</div>';
@@ -520,7 +635,7 @@
     h += '<div class="at-acts"><button type="button" class="at-btn ghost" data-list>All ' + (WORLD ? 'countries' : 'regions') + '</button></div>';
     panel.innerHTML = h; showTab('region'); redraw();
   }
-  if (panel) panel.addEventListener('click', function (e) { var ls = e.target.closest('[data-list]'); if (ls) { sel = -1; selP = -1; selM = -1; panel.innerHTML = regionList(); focusHead(); redraw(); return; } var g = e.target.closest('.at-go'); if (g) { flyTo(+g.dataset.p); openPlace(+g.dataset.p); return; } var svb = e.target.closest('[data-save]'); if (svb) { toggleSaved(+svb.dataset.save); openPlace(+svb.dataset.save); var nb = panel.querySelector('[data-save]'); if (nb) nb.focus(); return; } var pn = e.target.closest('[data-pin]'); if (pn) { togglePin(+pn.dataset.pin); openPlace(+pn.dataset.pin); return; } var rg = e.target.closest('[data-reg]'); if (rg) { selP = -1; openRegion(+rg.dataset.reg); focusHead(); } });
+  if (panel) panel.addEventListener('click', function (e) { var ls = e.target.closest('[data-list]'); if (ls) { sel = -1; selP = -1; selM = -1; VSEL = null; panel.innerHTML = regionList(); focusHead(); redraw(); return; } var g = e.target.closest('.at-go'); if (g) { flyTo(+g.dataset.p); openPlace(+g.dataset.p); return; } var svb = e.target.closest('[data-save]'); if (svb) { toggleSaved(+svb.dataset.save); openPlace(+svb.dataset.save); var nb = panel.querySelector('[data-save]'); if (nb) nb.focus(); return; } var pn = e.target.closest('[data-pin]'); if (pn) { togglePin(+pn.dataset.pin); openPlace(+pn.dataset.pin); return; } var rg = e.target.closest('[data-reg]'); if (rg) { selP = -1; openRegion(+rg.dataset.reg); focusHead(); } });
   // filter
   function filterUI() {
     var box = document.getElementById('at-filter'); if (!box) return; if (!AP) { box.innerHTML = '<p class="small">Loading every place…</p>'; return; } var cs = D.cats.filter(function (c) { return D.layers.some(function (l) { return l[0] === c; }); });
@@ -551,7 +666,7 @@
     var hd = '<tr><th></th>' + PIN.map(function (p, k) { return '<th><i class="dot" style="background:' + PINC[k] + '"></i>' + esc(AP[p][0]) + '<button type="button" class="x" data-unpin="' + p + '" aria-label="Remove ' + esc(AP[p][0]) + '">×</button></th>'; }).join('') + '</tr>';
     var row = function (lbl, f, hiBest) { var vs = PIN.map(f), best = hiBest ? Math.max.apply(null, vs.filter(function (v) { return v != null && v >= 0; })) : null; return '<tr><th>' + lbl + '</th>' + vs.map(function (v) { return '<td' + (hiBest && v === best && PIN.length > 1 ? ' class="best"' : '') + '>' + (v == null || v < 0 ? '–' : fmtN(v, 1)) + '</td>'; }).join('') + '</tr>'; };
     var body = row('Residents', function (p) { return AP[p][1]; }) + row('Per km²', function (p) { return AP[p][4]; }) + row('Altitude, m', function (p) { return AP[p][3]; }) + D.cats.map(function (c) { return PIN.some(function (p) { return apcat(p, c) >= 0; }) ? row(esc(CAT[c] || c), function (p) { return apcat(p, c); }, true) : ''; }).join('');
-    box.innerHTML = '<p class="at-pk">Compare</p><h2>' + PIN.length + ' places side by side</h2><div class="at-cmpw"><table class="at-cmpt"><colgroup><col class="l">' + PIN.map(function () { return '<col>'; }).join('') + '</colgroup><thead>' + hd + '</thead><tbody>' + body + '</tbody></table></div><p class="small">The strongest score in each row is marked in gold. Scores compare places within ' + esc(D.name) + '.</p>';
+    box.innerHTML = '<p class="at-pk">Compare</p><h2>' + PIN.length + ' places side by side</h2><div class="at-cmpw"><table class="at-cmpt"><colgroup><col class="l">' + PIN.map(function () { return '<col>'; }).join('') + '</colgroup><thead>' + hd + '</thead><tbody>' + body + '</tbody></table></div><p class="small">The strongest score in each row is marked in gold. Scores compare places within ' + esc(D.name) + '.</p>' + (function () { var ids = PIN.map(placeId).filter(Boolean); if (ids.length < 2) return ''; return '<div class="at-acts"><a class="at-btn" href="/#/explore?' + new URLSearchParams({ cc: D.cc, cmp: ids.slice(0, 3).join(',') }).toString() + '">Compare in Nestlyzer</a></div>' + (ids.length > 3 ? '<p class="small">Nestlyzer compares up to three places: the first three open there, ' + esc(AP[PIN[3]][0]) + ' stays pinned here.</p>' : ''); })();
   }
   // camera: drag, wheel, pinch, buttons, keyboard
   var drag = null, moved = false, pts = {};
@@ -575,9 +690,10 @@
   cv.addEventListener('keydown', function (e) { var s = 40; if (e.key === '+' || e.key === '=') zoomAt(1.25, W / 2, MAIN[3] / 2); else if (e.key === '-') zoomAt(0.8, W / 2, MAIN[3] / 2); else if (e.key === 'ArrowLeft') { cam.x += s; clamp(); markMove(); soon(); } else if (e.key === 'ArrowRight') { cam.x -= s; clamp(); markMove(); soon(); } else if (e.key === 'ArrowUp') { cam.y += s; clamp(); markMove(); soon(); } else if (e.key === 'ArrowDown') { cam.y -= s; clamp(); markMove(); soon(); } else if (e.key === 'Escape') { sel = -1; selP = -1; showTab('home'); soon(); } else if (e.key === 'Enter' || e.key === ' ') { var ci = at(W / 2, MAIN[3] / 2); if (ci < 0) { showTab('region'); panel.innerHTML = regionList(); } else openCell(ci); focusHead(); } else return; e.preventDefault(); });
   document.querySelectorAll('[data-zoom]').forEach(function (b) { b.addEventListener('click', function () { var z = +b.dataset.zoom; if (!z) { cam = { z: 1, x: 0, y: 0 }; redraw(); } else zoomAt(z > 0 ? 1.5 : 1 / 1.5, W / 2, MAIN[3] / 2); }); });
   if (mini) mini.addEventListener('click', function (e) { if (!mini._map) return; var p = mini._map(e.offsetX, e.offsetY), o = groups[0], bx = o.ox + (p[0] - o.x0) * o.k, by = o.oy + (o.y1 - p[1]) * o.k; if (cam.z < 2) cam.z = 3; cam.x = -(bx - W / 2) * cam.z; cam.y = -(by - MAIN[3] / 2) * cam.z; clamp(); redraw(); });
+  if (leg) leg.addEventListener('click', function (e) { if (e.target.closest('.at-evb')) { EVON = !EVON; recolor(); legend(); redraw(); scheduleView(); var b = leg.querySelector('.at-evb'); if (b) b.focus(); } });
   function setLayer(k) { layer = k; document.querySelectorAll('.at-l[data-layer]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.layer === k)); }); recolor(); legend(); redraw(); }
   document.querySelectorAll('.at-l[data-layer]').forEach(function (b) { b.addEventListener('click', function () { setLayer(b.dataset.layer); }); });
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); redraw(); }, 120); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (MOBAPPLY) MOBAPPLY(); else { size(); redraw(); } }, 120); });
 
   /* daily games (country atlas only): seeded by date and country, the same for everyone; results stay on this device */
   var GAME = { marks: null, click: null }, box = document.getElementById('at-game'), today = new Date().toISOString().slice(0, 10);
@@ -587,7 +703,8 @@
   function load(k) { try { return JSON.parse(localStorage.getItem('nz:atlas:' + D.cc + ':' + k + ':' + today)); } catch (e) { return null; } }
   function share(text) { var b = document.createElement('button'); b.type = 'button'; b.className = 'opt share'; b.textContent = 'Copy my result'; b.onclick = function () { var t = text + ' ' + location.href; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = t; }); } catch (e) { b.textContent = t; } };   /* a refused clipboard shows the text to copy by hand */ box.appendChild(b); }
   var pool = D.cities.filter(function (c) { return c[3] > 0; });
-  function planeKm(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) * D.s * 111.2; }
+  function planeLL(a) { return WORLD ? [unMiller(a[1] * D.s), a[0] * D.s] : [a[1] * D.s, a[0] * D.s / (D.kx || 1)]; }
+  function planeKm(a, b) { var p = planeLL(a), q = planeLL(b); return hkm(p[0], p[1], q[0], q[1]); }   // NZ15-01: game distances are great-circle too
   function pin() {
     var R = rng('pin' + D.cc + today), idx = pick(R, pool.map(function (_, i) { return i; }).filter(function (i) { return CP[D.cities.indexOf(pool[i])][2] === 0; }), 5), k = 0, total = 0, done = load('pin');
     var span = Math.max(60, Math.hypot(groups[0].x1 - groups[0].x0, groups[0].y1 - groups[0].y0) * D.s * 111.2 / 3);
@@ -613,7 +730,7 @@
     if (rounds.length) ask(); else box.innerHTML = '<p>Not enough scored places for this game here.</p>';
   }
   function lens() {
-    var R = rng('lens' + D.cc + today), done = load('lens'), cand = D.layers.map(function (l) { return l[0]; }).filter(function (k) { return k !== 'terrain'; });
+    var R = rng('lens' + D.cc + today), done = load('lens'), cand = D.layers.map(function (l) { return l[0]; }).filter(function (k) { return k !== 'terrain' && k !== 'mine'; });
     if (done) { box.innerHTML = '<p>Today\'s Map detective is done: <span class="score">' + done.score + ' of ' + (done.max || 3) + '</span>.</p>'; share('Map detective ' + D.name + ' ' + today + ': ' + done.score + '/' + (done.max || 3)); return; }
     if (cand.length < 2) { box.innerHTML = '<p>Map detective needs at least two measures on this map.</p>'; return; }
     var qs = pick(R, cand, 3), k = 0, sc = 0, keep = layer;
@@ -630,21 +747,32 @@
      selection. It holds no notes or household details. */
   var SHOW0 = JSON.stringify(SHOWP), vt = 0, VIEWREADY = false;
   function scheduleView() { if (!VIEWREADY || EMBED) return; clearTimeout(vt); vt = setTimeout(writeView, 450); }
-  function viewQuery() { var q = new URLSearchParams(), d0 = JSON.parse(SHOW0); if (layer !== 'terrain') q.set('m', layer); if (cross) q.set('x', cross);
+  function viewQuery() { var q = new URLSearchParams(), d0 = JSON.parse(SHOW0); if (layer !== 'terrain') q.set('m', layer); if (cross) q.set('x', cross); if (EVON) q.set('e', '1');
     if (cam.z > 1.01) { var c = unproject(W / 2, MAIN[3] / 2); q.set('z', cam.z.toFixed(2)); q.set('c', c[0].toFixed(2) + ',' + c[1].toFixed(2)); }
     var ov = Object.keys(SHOWP).filter(function (k) { return !!SHOWP[k] !== !!d0[k]; }).map(function (k) { return (SHOWP[k] ? '+' : '-') + k; }); if (!SHOWR) ov.push('-roads'); if (ov.length) q.set('o', ov.join(','));
     var lim = Object.keys(LIM).filter(function (k) { return LIM[k] > 0; }).map(function (k) { return k + ':' + LIM[k]; }); if (lim.length) q.set('f', lim.join(','));
-    var pid = selM >= 0 && !WORLD ? placeId(selM) : null; if (pid) q.set('p', pid.split(':').slice(1).join(':')); else if (sel >= 0) q.set('r', String(sel)); return q.toString(); }
+    if (VSEL) { if (VSEL.t === 'p') q.set('p', VSEL.id); else if (VSEL.t === 'r') q.set('r', VSEL.id); else q.set(VSEL.t === 'f' ? 'fc' : 'w', VSEL.id); }
+    if (PIN.length && !WORLD) q.set('k', PIN.map(function (p) { return String(AP[p][12 + D.cats.length]); }).join(',')); if (CURTAB === 'filter' || CURTAB === 'cmp') q.set('t', CURTAB);
+    if ([...q.keys()].length) q.set('v', '2'); return q.toString(); }
   function writeView() { try { var s0 = viewQuery(); if (('#' + s0) !== (location.hash || '#')) history.replaceState(null, '', s0 ? '#' + s0 : location.pathname + location.search); } catch (e) {} }
   function readView() { var h = location.hash.slice(1); if (!h || h.indexOf('=') < 0) return; var q; try { q = new URLSearchParams(h); } catch (e) { return; }
+    if (q.get('e') === '1' && !WORLD) EVON = true;
     var m = q.get('m'); if (m && D.layers.some(function (l) { return l[0] === m; })) { layer = m; document.querySelectorAll('.at-l[data-layer]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.layer === m)); }); }
     var x = q.get('x'), xs = document.getElementById('at-xs'); if (x && D.cats.indexOf(x) >= 0 && D.cats.indexOf(layer) >= 0) { cross = x; if (xs) xs.value = x; }
     (q.get('o') || '').split(',').forEach(function (t) { var k = t.slice(1), on = t.charAt(0) === '+'; if (k === 'roads') SHOWR = on; else if (k in SHOWP) SHOWP[k] = on; var b = document.querySelector('.at-lc[data-poi="' + k + '"]'); if (b && (k in SHOWP || k === 'roads')) b.setAttribute('aria-pressed', String(on)); });
     (q.get('f') || '').split(',').forEach(function (t) { var a = t.split(':'); if (a.length === 2 && D.cats.indexOf(a[0]) >= 0 && +a[1] > 0 && +a[1] <= 100) LIM[a[0]] = +a[1]; });
     var z = +q.get('z'), c = (q.get('c') || '').split(',').map(Number); if (z > 1 && z <= ZMAX && c.length === 2 && isFinite(c[0]) && isFinite(c[1])) { var o = groups[0], bx = o.ox + (c[0] - o.x0) * o.k, by = o.oy + (o.y1 - c[1]) * o.k; cam.z = z; cam.x = -(bx - W / 2) * z; cam.y = -(by - MAIN[3] / 2) * z; clamp(); }
-    var p = q.get('p'), r = q.get('r'); if (p && !WORLD) { if (AP && NAP && FIP) { PENDP = p; useAll(AP); } else PENDP = p; } else if (r != null && REG[+r]) setTimeout(function () { openRegion(+r); }, 0); }
-  (function () { if (EMBED) return; var top = document.querySelector('.at-top'); if (!top) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'at-btn ghost at-share'; b.textContent = 'Copy link to this view'; top.appendChild(b);
-    b.addEventListener('click', function () { writeView(); var u = location.href, done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy link to this view'; }, 2600); };
+    var p = q.get('p'), r = q.get('r'), w = q.get('w'), fc = q.get('fc'), k = q.get('k'), t = q.get('t');
+    if (k && !WORLD) PENDK = k.split(',').filter(Boolean).slice(0, 4); if (t === 'filter' || t === 'cmp') PENDT = t;
+    if (p && !WORLD) PENDP = p;
+    else if (r != null) PENDS = function () { if (REG[+r]) openRegion(+r); else viewMissing(); };
+    else if (w) PENDS = function () { var o = (PD.whs || []).filter(function (x) { return String(x[0]) === w; })[0]; if (o) poiPanel([0, 0, 0, 'w', o]); else viewMissing(); };
+    else if (fc) PENDS = function () { var o = (PD.poi || []).filter(function (x) { return ((PD.fk ? PD.fk[x[0]] : x[0]) + '~' + x[1]) === fc; })[0]; if (o) poiPanel([0, 0, 0, 'f', o]); else viewMissing(); };
+    if (PENDS && !FI) { var fS = PENDS; PENDS = null; setTimeout(fS, 0); }
+    if ((PENDP || PENDK || PENDT || PENDS) && AP && NAP && FIP) useAll(AP); }
+  function viewMissing() { if (!panel) return; panel.innerHTML = crumb([rootCrumb()]) + '<p class="at-pk">Shared view</p><h2 tabindex="-1">Not on this map any more</h2><p class="small">The link names a place, region or point that this version of the atlas no longer holds (for example a municipality that has merged). The rest of the view is restored; pick a place on the map or search for it.</p>'; showTab('region'); }
+  (function () { if (EMBED) return; var top = document.querySelector('.at-top'); if (!top) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'at-btn ghost at-share'; var LBL = 'Copy link<span class="at-sx"> to this view</span>'; b.innerHTML = LBL; b.setAttribute('aria-label', 'Copy link to this view'); top.appendChild(b);
+    b.addEventListener('click', function () { writeView(); var u = location.href, done = function (t) { b.textContent = t; setTimeout(function () { b.innerHTML = LBL; }, 2600); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { done('Link copied'); }, function () { done('The address bar holds this view'); }); else done('The address bar holds this view'); }); })();
   /* r24: full screen. The browser's full-screen mode where it exists for the frame, otherwise the frame fills the window; Esc or the
      same button returns. The map then takes all the height the screen leaves beside the top bar and the measure bar. */
@@ -683,7 +811,28 @@
     show: function (keys) { (keys || []).forEach(function (k) { if (k in SHOWP) { SHOWP[k] = true; var b = document.querySelector('.at-lc[data-poi="' + k + '"]'); if (b) b.setAttribute('aria-pressed', 'true'); } }); VER++; redraw(); },
     shown: function () { return Object.keys(SHOWP).filter(function (k) { return SHOWP[k]; }); }
   };
+  /* r25 (owner: "in mobile view the atlas is unworkable"): on phones the atlas becomes a map app. The map stays in view
+     (pinned under the site header) while one of three panels shows beneath it: Measure (measures, cross lens, legend),
+     Layers (every overlay) or Details (overview, place, filter, compare). Held sideways, map and panel sit side by side.
+     Every control stays reachable; nothing is removed. */
+  function mobTop() { var hd = document.querySelector('.site-header'), cs = hd && getComputedStyle(hd); return hd && cs && (cs.position === 'fixed' || cs.position === 'sticky') ? Math.round(hd.getBoundingClientRect().height) : 0; }
+  function setMT(k) { var ui = document.getElementById('at-ui'); if (!ui || !MOB) return; var same = ui.dataset.mt === k; ui.dataset.mt = k; var mt = ui.querySelector('.at-mt'); if (mt) mt.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.mt === k)); });
+    // bring the top of the chosen panel up to just under the pinned map and tab row (never past the atlas)
+    if (!VIEWREADY || !mt) return; var pnl = ui.querySelector(k === 'm' ? '.at-bar' : k === 'l' ? '.at-lp' : '.at-panel'); if (!pnl) return;
+    var stickTop = parseFloat(getComputedStyle(mt).top) || 0, d = mt.getBoundingClientRect().top - stickTop, pr = pnl.getBoundingClientRect(); if (pr.top < mt.getBoundingClientRect().bottom - 2) d = pr.top - mt.getBoundingClientRect().bottom - 4 + (mt.getBoundingClientRect().top - stickTop);
+    if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: reduce ? 'auto' : 'smooth' }); }
+  (function () {
+    var ui = document.getElementById('at-ui'), stage = cv.parentNode; if (!ui || EMBED || !window.matchMedia) return;
+    var mq = matchMedia('(max-width: 700px), (max-height: 500px) and (orientation: landscape) and (max-width: 1000px)'), land = matchMedia('(orientation: landscape) and (max-height: 500px)');
+    var mt = document.createElement('div'); mt.className = 'at-mt'; mt.setAttribute('role', 'tablist'); mt.setAttribute('aria-label', 'Atlas panels');
+    mt.innerHTML = [['m', 'Measure'], ['l', 'Layers'], ['d', 'Details']].map(function (t) { return '<button type="button" role="tab" data-mt="' + t[0] + '" aria-selected="false">' + t[1] + '</button>'; }).join('');
+    stage.parentNode.insertBefore(mt, stage.nextSibling);
+    mt.addEventListener('click', function (e) { var b = e.target.closest('[data-mt]'); if (b) setMT(b.dataset.mt); });
+    function apply() { var was = MOB; MOB = mq.matches; ui.classList.toggle('at-m', MOB); ui.classList.toggle('at-land', MOB && land.matches); if (MOB && !ui.dataset.mt) setMT('m'); ui.style.setProperty('--at-hh', mobTop() + 'px'); if (VIEWREADY) { size(); redraw(); } ui.style.setProperty('--at-sh', (MOB && !land.matches ? Math.round(cv.getBoundingClientRect().height) : 0) + 'px'); }
+    MOBAPPLY = apply; apply(); if (mq.addEventListener) { mq.addEventListener('change', apply); land.addEventListener('change', apply); } else if (mq.addListener) { mq.addListener(apply); land.addListener(apply); }
+  })();
   size(); readView(); applyFilter(); recolor(); legend(); requestAnimationFrame(draw); VIEWREADY = true;
+  if (MOBAPPLY) MOBAPPLY();
   if (EMBED) { var post = function () { try { var u = document.getElementById('at-ui'); window.parent.postMessage({ nzAtlas: 'size', h: u ? Math.ceil(u.getBoundingClientRect().height) : 0 }, location.origin); } catch (x) {} }; if (window.ResizeObserver) new ResizeObserver(post).observe(document.getElementById('at-ui') || document.body); setTimeout(post, 50); try { window.parent.postMessage({ nzAtlas: 'ready' }, location.origin); } catch (x) {} }
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "Bricolage"'), document.fonts.load('700 13px "Public Sans"')]).then(function () { redraw(); }, function () {});
 }

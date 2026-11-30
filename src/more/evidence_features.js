@@ -74,12 +74,12 @@ var districtViewGeneration=0;
 function openDistrictEvidence(){
  var gen=++districtViewGeneration;
  openModal('District evidence','<p>Official observations retain their original administrative unit, year and source. Unknown is not zero. Boundaries are shown only after exact codes, polygon validity and reuse rights pass validation.</p><div id="nz-district-evidence" role="status">Loading district coverage.</div>');
- getJSON('/data/district-evidence/index.json').then(d=>{var host=$('#nz-district-evidence');if(!host||gen!==districtViewGeneration)return;
+ getJSONz('/data/district-evidence/index.json').then(d=>{var host=$('#nz-district-evidence');if(!host||gen!==districtViewGeneration)return;
  host.innerHTML='<p>'+esc(d.geography_warning)+'</p><label>City <select id="nz-district-city">'+d.cities.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.id.charAt(0).toUpperCase()+c.id.slice(1))+'</option>').join('')+'</select></label><div id="nz-district-summary"></div><div id="nz-district-rows"></div>';
  var seq=0;function city(){var id=$('#nz-district-city').value,c=d.cities.find(x=>x.id===id),request=++seq;
  $('#nz-district-summary').innerHTML='<p>'+c.units_with_observations+' of '+c.official_units_expected+' official units have supplied observations. '+c.observations+' retained records. '+(c.boundary_ready?'Validated boundary available.':'Boundary unavailable; no invented map outline.')+'</p><p>'+Object.entries(c.topics).map(([k,v])=>esc(k)+': '+v.rows+' source cells across '+v.units+' units').join('; ')+'. These are not complete quality scores.</p>';
  $('#nz-district-rows').innerHTML='<p role="status">Loading observations.</p>';
- getJSON(c.observations_url).then(x=>{if(gen!==districtViewGeneration||request!==seq||!$('#nz-district-rows'))return;
+ getJSONz(c.observations_url).then(x=>{if(gen!==districtViewGeneration||request!==seq||!$('#nz-district-rows'))return;
  var rows=x.rows||[],names=new Map(rows.map(z=>[z.geographic_code,z.geographic_unit])),box=$('#nz-district-rows');
  if(!rows.length){box.innerHTML='<p>No source observations have been supplied for this city.</p>';return}
  box.innerHTML='<label>Official district <select id="nz-district-unit"><option value="">All units</option>'+[...names].map(([k,n])=>'<option value="'+esc(k)+'">'+esc(n)+' ['+esc(k)+']</option>').join('')+'</select></label><p><a href="'+esc(c.observations_url)+'">Complete records and licences</a></p><div id="nz-district-table"></div><button id="nz-district-next">Next records</button>';

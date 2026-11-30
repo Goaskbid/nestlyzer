@@ -117,10 +117,12 @@ ${(() => { const T = J('build/source/oecd_taxing_wages_2025.json'); if (!T) retu
 <h2 id="evidence" style="font-size:var(--step-2);margin:30px 0 8px">Evidence for every profile</h2><p>Two checks run with every release. <b>Population context:</b> in each country with an official five-year population change, did the profile's top 30 grow faster than the country's other places? <b>Documented hubs:</b> for profiles with retained reference examples, how many of the named hubs appear in the world top 100 metro areas? These diagnostic outputs do not alter scores directly, but their underlying inputs can overlap scoring inputs. They are development checks, not independent validation.</p>
 <div class="wx-tabwrap"><table class="wx-tab"><thead><tr><th>Profile</th><th class="num">Population growth: countries where the top grew faster</th><th>Verdict</th><th class="num">Documented hubs in the world top 100</th></tr></thead><tbody>${prof.filter((p) => ev[p[0]][0] || ev[p[0]][1]).map((p) => { const [a, b] = ev[p[0]]; return `<tr><td>${esc(p[1])}</td><td class="num">${a ? a[0] + ' of ' + a[1] : '–'}</td><td>${a ? esc(a[3]) : '–'}</td><td class="num">${b ? b[0] + ' of ' + b[1] : '–'}</td></tr>`; }).join('')}</tbody></table></div>
 <script>window.NZW=${JSON.stringify({ P: prof, N: names, R: Object.fromEntries(Object.entries(ready).map(([c, r]) => [c, r])), RD: READY, EV: ev, V: VERSION, SC: SCOPE_CC, CP: Object.fromEntries(meta.countries.map((c) => [c.cc, countryPath ? countryPath(c.cc) : '/'])) }).replace(/</g, '\\u003c')};</script>
-<script>${WORLD_JS}</script>`;
+<script>${GUNZIP}${WORLD_JS}</script>`;
   page({ p: '/world/', title: 'Worldwide ranking of places to live and business locations | Nestlyzer', desc: `Search ${meta.countries.length} countries at once: the best places to live and the best business locations worldwide, by continent and by profile, with the evidence behind every score.`, body, crumbs: [['Home', '/'], ['Worldwide', '/world/']] });
 }
 
+// r25: the rank files are published gzipped (headroom); the page carries the same small inflater as the app (native DecompressionStream first)
+const GUNZIP = (() => { const t = fs.readFileSync(new URL('../src/js/01-gunzip.js', import.meta.url), 'utf8'); const i = t.indexOf('var NZ_DATA_GZ'); if (i < 0) throw new Error('gunzip source changed'); return t.slice(0, i); })() + fs.readFileSync(new URL('../src/js/01-gunzip.js', import.meta.url), 'utf8').match(/function nzGunzipText[\s\S]*?\n\}\n/)[0];
 const WORLD_JS = `(function(){var W=window.NZW,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
 var st={m:'home',s:'world',p:'young_family',cc:'',all:false,layers:[]},cache={},generation=0;
 function readFragment(){try{var h=new URLSearchParams(location.hash.slice(1)),s=h.get('g'),p=h.get('p'),cc=h.get('cc');
@@ -132,7 +134,7 @@ function readFragment(){try{var h=new URLSearchParams(location.hash.slice(1)),s=
 }catch(e){st.s='world';st.p='young_family';st.m='home';st.cc='';st.all=false}}
 readFragment();
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function load(s){return cache[s]=cache[s]||fetch('/data/rank/'+s+'.json?v='+W.V).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(e){delete cache[s];throw e})}
+function load(s){return cache[s]=cache[s]||fetch('/data/rank/'+s+'.json.gz?v='+W.V).then(function(r){return r.ok?r:fetch('/data/rank/'+s+'.json?v='+W.V)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(nzGunzipText).then(JSON.parse).catch(function(e){delete cache[s];throw e})}
 function link(cc,id){return '/#/explore?'+new URLSearchParams({cc:cc,p:st.p,sel:id}).toString()}
 function flag(cc){return '<img class="flag" src="/assets/flags/'+cc.toLowerCase()+'.png" alt="" width="19" height="14" loading="lazy">'}
 function evHTML(){var e=W.EV[st.p]||[],a=e[0],b=e[1],o='';

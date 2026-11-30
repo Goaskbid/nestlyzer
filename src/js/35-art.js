@@ -35,7 +35,7 @@ var ART = { ch: null, nuts: null, loading: null };
 function ensureArtGeo() {
   if (ART.loading) return ART.loading;
   ART.loading = loadScript('/vendor/topojson-client.min.js?v=' + VERSION).then(function () {
-    return Promise.all([getJSON('/data/geo/ch.topo.json?v=' + VERSION), getJSON('/data/geo/nuts3.topo.json?v=' + VERSION)]);
+    return Promise.all([getJSONz('/data/geo/ch.topo.json?v=' + VERSION), getJSONz('/data/geo/nuts3.topo.json?v=' + VERSION)]);
   }).then(function (a) {
     function index(fc, key) {
       var m = {};
@@ -58,7 +58,7 @@ function pathFor(g, P) {
 var ART_W = {};
 function ensureArtWorld(ccs) {
   return Promise.all(ccs.filter(function (cc, i, a) { return isWorld(cc) && a.indexOf(cc) === i; }).map(function (cc) {
-    if (!ART_W[cc]) ART_W[cc] = getJSON('/data/geo/w/' + cc + '.json?v=' + VERSION).then(function (fc) {
+    if (!ART_W[cc]) ART_W[cc] = getJSONz('/data/geo/w/' + cc + '.json?v=' + VERSION).then(function (fc) {
       if (!ART.nuts) return;
       fc.features.forEach(function (f) { if (ART.nuts.by[f.properties.id]) return; var b = [180, 90, -180, -90]; walk(f.geometry, function (p) { if (p[0] < b[0]) b[0] = p[0]; if (p[1] < b[1]) b[1] = p[1]; if (p[0] > b[2]) b[2] = p[0]; if (p[1] > b[3]) b[3] = p[1]; }); f.bbox = b; ART.nuts.list.push(f); ART.nuts.by[f.properties.id] = f; });
     }).catch(function () { delete ART_W[cc]; });

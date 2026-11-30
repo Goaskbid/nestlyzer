@@ -356,7 +356,7 @@ function hydratePlaceMore(r) {
 function trendChipsInline(r) { var t = trendLine(r); return t ? '<div class="small muted" style="margin-top:6px">' + esc(t) + '</div>' : ''; }
 var PAGES_P = null;
 function linkPage(r) {
-  if (!PAGES_P) PAGES_P = getJSON('/data/pages.json?v=' + VERSION).catch(function () { return {}; });
+  if (!PAGES_P) PAGES_P = getJSONz('/data/pages.json?v=' + VERSION).catch(function () { return {}; });
   PAGES_P.then(function (m) { var a = $('[data-pagelink="' + CSS.escape(r.id) + '"]'); if (a && m[r.id]) { a.href = m[r.id]; a.hidden = false; } });
 }
 

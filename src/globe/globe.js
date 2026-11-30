@@ -90,7 +90,7 @@ window.NZGLOBE = function (o) {
 
   var D = null, meta = null, bufs = {}, order = {}, bandCache = {}, cur = { a: 0, b: 0, mix: 1, t0: 0 };
   var W = 0, H = 0, dpr = 1, C = [0, 0], R = 1, K = 1, lon0 = 10 * Math.PI / 180, lat0 = 26 * Math.PI / 180;
-  var running = false, raf = 0, last = 0, lastDraw = 0, seen = true, revealT0 = 0, reveal = 0, lost = false, LN = null;
+  var running = false, raf = 0, last = 0, lastDraw = 0, cost = 0, seen = true, revealT0 = 0, reveal = 0, lost = false, LN = null;
 
   function bands(pi) {
     if (bandCache[pi]) return bandCache[pi];
@@ -182,7 +182,11 @@ window.NZGLOBE = function (o) {
     if (reveal < 1) { var k = still ? 1 : Math.min(1, (t - revealT0) / 1900); reveal = k >= 1 ? 1 : 1 - Math.pow(1 - k, 2); more = true; }
     if (cur.mix < 1) { cur.mix = still ? 1 : Math.min(1, (t - cur.t0) / 750); more = true; }
     // about 40 frames a second is smooth for a slow turn and spares phones and 120 Hz screens
-    if (!more || t - lastDraw >= 24) { draw(); lastDraw = t; }
+    // speed (owner: "slowness is not ok"): the frame budget follows what a draw really costs on this device; a phone that needs
+    // long to draw a frame gets fewer frames, and one that cannot keep up stops turning once the globe has appeared
+    var gap = cost > 30 ? 120 : cost > 14 ? 60 : 24;
+    if (!more || t - lastDraw >= gap) { var c0 = performance.now(); draw(); cost = cost * 0.7 + (performance.now() - c0) * 0.3; lastDraw = t; }
+    if (more && reveal >= 1 && cur.mix >= 1 && cost > 45) { more = false; }
     if (more) raf = requestAnimationFrame(frame); else running = false;
   }
   function kick() { if (raf) return; if (!o.active() || !seen || document.hidden || lost || !D) { draw(); return; } running = true; last = 0; raf = requestAnimationFrame(frame); }
@@ -243,7 +247,7 @@ window.NZGLOBE2D = function (o) {
   var rgb = [[33, 56, 79]].concat(RAMP.map(function (h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }));
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var D = null, meta = null, bandCache = {}, band = null, W = 0, H = 0, dpr = 1, C = [0, 0], R = 1, lon0 = 0, lat0 = 26 * Math.PI / 180;
-  var raf = 0, last = 0, lastDraw = 0, seen = true, LN = null, buf = null, off = null, offc = null, fade = 0;
+  var raf = 0, last = 0, lastDraw = 0, cost2 = 0, seen = true, LN = null, buf = null, off = null, offc = null, fade = 0;
   function alphaOf(b) { return b < 1 ? 0.08 : 0.09 + 0.91 * Math.pow(b / 15, 2.2); }
   function bands(pi) {
     if (bandCache[pi]) return bandCache[pi];
@@ -311,8 +315,9 @@ window.NZGLOBE2D = function (o) {
     var still = reduce.matches;
     if (!still) { lon0 -= speed(lon0) * dt; lon0 = (lon0 + 4 * Math.PI) % (2 * Math.PI); }
     fade = still ? 1 : Math.min(1, fade + dt / 1.5);
-    if (t - lastDraw >= 40) { draw(); lastDraw = t; }
-    if (!still || fade < 1) raf = requestAnimationFrame(frame);
+    var gap2 = cost2 > 30 ? 160 : cost2 > 14 ? 80 : 40;   // the canvas fallback slows down on slow devices and stops turning when it cannot keep up
+    if (t - lastDraw >= gap2) { var c1 = performance.now(); draw(); cost2 = cost2 * 0.7 + (performance.now() - c1) * 0.3; lastDraw = t; }
+    if ((!still && !(fade >= 1 && cost2 > 45)) || fade < 1) raf = requestAnimationFrame(frame);
   }
   function kick() { if (raf) return; if (!o.active() || !seen || document.hidden || !D) { draw(); return; } last = 0; raf = requestAnimationFrame(frame); }
   api.set = function (k) { if (!meta) { o.prof = k; return false; } var i = meta.profiles.indexOf(k); if (i < 0) return false; band = bands(i); draw(); kick(); return true; };

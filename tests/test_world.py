@@ -39,7 +39,8 @@ with sync_playwright() as pw:
         ctx.add_init_script("try{localStorage.setItem('nz:consent2', JSON.stringify({v:2,a:false,d:false,t:1}))}catch(e){}")
         pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); tag = 'phone' if dev else 'desktop'
         pg.goto(B + '/world/', wait_until='load'); pg.wait_for_function("document.querySelectorAll('#wx-list .wx-row[data-id]').length>=25", timeout=30000)
-        n = pg.evaluate("[document.querySelectorAll('#wx-list .wx-row[data-id]').length, document.querySelectorAll('#wx-pins circle').length, document.querySelectorAll('#wx-ev section').length, document.documentElement.scrollWidth>innerWidth+1, !!document.querySelector('.nz-note')]")
+        pg.evaluate("document.getElementById('wx-atlas').scrollIntoView()"); pg.wait_for_function("(function(){try{var A=document.getElementById('wx-atlas').contentWindow.NZAtlas;return A&&A.count()>=90}catch(e){return false}})()", timeout=60000)
+        n = pg.evaluate("[document.querySelectorAll('#wx-list .wx-row[data-id]').length, document.getElementById('wx-atlas').contentWindow.NZAtlas.count(), document.querySelectorAll('#wx-ev section').length, document.documentElement.scrollWidth>innerWidth+1, !!document.querySelector('.nz-note')]")
         check(tag + '-load', n[0] == 25 and n[1] >= 90 and n[2] == 3 and not n[3] and n[4], f'{tag}: 25 places listed, {n[1]} on the map, 3 evidence boxes, advice notice, fits the screen')
         pg.click('[data-wmode="biz"]'); pg.wait_for_timeout(700)
         b = pg.evaluate("[[...document.querySelectorAll('.wx-chip')].filter(c=>c.offsetWidth>0).every(c=>c.dataset.biz==='1'), document.querySelector('.wx-chip[aria-pressed=\"true\"]').dataset.wp, location.hash]")
@@ -63,9 +64,14 @@ with sync_playwright() as pw:
     t = pg.evaluate("document.querySelector('#place [data-fac]').textContent")
     check('facilities', 'BASF' in t and 'km' in t, 'Ludwigshafen, Around tab: infrastructure and industry nearby lists BASF Ludwigshafen with its distance')
     nf = json.load(open(os.path.join(ROOT, 'data/facilities.json')))['counts']
-    pg.goto(B + '/world/', wait_until='load'); pg.wait_for_selector('[data-wl="seaport"]'); pg.click('[data-wl="seaport"]'); pg.wait_for_function("document.querySelectorAll('#wx-fac rect').length>50", timeout=20000)
-    n = pg.evaluate("[document.querySelectorAll('#wx-fac rect').length, document.querySelectorAll('#wx-charts figure').length]")
-    check('layers', n[0] == nf['seaport'] and n[1] == 3, f'world map layer: {n[0]} seaports drawn, 3 charts under the evidence boxes')
+    nsea = sum(1 for f in json.load(open(os.path.join(ROOT, 'data/facilities.json')))['items'] if f.get('kind') == 'seaport' and isinstance(f.get('lat'), (int, float)) and f['lat'] > -56)
+    pg.goto(B + '/world/#layers=learning', wait_until='load'); pg.evaluate("document.getElementById('wx-atlas').scrollIntoView()")
+    pg.wait_for_function("(function(){try{var d=document.getElementById('wx-atlas').contentDocument;return d.querySelector('.at-lc[data-poi=\"seaport\"]')&&d.defaultView.NZAtlas.count()>50}catch(e){return false}})()", timeout=60000); pg.wait_for_timeout(500)
+    fr = pg.frame(url=lambda u: 'embed=1' in u)
+    n = fr.evaluate("[+document.querySelector('.at-lc[data-poi=\"seaport\"] small').textContent.replace(/,/g,''), document.querySelector('.at-lc[data-poi=\"learning\"]').getAttribute('aria-pressed'), NZAtlas.shown().indexOf('wn')>=0, document.querySelectorAll('.at-lc').length]")
+    fr.click('.at-lc[data-poi="coal"]'); off = fr.evaluate("document.querySelector('.at-lc[data-poi=\"coal\"]').getAttribute('aria-pressed')")
+    nc = pg.evaluate("document.querySelectorAll('#wx-charts figure').length")
+    check('layers', n[0] == nsea and n[1] == 'true' and n[2] and n[3] >= 12 and off == 'false' and nc == 3, f'world map: {n[0]} seaports in their layer, {n[3]} layers (natural heritage on, learning cities switched on from the link, coal switched off by a tap), 3 charts under the evidence boxes')
     pg.close()
     # entry points: the header and the start page link to the module
     pg = br.new_page(); pg.goto(B + '/', wait_until='load')

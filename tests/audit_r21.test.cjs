@@ -202,9 +202,9 @@ test('r23 world atlas: the whole Earth in fine hexagons, honest map style, wonde
   assert.match(A, /ZMAX = WORLD \? 90/, 'deep zoom on the world map');
   assert.match(A, /function drawPoi\(/); assert.match(A, /function poiPanel\(/); assert.match(A, /data-poi|dataset\.poi/, 'wonders and facilities can be shown or hidden');
   assert.match(A, /Not yet covered by Nestlyzer/, 'countries without data say so');
-  assert.match(A, /function drawRoads\(/, 'roads are drawn'); assert.match(A, /dataset\.poi = 'roads'/, 'roads can be switched off');
+  assert.match(A, /function drawRoads\(/, 'roads are drawn'); assert.match(A, /\['roads', 'Roads', 'roads'/, 'roads can be switched off'); assert.match(A, /function drawRail\(/, 'railways are drawn'); assert.match(A, /\['wn', 'Natural heritage'/, 'natural heritage is its own layer'); assert.match(B, /rail, whs, poi, fk: FK, plb: PLB, roster: ROSTER, roads \}/, 'country atlases ship railways, heritage and facilities'); assert.match(B, /fk: FK, rail: wrail/, 'world map ships main railway lines');
   assert.match(B, /roads: wroads/, 'world map ships motorways and highways'); assert.match(B, /roster: ROSTER, roads \}/, 'country atlases ship their roads');
-  const rj = JSON.parse(fs.readFileSync(path.join(R, 'build/source/world_roads.json'), 'utf8')); assert.ok(rj.lines.length > 50000 && /Natural Earth/.test(rj.source), 'Natural Earth road network present');
+  const rj = JSON.parse(fs.readFileSync(path.join(R, 'build/source/world_roads.json'), 'utf8')); assert.ok(rj.lines.length > 50000 && /Natural Earth/.test(rj.source), 'Natural Earth road network present'); const rl = JSON.parse(fs.readFileSync(path.join(R, 'build/source/world_rail.json'), 'utf8')); assert.ok(rl.lines.length > 20000 && /Natural Earth/.test(rl.source), 'Natural Earth railway network present');
   assert.match(A, /var TABS = FINE && !WORLD \?/, 'the world map keeps its Overview and Country tabs; place filters and compare belong to the country atlases');
   assert.match(B, /not measured land cover/);
 });

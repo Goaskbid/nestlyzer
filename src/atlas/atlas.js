@@ -9,6 +9,8 @@
   if (el.dataset.src) gunzipJSON(el.dataset.src).then(boot, function () { var lg = document.getElementById('at-legend'); if (lg) lg.textContent = 'The map data could not be loaded. Reload the page, or open it in an up-to-date browser.'; });
   else boot(JSON.parse(el.textContent));
   function boot(D) {
+  var EMBED = D.mode === 'world' && /[?&]embed=1(&|$)/.test(location.search);   /* r24: the world page shows this map inside its own page */
+  if (EMBED) { document.documentElement.classList.add('at-embed'); var ui0 = document.getElementById('at-ui'); if (ui0) { document.querySelectorAll('body style, body link[rel="stylesheet"]').forEach(function (n) { document.head.appendChild(n); }); document.body.replaceChildren(ui0); } }
   var WORLD = D.mode === 'world', ctx = cv.getContext('2d'), tip = document.getElementById('at-tip'), leg = document.getElementById('at-legend');
   var asideEl = document.getElementById('at-panel'), mini = document.getElementById('at-mini'), mctx = mini && mini.getContext('2d'), panel = document.getElementById('at-region'), home = document.getElementById('at-home');
   var S3 = Math.sqrt(3), T = D.tiles, N = T.length, CI = {}, NI = D.ni || 17, GI = NI + 1, RI = NI + 2; D.cats.forEach(function (k, i) { CI[k] = 8 + i; });
@@ -62,6 +64,8 @@
     dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.parentNode.clientWidth;
     var m = groups[0], aspect = (m.y1 - m.y0) / (m.x1 - m.x0), strip = insets.length ? Math.round(Math.max(90, Math.min(150, W * 0.14))) : 0;
     H = W < 700 ? Math.round(Math.max(340, Math.min(W * aspect + strip + 20, window.innerHeight * 0.75))) : Math.round(Math.max(440, Math.min(W * aspect + strip + 20, window.innerHeight * 0.82, 940)));
+    if (EMBED) H = Math.round(Math.max(320, Math.min(W * 0.62, W < 700 ? 420 : 600)));
+    var uiF = document.getElementById('at-ui'); if (uiF && uiF.classList.contains('at-full')) { var tb = uiF.querySelector('.at-top'), bb = uiF.querySelector('.at-bar'); H = Math.round(Math.max(300, window.innerHeight - (tb ? tb.offsetHeight : 0) - (bb ? bb.offsetHeight : 0) - 2)); }
     var side = asideEl && asideEl.getBoundingClientRect().left > cv.getBoundingClientRect().left + 40;   // panel beside the map: map and panel share one height
     if (side && !WORLD) H = Math.max(H, Math.round(Math.min(window.innerHeight * 0.8, 860)));
     if (asideEl) asideEl.style.maxHeight = side ? H + 'px' : '';
@@ -100,9 +104,9 @@
   }
   // filter: lowest score per measure; a place outside any limit is dimmed
   /* NZ13-01: the analysis roster holds every place of the country (loaded beside the page); the drawing palette refers to it */
-  var FI = FINE && !WORLD && D.fine.fi ? D.fine.fi : null, AP = FI ? null : PL, NAP = FI ? (D.fine.nall || 0) : NP, FIP = null, PASSA = null, WANT = -1, selM = -1;
+  var PENDP = '', FI = FINE && !WORLD && D.fine.fi ? D.fine.fi : null, AP = FI ? null : PL, NAP = FI ? (D.fine.nall || 0) : NP, FIP = null, PASSA = null, WANT = -1, selM = -1;
   function apcat(p, c) { var j = D.cats.indexOf(c); return j < 0 ? -1 : AP[p][12 + j]; }
-  function useAll(rows) { AP = rows; NAP = rows.length; FIP = new Int32Array(NAP).fill(-1); FI.forEach(function (fi, p) { FIP[fi] = p; }); applyFilter(); recolor(); redraw(); var ft = document.getElementById('at-filter'); if (ft && !ft.hidden) filterUI(); if (WANT >= 0) { var w = WANT; WANT = -1; openPlace(w); } }
+  function useAll(rows) { AP = rows; NAP = rows.length; FIP = new Int32Array(NAP).fill(-1); FI.forEach(function (fi, p) { FIP[fi] = p; }); applyFilter(); recolor(); redraw(); var ft = document.getElementById('at-filter'); if (ft && !ft.hidden) filterUI(); if (WANT >= 0) { var w = WANT; WANT = -1; openPlace(w); } if (PENDP) { var oid = PENDP, ix = 12 + D.cats.length; PENDP = ''; for (var q = 0; q < NAP; q++) if (String(AP[q][ix]) === oid) { openPlace(q); break; } } }
   if (FI) gunzipJSON(D.fine.rsrc || location.pathname.replace(/[^\/]*$/, '') + 'places.json.gz').then(function (j) { if (j && Array.isArray(j.rows) && j.rows.length === D.fine.nall) useAll(j.rows); else throw new Error('incomplete'); }).catch(function () { var q = document.getElementById('at-q'); if (q) q.placeholder = 'Place list unavailable; reload or update this browser'; });
   var LIM = {}, PASS = new Uint8Array(NP).fill(1), nLim = 0;
   function applyFilter() { var ks = Object.keys(LIM).filter(function (k) { return LIM[k] > 0; }); nLim = ks.length; if (!AP) return; PASSA = new Uint8Array(NAP); for (var p = 0; p < NAP; p++) { var ok = 1; for (var j = 0; j < ks.length; j++) { var v = apcat(p, ks[j]); if (!(v >= LIM[ks[j]])) { ok = 0; break; } } PASSA[p] = ok; } for (var q = 0; q < NP; q++) PASS[q] = PASSA[FI ? FI[q] : q]; }
@@ -136,12 +140,12 @@
     (main ? [0] : insets).forEach(function (g) { var rg = sk(g) * F; [[3.2, 'rgba(126,196,224,.16)'], [1.7, 'rgba(150,214,236,.26)']].forEach(function (b) { ctx.beginPath(); for (i = 0; i < M; i++) { if (!VIS[i] || !CB[i] || CG[i] !== g) continue; for (var d = 0; d < 6; d++) if (CB[i] & (1 << d)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d); } ctx.lineWidth = Math.max(2, Math.min(40, rg * b[0])); ctx.strokeStyle = b[1]; ctx.stroke(); }); });
     var byC = {}; for (i = 0; i < M; i++) { if (!ok(i)) continue; (byC[COL[i]] || (byC[COL[i]] = [])).push(i); }
     var grow = 1.02; Object.keys(byC).forEach(function (c) { ctx.beginPath(); byC[c].forEach(function (j) { hexPath(ctx, SXC[j], SYC[j], SRC[j] * grow); }); ctx.fillStyle = c; ctx.fill(); });
-    if (WORLD && main) drawRivers(rad0); if (main && SHOWR) drawRoads(rad0);
+    if (WORLD && main) drawRivers(rad0); if (main && SHOWR) drawRoads(rad0); if (main) drawRail(rad0);
     if (rad0 > 4.5 && FINE && !WORLD) { ctx.beginPath(); for (i = 0; i < M; i++) { if (!ok(i) || !PB[i]) continue; for (var d1 = 0; d1 < 3; d1++) if (PB[i] & (1 << d1)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d1); } ctx.lineWidth = 0.7; ctx.strokeStyle = 'rgba(20,30,24,.16)'; ctx.stroke(); }
     ctx.beginPath(); for (i = 0; i < M; i++) { if (!ok(i) || !RB[i]) continue; for (var d3 = 0; d3 < 3; d3++) if (RB[i] & (1 << d3)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d3); }
     if (WORLD) { ctx.lineWidth = rad0 > 3 ? 1.6 : 0.9; ctx.strokeStyle = 'rgba(255,240,205,.55)'; ctx.stroke(); } else { ctx.setLineDash([5, 4]); ctx.lineWidth = rad0 > 3 ? 1.4 : 1; ctx.strokeStyle = 'rgba(255,248,226,.62)'; ctx.stroke(); ctx.setLineDash([]); }
     ctx.beginPath(); for (i = 0; i < M; i++) { if (!ok(i) || !CB[i]) continue; for (var d4 = 0; d4 < 6; d4++) if (CB[i] & (1 << d4)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d4); } ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(14,38,58,.7)'; ctx.stroke();
-    if (main && rad0 > 6.5 && layer === 'terrain') { for (i = 0; i < M; i++) if (VIS[i] && !CG[i]) { ctx.globalAlpha = nLim && !PASS[CPI[i]] ? 0.3 : 1; glyph(i, SXC[i], SYC[i], SRC[i]); } ctx.globalAlpha = 1; }
+    if (main && rad0 > 6.5 && layer === 'terrain') { for (i = 0; i < M; i++) if (VIS[i] && !CG[i] && (rad0 > 16 || ((hsh(i) * 7.7) % 1) < 0.45)) {   /* r24: fewer repeated ornaments; every cell only when close in */ ctx.globalAlpha = nLim && !PASS[CPI[i]] ? 0.3 : 1; glyph(i, SXC[i], SYC[i], SRC[i]); } ctx.globalAlpha = 1; }
     if (main && WORLD && FINE && rad0 > 3.2) worldTowns(rad0);
     if (main && rad0 > 4 && layer !== 'terrain') for (i = 0; i < M; i++) if (VIS[i] && ISC[i] && !CG[i] && PL[CPI[i]][1] > 2000) { ctx.beginPath(); ctx.arc(SXC[i], SYC[i], Math.min(5, 1.2 + Math.log10(PL[CPI[i]][1]) * 0.6), 0, 7); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(12,28,44,.8)'; ctx.stroke(); }
   }
@@ -170,9 +174,9 @@
     ctx.globalAlpha = 1; ctx.restore();
     // a soft vignette, like the edge of a map table
     var vg = ctx.createRadialGradient(W / 2, MAIN[3] / 2, Math.min(W, MAIN[3]) * 0.45, W / 2, MAIN[3] / 2, Math.hypot(W, MAIN[3]) * 0.62); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,12,22,.38)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, MAIN[3]);
-    if (prog >= 0.5) { bannerBoxes(); if (WORLD && FINE) worldLabels(1); if (WORLD) drawPoi(rad0); placeNames(); if (WORLD && FINE) worldLabels(2); else labels(); banners(Math.min(1, (prog - 0.5) / 0.5)); }
+    if (prog >= 0.5) { bannerBoxes(); if (WORLD && FINE) worldLabels(1); drawPoi(rad0); drawRank(); placeNames(); if (WORLD && FINE) worldLabels(2); else labels(); banners(Math.min(1, (prog - 0.5) / 0.5)); }
     if (prog >= 1 && GAME.marks) GAME.marks();
-    drawMini();
+    drawMini(); scheduleView();
     if (prog < 1) requestAnimationFrame(draw);
   }
   function redraw() { start = -1e9; draw(performance.now()); }
@@ -202,6 +206,17 @@
   var RIV = (D.rivers || []).map(function (rv) { var pts = []; for (var j = 1; j + 1 < rv.length; j += 2) pts.push([rv[j] / D.s, rv[j + 1] / D.s]); return [rv[0], pts]; });
   // r23: roads (Natural Earth 1:10m): motorways gold on a dark casing, highways cream, main roads from closer zoom; drawn on the land layer
   var SHOWR = true, ROADS = ((WORLD ? D.roads : D.fine && D.fine.roads) || []).map(function (rd) { var pts = [], a = Infinity, b = Infinity, c = -Infinity, d = -Infinity, k = WORLD ? D.s : 1; for (var j = 1; j + 1 < rd.length; j += 2) { var x = rd[j] / k, y = rd[j + 1] / k; pts.push([x, y]); a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); } return [rd[0], pts, a, b, c, d]; });
+  // r24: railways (Natural Earth 1:10m): a dark line with white sleepers, main lines first, other lines from closer zoom
+  var RAIL = ((WORLD ? D.rail : D.fine && D.fine.rail) || []).map(function (rd) { var pts = [], a = Infinity, b = Infinity, c = -Infinity, d = -Infinity, k = WORLD ? D.s : 1; for (var j = 1; j + 1 < rd.length; j += 2) { var x = rd[j] / k, y = rd[j + 1] / k; pts.push([x, y]); a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); } return [rd[0], pts, a, b, c, d]; });
+  function drawRail(rad0) {
+    if (!RAIL.length || !SHOWP.rail) return; var z = cam.z, minCls = WORLD ? (z < 2 ? -1 : 0) : (z < 1.4 ? 0 : z < 3 ? 1 : 2); if (minCls < 0) return;
+    var vx0 = Infinity, vx1 = -Infinity, vy0 = Infinity, vy1 = -Infinity; [[0, 0], [W, 0], [0, MAIN[3]], [W, MAIN[3]]].forEach(function (pt) { var gx = ux(pt[0]), gy = uy(pt[1]); vx0 = Math.min(vx0, gx); vx1 = Math.max(vx1, gx); vy0 = Math.min(vy0, gy); vy1 = Math.max(vy1, gy); });
+    ctx.save(); ctx.lineCap = 'butt'; ctx.lineJoin = 'round'; var base = Math.max(1, Math.min(3, rad0 * 0.17));
+    for (var cls = 2; cls >= 0; cls--) { if (cls > minCls) continue; var w = base * (cls === 0 ? 1.15 : cls === 1 ? 0.95 : 0.75);
+      ctx.beginPath(); RAIL.forEach(function (rd) { if (rd[0] !== cls || rd[4] < vx0 || rd[2] > vx1 || rd[5] < vy0 || rd[3] > vy1) return; rd[1].forEach(function (pt, j) { var x = sx(0, pt[0]), y = sy(0, pt[1]); if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); });
+      ctx.setLineDash([]); ctx.lineWidth = w + 1.4; ctx.strokeStyle = 'rgba(24,30,40,.82)'; ctx.stroke(); ctx.setLineDash([w * 2.2, w * 2.2]); ctx.lineWidth = w * 0.55; ctx.strokeStyle = cls === 0 ? 'rgba(250,250,250,.95)' : 'rgba(236,236,236,.8)'; ctx.stroke(); }
+    ctx.setLineDash([]); ctx.restore();
+  }
   function ux(X) { var o = groups[0]; return ((X - W / 2 - cam.x) / cam.z + W / 2 - o.ox) / o.k + o.x0; }
   function uy(Y) { var o = groups[0]; return o.y1 - (((Y - MAIN[3] / 2 - cam.y) / cam.z + MAIN[3] / 2) - o.oy) / o.k; }
   function drawRoads(rad0) {
@@ -225,9 +240,12 @@
       var x = sx(0, X[i]), y = sy(0, Y[i]); if (x < -40 || x > W + 40 || y < -40 || y > MAIN[3] + 20) continue; townAt(x, y, s, t[2], t[6] > 0 ? t[6] : 0, ((t[0] * 7 + t[1] * 13) % 10) / 10); }
     ctx.restore();
   }
-  var POIK = (D.fk || []).map(function (k) { return { nuclear: ['Nuclear power station', '#f2c230', 'ind'], coal: ['Coal power station', '#8a8f96', 'ind'], chemical: ['Chemical park or refinery', '#c05ad8', 'ind'], seaport: ['Seaport', '#3aa0e0', 'trade'], terminal: ['Inland terminal or dry port', '#3fc28a', 'trade'], zone: ['Special economic zone or free port', '#e0763a', 'trade'], learning: ['UNESCO Learning City', '#b98af0', 'learn'] }[k] || [k, '#999', 'ind']; });
-  var SHOWP = { wonder: true, ind: true, trade: true, learn: false }, PHIT = [];
-  function badge(x, y, r, fill, ring, draw) { ctx.beginPath(); ctx.arc(x + 1, y + 2, r, 0, 7); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = Math.max(1.5, r * .16); ctx.strokeStyle = ring; ctx.stroke(); ctx.save(); ctx.translate(x, y); ctx.scale(r / 10, r / 10); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; draw(); ctx.restore(); }
+  /* r24: points of interest on every map (world and country): one layer per kind, each switchable on its own */
+  var PD = WORLD ? D : (D.fine || {}), PK = WORLD ? D.s : 1;
+  var POIK = (PD.fk || []).map(function (k) { return { nuclear: ['Nuclear power station', '#f2c230', 'nuclear'], coal: ['Coal power station', '#8a8f96', 'coal'], chemical: ['Chemical park or refinery', '#c05ad8', 'chemical'], seaport: ['Seaport', '#3aa0e0', 'seaport'], terminal: ['Inland terminal or dry port', '#3fc28a', 'terminal'], zone: ['Special economic zone or free port', '#e0763a', 'zone'], learning: ['UNESCO Learning City', '#b98af0', 'learning'], airport: ['Airport', '#e8eef6', 'airport'] }[k] || [k, '#999', k]; });
+  var WHC = { c: ['wc', 'cultural', '#b8862a', 'rgba(240,196,80,.95)'], n: ['wn', 'natural', '#2f8a4e', 'rgba(110,200,120,.95)'], m: ['wm', 'mixed', '#2b7f8f', 'rgba(100,190,210,.95)'] };
+  var SHOWP = { wc: true, wn: true, wm: true, nuclear: true, coal: true, chemical: true, seaport: true, terminal: true, zone: true, airport: !WORLD, learning: false, rail: true }, PHIT = [];
+  function badge(x, y, r, fill, ring, draw) { ctx.beginPath(); ctx.arc(x + 1, y + 2, r, 0, 7); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); var gr = ctx.createRadialGradient(x - r * .35, y - r * .45, r * .1, x, y, r); var fc = hx(fill); gr.addColorStop(0, rgb(fc, 1.35)); gr.addColorStop(1, rgb(fc, .85)); ctx.fillStyle = gr; ctx.fill(); ctx.lineWidth = Math.max(1.5, r * .16); ctx.strokeStyle = ring; ctx.stroke(); ctx.save(); ctx.translate(x, y); ctx.scale(r / 10, r / 10); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; draw(); ctx.restore(); }
   var ICON = {
     cultural: function () { ctx.fillRect(-6, 4, 12, 2); ctx.fillRect(-6, -5, 12, 1.6); ctx.beginPath(); ctx.moveTo(-7, -5); ctx.lineTo(0, -9); ctx.lineTo(7, -5); ctx.fill(); [-4.5, -1.5, 1.5, 4.5].forEach(function (x) { ctx.fillRect(x - .7, -3.5, 1.4, 7.5); }); },
     natural: function () { ctx.beginPath(); ctx.moveTo(-8, 6); ctx.lineTo(-2, -5); ctx.lineTo(1, 0); ctx.lineTo(3.5, -3); ctx.lineTo(8, 6); ctx.fill(); ctx.fillStyle = '#d9f2ff'; ctx.beginPath(); ctx.moveTo(-2, -5); ctx.lineTo(-3.6, -2); ctx.lineTo(-.6, -2.4); ctx.fill(); },
@@ -238,23 +256,47 @@
     seaport: function () { ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -6, 2, 0, 7); ctx.moveTo(0, -4); ctx.lineTo(0, 7); ctx.moveTo(-6, 2); ctx.quadraticCurveTo(-5, 7, 0, 7); ctx.quadraticCurveTo(5, 7, 6, 2); ctx.moveTo(-3.5, -1); ctx.lineTo(3.5, -1); ctx.stroke(); },
     terminal: function () { ctx.fillRect(-7, -5, 6.5, 5); ctx.fillRect(.5, -5, 6.5, 5); ctx.fillRect(-3.5, 1, 7, 5); },
     zone: function () { ctx.fillRect(-5, -8, 1.8, 16); ctx.beginPath(); ctx.moveTo(-3.2, -8); ctx.lineTo(7, -5); ctx.lineTo(-3.2, -1.5); ctx.fill(); },
+    airport: function () { ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(1.4, -7); ctx.lineTo(1.4, -2.5); ctx.lineTo(8, 1.5); ctx.lineTo(8, 3.2); ctx.lineTo(1.4, 1.2); ctx.lineTo(1.2, 5.5); ctx.lineTo(3.4, 7.3); ctx.lineTo(3.4, 8.6); ctx.lineTo(0, 7.6); ctx.lineTo(-3.4, 8.6); ctx.lineTo(-3.4, 7.3); ctx.lineTo(-1.2, 5.5); ctx.lineTo(-1.4, 1.2); ctx.lineTo(-8, 3.2); ctx.lineTo(-8, 1.5); ctx.lineTo(-1.4, -2.5); ctx.lineTo(-1.4, -7); ctx.closePath(); ctx.fill(); },
+    rail: function () { ctx.fillRect(-6, -8, 12, 12); ctx.fillStyle = 'rgba(19,40,60,.9)'; ctx.fillRect(-4.2, -6.2, 8.4, 4); ctx.fillStyle = '#fff'; ctx.fillRect(-7, 6, 14, 1.6); ctx.beginPath(); ctx.moveTo(-5, 4); ctx.lineTo(-7, 8.5); ctx.moveTo(5, 4); ctx.lineTo(7, 8.5); ctx.lineWidth = 1.6; ctx.stroke(); },
+    roads: function () { ctx.beginPath(); ctx.moveTo(-3, -9); ctx.lineTo(3, -9); ctx.lineTo(8, 9); ctx.lineTo(-8, 9); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(19,40,60,.9)'; [-6, -1, 4].forEach(function (y) { ctx.fillRect(-.8, y, 1.6, 3); }); },
     learning: function () { ctx.beginPath(); ctx.moveTo(-8, -2); ctx.lineTo(0, -6); ctx.lineTo(8, -2); ctx.lineTo(0, 2); ctx.fill(); ctx.fillRect(-4.5, 0, 9, 5); }
   };
   function drawPoi(rad0) {
-    PHIT = []; var z = cam.z, used = [];
+    PHIT = []; var z = cam.z, bz = WORLD ? 2.5 : 1, fz = WORLD ? 3.5 : 1, DOTS = [];
     function place(x, y, r) { if (x < -r || x > W + r || y < -r || y > MAIN[3] + r) return false; var bx = [x - r - 2, y - r - 2, 2 * r + 4, 2 * r + 4]; if (hit(bx)) return false; USED.push(bx); return true; }   /* no badge on a banner, a label or another badge */
-    if (SHOWP.wonder) (D.whs || []).forEach(function (w) { var x = sx(0, w[3] / D.s), y = sy(0, w[4] / D.s), r = z < 2.5 ? 1.8 + z * 0.4 : Math.min(12, 5.5 + z * 0.35);
-      if (z < 2.5) { if (x < 0 || x > W || y < 0 || y > MAIN[3]) return; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = w[2] === 'n' ? 'rgba(110,200,120,.9)' : w[2] === 'm' ? 'rgba(100,190,210,.9)' : 'rgba(240,196,80,.9)'; ctx.fill(); ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(12,24,38,.6)'; ctx.stroke(); PHIT.push([x, y, 6, 'w', w]); return; }
-      if (!place(x, y, r)) return; badge(x, y, r, w[2] === 'n' ? '#2f8a4e' : w[2] === 'm' ? '#2b7f8f' : '#b8862a', '#f3d98a', ICON[w[2] === 'n' ? 'natural' : w[2] === 'm' ? 'mixed' : 'cultural']); PHIT.push([x, y, r, 'w', w]); });
-    if (z >= 3.5) (D.poi || []).forEach(function (f) { var K = POIK[f[0]]; if (!K || !SHOWP[K[2]]) return; var x = sx(0, f[2] / D.s), y = sy(0, f[3] / D.s), r = Math.min(11, 5 + z * 0.3);
-      if (!place(x, y, r)) return; badge(x, y, r, '#13283c', K[1], ICON[D.fk[f[0]]] || ICON.zone); PHIT.push([x, y, r, 'f', f]); });
+    function dot(x, y, col, kind, o) { if (x < 0 || x > W || y < 0 || y > MAIN[3]) return; DOTS.push([x, y, col, kind, o]); }
+    var big = z >= bz, rb = WORLD ? Math.min(12, 5.5 + z * 0.35) : Math.min(15, 8.5 + z * 0.6);
+    (PD.whs || []).forEach(function (w) { var K = WHC[w[2]] || WHC.c; if (!SHOWP[K[0]]) return; var x = sx(0, w[3] / PK), y = sy(0, w[4] / PK);
+      if (big && place(x, y, rb)) { badge(x, y, rb, K[2], '#f3d98a', ICON[K[1]]); PHIT.push([x, y, rb, 'w', w]); } else dot(x, y, K[3], 'w', w); });
+    if (z >= fz) (PD.poi || []).forEach(function (f) { var K = POIK[f[0]]; if (!K || !SHOWP[K[2]]) return; var x = sx(0, f[2] / PK), y = sy(0, f[3] / PK), r = WORLD ? Math.min(11, 5 + z * 0.3) : Math.min(13, 7.5 + z * 0.5);
+      if (z >= Math.max(bz, fz) && place(x, y, r)) { badge(x, y, r, '#13283c', K[1], ICON[K[2]] || ICON.zone); PHIT.push([x, y, r, 'f', f]); } else dot(x, y, K[1], 'f', f); });
+    /* r24: points that do not get a symbol are gathered per colour on a coarse screen grid: one dot per cluster, larger for more points */
+    var cell = WORLD ? (z < 1.6 ? 22 : 14) : 12, bins = {};
+    DOTS.forEach(function (d) { var k = d[2] + '|' + Math.floor(d[0] / cell) + ',' + Math.floor(d[1] / cell), b = bins[k] || (bins[k] = [0, 0, 0, d[2], d[3], d[4]]); b[0] += d[0]; b[1] += d[1]; b[2]++; });
+    Object.keys(bins).forEach(function (k) { var b = bins[k], x = b[0] / b[2], y = b[1] / b[2], r = Math.min(7, (WORLD ? 2 : 2.8) + Math.sqrt(b[2]) * 0.9 + z * 0.15);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = b[3]; ctx.globalAlpha = 0.92; ctx.fill(); ctx.globalAlpha = 1; ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(12,24,38,.7)'; ctx.stroke();
+      if (b[2] > 1 && r >= 5) { ctx.fillStyle = '#0c1c2c'; ctx.font = '700 9px "Public Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(b[2]), x, y + .5); ctx.textAlign = 'start'; }
+      PHIT.push([x, y, Math.max(6, r), b[4], b[5], b[2]]); });
   }
   function poiAt(px, py) { for (var j = PHIT.length - 1; j >= 0; j--) { var h = PHIT[j]; if (Math.hypot(h[0] - px, h[1] - py) <= h[2] + 2) return h; } return null; }
+  function unMiller(y) { return (Math.atan(Math.exp(y * Math.PI / 180 / 1.25)) - Math.PI / 4) / 0.4 * 180 / Math.PI; }
+  function hkm(a1, o1, a2, o2) { var r = Math.PI / 180, d = Math.sin((a2 - a1) * r / 2), e = Math.sin((o2 - o1) * r / 2); return 12742 * Math.asin(Math.min(1, Math.sqrt(d * d + Math.cos(a1 * r) * Math.cos(a2 * r) * e * e))); }
+  /* r24: the covered places nearest a point of interest, from Nestlyzer's own records (none listed where there is no coverage) */
+  function nearby(px, py) {
+    var out = [];
+    if (WORLD) { var lon = px * D.s, lat = unMiller(py * D.s); T.forEach(function (t, i) { if (!(t[2] > 0) || RG[i] < 0) return; var k = hkm(lat, lon, unMiller(Y[i] * D.s), X[i] * D.s); if (k <= 60) out.push([k, t[8] || '', t[2], RG[i]]); }); out.sort(function (a, b) { return a[0] - b[0]; }); return out.slice(0, 3); }
+    var L = AP || []; for (var q = 0; q < L.length; q++) { var k2 = Math.hypot(L[q][7] - px, L[q][8] - py) * D.s * 111.2; if (k2 <= 30) out.push([k2, L[q][0], L[q][1], q]); } out.sort(function (a, b) { return a[0] - b[0]; }); return out.slice(0, 4);
+  }
+  function nearHTML(px, py) {
+    var nb = nearby(px, py);
+    if (!nb.length) return '<h3>Nestlyzer places nearby</h3><p class="small">' + (WORLD ? 'Nestlyzer does not cover places within 60 km of this point yet, so there are no local figures to show here.' : 'No place of ' + esc(D.name) + ' has its centre within 30 km of this point.') + '</p>';
+    return '<h3>Nestlyzer places nearby</h3><ul class="at-near">' + nb.map(function (n) { return WORLD ? '<li><span>' + esc(n[1] || 'Places') + (D.info[n[3]] ? ', <a href="' + D.info[n[3]].href + '">' + esc(REG[n[3]].name) + ' atlas</a>' : '') + '</span><small>about ' + Math.max(1, Math.round(n[0])) + ' km</small></li>' : '<li><button type="button" class="at-go" data-p="' + n[3] + '">' + esc(n[1]) + '</button><small>' + Math.max(1, Math.round(n[0])) + ' km · ' + fmtPop(n[2]) + '</small></li>'; }).join('') + '</ul><p class="small">Distances are straight lines between reference points' + (WORLD ? '; each name is the largest place of the nearest map tile.' : '.') + '</p>';
+  }
   function poiPanel(h) {
     if (!panel) return; var o = h[4], out;
-    if (h[3] === 'w') out = '<p class="at-pk">World Heritage · ' + (o[2] === 'n' ? 'natural' : o[2] === 'm' ? 'mixed' : 'cultural') + '</p><h2 tabindex="-1">' + esc(o[1]) + '</h2><p class="small">Inscribed on the UNESCO World Heritage List in ' + o[5] + '.</p><p><a class="at-btn" href="https://whc.unesco.org/en/list/' + o[0] + '" rel="noopener" target="_blank">Read about it at UNESCO</a></p><p class="small">Source: UNESCO World Heritage Centre, CC BY-SA 3.0 IGO. The point marks the site\'s reference position; many sites are larger or made of several parts.</p>';
-    else { var K = POIK[o[0]]; out = '<p class="at-pk">' + esc(K[0]) + '</p><h2 tabindex="-1">' + esc(o[1]) + '</h2>' + (D.plb[o[4]] ? '<p class="small">' + esc(D.plb[o[4]]) + (o[5] ? ', ' + esc(o[5]) : '') + '</p>' : '') + '<p class="small">A point of reference, not a hazard or safety assessment. Positions are rounded.</p>'; }
-    panel.innerHTML = out + '<div class="at-acts"><button type="button" class="at-btn ghost" data-list>All countries</button></div>'; showTab('region'); focusHead();
+    if (h[3] === 'w') out = crumb([rootCrumb(), [o[1]]]) + '<p class="at-pk">UNESCO World Heritage · ' + (o[2] === 'n' ? 'natural' : o[2] === 'm' ? 'cultural and natural' : 'cultural') + '</p><h2 tabindex="-1">' + esc(o[1]) + '</h2><p class="small">Inscribed on the UNESCO World Heritage List in ' + o[5] + '.</p><p><a class="at-btn" href="https://whc.unesco.org/en/list/' + o[0] + '" rel="noopener" target="_blank">Read about it at UNESCO</a></p>' + nearHTML(o[3] / PK, o[4] / PK) + '<p class="small">Source: UNESCO World Heritage Centre, CC BY-SA 3.0 IGO. The point marks the site\'s reference position; many sites are larger or made of several parts.</p>';
+    else { var K = POIK[o[0]]; out = crumb([rootCrumb(), [o[1]]]) + '<p class="at-pk">' + esc(K[0]) + '</p><h2 tabindex="-1">' + esc(o[1]) + '</h2>' + (PD.plb[o[4]] ? '<p class="small">' + esc(PD.plb[o[4]]) + (o[5] ? ', ' + esc(o[5]) : '') + '</p>' : '') + nearHTML(o[2] / PK, o[3] / PK) + '<p class="small">A point of reference from the named source, not a hazard, pollution or safety assessment, and not a travel time. Positions are rounded.</p>'; }
+    panel.innerHTML = out + '<div class="at-acts"><button type="button" class="at-btn ghost" data-list>' + (WORLD ? 'All countries' : 'All regions') + '</button></div>'; showTab('region'); focusHead();
   }
   // country names for the whole world (centre of each country's cells), and the names of mountains, deserts and plains
   var CLAB = []; if (WORLD && FINE) { var acc = {}; for (var i5 = 0; i5 < M; i5++) { var ci5 = PL[CPI[i5]][12], o5 = acc[ci5] || (acc[ci5] = [0, 0, 0]); o5[0] += CX[i5]; o5[1] += CY[i5]; o5[2]++; } Object.keys(acc).forEach(function (k) { var o = acc[k]; CLAB.push([D.fine.ctry[k], o[0] / o[2], o[1] / o[2], o[2]]); }); CLAB.sort(function (a, b) { return b[3] - a[3]; }); }
@@ -353,7 +395,8 @@
     else if (layer === 'growth') { lo = '−10% or less'; hi = '+10% or more'; }
     else if (NAT[layer]) { var o = NAT[layer]; lo = (o.rev ? o.hi : o.lo).toLocaleString('en-GB', { maximumFractionDigits: 1 }); hi = (o.rev ? o.lo : o.hi).toLocaleString('en-GB', { maximumFractionDigits: 1 }); }
     else { lo = '0, weakest'; hi = '100, strongest'; }
-    leg.innerHTML = '<b>' + L[1] + '</b><span>' + L[2] + '</span><span>' + lo + '</span><span class="ramp">' + c.map(function (x) { return '<i style="background:' + x + '"></i>'; }).join('') + '</span><span>' + hi + '</span><span class="sw"><i style="background:#78848f"></i>no figure</span>';
+    var scope = layer === 'people' ? (WORLD ? 'Residents per km² of Nestlyzer places in each map tile; grey where Nestlyzer has no places' : 'Residents per km² of each place, ' + esc(D.name)) : layer === 'growth' ? 'Population change over five years, each place, ' + esc(D.name) : NAT[layer] ? 'One figure per country, latest year published' : 'Score 0 to 100, compared within ' + esc(D.name) + ' only (not across countries)';
+    leg.innerHTML = '<b>' + L[1] + '</b><span>' + L[2] + '</span><span>' + scope + '</span><span>' + lo + '</span><span class="ramp">' + c.map(function (x) { return '<i style="background:' + x + '"></i>'; }).join('') + '</span><span>' + hi + '</span><span class="sw"><i style="background:#78848f"></i>no figure</span>';
   }
   function at(px, py) {
     for (var j = FR.length - 1; j >= 0; j--) { var b = FR[j]; if (px >= b[0] && px <= b[0] + b[2] && py >= b[1] && py <= b[1] + b[3]) { var best = -1, bd = Infinity; for (var i = 0; i < M; i++) { if (CG[i] !== insets[j]) continue; var d = Math.hypot(SXC[i] - px, SYC[i] - py); if (d < bd) { bd = d; best = i; } } return best >= 0 && bd <= SRC[best] * 1.1 ? best : -1; } }
@@ -398,11 +441,25 @@
     return '<p class="at-pk">' + (WORLD ? 'Countries' : 'Regions') + '</p><h2 tabindex="-1">Open ' + (WORLD ? 'a country' : 'a region') + '</h2><p class="small">Tap the map' + (FINE && !WORLD ? ' or search for a place' : '') + ', or choose from the list.</p><ul class="at-rl at-reglist">' + ix.map(function (i) { return '<li><button type="button" class="at-go3" data-reg="' + i + '">' + esc(REG[i].name) + '</button><small>' + fmtPop(REG[i].pop) + '</small></li>'; }).join('') + '</ul>'; }
   function focusHead() { var h = panel && panel.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: false }); } }
   tabBar.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
-  if (WORLD && D.whs) { var wbar = document.querySelector('.at-bar'), pg = document.createElement('div'); pg.className = 'at-layers at-poi'; pg.setAttribute('role', 'group'); pg.setAttribute('aria-label', 'Points on the map');
-    [['wonder', 'Wonders (World Heritage)'], ['ind', 'Power and industry'], ['trade', 'Ports and free zones'], ['learn', 'Learning cities']].forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'at-l'; b.dataset.poi = k[0]; b.textContent = k[1]; b.setAttribute('aria-pressed', String(!!SHOWP[k[0]])); b.addEventListener('click', function () { SHOWP[k[0]] = !SHOWP[k[0]]; b.setAttribute('aria-pressed', String(SHOWP[k[0]])); redraw(); }); pg.appendChild(b); });
-    if (wbar) wbar.insertBefore(pg, leg); }
-  if (ROADS.length) { var rbar = document.querySelector('.at-bar'), rg = document.querySelector('.at-poi'); if (!rg) { rg = document.createElement('div'); rg.className = 'at-layers at-poi'; rg.setAttribute('role', 'group'); rg.setAttribute('aria-label', 'Points on the map'); if (rbar) rbar.insertBefore(rg, leg); }
-    var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'at-l'; rb.dataset.poi = 'roads'; rb.textContent = 'Roads'; rb.setAttribute('aria-pressed', 'true'); rb.addEventListener('click', function () { SHOWR = !SHOWR; rb.setAttribute('aria-pressed', String(SHOWR)); VER++; redraw(); }); rg.appendChild(rb); }
+  /* r24: the map layers, grouped, each with its own map symbol and how many it holds on this map */
+  (function () {
+    var ui = document.getElementById('at-ui'); if (!ui) return;
+    var cnt = {}; (PD.whs || []).forEach(function (w) { var k = (WHC[w[2]] || WHC.c)[0]; cnt[k] = (cnt[k] || 0) + 1; }); (PD.poi || []).forEach(function (f) { var K = POIK[f[0]]; if (K) cnt[K[2]] = (cnt[K[2]] || 0) + 1; });
+    if (RAIL.length) cnt.rail = RAIL.length; if (ROADS.length) cnt.roads = ROADS.length;
+    var GR = [['UNESCO World Heritage', [['wc', 'Cultural heritage', 'cultural', '#b8862a'], ['wn', 'Natural heritage', 'natural', '#2f8a4e'], ['wm', 'Cultural and natural', 'mixed', '#2b7f8f']]],
+      ['Energy and industry', [['nuclear', 'Nuclear power', 'nuclear'], ['coal', 'Coal power', 'coal'], ['chemical', 'Chemical parks and refineries', 'chemical']]],
+      ['Transport and trade', [['airport', WORLD ? 'Large airports' : 'Airports', 'airport'], ['rail', 'Railways', 'rail', '#2a3442'], ['roads', 'Roads', 'roads', '#8a6a2a'], ['seaport', 'Seaports', 'seaport'], ['terminal', 'Inland terminals', 'terminal'], ['zone', 'Free and special zones', 'zone']]],
+      ['Knowledge', [['learning', 'UNESCO Learning Cities', 'learning']]]];
+    function icon(key, fill, ring) { var c = document.createElement('canvas'), r = 13, d = 2; c.width = c.height = 30 * d; var keep = ctx; ctx = c.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); badge(15, 14, r, fill, ring, ICON[key] || ICON.zone); ctx = keep; return c.toDataURL(); }
+    var box = document.createElement('div'); box.className = 'at-lp'; box.innerHTML = '<p class="at-lph">Map layers</p>';
+    var poiRow = document.createElement('div'); poiRow.className = 'at-layers at-poi'; poiRow.setAttribute('role', 'group'); poiRow.setAttribute('aria-label', 'Map layers');
+    GR.forEach(function (g) { var items = g[1].filter(function (it) { return cnt[it[0]] > 0; }); if (!items.length) return; var gd = document.createElement('div'); gd.className = 'at-lg'; gd.innerHTML = '<span class="at-lgh">' + esc(g[0]) + '</span>';
+      items.forEach(function (it) { var K = POIK.filter(function (k) { return k[2] === it[0]; })[0], fill = it[3] || '#13283c', ring = it[3] ? '#f3d98a' : (K ? K[1] : '#f3d98a'); var b = document.createElement('button'); b.type = 'button'; b.className = 'at-lc'; b.dataset.poi = it[0];
+        var on = it[0] === 'roads' ? SHOWR : !!SHOWP[it[0]]; b.setAttribute('aria-pressed', String(on)); b.innerHTML = '<img alt="" width="26" height="26" src="' + icon(it[2], fill, ring) + '"><span>' + esc(it[1]) + '</span><small>' + (it[0] === 'rail' || it[0] === 'roads' ? 'lines' : cnt[it[0]].toLocaleString('en')) + '</small>';
+        b.addEventListener('click', function () { var k = b.dataset.poi; if (k === 'roads') SHOWR = !SHOWR; else SHOWP[k] = !SHOWP[k]; b.setAttribute('aria-pressed', String(k === 'roads' ? SHOWR : SHOWP[k])); VER++; redraw(); }); gd.appendChild(b); });
+      poiRow.appendChild(gd); });
+    box.appendChild(poiRow); var bar = ui.querySelector('.at-bar'); if (bar && bar.nextSibling) ui.insertBefore(box, bar.nextSibling); else ui.appendChild(box);
+  })();
   // place search
   if (FINE && !WORLD) { var top = document.querySelector('.at-top'), sw = document.createElement('div'); sw.className = 'at-search'; sw.innerHTML = '<input type="search" id="at-q" placeholder="Find a place" aria-label="Find a place on the map" autocomplete="off"><ul id="at-sug" role="listbox" hidden></ul>'; if (top) top.appendChild(sw);
     var qi = document.getElementById('at-q'), sug = document.getElementById('at-sug'), NAMES = null;
@@ -418,8 +475,18 @@
   function flyTo(p) { var r = AP && AP[p]; if (!r || r[10] !== 0) return; var o = groups[0], bx = o.ox + (r[7] - o.x0) * o.k, by = o.oy + (o.y1 - r[8]) * o.k; cam.z = Math.min(ZMAX, Math.max(cam.z, 4, 9 / (o.k * F))); cam.x = -(bx - W / 2) * cam.z; cam.y = -(by - MAIN[3] / 2) * cam.z; clamp(); redraw(); }
   function rankOf(p, c) { var v = apcat(p, c); if (v < 0) return null; var above = 0, n = 0; for (var q = 0; q < NAP; q++) { var w = apcat(q, c); if (w < 0) continue; n++; if (w > v) above++; } return [above + 1, n]; }
   function kmTo(p, q) { return Math.hypot(AP[p][7] - AP[q][7], AP[p][8] - AP[q][8]) * D.s * 111.2; }
+  /* r24: where the selected object sits (world, country, region, place), and a link back up each step */
+  function crumb(items) { return '<ol class="at-crumb" aria-label="Where you are">' + items.map(function (it, i) { var last = i === items.length - 1; return '<li>' + (last || !it[1] ? '<span' + (last ? ' aria-current="location"' : '') + '>' + esc(it[0]) + '</span>' : '<button type="button" ' + it[1] + '>' + esc(it[0]) + '</button>') + '</li>'; }).join('') + '</ol>'; }
+  function rootCrumb() { return WORLD ? ['World', 'data-list'] : [D.name, 'data-list']; }
+  /* r24: the selected place joins the same shortlist as the rest of Nestlyzer (stored on this device, merged with other tabs there) */
+  function placeId(p) { var r = AP && AP[p], o = r && r[12 + D.cats.length]; return o ? D.cc + ':' + o : null; }
+  function shortlist() { try { var v = JSON.parse(localStorage.getItem('nz:saved')); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function isSavedId(id) { return shortlist().some(function (e) { return e && e.id === id; }); }
+  function toggleSaved(p) { var id = placeId(p); if (!id) return false; var L = shortlist(), had = L.some(function (e) { return e && e.id === id; }); var r = AP[p], R = REG[r[9]];
+    L = had ? L.filter(function (e) { return e && e.id !== id; }) : [{ id: id, name: r[0], area: (R ? R.name + ', ' : '') + D.name, profile: null, score: null, t: Date.now() }].concat(L);
+    try { localStorage.setItem('nz:saved', JSON.stringify(L)); return true; } catch (e) { return false; } }
   function openPlace(p) {
-    if (!panel) return; if (!AP) { panel.innerHTML = '<p class="small">Loading every place…</p>'; showTab('region'); WANT = p; return; } selM = p; selP = FIP ? FIP[p] : p; var r = AP[p], R = REG[r[9]], h = '<p class="at-pk">' + esc(R ? R.name : D.name) + '</p><h2>' + (r[11] ? '<a href="' + esc(String(r[11]).charAt(0) === '/' ? r[11] : '/places/' + D.cc.toLowerCase() + '/' + encodeURIComponent(r[11]) + '/') + '">' + esc(r[0]) + '</a>' : esc(r[0])) + '</h2>';
+    if (!panel) return; if (!AP) { panel.innerHTML = '<p class="small">Loading every place…</p>'; showTab('region'); WANT = p; return; } selM = p; selP = FIP ? FIP[p] : p; var r = AP[p], R = REG[r[9]], h = crumb([rootCrumb()].concat(R ? [[R.name, 'data-reg="' + r[9] + '"']] : [], [[r[0]]])) + '<p class="at-pk">Place</p><h2>' + (r[11] ? '<a href="' + esc(String(r[11]).charAt(0) === '/' ? r[11] : '/places/' + D.cc.toLowerCase() + '/' + encodeURIComponent(r[11]) + '/') + '">' + esc(r[0]) + '</a>' : esc(r[0])) + '</h2>';
     h += '<div class="at-facts"><div><b>' + fmtN(r[1]) + '</b><span>residents</span></div>' + (r[4] > 0 ? '<div><b>' + fmtN(r[4]) + '</b><span>per km²</span></div>' : '') + (r[3] != null ? '<div><b>' + fmtN(r[3]) + ' m</b><span>altitude</span></div>' : '') + (r[5] != null ? '<div><b>' + (r[5] > 0 ? '+' : '') + r[5] + '%</b><span>5-year change</span></div>' : '') + '<div><b>' + TNAME[r[2]] + '</b><span>map style</span></div></div>';
     var rows = D.cats.map(function (c) { var v = apcat(p, c); if (v < 0) return ''; var rk = rankOf(p, c); return '<li><span>' + esc(CAT[c] || c) + '</span><i><em style="width:' + v + '%"></em></i><b>' + v + '</b><small>#' + fmtN(rk[0]) + ' of ' + fmtN(rk[1]) + '</small></li>'; }).join('');
     if (rows) h += '<h3>Scores within ' + esc(D.name) + '</h3><ul class="at-bars">' + rows + '</ul>';
@@ -429,12 +496,14 @@
     for (var q = 0; q < NAP; q++) { if (q === p) continue; var s2 = 0, n2 = 0; D.cats.forEach(function (c, j) { var w = apcat(q, c); if (w >= 0 && vec[j] >= 0) { s2 += (w - vec[j]) * (w - vec[j]); n2++; } }); if (n2 >= Math.max(3, vec.filter(function (x) { return x >= 0; }).length - 2)) sim.push([Math.sqrt(s2 / n2), q]); }
     sim.sort(function (a, b) { return a[0] - b[0]; });
     if (sim.length) h += '<h3>Places most like it</h3><ul class="at-rl">' + sim.slice(0, 5).map(function (x) { var o = AP[x[1]]; return '<li><button type="button" class="at-go" data-p="' + x[1] + '">' + esc(o[0]) + '</button><small>' + fmtN(Math.round(kmTo(p, x[1]))) + ' km away · ' + fmtPop(o[1]) + '</small></li>'; }).join('') + '</ul>';
-    h += '<div class="at-acts"><button type="button" class="at-btn" data-pin="' + p + '">' + (PIN.indexOf(p) >= 0 ? 'Pinned to compare' : 'Pin to compare') + '</button>' + (R ? '<button type="button" class="at-btn ghost" data-reg="' + r[9] + '">Region overview</button>' : '') + '</div>';
-    h += '<p class="small">Scores compare all ' + fmtN(NAP) + ' places of ' + esc(D.name) + ' (0 to 100). Catchments add up whole places whose centre lies within the distance, a centre-point approximation rather than a count of residents inside the circle. On the map, each cell shows the place whose centre is nearest, scaled by the place\'s size: a stylised display, not municipal boundaries.</p>';
+    var pid = placeId(p), sv = pid && isSavedId(pid);
+    h = h.replace('<div class="at-facts">', (pid ? '<div class="at-acts"><button type="button" class="at-btn at-save" data-save="' + p + '" aria-pressed="' + !!sv + '">' + (sv ? 'Saved to your shortlist' : 'Save to your shortlist') + '</button><a class="at-btn ghost" href="/#/explore?' + new URLSearchParams({ cc: D.cc, sel: pid }).toString() + '">Open in the ranking</a></div>' : '') + '<div class="at-facts">');
+    h += '<div class="at-acts"><button type="button" class="at-btn ghost" data-pin="' + p + '">' + (PIN.indexOf(p) >= 0 ? 'Pinned to compare on the map' : 'Pin to compare on the map') + '</button>' + (R ? '<button type="button" class="at-btn ghost" data-reg="' + r[9] + '">Region overview</button>' : '') + '</div>';
+    h += '<details class="small"><summary>How these figures are built</summary><p>Scores compare all ' + fmtN(NAP) + ' places of ' + esc(D.name) + ' (0 to 100), so they rank places within this country, not across countries. Catchments add up whole places whose centre lies within the distance, a centre-point approximation rather than a count of residents inside the circle. On the map, each cell shows the place whose centre is nearest, scaled by the place\'s size: a stylised display, not municipal boundaries. Saved places stay on this device and appear in your Nestlyzer shortlist.</p></details>';
     panel.innerHTML = h; showTab('region'); redraw();
   }
   function openRegion(ri) {
-    if (!panel || ri < 0 || !REG[ri]) return; sel = ri; var R = REG[ri], h = '<p class="at-pk">' + (WORLD ? 'Country' : 'Region') + '</p><h2>' + esc(R.name) + '</h2>';
+    if (!panel || ri < 0 || !REG[ri]) return; sel = ri; var R = REG[ri], h = crumb([rootCrumb(), [R.name]]) + '<p class="at-pk">' + (WORLD ? 'Country' : 'Region') + '</p><h2>' + esc(R.name) + '</h2>';
     h += '<p class="small">' + fmtN(R.pop) + ' people in ' + fmtN(R.n) + ' places</p>';
     if (WORLD) {
       var inf = D.info[ri]; h += '<h3>National figures</h3><div class="at-yg">' + (D.nat || []).map(function (n) { var x = inf && inf.v[n[0]]; return x == null ? '' : '<div><b>' + fmtN(x, 1) + '</b><span>' + esc(n[1]) + '</span></div>'; }).join('') + '</div>';
@@ -451,7 +520,7 @@
     h += '<div class="at-acts"><button type="button" class="at-btn ghost" data-list>All ' + (WORLD ? 'countries' : 'regions') + '</button></div>';
     panel.innerHTML = h; showTab('region'); redraw();
   }
-  if (panel) panel.addEventListener('click', function (e) { var ls = e.target.closest('[data-list]'); if (ls) { sel = -1; selP = -1; selM = -1; panel.innerHTML = regionList(); focusHead(); redraw(); return; } var g = e.target.closest('.at-go'); if (g) { flyTo(+g.dataset.p); openPlace(+g.dataset.p); return; } var pn = e.target.closest('[data-pin]'); if (pn) { togglePin(+pn.dataset.pin); openPlace(+pn.dataset.pin); return; } var rg = e.target.closest('[data-reg]'); if (rg) { selP = -1; openRegion(+rg.dataset.reg); focusHead(); } });
+  if (panel) panel.addEventListener('click', function (e) { var ls = e.target.closest('[data-list]'); if (ls) { sel = -1; selP = -1; selM = -1; panel.innerHTML = regionList(); focusHead(); redraw(); return; } var g = e.target.closest('.at-go'); if (g) { flyTo(+g.dataset.p); openPlace(+g.dataset.p); return; } var svb = e.target.closest('[data-save]'); if (svb) { toggleSaved(+svb.dataset.save); openPlace(+svb.dataset.save); var nb = panel.querySelector('[data-save]'); if (nb) nb.focus(); return; } var pn = e.target.closest('[data-pin]'); if (pn) { togglePin(+pn.dataset.pin); openPlace(+pn.dataset.pin); return; } var rg = e.target.closest('[data-reg]'); if (rg) { selP = -1; openRegion(+rg.dataset.reg); focusHead(); } });
   // filter
   function filterUI() {
     var box = document.getElementById('at-filter'); if (!box) return; if (!AP) { box.innerHTML = '<p class="small">Loading every place…</p>'; return; } var cs = D.cats.filter(function (c) { return D.layers.some(function (l) { return l[0] === c; }); });
@@ -494,10 +563,10 @@
     var ids = Object.keys(pts);
     if (pts[e.pointerId] && ids.length === 2) { var o = pts[ids[0]], p = pts[ids[1]], d0 = Math.hypot(o[0] - p[0], o[1] - p[1]); pts[e.pointerId] = [e.offsetX, e.offsetY]; o = pts[ids[0]]; p = pts[ids[1]]; var d1 = Math.hypot(o[0] - p[0], o[1] - p[1]); if (d0 > 0) zoomAt(d1 / d0, (o[0] + p[0]) / 2, (o[1] + p[1]) / 2); moved = true; return; }
     if (drag && pts[e.pointerId]) { var dx = e.offsetX - drag[0], dy = e.offsetY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; if (moved && cam.z > 1) { cam.x = drag[2] + dx; cam.y = drag[3] + dy; clamp(); markMove(); soon(); } tip.hidden = true; return; }
-    var ph = WORLD && poiAt(e.offsetX, e.offsetY); if (ph) { var o = ph[4]; showTip(ph[3] === 'w' ? [o[1], 'World Heritage, ' + (o[2] === 'n' ? 'natural' : o[2] === 'm' ? 'mixed' : 'cultural') + ', ' + o[5]] : [o[1], POIK[o[0]][0] + (D.plb[o[4]] ? ' · ' + D.plb[o[4]] : '')], e.offsetX, e.offsetY); cv.style.cursor = 'pointer'; return; } cv.style.cursor = '';
+    var ph = poiAt(e.offsetX, e.offsetY); if (ph && ph[5] > 1) { showTip([ph[5] + (ph[3] === 'w' ? ' World Heritage sites' : ' ' + POIK[ph[4][0]][0].toLowerCase() + ' points'), 'Tap or zoom in to see each one'], e.offsetX, e.offsetY); cv.style.cursor = 'zoom-in'; return; } if (ph && ph[3] === 'r') { showTip([ph[4].name, (ph[4].best ? 'Best place in ' + ph[4].cn : 'No. ' + ph[4].rank + ' in this list') + ' · open it'], e.offsetX, e.offsetY); cv.style.cursor = 'pointer'; return; } if (ph) { var o = ph[4]; showTip(ph[3] === 'w' ? [o[1], 'World Heritage, ' + (o[2] === 'n' ? 'natural' : o[2] === 'm' ? 'mixed' : 'cultural') + ', ' + o[5]] : [o[1], POIK[o[0]][0] + (PD.plb[o[4]] ? ' · ' + PD.plb[o[4]] : '')], e.offsetX, e.offsetY); cv.style.cursor = 'pointer'; return; } cv.style.cursor = '';
     var i = at(e.offsetX, e.offsetY); if ((i < 0 ? -1 : CPI[i]) !== (hover < 0 ? -1 : CPI[hover])) { hover = i; soon(); } else hover = i; tipFor(i, e.offsetX, e.offsetY);
   });
-  cv.addEventListener('pointerup', function (e) { delete pts[e.pointerId]; if (!drag) return; var was = moved; drag = null; if (was) return; if (GAME.click) { GAME.click(e.offsetX, e.offsetY); return; } var ph = WORLD && poiAt(e.offsetX, e.offsetY); if (ph) { poiPanel(ph); return; } var i = at(e.offsetX, e.offsetY); tipFor(i, e.offsetX, e.offsetY); if (i < 0) return; openCell(i); });
+  cv.addEventListener('pointerup', function (e) { delete pts[e.pointerId]; if (!drag) return; var was = moved; drag = null; if (was) return; if (GAME.click) { GAME.click(e.offsetX, e.offsetY); return; } var ph = poiAt(e.offsetX, e.offsetY); if (ph && ph[5] > 1) { zoomAt(2.4, ph[0], ph[1]); return; } if (ph && ph[3] === 'r') { try { window.top.location.href = ph[4].href; } catch (x) { location.href = ph[4].href; } return; } if (ph) { poiPanel(ph); return; } var i = at(e.offsetX, e.offsetY); tipFor(i, e.offsetX, e.offsetY); if (i < 0) return; openCell(i); });
   function openCell(i) { var r = PL[CPI[i]]; if (WORLD) { if (r[9] >= 0) openRegion(r[9]); else uncovered(r); } else if (FINE) openPlace(FI ? FI[CPI[i]] : CPI[i]); else openRegion(r[9]); }
   function uncovered(r) { if (!panel) return; sel = -1; panel.innerHTML = '<p class="at-pk">Country</p><h2 tabindex="-1">' + esc(D.fine.ctry[r[12]]) + '</h2><p class="small">Not yet covered by Nestlyzer: no places or scores here so far. The map shows its land style from climate and the physical regions of Natural Earth.</p><div class="at-acts"><button type="button" class="at-btn ghost" data-list>All countries</button></div>'; showTab('region'); redraw(); }
   cv.addEventListener('pointercancel', function (e) { delete pts[e.pointerId]; drag = null; });
@@ -557,7 +626,65 @@
     ask();
   }
   if (box && !WORLD) document.querySelectorAll('[data-game]').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('[data-game]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); GAME.marks = null; GAME.click = null; redraw(); ({ pin: pin, duel: duel, lens: lens })[b.dataset.game](); }); });
-  size(); applyFilter(); recolor(); legend(); requestAnimationFrame(draw);
+  /* r24: the view lives in the page address (#m=...), so a link or bookmark reopens the same measure, overlays, position, limits and
+     selection. It holds no notes or household details. */
+  var SHOW0 = JSON.stringify(SHOWP), vt = 0, VIEWREADY = false;
+  function scheduleView() { if (!VIEWREADY || EMBED) return; clearTimeout(vt); vt = setTimeout(writeView, 450); }
+  function viewQuery() { var q = new URLSearchParams(), d0 = JSON.parse(SHOW0); if (layer !== 'terrain') q.set('m', layer); if (cross) q.set('x', cross);
+    if (cam.z > 1.01) { var c = unproject(W / 2, MAIN[3] / 2); q.set('z', cam.z.toFixed(2)); q.set('c', c[0].toFixed(2) + ',' + c[1].toFixed(2)); }
+    var ov = Object.keys(SHOWP).filter(function (k) { return !!SHOWP[k] !== !!d0[k]; }).map(function (k) { return (SHOWP[k] ? '+' : '-') + k; }); if (!SHOWR) ov.push('-roads'); if (ov.length) q.set('o', ov.join(','));
+    var lim = Object.keys(LIM).filter(function (k) { return LIM[k] > 0; }).map(function (k) { return k + ':' + LIM[k]; }); if (lim.length) q.set('f', lim.join(','));
+    var pid = selM >= 0 && !WORLD ? placeId(selM) : null; if (pid) q.set('p', pid.split(':').slice(1).join(':')); else if (sel >= 0) q.set('r', String(sel)); return q.toString(); }
+  function writeView() { try { var s0 = viewQuery(); if (('#' + s0) !== (location.hash || '#')) history.replaceState(null, '', s0 ? '#' + s0 : location.pathname + location.search); } catch (e) {} }
+  function readView() { var h = location.hash.slice(1); if (!h || h.indexOf('=') < 0) return; var q; try { q = new URLSearchParams(h); } catch (e) { return; }
+    var m = q.get('m'); if (m && D.layers.some(function (l) { return l[0] === m; })) { layer = m; document.querySelectorAll('.at-l[data-layer]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.layer === m)); }); }
+    var x = q.get('x'), xs = document.getElementById('at-xs'); if (x && D.cats.indexOf(x) >= 0 && D.cats.indexOf(layer) >= 0) { cross = x; if (xs) xs.value = x; }
+    (q.get('o') || '').split(',').forEach(function (t) { var k = t.slice(1), on = t.charAt(0) === '+'; if (k === 'roads') SHOWR = on; else if (k in SHOWP) SHOWP[k] = on; var b = document.querySelector('.at-lc[data-poi="' + k + '"]'); if (b && (k in SHOWP || k === 'roads')) b.setAttribute('aria-pressed', String(on)); });
+    (q.get('f') || '').split(',').forEach(function (t) { var a = t.split(':'); if (a.length === 2 && D.cats.indexOf(a[0]) >= 0 && +a[1] > 0 && +a[1] <= 100) LIM[a[0]] = +a[1]; });
+    var z = +q.get('z'), c = (q.get('c') || '').split(',').map(Number); if (z > 1 && z <= ZMAX && c.length === 2 && isFinite(c[0]) && isFinite(c[1])) { var o = groups[0], bx = o.ox + (c[0] - o.x0) * o.k, by = o.oy + (o.y1 - c[1]) * o.k; cam.z = z; cam.x = -(bx - W / 2) * z; cam.y = -(by - MAIN[3] / 2) * z; clamp(); }
+    var p = q.get('p'), r = q.get('r'); if (p && !WORLD) { if (AP && NAP && FIP) { PENDP = p; useAll(AP); } else PENDP = p; } else if (r != null && REG[+r]) setTimeout(function () { openRegion(+r); }, 0); }
+  (function () { if (EMBED) return; var top = document.querySelector('.at-top'); if (!top) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'at-btn ghost at-share'; b.textContent = 'Copy link to this view'; top.appendChild(b);
+    b.addEventListener('click', function () { writeView(); var u = location.href, done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy link to this view'; }, 2600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { done('Link copied'); }, function () { done('The address bar holds this view'); }); else done('The address bar holds this view'); }); })();
+  /* r24: full screen. The browser's full-screen mode where it exists for the frame, otherwise the frame fills the window; Esc or the
+     same button returns. The map then takes all the height the screen leaves beside the top bar and the measure bar. */
+  (function () { var ui = document.getElementById('at-ui'), zb = document.querySelector('.at-zoom'); if (!ui || !zb) return;
+    var fb = document.createElement('button'); fb.type = 'button'; fb.dataset.full = '1'; fb.setAttribute('aria-label', 'Full screen'); fb.setAttribute('aria-pressed', 'false'); fb.title = 'Full screen';
+    fb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'; zb.appendChild(fb);
+    function apply(on) { ui.classList.toggle('at-full', on); document.documentElement.classList.toggle('at-fullpage', on); fb.setAttribute('aria-pressed', String(on)); fb.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); fb.title = on ? 'Leave full screen (Esc)' : 'Full screen'; size(); VER++; redraw(); }
+    function isNative() { return document.fullscreenElement === ui || document.webkitFullscreenElement === ui; }
+    fb.addEventListener('click', function () { var on = ui.classList.contains('at-full');
+      if (on) { if (isNative()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else apply(false); return; }
+      var rq = ui.requestFullscreen || ui.webkitRequestFullscreen; if (rq) { try { var pr = rq.call(ui); if (pr && pr.then) pr.then(null, function () { apply(true); }); } catch (x) { apply(true); } } else apply(true); });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, function () { apply(isNative()); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ui.classList.contains('at-full') && !isNative()) apply(false); }); })();
+  /* r24: on phones the card under the map stays short until it is opened, so the map stays in view */
+  if (asideEl && asideEl.parentNode) { var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'at-sheetbtn'; sb.setAttribute('aria-expanded', 'false'); sb.setAttribute('aria-controls', 'at-panel'); sb.textContent = 'Show the whole card'; asideEl.parentNode.insertBefore(sb, asideEl.nextSibling);
+    sb.addEventListener('click', function () { var o = !asideEl.classList.contains('open'); asideEl.classList.toggle('open', o); sb.setAttribute('aria-expanded', String(o)); sb.textContent = o ? 'Show less' : 'Show the whole card'; }); }
+  /* r24: ranking pins and a small interface for the world page (same origin): pins, highlight one, fit the view, switch layers on */
+  var RANK = [], RFOC = '';
+  function rankXY(p) { return [p.lon / D.s, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * p.lat * Math.PI / 180)) * 180 / Math.PI / D.s]; }
+  function drawRank() {
+    if (!RANK.length) return; ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    RANK.slice().reverse().forEach(function (p) { var q = rankXY(p), x = sx(0, q[0]), y = sy(0, q[1]); if (x < -12 || x > W + 12 || y < -12 || y > MAIN[3] + 12) return; var f = p.id === RFOC;
+      if (p.best) { ctx.beginPath(); ctx.arc(x, y, f ? 7 : 4.2, 0, 7); ctx.fillStyle = '#2dd4bf'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = '#0b1f3a'; ctx.stroke(); PHIT.push([x, y, 7, 'r', p]); return; }
+      if (p.rank > 10 && !f) { ctx.beginPath(); ctx.arc(x, y, 4.6, 0, 7); ctx.fillStyle = '#f5c542'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = '#0b1f3a'; ctx.stroke(); PHIT.push([x, y, 7, 'r', p]); return; }
+      var r = f ? 13 : 10.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 10); ctx.lineWidth = 2; ctx.strokeStyle = '#0b1f3a'; ctx.stroke(); ctx.beginPath(); ctx.arc(x, y - 10 - r, r, 0, 7); ctx.fillStyle = f ? '#ff6b5b' : '#f5c542'; ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 6; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = 2; ctx.strokeStyle = '#0b1f3a'; ctx.stroke();
+      ctx.fillStyle = '#0b1f3a'; ctx.font = '800 ' + (p.rank > 9 ? 10.5 : 12) + 'px "Public Sans", system-ui, sans-serif'; ctx.fillText(String(p.rank), x, y - 10 - r + .5); ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fillStyle = '#0b1f3a'; ctx.fill(); PHIT.push([x, y - 10 - r, r + 2, 'r', p]); });
+    ctx.restore();
+  }
+  if (WORLD) window.NZAtlas = {
+    pins: function (list) { RANK = (list || []).filter(function (p) { return typeof p.lat === 'number' && typeof p.lon === 'number'; }); redraw(); return RANK.length; },
+    count: function () { return RANK.length; },
+    focus: function (id) { if (RFOC === id) return; RFOC = id || ''; redraw(); },
+    fit: function () { var L = RANK.filter(function (p) { return !p.best; }); if (!L.length) L = RANK; if (!L.length) { cam = { z: 1, x: 0, y: 0 }; redraw(); return; } var o = groups[0], x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      L.forEach(function (p) { var q = rankXY(p), bx = o.ox + (q[0] - o.x0) * o.k, by = o.oy + (o.y1 - q[1]) * o.k; x0 = Math.min(x0, bx); x1 = Math.max(x1, bx); y0 = Math.min(y0, by); y1 = Math.max(y1, by); });
+      var z = Math.min(ZMAX, 8, W / Math.max(60, (x1 - x0) * 1.35), MAIN[3] / Math.max(40, (y1 - y0) * 1.45)); if (z < 1.2) { cam = { z: 1, x: 0, y: 0 }; redraw(); return; } cam.z = z; cam.x = -((x0 + x1) / 2 - W / 2) * z; cam.y = -((y0 + y1) / 2 + 8 - MAIN[3] / 2) * z; clamp(); VER++; redraw(); },
+    show: function (keys) { (keys || []).forEach(function (k) { if (k in SHOWP) { SHOWP[k] = true; var b = document.querySelector('.at-lc[data-poi="' + k + '"]'); if (b) b.setAttribute('aria-pressed', 'true'); } }); VER++; redraw(); },
+    shown: function () { return Object.keys(SHOWP).filter(function (k) { return SHOWP[k]; }); }
+  };
+  size(); readView(); applyFilter(); recolor(); legend(); requestAnimationFrame(draw); VIEWREADY = true;
+  if (EMBED) { var post = function () { try { var u = document.getElementById('at-ui'); window.parent.postMessage({ nzAtlas: 'size', h: u ? Math.ceil(u.getBoundingClientRect().height) : 0 }, location.origin); } catch (x) {} }; if (window.ResizeObserver) new ResizeObserver(post).observe(document.getElementById('at-ui') || document.body); setTimeout(post, 50); try { window.parent.postMessage({ nzAtlas: 'ready' }, location.origin); } catch (x) {} }
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "Bricolage"'), document.fonts.load('700 13px "Public Sans"')]).then(function () { redraw(); }, function () {});
 }
 })();

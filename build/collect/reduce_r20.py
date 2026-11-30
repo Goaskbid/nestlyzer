@@ -53,16 +53,24 @@ def fetch(url: str, dest: Path, timeout: float = 60, max_bytes: int | None = Non
     return {'url': url, 'bytes': n, 'content_type': ct, 'seconds': round(time.time() - t, 1), 'sha256': sha(dest)}
 
 def pip(*pk: str) -> bool:
-    # Ubuntu runners mark the system Python as externally managed (PEP 668): try the user site with the override, then plain
-    for extra in (['--user', '--break-system-packages'], ['--break-system-packages'], ['--user'], []):
-        try:
-            subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', *extra, *pk], check=True, timeout=240, capture_output=True)
-            import site, importlib; importlib.invalidate_caches()
-            us = site.getusersitepackages()
-            if us not in sys.path: sys.path.append(us)
-            return True
-        except Exception as e:
-            LOG.append({'pip': pk, 'flags': extra, 'error': (getattr(e, 'stderr', b'') or b'')[-300:].decode('utf-8', 'replace') or str(e)[:300]})
+    """r24: wheels only, so a runner whose Python has no wheel for a pinned version fails in seconds instead of compiling for
+    minutes (the r23 run lost its whole budget there). Pinned versions first (NZ10-10), then the newest wheels of the same
+    packages; the PEP 668 flag variants are only tried when the error is about the externally managed system Python."""
+    t0 = time.time()
+    for spec in (list(pk), [p.split('==')[0] for p in pk]):
+        for extra in (['--user', '--break-system-packages'], ['--break-system-packages'], ['--user'], []):
+            if time.time() - t0 > 300: LOG.append({'pip': spec, 'error': 'stopped: five minutes spent on package installs'}); return False
+            try:
+                subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', '--only-binary=:all:', *extra, *spec], check=True, timeout=180, capture_output=True)
+                import site, importlib; importlib.invalidate_caches()
+                us = site.getusersitepackages()
+                if us not in sys.path: sys.path.append(us)
+                LOG.append({'pip': spec, 'flags': extra, 'ok': True, 'python': sys.version.split()[0]})
+                return True
+            except Exception as e:
+                err = (getattr(e, 'stderr', b'') or b'')[-300:].decode('utf-8', 'replace') or str(e)[:300]
+                LOG.append({'pip': spec, 'flags': extra, 'error': err, 'python': sys.version.split()[0]})
+                if 'externally' not in err and 'user site' not in err.lower(): break   # not a PEP 668 problem: other flags will not help
     return False
 
 def places(root: Path) -> list[tuple[str, str, float, float]]:

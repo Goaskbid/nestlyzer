@@ -1,10 +1,10 @@
 {
  "mode": "download_and_reduce",
- "version": "2026-11-24-r20",
+ "version": "2026-11-29-r24",
  "scope": "Nestlyzer r20 data intake: area and urbanisation per municipality (fixes missing densities), Census 2021 age, birthplace and moves per municipality, healthcare and education sites, NO2 and PM2.5, home prices (FR, England and Wales, NL, BE, AT, FI, IE), Swiss municipal mutations, French broadband and recorded crime. Also: postcode lookups (GeoNames, TERCET listing) and monthly climate normals (WorldClim 2.1) for every place.",
  "production_writes": false,
  "missing_values_must_not_be_imputed": true,
- "note": "Nestlyzer 2.15.30-r19: run once by .github/workflows/nz-collect-once.yml after the release is published. One request per listed file, no crawling, about 22 minutes at most. Large files are reduced on the runner (build/collect/reduce_r20.py); every output stays under 95 MB. Results go to the branch data-intake-<plan hash>, never to the website.",
+ "note": "Nestlyzer r24 data intake: the r20 official files again (the r23 run installed no packages and collected nothing), plus UNESCO biosphere reserves and Global Geoparks (UNESCO Data Hub) and the World Heritage Tentative List positions (Wikidata P1550, CC0), for the atlas layers. Run once by .github/workflows/nz-collect-once.yml after the release is published. One request per listed file, no crawling. Results go to a data-intake branch, never to the website.",
  "not_collected": {
   "OpenStreetMap extracts": "about 30 GB, beyond a one-off job; services come from the GISCO healthcare and education datasets instead",
   "E-OBS climate grids": "licence restricts commercial use (the site carries ads)",
@@ -448,6 +448,57 @@
     "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
     "commercial_use_confirmed": true,
     "notes": "OFGL aggregates from DGFiP commune balances; attribution: OFGL, data.gouv.fr."
+   }
+  },
+  {
+   "id": "unesco_biosphere",
+   "source": "unesco_mab_biosphere_reserves",
+   "order": 0,
+   "urls": [
+    "https://data.unesco.org/api/explore/v2.1/catalog/datasets/mab001/exports/csv?delimiter=%2C"
+   ],
+   "reduce": "keep",
+   "ext": ".csv",
+   "max_bytes": 60000000,
+   "licence": {
+    "name": "UNESCO Data Hub dataset terms (CC BY-SA as published on the dataset page)",
+    "url": "https://data.unesco.org/",
+    "commercial_use_confirmed": null,
+    "notes": "Licence to be confirmed from the dataset metadata before any value reaches the site; attribution to UNESCO required."
+   }
+  },
+  {
+   "id": "unesco_geoparks",
+   "source": "unesco_global_geoparks",
+   "order": 0,
+   "urls": [
+    "https://data.unesco.org/api/explore/v2.1/catalog/datasets/eg0001/exports/csv?delimiter=%2C"
+   ],
+   "reduce": "keep",
+   "ext": ".csv",
+   "max_bytes": 30000000,
+   "licence": {
+    "name": "UNESCO Data Hub dataset terms (CC BY-SA as published on the dataset page)",
+    "url": "https://data.unesco.org/",
+    "commercial_use_confirmed": null,
+    "notes": "Licence to be confirmed from the dataset metadata before any value reaches the site; attribution to UNESCO required."
+   }
+  },
+  {
+   "id": "whc_tentative_wd",
+   "source": "wikidata_world_heritage_tentative_list_P1550",
+   "order": 0,
+   "urls": [
+    "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Fid%20%3Flabel%20%3Fcoord%20%3Fcc%20WHERE%20%7B%20%3Fitem%20wdt%3AP1550%20%3Fid%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP625%20%3Fcoord%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%27en%27%29%20%7D%20%7D"
+   ],
+   "reduce": "keep",
+   "ext": ".json",
+   "max_bytes": 30000000,
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "Items with a World Heritage Tentative List ID (P1550); positions as recorded on Wikidata."
    }
   }
  ],

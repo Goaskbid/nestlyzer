@@ -1,0 +1,55 @@
+{
+  "_how_to_edit": "This file is the one source of truth for nestlyzer.com/capabilities/ and /data/capabilities.json. Edit text freely. status: available | in development | planned. Placeholders filled at build time: {countries} {places} {profiles} {household} {business} {factors} {boundary_countries} {boundary_places}. Add a history line whenever a capability is released or changes.",
+  "scope": "Nestlyzer ranks {places} places in {countries} countries for {profiles} profiles ({household} households and {business} business sites), from public statistics, maps and registers. Every ranking shows the figures behind it.",
+  "categories": [
+    {
+      "name": "Find where you fit",
+      "capabilities": [
+        { "name": "Profile rankings", "description": "Rank every place in a country for one of {household} household profiles, such as young families, students, retirees or remote workers.", "status": "available", "coverage": "{countries} countries, {places} places", "since": "2026-11", "link": "/#/explore?cc=CH&p=young_family" },
+        { "name": "Your own priorities", "description": "Set your own weights and requirements; the ranking recalculates in the browser, with no account.", "status": "available", "coverage": "all countries", "since": "2026-11", "link": "/#/explore?cc=CH&p=self_fit" },
+        { "name": "Worldwide search", "description": "Compare the best places for a profile across all countries in one list.", "status": "available", "coverage": "{countries} countries", "since": "2026-11", "link": "/world/" },
+        { "name": "Shortlist and compare", "description": "Keep places on a shortlist on your device and compare them side by side, figure by figure.", "status": "available", "coverage": "all places", "since": "2026-11", "link": "/#/explore?cc=CH&p=young_family" }
+      ]
+    },
+    {
+      "name": "Locate a business",
+      "capabilities": [
+        { "name": "Business site profiles", "description": "{business} profiles for business locations, from logistics hubs and data centres to research sites, scored on labour market reach, transport, power prices and costs.", "status": "available", "coverage": "{countries} countries", "since": "2026-11", "link": "/business/" },
+        { "name": "Tax incentives and special zones", "description": "Free zones, special economic zones and tax incentives on the map and in each place's dossier.", "status": "available", "coverage": "where published", "since": "2026-11", "link": "/incentives/" },
+        { "name": "Internet exchanges and data centres", "description": "Internet exchange points such as DE-CIX and recorded data centres as an atlas layer, from Wikidata.", "status": "in development", "coverage": "worldwide, as recorded on Wikidata", "since": "2026-12", "link": "/atlas/explorer/" }
+      ]
+    },
+    {
+      "name": "Maps and the Atlas",
+      "capabilities": [
+        { "name": "Real municipal boundaries", "description": "The results map draws each municipality's official outline; places without a matching outline stay points.", "status": "available", "coverage": "{boundary_countries} countries", "since": "2026-11-30", "link": "/#/explore?cc=FR&p=young_family" },
+        { "name": "Atlas Explorer", "description": "A hexagon atlas of every country: switch between {factors} measures, apply a profile, filter, compare up to four places and share the exact view.", "status": "available", "coverage": "{countries} countries and a world view", "since": "2026-11-30", "link": "/atlas/explorer/" },
+        { "name": "Landmarks and infrastructure layers", "description": "World Heritage sites, airports, seaports, inland terminals, power stations, chemical parks and learning cities on the atlas.", "status": "available", "coverage": "worldwide", "since": "2026-11", "link": "/atlas/explorer/" },
+        { "name": "City zones", "description": "Districts inside large cities, with the evidence available for each.", "status": "available", "coverage": "selected large cities", "since": "2026-11", "link": "/districts/" }
+      ]
+    },
+    {
+      "name": "Evidence and method",
+      "capabilities": [
+        { "name": "Nestlyzer Fit Score", "description": "A named, versioned method: every factor, weight, source and rule is published.", "status": "available", "coverage": "{factors} factors", "since": "2026-11-30", "link": "/method/#fit-score" },
+        { "name": "Our analysis on every place", "description": "Computed comparisons with the rest of the country on each full place page, each with its provenance.", "status": "available", "coverage": "full place pages", "since": "2026-11-30", "link": "/method/#our-analysis" },
+        { "name": "Validation", "description": "How the score compares with places that independent evidence associates with each profile.", "status": "available", "coverage": "benchmarked profiles", "since": "2026-11-30", "link": "/validation/" },
+        { "name": "Datasets and citation", "description": "Scored datasets with licence and a ready citation.", "status": "available", "coverage": "all published rankings", "since": "2026-11-30", "link": "/press/" }
+      ]
+    },
+    {
+      "name": "Guides",
+      "capabilities": [
+        { "name": "Immigration routes", "description": "Visa and residence routes by country, with official links.", "status": "available", "coverage": "covered countries", "since": "2026-11", "link": "/immigration/" },
+        { "name": "Insights", "description": "Analyses built from the rankings: what changes with priorities, outliers and comparisons.", "status": "available", "coverage": "growing", "since": "2026-11", "link": "/insights/" }
+      ]
+    }
+  ],
+  "history": [
+    { "date": "2026-12-05", "text": "Atlas: the coastline follows the real coast; richer, varied landscape textures; quick measure chips; one tap back to the world. Collection of internet exchanges and data centres started." },
+    { "date": "2026-12-05", "text": "Capability catalogue published (this page), with a machine-readable copy." },
+    { "date": "2026-11-30", "text": "Real municipal boundaries on the results map in {boundary_countries} countries; the Atlas Explorer becomes the Atlas tab." },
+    { "date": "2026-11-30", "text": "Nestlyzer Fit Score method page, Our analysis on place pages, the validation page, datasets with licence and citation." },
+    { "date": "2026-11-29", "text": "The atlas works as a map app on phones, upright and sideways; quick country, profile and business switches on the map." }
+  ]
+}

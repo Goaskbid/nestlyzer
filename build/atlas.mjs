@@ -57,7 +57,7 @@ function railIn(x0, y0, x1, y1) { return linesIn('world_rail.json', x0, y0, x1, 
 
 // r24: points of interest shared by the world map and every country atlas: UNESCO World Heritage (cultural, natural, mixed),
 // power and industry, ports and zones, learning cities and airports (OurAirports, public domain)
-const FK = ['nuclear', 'coal', 'chemical', 'seaport', 'terminal', 'zone', 'learning', 'airport'];
+const FK = ['nuclear', 'coal', 'chemical', 'seaport', 'terminal', 'zone', 'learning', 'airport', 'ixp', 'datacentre'];   // r26: internet exchanges and data centres (when collected)
 let POIS = null;
 function poiSources() {
   if (POIS) return POIS;
@@ -68,6 +68,10 @@ function poiSources() {
   const ok = (v) => typeof v === 'number' && Number.isFinite(v);
   const pts = FAC.items.filter((x) => FK.includes(x.kind) && ok(x.lat) && ok(x.lon)).map((x) => ({ cc: x.cc || null, k: FK.indexOf(x.kind), name: String(x.name).slice(0, 60), lat: x.lat, lon: x.lon, label: String(x.label || '').slice(0, 60), detail: String(x.detail || '').slice(0, 60), by: x.by }));
   for (const r of AIR) if (ok(r[4]) && ok(r[5]) && (r[3] === 'large_airport' || r[3] === 'medium_airport')) pts.push({ cc: r[6] || null, k: FK.indexOf('airport'), name: String(r[2]).slice(0, 60), lat: r[4], lon: r[5], label: r[3] === 'large_airport' ? 'Large airport' : 'Airport', detail: (r[1] ? r[1] + ' · ' : '') + String(r[7] || '').slice(0, 40), big: r[3] === 'large_airport', by: 'OurAirports (public domain)' });
+  // r26 (owner: "add internet nodes such as DE-CIX and backbones for data centres"): Wikidata exchange points and data centres, CC0
+  try { const IN = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/internet_nodes.json'), 'utf8'));
+    for (const [list, kind, lab] of [[IN.ixp, 'ixp', (o) => (o.members ? o.members + ' member networks' : 'Internet exchange point') + (o.at === 'town' ? ' (town position)' : '')], [IN.dc, 'datacentre', (o) => (o.op ? 'Operator: ' + o.op : 'Data centre') + (o.at === 'town' ? ' (town position)' : '')]])
+      for (const o of list || []) if (ok(o.lat) && ok(o.lon)) pts.push({ cc: o.cc || null, k: FK.indexOf(kind), name: String(o.name).slice(0, 60), lat: o.lat, lon: o.lon, label: lab(o).slice(0, 60) }); } catch (e) { /* not collected yet */ }
   /* NZ15-03: Nestlyzer's own country codes are UK and EL; the heritage and airport sources use ISO GB and GR. Source codes stay as
      published (provenance); they are compared through this one mapping. */
   let wcc = {}; try { wcc = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/whs_countries.json'), 'utf8')).sites; } catch (e) {}
@@ -76,6 +80,16 @@ function poiSources() {
 }
 
 let LAKES = null;
+// r26: the coast. Natural Earth 1:50m land decides whether a drawn cell is land; a place always keeps the cell it stands in.
+import { createRequire as __cr } from 'node:module';
+let LAND = null;
+function inLand(lon, lat) {
+  if (!LAND) { try { const topojson = __cr(import.meta.url)('topojson-client'), topo = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/natural-earth_land-50m.topo.json'), 'utf8')), fc = topojson.feature(topo, topo.objects[Object.keys(topo.objects)[0]]); LAND = [];
+      for (const f of fc.features || [fc]) { const g = f.geometry; if (!g) continue; for (const poly of g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []) { const r = poly[0]; let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of r) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } LAND.push({ r, holes: poly.slice(1), a, b, c, d }); } } } catch (e) { LAND = []; } }
+  if (!LAND.length) return true;
+  const ins = (x, y, r) => { let o = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) o = !o; } return o; };
+  return LAND.some((p) => lon >= p.a && lon <= p.c && lat >= p.b && lat <= p.d && ins(lon, lat, p.r) && !p.holes.some((h) => ins(lon, lat, h)));
+}
 function inLake(lon, lat) {
   if (!LAKES) { try { LAKES = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/ne_50m_lakes_simple.json'), 'utf8')).rings.map((r) => { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; r.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); return { r, x0, x1, y0, y1 }; }); } catch (e) { LAKES = []; } }
   for (const L of LAKES) { if (lon < L.x0 || lon > L.x1 || lat < L.y0 || lat > L.y1) continue; let ins = false; const r = L.r; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { if ((r[i][1] > lat) !== (r[j][1] > lat) && lon < (r[j][0] - r[i][0]) * (lat - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) ins = !ins; } if (ins) return true; }
@@ -214,10 +228,15 @@ export function buildAtlas(H) {
           while (st.length && comp.length <= 600) { const [q, r] = st.pop(); comp.push([q, r]); if (q <= q0 - 1 || q >= q1 + 1 || r <= r0 || r >= r1) { open = true; }
             for (const [a2, b2] of ND) { const k2 = (q + a2) + ',' + (r + b2); if (!cells.has(k2) && !seen.has(k2)) { seen.add(k2); st.push([q + a2, r + b2]); } } }
           if (open || comp.length > 600) continue;
-          const dry = comp.filter(([q, r]) => !inLake(sf * S3b * (q + r / 2) / B.kx, sf * 1.5 * r));
+          const dry = comp.filter(([q, r]) => !inLake(sf * S3b * (q + r / 2) / B.kx, sf * 1.5 * r) && inLand(sf * S3b * (q + r / 2) / B.kx, sf * 1.5 * r));
           for (let pass = 0; pass < 40 && dry.length; pass++) for (let j = dry.length - 1; j >= 0; j--) { const [q, r] = dry[j], cnt = new Map();
             for (const [a2, b2] of ND) { const e = cells.get((q + a2) + ',' + (r + b2)); if (e) cnt.set(e[0], (cnt.get(e[0]) || 0) + 1); }
             if (cnt.size) { cells.set(q + ',' + r, [[...cnt].sort((x, y) => y[1] - x[1])[0][0], 3, q, r]); dry.splice(j, 1); } } } }
+      // r26 (owner: "settlements in the water", Baltic coast): cells whose centre lies in the sea are not drawn, unless a place stands in it
+      { const S3c = Math.sqrt(3), home = new Set(); recs.forEach((r, i) => { if (grpOf[i] < 0) return; const [x, y] = B.P[i]; let fq = (S3c / 3 * x - y / 3) / sf, fr = (2 / 3 * y) / sf, fs3 = -fq - fr, rq = Math.round(fq), rr = Math.round(fr), rs = Math.round(fs3); const dq = Math.abs(rq - fq), dr = Math.abs(rr - fr), ds = Math.abs(rs - fs3); if (dq > dr && dq > ds) rq = -rr - rs; else if (dr > ds) rr = -rq - rs; home.add(rq + ',' + rr); });
+        const per = new Map(); for (const [, c] of cells) per.set(c[0], (per.get(c[0]) || 0) + 1);
+        let cut = 0; for (const [k, c] of [...cells]) { if (home.has(k) || per.get(c[0]) <= 1) continue; const lon = sf * S3c * (c[2] + c[3] / 2) / B.kx, lat = sf * 1.5 * c[3]; if (!inLand(lon, lat)) { cells.delete(k); per.set(c[0], per.get(c[0]) - 1); cut++; } }
+        if (cut) console.log('  coast: ' + cut + ' sea cells left out'); }
       // NZ13-01: the complete roster of every place is built first and is what search, filters, ranks, look-alikes, catchments and
       // exports use; the mesh only refers to it (fi: roster index of each drawn place). Drawing choices never remove a place from analysis.
       /* r25 (evidence view): what stands behind each measure of each place, read from the engine's own provenance of the
@@ -368,7 +387,8 @@ ${dataTag(p.replace(/^\//, ''), data)}<script defer src="/assets/${jsName}"></sc
   // r23: the whole Earth as fine hexagons (build/make_world_grid.py), with rivers, physical names, World Heritage and facilities
   const WG = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/source/world_grid.json'), 'utf8'));
   const CCI = new Map(WORLD.countries.map((c, i) => [c.cc, i]));
-  const wfine = { f: Math.round(WG.s / 0.55 * 1e5) / 1e5, n: WG.n, rows: WG.rows, ctry: WG.ctry.map((c) => c[1]),
+  const wfine = { f: Math.round(WG.s / 0.55 * 1e5) / 1e5, n: WG.n, rows: WG.rows, ctry: WG.ctry.map((c) => c[1]), cc: WG.ctry.map((c) => c[0]),   // NZX-08: stable country codes for uncovered selections
+
     pl: WG.pal.map(([ci, t]) => { const cc = WG.ctry[ci][0], ri = CCI.has(cc) ? CCI.get(cc) : -1; return [WG.ctry[ci][1], 0, t, null, -1, null, '', 0, 0, ri, 0, 0, ci]; }) };
   const PS = poiSources(), FAC = PS.FAC;
   const MILLER = (lat) => Math.round(1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180)) * 180 / Math.PI * 1000) / 1000;

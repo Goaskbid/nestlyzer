@@ -263,6 +263,8 @@ function toggleTheme() {
 
 
 function boot() {
+  // r26: browser address-bar search (opensearch.xml) and shared links open the search with the query: nestlyzer.com/?q=Lucerne
+  try { var q0 = new URLSearchParams(location.search).get('q'); if (q0) setTimeout(function () { openPalette(String(q0).slice(0, 80)); }, 400); } catch (e) {}
   var th = store('theme'); if (th) document.documentElement.dataset.theme = th;
   var tb = $('[data-theme-toggle]'); if (tb) tb.innerHTML = (document.documentElement.dataset.theme === 'dark' || (!th && matchMedia('(prefers-color-scheme: dark)').matches)) ? ICON.sun : ICON.moon;
   // phone filter sheet: a tap outside the sheet only closes it (the sheet dims the page with its own shadow)

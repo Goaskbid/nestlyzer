@@ -575,3 +575,16 @@ function pushHash(replace) {
   else if (replace) history.replaceState(st.p && !S.selected ? null : st, '', h); else history.pushState(null, '', h);
   setTimeout(function () { syncing = false; }, 0);
 }
+
+// r26 (owner brief: Nature Access Score). A transparent display index, never part of any Fit Score:
+// water = nearest sea or large lake, lake or river (straight line); green = green and open land share; relief = height range around the place.
+// Each part is 0 to 100; the index is their mean and needs at least two parts. Methodology on /method/#nature-access.
+function natureAccess(r) {
+  var x = r.x || {}, f = r.factorRaw || {}, fin2 = Number.isFinite, parts = [];
+  var w = [f.geo_coast_km, x.lake_km, x.river_km].filter(fin2); var wk = w.length ? Math.min.apply(null, w) : null;
+  if (wk != null) { var B = [[0, 100], [2, 95], [5, 80], [10, 60], [25, 30], [50, 10], [80, 0]], ws = 0; for (var i = 1; i < B.length; i++) if (wk <= B[i][0]) { ws = B[i - 1][1] + (B[i][1] - B[i - 1][1]) * (wk - B[i - 1][0]) / (B[i][0] - B[i - 1][0]); break; } parts.push(['water', ws, wk]); }
+  if (fin2(f.green_open_land_share)) parts.push(['green', Math.max(0, Math.min(100, f.green_open_land_share)), f.green_open_land_share]);
+  if (fin2(x.relief)) parts.push(['relief', Math.max(0, Math.min(100, x.relief / 8)), x.relief]);
+  if (parts.length < 2) return null;
+  return { score: Math.round(parts.reduce(function (a, p) { return a + p[1]; }, 0) / parts.length), parts: parts };
+}

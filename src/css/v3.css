@@ -580,3 +580,4 @@ html.bizmode,body.bizmode{--navy:#0B4D4C;--blue:#0F7C7A;--cyan:#2AA59F;--r0:#E5E
 .mobile-tabs .mt-atlas:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 .map-atlas{text-decoration:none;display:inline-flex;align-items:center}
 @media (min-width:901px){body.place-open .map-ctx .mc-m span{display:none}}
+.nat{list-style:none;padding:0;margin:6px 0}.nat li{display:flex;gap:10px;align-items:baseline;padding:4px 0}.nat b{min-width:2.2em;text-align:right}

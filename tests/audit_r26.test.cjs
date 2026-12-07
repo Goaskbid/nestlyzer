@@ -24,12 +24,12 @@ test('NZX-07/08: pointer rebase and country selections exist in the renderer', (
 test('Atlas: coast clipping, varied cached textures, no ferry lines over the sea', () => {
   assert.match(src('build/atlas.mjs'), /function inLand\(lon, lat\)/);
   const A = require(path.join(R, 'src/atlas-explorer/atlas-art.js')); assert.strictEqual(A.version, '1.1.0'); assert.strictEqual(typeof A.motif, 'function');
-  assert.match(src('src/atlas-explorer/renderer.js'), /var JUMP = WORLD \? 1e9 : 1\.2;/);
+  assert.match(src('src/atlas-explorer/renderer.js'), /var JUMP = WORLD \? 1e9 : 0\.5 \/ \(D\.s \|\| 0\.03\);/);
 });
 test('Internet nodes: collected from Wikidata (CC0), drawn when present', () => {
   const P = JSON.parse(src('build/collect/acquisition_plan.json'));
   for (const id of ['wd_ixp', 'wd_datacentre', 'wd_lau_qid']) { const t = P.tasks.find((x) => x.id === id); assert.ok(t, id); assert.strictEqual(t.licence.commercial_use_confirmed, true); assert.match(t.licence.name, /CC0/); }
-  assert.match(src('build/atlas.mjs'), /'ixp', 'datacentre'\]/);
+  assert.match(src('build/atlas.mjs'), /'ixp', 'datacentre'(, '[a-z]+')*\]/);
 });
 test('Capability catalogue: one editable source, statuses honest, links internal', () => {
   const C = JSON.parse(src('build/content/capabilities.json'));

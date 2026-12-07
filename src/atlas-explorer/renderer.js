@@ -61,7 +61,7 @@
   // relief: light from the north-west, from the altitude step to the neighbours
   var SH = new Float32Array(M), HCL = [0, 0, 0, 700, 2200, 3600, 200, 300, 0, 0, 0, 0, 0, 1400, 0];   // world: relief from the map style (mountains stand out), not a measured height
   function altOf(p) { return WORLD && FINE ? HCL[PL[p][2]] || 0 : PL[p][3] || 0; }
-  for (var i3 = 0; i3 < M; i3++) { var a3 = altOf(CPI[i3]), s3 = 0, n3 = 0; [2, 3].forEach(function (d) { var j = NB[i3 * 6 + d]; if (j >= 0) { s3 += altOf(CPI[j]) - a3; n3++; } }); [0, 5].forEach(function (d) { var j = NB[i3 * 6 + d]; if (j >= 0) { s3 -= altOf(CPI[j]) - a3; n3++; } }); SH[i3] = n3 ? Math.max(-0.22, Math.min(0.22, -s3 / n3 / 900)) : 0; }
+  for (var i3 = 0; i3 < M; i3++) { var a3 = altOf(CPI[i3]), s3 = 0, n3 = 0; [2, 3].forEach(function (d) { var j = NB[i3 * 6 + d]; if (j >= 0) { s3 += altOf(CPI[j]) - a3; n3++; } }); [0, 5].forEach(function (d) { var j = NB[i3 * 6 + d]; if (j >= 0) { s3 -= altOf(CPI[j]) - a3; n3++; } }); SH[i3] = n3 ? Math.max(-0.26, Math.min(0.26, -s3 / n3 / 700)) : 0; }
   function hsh(i) { var h = (CQ[i] * 73856093) ^ (CR[i] * 19349663); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h >>> 0) % 10007) / 10007; }
   var W, H, dpr, FR = [], cam = { z: 1, x: 0, y: 0 }, MAIN, ZMAX = WORLD ? 90 : FINE ? 40 : 14;
   function size() {
@@ -126,13 +126,25 @@
     for (var i = 0; i < M; i++) {
       var p = CPI[i], r = PL[p], h = hsh(i), lit = 1 + SH[i], c;
       if (WORLD && FINE && layer === 'people') { var tt = CT[i] >= 0 ? T[CT[i]] : null; c = tt && tt[6] > 0 ? rampc(RAMP, (Math.log10(tt[6]) - dLo) / (dHi - dLo || 1)) : r[9] >= 0 ? [104, 116, 128] : [86, 96, 108]; }
-      else if (layer === 'terrain') { c = tc[r[2]] || tc[12]; lit = (1+SH[i]*.35)*(0.98+Math.round(h*4)*.01); }
+      else if (layer === 'terrain') { c = tc[r[2]] || tc[12]; if (!WORLD) { var al = r[3] || 0; if (al > 1400) c = mixc(c, [148, 140, 124], Math.min(.38, (al - 1400) / 2000)); if (al > 2500) c = mixc(c, [240, 244, 248], Math.min(.42, (al - 2500) / 1200)); } lit = (1 + SH[i] * .8) * (0.965 + Math.round(h * 7) * .01); }   /* r27: real hill-shading, snow and rock with height, a little mottling */
       else if (cross && D.cats.indexOf(layer) >= 0) { var a = pcat(p, layer), b = pcat(p, cross); c = a >= 0 && b >= 0 ? hx(BIV[Math.min(2, Math.floor(b / 33.4)) * 3 + Math.min(2, Math.floor(a / 33.4))]) : [120, 132, 144]; }
       else { var v = pval(p, layer); c = v == null ? [120, 132, 144] : rampc(layer === 'growth' ? DIV : RAMP, v); lit *= 0.97 + Math.round(h * 2) * 0.03; }
       if (nLim && !PASS[p]) c = mixc(c, [18, 28, 40], 0.72);
       COL[i] = rgb(c, Math.round(lit * 40) / 40);
     }
   }
+
+  /* r27 (owner: "so boring"): a map-maker's finish. Waves on the sea, a light sandy rim where land meets water,
+     and each hexagon bevelled like a game tile (lit from the north-west), on top of real hill-shading. */
+  var WAVE = null;
+  function seaWaves() { if (!WAVE) { var pc = document.createElement('canvas'); pc.width = 56; pc.height = 40; var g = pc.getContext('2d'); g.strokeStyle = 'rgba(255,255,255,.34)'; g.lineWidth = 1.1; g.lineCap = 'round';
+      [[8, 10], [36, 28]].forEach(function (o) { g.beginPath(); g.moveTo(o[0], o[1]); g.quadraticCurveTo(o[0] + 3, o[1] - 3, o[0] + 6, o[1]); g.quadraticCurveTo(o[0] + 9, o[1] + 3, o[0] + 12, o[1]); g.stroke(); }); WAVE = ctx.createPattern(pc, 'repeat'); }
+    ctx.save(); var t = new DOMMatrix(); try { WAVE.setTransform(t.translateSelf(cam.x % 56, cam.y % 40)); } catch (e) {} ctx.fillStyle = WAVE; ctx.globalAlpha = layer === 'terrain' ? 1 : .5; ctx.fillRect(0, 0, W, MAIN[3]); ctx.restore(); }
+  function beach(ok, rad0) { var i, d; ctx.save(); ctx.beginPath(); for (i = 0; i < M; i++) { if (!ok(i) || !CB[i]) continue; for (d = 0; d < 6; d++) if (CB[i] & (1 << d)) hexStroke(ctx, SXC[i], SYC[i], SRC[i] * 0.9, d); }
+    ctx.lineWidth = Math.max(1.2, Math.min(5, rad0 * 0.32)); ctx.strokeStyle = 'rgba(238,224,182,.82)'; ctx.stroke(); ctx.restore(); }
+  function bevel(ok, rad0) { var i, a = Math.min(1, (rad0 - 2.6) / 4), lw = Math.max(0.8, Math.min(2.2, rad0 * 0.11)); ctx.save(); ctx.lineCap = 'round';
+    [[[3, 4, 5], 'rgba(255,255,255,' + (0.2 * a).toFixed(3) + ')'], [[0, 1, 2], 'rgba(10,30,20,' + (0.16 * a).toFixed(3) + ')']].forEach(function (L) { ctx.beginPath(); for (i = 0; i < M; i++) { if (!ok(i)) continue; for (var k = 0; k < 3; k++) hexStroke(ctx, SXC[i], SYC[i], SRC[i] * 0.9, L[0][k]); } ctx.lineWidth = lw; ctx.strokeStyle = L[1]; ctx.stroke(); });
+    ctx.restore(); }
   function visibleCell(i, g, x, y, rad) { return x > -rad * 2 && x < W + rad * 2 && y > -rad * 2 && y < H + rad * 2 && (g || y < MAIN[3] + rad); }
   var SXC = new Float32Array(M), SYC = new Float32Array(M), SRC = new Float32Array(M), VIS = new Uint8Array(M);
   function project() { var k0 = sk(0) * F, ki = {}; insets.forEach(function (g) { ki[g] = sk(g) * F; }); for (var i = 0; i < M; i++) { var g = CG[i]; SXC[i] = sx(g, CX[i]); SYC[i] = sy(g, CY[i]); SRC[i] = g ? ki[g] : k0; VIS[i] = visibleCell(i, g, SXC[i], SYC[i], SRC[i]) ? 1 : 0; } }
@@ -144,14 +156,17 @@
     var i, ok = function (j) { return VIS[j] && (main ? !CG[j] : CG[j]); };
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     (main ? [0] : insets).forEach(function (g) { var rg = sk(g) * F; [[3.2, 'rgba(126,196,224,.16)'], [1.7, 'rgba(150,214,236,.26)']].forEach(function (b) { ctx.beginPath(); for (i = 0; i < M; i++) { if (!VIS[i] || !CB[i] || CG[i] !== g) continue; for (var d = 0; d < 6; d++) if (CB[i] & (1 << d)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d); } ctx.lineWidth = Math.max(2, Math.min(40, rg * b[0])); ctx.strokeStyle = b[1]; ctx.stroke(); }); });
+    if (main) seaWaves();
     var byC = {}; for (i = 0; i < M; i++) { if (!ok(i)) continue; (byC[COL[i]] || (byC[COL[i]] = [])).push(i); }
     var grow = 1.02; Object.keys(byC).forEach(function (c) { ctx.beginPath(); byC[c].forEach(function (j) { hexPath(ctx, SXC[j], SYC[j], SRC[j] * grow); }); ctx.fillStyle = c; ctx.fill(); });
-    if (WORLD && main) drawRivers(rad0); if (main && SHOWR) drawRoads(rad0); if (main) drawRail(rad0);
+    if (main && layer === 'terrain' && rad0 >= 2.6) bevel(ok, rad0);
+    if (main && layer === 'terrain') beach(ok, rad0);
+    if (main && !WORLD && layer === 'terrain') drawLakes(); if (main && (WORLD || layer === 'terrain')) drawRivers(rad0); if (main && SHOWR) drawRoads(rad0); if (main) drawRail(rad0);
     if (rad0 > 4.5 && FINE && !WORLD) { ctx.beginPath(); for (i = 0; i < M; i++) { if (!ok(i) || !PB[i]) continue; for (var d1 = 0; d1 < 3; d1++) if (PB[i] & (1 << d1)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d1); } ctx.lineWidth = 0.7; ctx.strokeStyle = 'rgba(20,30,24,.16)'; ctx.stroke(); }
     ctx.beginPath(); for (i = 0; i < M; i++) { if (!ok(i) || !RB[i]) continue; for (var d3 = 0; d3 < 3; d3++) if (RB[i] & (1 << d3)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d3); }
     if (WORLD) { ctx.lineWidth = rad0 > 3 ? 1.6 : 0.9; ctx.strokeStyle = 'rgba(255,240,205,.55)'; ctx.stroke(); } else { ctx.setLineDash([5, 4]); ctx.lineWidth = rad0 > 3 ? 1.4 : 1; ctx.strokeStyle = 'rgba(255,248,226,.62)'; ctx.stroke(); ctx.setLineDash([]); }
-    ctx.beginPath(); for (i = 0; i < M; i++) { if (!ok(i) || !CB[i]) continue; for (var d4 = 0; d4 < 6; d4++) if (CB[i] & (1 << d4)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d4); } ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(14,38,58,.7)'; ctx.stroke();
-    if (main && rad0 > 6.5 && layer === 'terrain') { for (i = 0; i < M; i++) if (VIS[i] && !CG[i] && (rad0 > 16 || ((hsh(i) * 7.7) % 1) < 0.45)) {   /* r24: fewer repeated ornaments; every cell only when close in */ ctx.globalAlpha = nLim && !PASS[CPI[i]] ? 0.3 : 1; glyph(i, SXC[i], SYC[i], SRC[i]); } ctx.globalAlpha = 1; }
+    ctx.beginPath(); for (i = 0; i < M; i++) { if (!ok(i) || !CB[i]) continue; for (var d4 = 0; d4 < 6; d4++) if (CB[i] & (1 << d4)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d4); } ctx.lineWidth = 1.2; ctx.strokeStyle = layer === 'terrain' ? 'rgba(38,92,118,.55)' : 'rgba(14,38,58,.7)'; ctx.stroke();
+    if (main && rad0 > 4.6 && layer === 'terrain') { for (i = 0; i < M; i++) if (VIS[i] && !CG[i] && (rad0 > 16 || ((hsh(i) * 7.7) % 1) < (rad0 > 6.5 ? 0.45 : 0.22))) {   /* r24: fewer repeated ornaments; every cell only when close in */ ctx.globalAlpha = nLim && !PASS[CPI[i]] ? 0.3 : 1; glyph(i, SXC[i], SYC[i], SRC[i]); } ctx.globalAlpha = 1; }
     if (main && WORLD && FINE && rad0 > 3.2) worldTowns(rad0);
     if (main && rad0 > 4 && layer !== 'terrain') for (i = 0; i < M; i++) if (VIS[i] && ISC[i] && !CG[i] && PL[CPI[i]][1] > 2000) { ctx.beginPath(); ctx.arc(SXC[i], SYC[i], Math.min(5, 1.2 + Math.log10(PL[CPI[i]][1]) * 0.6), 0, 7); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(12,28,44,.8)'; ctx.stroke(); }
   }
@@ -189,8 +204,10 @@
   var USED = [], BANN = [];
   function hit(b) { return USED.some(function (u) { return u[0] < b[0] + b[2] && b[0] < u[0] + u[2] && u[1] < b[1] + b[3] && b[1] < u[1] + u[3]; }); }
   function fmtPop(n) { return n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n); }
+  // r28: city banners never sit under the controls drawn over the map (quick measures, place count, map key), standing rule: no overlaps
+  function reserved() { var out = []; try { var c = cv.getBoundingClientRect(); ['#nx-quick', '.nx-map-meta', '.nx-legend:not(.nx-hint-off)', '.nx-map-note:not(.nx-hint-off)'].forEach(function (q) { var e = document.querySelector(q); if (!e || e.hidden) return; var r = e.getBoundingClientRect(); if (r.width && r.height && getComputedStyle(e).visibility !== 'hidden') out.push([r.left - c.left - 4, r.top - c.top - 4, r.width + 8, r.height + 8]); }); } catch (e) {} return out; }
   function bannerBoxes() {
-    BANN = []; USED = [[W - 58, 0, 58, 150]]; ctx.save(); ctx.font = '600 12px "Public Sans", system-ui, sans-serif';
+    BANN = []; USED = [[W - 58, 0, 58, 150]].concat(reserved()); ctx.save(); ctx.font = '600 12px "Public Sans", system-ui, sans-serif';
     var n = WORLD ? D.cities.length : Math.min(D.cities.length, (D.shown || 18) + Math.max(0, Math.round((cam.z - 1) * 6)));
     for (var i = 0; i < n; i++) {
       var c = D.cities[i], g = CP[i][2], x = sx(g, CP[i][0]), y = sy(g, CP[i][1]); if (x < 0 || x > W || y < 26 || y > H || (!g && y > MAIN[3])) continue;
@@ -210,13 +227,19 @@
   }
   /* world: rivers, towns of real places, physical names, country names and points of interest (wonders and facilities) */
   var RIV = (D.rivers || []).map(function (rv) { var pts = []; for (var j = 1; j + 1 < rv.length; j += 2) pts.push([rv[j] / D.s, rv[j + 1] / D.s]); return [rv[0], pts]; });
+  /* r27 (beauty): a country map gets its lakes as real water shapes and its rivers, in the same units as its roads */
+  var LAKEF = (!WORLD && D.fine && D.fine.lakes || []).map(function (l) { var pts = []; for (var j = 0; j + 1 < l.length; j += 2) pts.push([l[j], l[j + 1]]); return pts; });
+  if (!WORLD && D.fine && D.fine.rivers) RIV = D.fine.rivers.map(function (rv) { var pts = []; for (var j = 1; j + 1 < rv.length; j += 2) pts.push([rv[j], rv[j + 1]]); return [rv[0], pts]; });
+  function drawLakes() { if (!LAKEF.length) return; ctx.save(); ctx.beginPath(); LAKEF.forEach(function (pts) { pts.forEach(function (pt, j) { var x = sx(0, pt[0]), y = sy(0, pt[1]); if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); ctx.closePath(); });
+    ctx.fillStyle = 'rgb(172,212,228)'; ctx.fill(); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.2, Math.min(4, cam.z * 1.4)); ctx.strokeStyle = 'rgba(236,246,250,.85)'; ctx.stroke(); ctx.lineWidth = Math.max(.6, Math.min(1.6, cam.z * .6)); ctx.strokeStyle = 'rgba(52,112,150,.45)'; ctx.stroke(); ctx.restore(); }
   // r23: roads (Natural Earth 1:10m): motorways gold on a dark casing, highways cream, main roads from closer zoom; drawn on the land layer
   var SHOWR = true, ROADS = ((WORLD ? D.roads : D.fine && D.fine.roads) || []).map(function (rd) { var pts = [], a = Infinity, b = Infinity, c = -Infinity, d = -Infinity, k = WORLD ? D.s : 1; for (var j = 1; j + 1 < rd.length; j += 2) { var x = rd[j] / k, y = rd[j + 1] / k; pts.push([x, y]); a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); } return [rd[0], pts, a, b, c, d]; });
   // r24: railways (Natural Earth 1:10m): a dark line with white sleepers, main lines first, other lines from closer zoom
-  var JUMP = WORLD ? 1e9 : 1.2;   // degrees between two vertices of one line; longer jumps are sea crossings
+  var JUMP = WORLD ? 1e9 : 0.5 / (D.s || 0.03);   // r27 fix: 0.5 degrees in map units (one unit = one tile step); longer jumps are sea crossings
   var RAIL = ((WORLD ? D.rail : D.fine && D.fine.rail) || []).map(function (rd) { var pts = [], a = Infinity, b = Infinity, c = -Infinity, d = -Infinity, k = WORLD ? D.s : 1; for (var j = 1; j + 1 < rd.length; j += 2) { var x = rd[j] / k, y = rd[j + 1] / k; pts.push([x, y]); a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); } return [rd[0], pts, a, b, c, d]; });
+  var RAILN = [0, 0, 0], ROADN = [0, 0, 0]; RAIL.forEach(function (rd) { RAILN[rd[0]] = (RAILN[rd[0]] || 0) + 1; }); ROADS.forEach(function (rd) { ROADN[rd[0]] = (ROADN[rd[0]] || 0) + 1; });
   function drawRail(rad0) {
-    if (!RAIL.length || !SHOWP.rail) return; var z = cam.z, minCls = WORLD ? (z < 2 ? -1 : 0) : (z < 1.4 ? 0 : z < 3 ? 1 : 2); if (minCls < 0) return;
+    if (!RAIL.length || !SHOWP.rail) return; var z = cam.z, minCls = WORLD ? (z < 2 ? -1 : 0) : (RAILN[0] < 25 ? (z < 2.2 ? 1 : 2) : (z < 1.4 ? 0 : z < 3 ? 1 : 2)); if (minCls < 0) return;   /* r27: where the source has (almost) no main lines, as in Switzerland, the secondary lines are the network */
     var vx0 = Infinity, vx1 = -Infinity, vy0 = Infinity, vy1 = -Infinity; [[0, 0], [W, 0], [0, MAIN[3]], [W, MAIN[3]]].forEach(function (pt) { var gx = ux(pt[0]), gy = uy(pt[1]); vx0 = Math.min(vx0, gx); vx1 = Math.max(vx1, gx); vy0 = Math.min(vy0, gy); vy1 = Math.max(vy1, gy); });
     ctx.save(); ctx.lineCap = 'butt'; ctx.lineJoin = 'round'; var base = Math.max(1, Math.min(3, rad0 * 0.17));
     for (var cls = 2; cls >= 0; cls--) { if (cls > minCls) continue; var w = base * (cls === 0 ? 1.15 : cls === 1 ? 0.95 : 0.75);
@@ -227,7 +250,7 @@
   function ux(X) { var o = groups[0]; return ((X - W / 2 - cam.x) / cam.z + W / 2 - o.ox) / o.k + o.x0; }
   function uy(Y) { var o = groups[0]; return o.y1 - (((Y - MAIN[3] / 2 - cam.y) / cam.z + MAIN[3] / 2) - o.oy) / o.k; }
   function drawRoads(rad0) {
-    if (!ROADS.length) return; var z = cam.z, minCls = WORLD ? (z < 1.4 ? -1 : z < 2.5 ? 0 : 1) : (z < 1.6 ? 1 : 2); if (minCls < 0) return;
+    if (!ROADS.length) return; var z = cam.z, minCls = WORLD ? (z < 1.4 ? -1 : z < 2.5 ? 0 : 1) : (ROADN[0] + ROADN[1] < 80 || z >= 1.6 ? 2 : 1); if (minCls < 0) return;   /* r27: a small network shows its main roads from the start */
     var vx0 = Infinity, vx1 = -Infinity, vy0 = Infinity, vy1 = -Infinity; [[0, 0], [W, 0], [0, MAIN[3]], [W, MAIN[3]]].forEach(function (pt) { var gx = ux(pt[0]), gy = uy(pt[1]); vx0 = Math.min(vx0, gx); vx1 = Math.max(vx1, gx); vy0 = Math.min(vy0, gy); vy1 = Math.max(vy1, gy); });
     ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; var base = Math.max(WORLD ? 0.7 : 1, Math.min(3.4, rad0 * 0.2));
     for (var cls = 2; cls >= 0; cls--) { if (cls > minCls) continue; var w = base * (cls === 0 ? 1.25 : cls === 1 ? 1 : 0.7);
@@ -237,7 +260,7 @@
   }
   function drawRivers(rad0) {
     if (!RIV.length) return; var k0 = sk(0); ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    RIV.forEach(function (rv) { if (rv[0] > 2 + Math.log2(Math.max(1, cam.z)) * 1.6) return; ctx.beginPath(); rv[1].forEach(function (pt, j) { var x = sx(0, pt[0]), y = sy(0, pt[1]); if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    RIV.forEach(function (rv) { if (WORLD && rv[0] > 2 + Math.log2(Math.max(1, cam.z)) * 1.6) return; ctx.beginPath(); rv[1].forEach(function (pt, j) { var x = sx(0, pt[0]), y = sy(0, pt[1]); if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
       ctx.lineWidth = Math.max(0.7, Math.min(4.5, (7.5 - rv[0]) * 0.22 * Math.sqrt(cam.z))); ctx.strokeStyle = 'rgba(62,128,178,.85)'; ctx.stroke(); });
     ctx.restore();
   }
@@ -249,9 +272,9 @@
   }
   /* r24: points of interest on every map (world and country): one layer per kind, each switchable on its own */
   var PD = WORLD ? D : (D.fine || {}), PK = WORLD ? D.s : 1;
-  var POIK = (PD.fk || []).map(function (k) { return { ixp: ['Internet exchange point', '#2f7de1', 'ixp'], datacentre: ['Data centre', '#5b6ee8', 'datacentre'], nuclear: ['Nuclear power station', '#f2c230', 'nuclear'], coal: ['Coal power station', '#8a8f96', 'coal'], chemical: ['Chemical park or refinery', '#c05ad8', 'chemical'], seaport: ['Seaport', '#3aa0e0', 'seaport'], terminal: ['Inland terminal or dry port', '#3fc28a', 'terminal'], zone: ['Special economic zone or free port', '#e0763a', 'zone'], learning: ['UNESCO Learning City', '#b98af0', 'learning'], airport: ['Airport', '#e8eef6', 'airport'] }[k] || [k, '#999', k]; });
+  var POIK = (PD.fk || []).map(function (k) { return { biosphere: ['UNESCO biosphere reserve', '#2e9d5b', 'biosphere'], geopark: ['UNESCO Global Geopark', '#a0673a', 'geopark'], ixp: ['Internet exchange point', '#2f7de1', 'ixp'], datacentre: ['Data centre', '#5b6ee8', 'datacentre'], nuclear: ['Nuclear power station', '#f2c230', 'nuclear'], coal: ['Coal power station', '#8a8f96', 'coal'], chemical: ['Chemical park or refinery', '#c05ad8', 'chemical'], seaport: ['Seaport', '#3aa0e0', 'seaport'], terminal: ['Inland terminal or dry port', '#3fc28a', 'terminal'], zone: ['Special economic zone or free port', '#e0763a', 'zone'], learning: ['UNESCO Learning City', '#b98af0', 'learning'], airport: ['Airport', '#e8eef6', 'airport'] }[k] || [k, '#999', k]; });
   var WHC = { c: ['wc', 'cultural', '#b8862a', 'rgba(240,196,80,.95)'], n: ['wn', 'natural', '#2f8a4e', 'rgba(110,200,120,.95)'], m: ['wm', 'mixed', '#2b7f8f', 'rgba(100,190,210,.95)'] };
-  var SHOWP = { wc: true, wn: true, wm: true, nuclear: true, coal: true, chemical: true, seaport: true, terminal: true, zone: true, airport: !WORLD, learning: false, rail: true }, PHIT = [];
+  var SHOWP = { wc: true, wn: true, wm: true, nuclear: true, coal: true, chemical: true, seaport: true, terminal: true, zone: true, airport: !WORLD, learning: false, rail: true, biosphere: true, geopark: true }, PHIT = [];
   function badge(x, y, r, fill, ring, draw) { ctx.beginPath(); ctx.arc(x + 1, y + 2, r, 0, 7); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); var gr = ctx.createRadialGradient(x - r * .35, y - r * .45, r * .1, x, y, r); var fc = hx(fill); gr.addColorStop(0, rgb(fc, 1.35)); gr.addColorStop(1, rgb(fc, .85)); ctx.fillStyle = gr; ctx.fill(); ctx.lineWidth = Math.max(1.5, r * .16); ctx.strokeStyle = ring; ctx.stroke(); ctx.save(); ctx.translate(x, y); ctx.scale(r / 10, r / 10); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; draw(); ctx.restore(); }
   var ICON = {
     cultural: function () { ctx.fillRect(-6, 4, 12, 2); ctx.fillRect(-6, -5, 12, 1.6); ctx.beginPath(); ctx.moveTo(-7, -5); ctx.lineTo(0, -9); ctx.lineTo(7, -5); ctx.fill(); [-4.5, -1.5, 1.5, 4.5].forEach(function (x) { ctx.fillRect(x - .7, -3.5, 1.4, 7.5); }); },
@@ -262,6 +285,8 @@
     chemical: function () { ctx.beginPath(); ctx.moveTo(-2.5, -8); ctx.lineTo(2.5, -8); ctx.lineTo(2.5, -2); ctx.lineTo(7, 7); ctx.lineTo(-7, 7); ctx.lineTo(-2.5, -2); ctx.fill(); },
     seaport: function () { ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -6, 2, 0, 7); ctx.moveTo(0, -4); ctx.lineTo(0, 7); ctx.moveTo(-6, 2); ctx.quadraticCurveTo(-5, 7, 0, 7); ctx.quadraticCurveTo(5, 7, 6, 2); ctx.moveTo(-3.5, -1); ctx.lineTo(3.5, -1); ctx.stroke(); },
     terminal: function () { ctx.fillRect(-7, -5, 6.5, 5); ctx.fillRect(.5, -5, 6.5, 5); ctx.fillRect(-3.5, 1, 7, 5); },
+    biosphere: function () { ctx.beginPath(); ctx.moveTo(0, -8); ctx.bezierCurveTo(8, -6, 8, 4, 0, 8); ctx.bezierCurveTo(-8, 4, -8, -6, 0, -8); ctx.fill(); ctx.strokeStyle = 'rgba(19,40,60,.9)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(0, 7); ctx.stroke(); },
+    geopark: function () { ctx.beginPath(); ctx.moveTo(-9, 7); ctx.lineTo(-3, -5); ctx.lineTo(1, 1); ctx.lineTo(4, -3); ctx.lineTo(9, 7); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(19,40,60,.9)'; ctx.fillRect(-9, 5, 18, 2); },
     ixp: function () { ctx.fillRect(-1, -1, 2, 2); [[-6, -6], [6, -6], [-6, 6], [6, 6]].forEach(function (q) { ctx.fillRect(q[0] - 1.6, q[1] - 1.6, 3.2, 3.2); ctx.fillRect(Math.min(0, q[0]), q[1] > 0 ? 0 : q[1], Math.abs(q[0]) + 0.01 > 0 ? 1.2 : 1.2, Math.abs(q[1])); }); }, datacentre: function () { for (var i = 0; i < 3; i++) { ctx.fillRect(-6, -7 + i * 5, 12, 3.6); } ctx.clearRect(3.4, -6, 1.4, 1.4); ctx.clearRect(3.4, -1, 1.4, 1.4); ctx.clearRect(3.4, 4, 1.4, 1.4); }, zone: function () { ctx.fillRect(-5, -8, 1.8, 16); ctx.beginPath(); ctx.moveTo(-3.2, -8); ctx.lineTo(7, -5); ctx.lineTo(-3.2, -1.5); ctx.fill(); },
     airport: function () { ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(1.4, -7); ctx.lineTo(1.4, -2.5); ctx.lineTo(8, 1.5); ctx.lineTo(8, 3.2); ctx.lineTo(1.4, 1.2); ctx.lineTo(1.2, 5.5); ctx.lineTo(3.4, 7.3); ctx.lineTo(3.4, 8.6); ctx.lineTo(0, 7.6); ctx.lineTo(-3.4, 8.6); ctx.lineTo(-3.4, 7.3); ctx.lineTo(-1.2, 5.5); ctx.lineTo(-1.4, 1.2); ctx.lineTo(-8, 3.2); ctx.lineTo(-8, 1.5); ctx.lineTo(-1.4, -2.5); ctx.lineTo(-1.4, -7); ctx.closePath(); ctx.fill(); },
     rail: function () { ctx.fillRect(-6, -8, 12, 12); ctx.fillStyle = 'rgba(19,40,60,.9)'; ctx.fillRect(-4.2, -6.2, 8.4, 4); ctx.fillStyle = '#fff'; ctx.fillRect(-7, 6, 14, 1.6); ctx.beginPath(); ctx.moveTo(-5, 4); ctx.lineTo(-7, 8.5); ctx.moveTo(5, 4); ctx.lineTo(7, 8.5); ctx.lineWidth = 1.6; ctx.stroke(); },
@@ -455,7 +480,7 @@
     var GR = [['UNESCO World Heritage', [['wc', 'Cultural heritage', 'cultural', '#b8862a'], ['wn', 'Natural heritage', 'natural', '#2f8a4e'], ['wm', 'Cultural and natural', 'mixed', '#2b7f8f']]],
       ['Energy and industry', [['nuclear', 'Nuclear power', 'nuclear'], ['coal', 'Coal power', 'coal'], ['chemical', 'Chemical parks and refineries', 'chemical']]],
       ['Transport and trade', [['airport', WORLD ? 'Large airports' : 'Airports', 'airport'], ['rail', 'Railways', 'rail', '#2a3442'], ['roads', 'Roads', 'roads', '#8a6a2a'], ['seaport', 'Seaports', 'seaport'], ['terminal', 'Inland terminals', 'terminal'], ['zone', 'Free and special zones', 'zone']]],
-      ['Knowledge', [['learning', 'UNESCO Learning Cities', 'learning']]], ['Digital infrastructure', [['ixp', 'Internet exchanges', 'ixp'], ['datacentre', 'Data centres', 'datacentre']]]];
+      ['Nature', [['biosphere', 'Biosphere reserves', 'biosphere'], ['geopark', 'Global Geoparks', 'geopark']]], ['Knowledge', [['learning', 'UNESCO Learning Cities', 'learning']]], ['Digital infrastructure', [['ixp', 'Internet exchanges', 'ixp'], ['datacentre', 'Data centres', 'datacentre']]]];
     function icon(key, fill, ring) { var c = document.createElement('canvas'), r = 13, d = 2; c.width = c.height = 30 * d; var keep = ctx; ctx = c.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); badge(15, 14, r, fill, ring, ICON[key] || ICON.zone); ctx = keep; return c.toDataURL(); }
     var box = document.createElement('div'); box.className = 'at-lp'; box.innerHTML = '<p class="at-lph">Map layers</p>';
     var poiRow = document.createElement('div'); poiRow.className = 'at-layers at-poi'; poiRow.setAttribute('role', 'group'); poiRow.setAttribute('aria-label', 'Map layers');
@@ -686,9 +711,9 @@
     pins: function (list) { RANK = (list || []).filter(function (p) { return typeof p.lat === 'number' && typeof p.lon === 'number'; }); redraw(); return RANK.length; },
     count: function () { return RANK.length; },
     focus: function (id) { if (RFOC === id) return; RFOC = id || ''; redraw(); },
-    fit: function () { var L = RANK.filter(function (p) { return !p.best; }); if (!L.length) L = RANK; if (!L.length) { cam = { z: 1, x: 0, y: 0 }; redraw(); return; } var o = groups[0], x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    fit: function (maxZ) { var L = RANK.filter(function (p) { return !p.best; }); if (!L.length) L = RANK; if (!L.length) { cam = { z: 1, x: 0, y: 0 }; redraw(); return; } var o = groups[0], x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       L.forEach(function (p) { var q = rankXY(p), bx = o.ox + (q[0] - o.x0) * o.k, by = o.oy + (o.y1 - q[1]) * o.k; x0 = Math.min(x0, bx); x1 = Math.max(x1, bx); y0 = Math.min(y0, by); y1 = Math.max(y1, by); });
-      var z = Math.min(ZMAX, 8, W / Math.max(60, (x1 - x0) * 1.35), MAIN[3] / Math.max(40, (y1 - y0) * 1.45)); if (z < 1.2) { cam = { z: 1, x: 0, y: 0 }; redraw(); return; } cam.z = z; cam.x = -((x0 + x1) / 2 - W / 2) * z; cam.y = -((y0 + y1) / 2 + 8 - MAIN[3] / 2) * z; clamp(); VER++; redraw(); },
+      var z = Math.min(ZMAX, maxZ || 8, W / Math.max(maxZ ? 6 : 60, (x1 - x0) * 1.35), MAIN[3] / Math.max(maxZ ? 4 : 40, (y1 - y0) * 1.45)); if (z < 1.2) { cam = { z: 1, x: 0, y: 0 }; redraw(); return; } cam.z = z; cam.x = -((x0 + x1) / 2 - W / 2) * z; cam.y = -((y0 + y1) / 2 + 8 / z - MAIN[3] / 2) * z; clamp(); VER++; redraw(); },   /* r27: the pin lift is in screen pixels, not map units */
     show: function (keys) { (keys || []).forEach(function (k) { if (k in SHOWP) { SHOWP[k] = true; var b = document.querySelector('.at-lc[data-poi="' + k + '"]'); if (b) b.setAttribute('aria-pressed', 'true'); } }); VER++; redraw(); },
     shown: function () { return Object.keys(SHOWP).filter(function (k) { return SHOWP[k]; }); }
   };

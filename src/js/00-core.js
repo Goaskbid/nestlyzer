@@ -1,3 +1,6 @@
+/* r27 (owner 5 Dec): country groups ranked together, like Benelux (data/rank/<group>.json, built by build/build_global_rank.js) */
+var NZ_GROUPS = { benelux: ['Benelux', 'BE NL LU'], dach: ['DACH', 'DE AT CH LI'], nordics: ['Nordics', 'DK FI IS NO SE'], baltics: ['Baltics', 'EE LV LT'], iberia: ['Iberia', 'ES PT'], british_isles: ['British Isles', 'UK IE'], visegrad: ['Visegrád', 'CZ HU PL SK'], balkans: ['Balkans', 'AL BG HR MK RO RS SI'], north_america: ['North America', 'US CA'], latin_america: ['Latin America', 'AR BR CO MX'], east_asia: ['East Asia', 'CN HK JP KR TW'], southeast_asia: ['Southeast Asia', 'ID MY PH SG TH VN'] };
+if (typeof window !== 'undefined') window.NZ_GROUPS = NZ_GROUPS;
 /* Nestlyzer app — core: helpers, state, data loading, routing */
 'use strict';
 var VERSION = '__VERSION__';
@@ -77,7 +80,7 @@ var NZ_CNOTE = { RU: '<p class="nz-note" role="note"><b>Sanctions apply.</b> Swi
 /* ---------------- state ---------------- */
 var S = {
   view: 'landing', cc: 'CH', profile: 'young_family', region: 'ALL', area: 'ALL', q: '', minConf: 0, layer: 'score', sort: 'score',
-  f: { popMin: 0, popMax: 0, cityKm: 0, airportKm: 0, coastKm: 0, railKm: 0, mwayKm: 0, lakeKm: 0, borderKm: 0, pop10Min: 0, daywMin: 0 }, terrain: '', climate: '', showAll: false, home: store('home') || null, selected: null, tab: 'map', listTab: 'ranking', shown: 100,
+  f: { popMin: 0, popMax: 0, cityKm: 0, airportKm: 0, coastKm: 0, railKm: 0, mwayKm: 0, lakeKm: 0, borderKm: 0, pop10Min: 0, daywMin: 0, loMin: 0, hiMax: 0, prMax: 0 }, terrain: '', climate: '', showAll: false, home: store('home') || null, selected: null, tab: 'map', listTab: 'ranking', shown: 100,
   compare: [], method: 'v2', custom: null, builder: null
 };
 var META = null, ENGINE = null, RECORDS = [], BYID = {}, SHARDS = {}, RES = null, SCOPE = [], NUTS = {}, SHARD = null;
@@ -511,7 +514,7 @@ function fromHash() {
   FKEYS.forEach(function (k) { S.f[k] = +p.get(k) || 0; });
   S.terrain = p.get('terrain') || ''; S.climate = p.get('climate') || ''; S.lang = LANG_NAMES[p.get('lang')] ? p.get('lang') : '';
   S.q = (p.get('q') || '').slice(0, 80);
-  S.gscope = ['europe', 'americas', 'asia_pacific', 'mideast_africa', 'world'].indexOf(p.get('g')) >= 0 ? p.get('g') : '';   // the name filter travels with the link; a link without one clears it (NZ-GLOBAL-045)
+  S.gscope = ['europe', 'americas', 'asia_pacific', 'mideast_africa', 'world'].concat(Object.keys(typeof NZ_GROUPS !== 'undefined' ? NZ_GROUPS : {})).indexOf(p.get('g')) >= 0 ? p.get('g') : '';   // the name filter travels with the link; a link without one clears it (NZ-GLOBAL-045)
   S.selected = p.get('sel') || null;
   if (['saved', 'records', 'board'].indexOf(p.get('lt')) >= 0) S.pendingTab = p.get('lt');
   // every link decodes to a complete panel state: no tab or an unknown one means Overview (NZ-GLOBAL-046)
@@ -552,7 +555,7 @@ function parseSharedWeights(w) {
   Object.keys(out).forEach(function (k) { if (!out[k]) delete out[k]; });
   return bad ? { ok: false, why: bad } : { ok: true, weights: out };
 }
-var FKEYS = ['popMin', 'popMax', 'cityKm', 'airportKm', 'coastKm', 'railKm', 'mwayKm', 'lakeKm', 'borderKm', 'pop10Min', 'daywMin'];
+var FKEYS = ['popMin', 'popMax', 'cityKm', 'airportKm', 'coastKm', 'railKm', 'mwayKm', 'lakeKm', 'borderKm', 'pop10Min', 'daywMin', 'loMin', 'hiMax', 'prMax'];
 /* every overlay (window, sheet, drawer, search, photo viewer) gets one history entry, so the back button closes it */
 function layerPush() { if (!(history.state && history.state.m)) { var st = {}, h0 = history.state || {}; for (var k in h0) st[k] = h0[k]; st.m = 1; history.pushState(st, '', location.href); } }
 function layerPop() { if (history.state && history.state.m && !anyLayerOpen()) { var st = {}; for (var k in history.state) if (k !== 'm') st[k] = history.state[k]; history.replaceState(st, '', location.href); } }

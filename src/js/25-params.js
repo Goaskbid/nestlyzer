@@ -97,7 +97,17 @@ var PARAMS = [
   { k: 'dayw', label: 'Daylight on the shortest day', unit: 'h', get: function (r) { var a = sunDay(r, false), b = sunDay(r, true); return a && b ? Math.min(a.len, b.len) : null; }, dir: 1, src: 'sun', group: 'sky' },
   { k: 'days', label: 'Daylight on the longest day', unit: 'h', get: function (r) { var a = sunDay(r, false), b = sunDay(r, true); return a && b ? Math.max(a.len, b.len) : null; }, dir: 1, src: 'sun', group: 'sky' },
   { k: 'setw', label: 'Sunset in late December', unit: 'clock', get: function (r) { var s = sunDay(r, false); return s && s.set; }, dir: 1, src: 'sun', group: 'sky' },
-  { k: 'sets', label: 'Sunset in late June', unit: 'clock', get: function (r) { var s = sunDay(r, true); return s && s.set; }, dir: 1, src: 'sun', group: 'sky' }
+  { k: 'sets', label: 'Sunset in late June', unit: 'clock', get: function (r) { var s = sunDay(r, true); return s && s.set; }, dir: 1, src: 'sun', group: 'sky' },
+  /* r28: Finland, price per m² of older homes in housing companies (Statistics Finland 13mx) */
+  { k: 'fim2', label: 'Older flats and terraced houses, price per m²', unit: 'eur', get: function (r) { return (r.x || {}).fi_m2; }, dir: -1, src: 'statfi', group: 'people', name: function (r) { return (r.x || {}).fi_m2_y ? 'sales in ' + r.x.fi_m2_y : null; } },
+  /* r28: fixed broadband (France: Arcep, June 2026) */
+  { k: 'bb100', label: 'Homes and premises that can get 100 Mbit/s', unit: '%p', get: function (r) { return (r.x || {}).bb100_pct; }, dir: 1, src: 'arcep', group: 'access' },
+  { k: 'ftth', label: 'Homes and premises that can get fibre', unit: '%p', get: function (r) { return (r.x || {}).ftth_pct; }, dir: 1, src: 'arcep', group: 'access' },
+  /* r28: measured climate normals 1970-2000 (WorldClim 2.1, about 18 km grid) */
+  { k: 'wchi', label: 'Warmest month, average daily high', unit: '°C', get: function (r) { return (r.x || {}).wc_hi; }, dir: 1, src: 'wc', group: 'sky' },
+  { k: 'wclo', label: 'Coldest month, average nightly low', unit: '°C', get: function (r) { return (r.x || {}).wc_lo; }, dir: 1, src: 'wc', group: 'sky' },
+  { k: 'wcpr', label: 'Rain and snow in a year', unit: 'mm', get: function (r) { return (r.x || {}).wc_pr; }, dir: -1, src: 'wc', group: 'sky' },
+  { k: 'wcsun', label: 'Solar energy, average day', unit: 'kWh', get: function (r) { var v = (r.x || {}).wc_sun; return fin(v) ? v / 10 : null; }, dir: 1, src: 'wc', group: 'sky' }
 ];
 var PARAM = {}; PARAMS.forEach(function (p) { PARAM[p.k] = p; });
 var PARAM_SOURCES = {
@@ -105,7 +115,10 @@ var PARAM_SOURCES = {
   world: 'GeoNames places and population (CC BY 4.0)',
   ne: 'Computed from Natural Earth 1:10m (public domain)',
   terrain: 'Mapzen terrain, 5 arc-minute grid (coarse: describes the surroundings, not the village itself)',
-  sun: 'Computed from latitude, longitude and the local time zone (NOAA solar formulas)'
+  sun: 'Computed from latitude, longitude and the local time zone (NOAA solar formulas)',
+  statfi: 'Statistics Finland, prices of dwellings in housing companies, table 13mx (CC BY 4.0)',
+  arcep: 'Arcep, Ma connexion internet, status June 2026 (Licence Ouverte 2.0)',
+  wc: 'WorldClim 2.1 climate normals 1970–2000, about 18 km grid (Fick and Hijmans 2017, CC BY 4.0)'
 };
 function capitalOf(cc) { var sh = SHARDS[cc]; return sh && sh.extra && sh.extra.capital; }
 function pval(r, k) { var p = PARAM[k]; if (!p) return null; var v = p.get(r); return fin(v) ? v : null; }
@@ -114,6 +127,11 @@ function pfmt(k, v) {
   if (p.unit === 'km') return v < 1 ? 'under 1 km' : fmt(v, v < 10 ? 1 : 0) + ' km';
   if (p.unit === '%') return signed(v, 1) + '%';
   if (p.unit === 'm') return fmt(Math.round(v / 10) * 10) + ' m';
+  if (p.unit === 'eur') return 'EUR ' + fmt(v);
+  if (p.unit === '%p') return fmt(v) + '%';
+  if (p.unit === '°C') return (v < 0 ? '−' : '') + fmt(Math.abs(v)) + ' °C';
+  if (p.unit === 'mm') return fmt(v) + ' mm';
+  if (p.unit === 'kWh') return fmt(v, 1) + ' kWh/m²';
   if (p.unit === 'km²') return fmt(v, v < 10 ? 1 : 0) + ' km²';
   if (p.unit === 'h') { if (v >= 24) return '24 h (midnight sun)'; if (v <= 0) return 'none (polar night)'; var hm = Math.round(v * 60); return Math.floor(hm / 60) + ' h ' + ('0' + hm % 60).slice(-2) + ' min'; }
   if (p.unit === 'clock') return clock(v);
@@ -133,7 +151,7 @@ function pctOf(r, k) {
 function valueAtPct(cc, k, pct) { var sh = SHARDS[cc]; if (!sh) return null; pctOf(sh.records[0] || {}, k); var arr = sh._pct && sh._pct[k]; if (!arr || !arr.length) return null; return arr[Math.min(arr.length - 1, Math.floor(pct / 100 * arr.length))]; }
 
 /* map layers for parameters: colour by position within the country; "near is nice" layers are inverted */
-var PLAYERS = [['p:city', 'Close to a big city', 'city'], ['p:rail', 'Close to a railway', 'rail'], ['p:lake', 'Close to a lake', 'lake'], ['p:coast', 'Close to the sea', 'coast'], ['p:alt', 'Terrain height', 'alt'], ['p:relief', 'Mountainous terrain', 'relief'], ['p:pop10', 'Residents within 10 km', 'pop10'], ['p:g5', 'Population growth', 'g5'], ['p:border', 'Close to a border', 'border'], ['p:cap', 'Close to the capital', 'cap'], ['p:dayw', 'Winter daylight', 'dayw'], ['p:setw', 'Late winter sunsets', 'setw']];
+var PLAYERS = [['p:city', 'Close to a big city', 'city'], ['p:rail', 'Close to a railway', 'rail'], ['p:lake', 'Close to a lake', 'lake'], ['p:coast', 'Close to the sea', 'coast'], ['p:alt', 'Terrain height', 'alt'], ['p:relief', 'Mountainous terrain', 'relief'], ['p:pop10', 'Residents within 10 km', 'pop10'], ['p:g5', 'Population growth', 'g5'], ['p:border', 'Close to a border', 'border'], ['p:cap', 'Close to the capital', 'cap'], ['p:dayw', 'Winter daylight', 'dayw'], ['p:setw', 'Late winter sunsets', 'setw'], ['p:wclo', 'Mild winters', 'wclo'], ['p:wchi', 'Warm summers', 'wchi'], ['p:wcpr', 'Dry climate', 'wcpr'], ['p:wcsun', 'Sunny climate', 'wcsun'], ['p:bb100', 'Fast broadband', 'bb100'], ['p:fim2', 'Home prices (Finland)', 'fim2']];
 function playerKey(layer) { var m = /^p:(.+)$/.exec(layer || ''); return m ? m[1] : null; }
 function paramSurface(r, k) { var pc = pctOf(r, k); if (pc == null) return null; return PARAM[k].dir < 0 ? 100 - pc : pc; }
 
@@ -144,8 +162,13 @@ var XFILTERS = [
   { k: 'lakeKm', label: 'Large lake within', max: 60, step: 1, unit: 'km', test: function (r, v) { var x = pval(r, 'lake'); return x != null && x <= v; } },
   { k: 'borderKm', label: 'Land border within', max: 100, step: 5, unit: 'km', test: function (r, v) { var x = pval(r, 'border'); return x != null && x <= v; } },
   { k: 'pop10Min', label: 'Residents within 10 km, at least', max: 500000, step: 10000, unit: '', test: function (r, v) { var x = pval(r, 'pop10'); return x != null && x >= v; } },
-  { k: 'daywMin', label: 'Winter daylight, at least', max: 10, step: 0.5, unit: 'h', test: function (r, v) { var x = pval(r, 'dayw'); return x != null && x >= v; } }
+  { k: 'daywMin', label: 'Winter daylight, at least', max: 10, step: 0.5, unit: 'h', test: function (r, v) { var x = pval(r, 'dayw'); return x != null && x >= v; } },
+  /* r28: measured climate; the slider spans the country's own range, the end marked 'any' switches the filter off; temperatures are stored +100 so that 0 °C stays a real choice */
+  { k: 'loMin', label: 'Winter nights, coldest month at least', p: 'wclo', off: 'min', enc: 100, step: 1, unit: '°C', test: function (r, v) { var x = pval(r, 'wclo'); return x != null && x >= v - 100; } },
+  { k: 'hiMax', label: 'Summer days, warmest month at most', p: 'wchi', off: 'max', enc: 100, step: 1, unit: '°C', test: function (r, v) { var x = pval(r, 'wchi'); return x != null && x <= v - 100; } },
+  { k: 'prMax', label: 'Rain and snow a year, at most', p: 'wcpr', off: 'max', enc: 0, step: 50, unit: 'mm', test: function (r, v) { var x = pval(r, 'wcpr'); return x != null && x <= v; } }
 ];
+var XF = {}; XFILTERS.forEach(function (f) { XF[f.k] = f; });
 function terrainPass(r) { if (!S.terrain) return true; var t = terrainOf(r); return !!t && S.terrain.split(',').indexOf(t.cls) >= 0; }
 function climatePass(r) { if (!S.climate) return true; var c = climateOf(r); return !!c && S.climate.split(',').indexOf(c.group) >= 0; }
 function xfiltersPass(r) {

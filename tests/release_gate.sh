@@ -32,6 +32,7 @@ for t in test_v28 split_test test_v27 test_v26 test_v25 test_v29 test_v210 test_
 step explorer_data node tests/atlas_explorer/data-contracts.cjs .
 step explorer_live python3 tests/atlas_explorer/browser-live.py --base-url http://localhost:8787 --out /tmp/nz-explorer-live.json
 step explorer_nzx bash -c 'NODE_PATH=$(npm root -g) node tests/atlas_explorer/nzx_behaviour.cjs http://localhost:8787'
+step phones bash -c 'NODE_PATH=$(npm root -g) node tests/phones.cjs http://localhost:8787'
 step smoke_repo python3 tests/smoke.py .
 step smoke_site python3 tests/smoke.py _site
 step voice python3 tests/test_r15_voice.py _site

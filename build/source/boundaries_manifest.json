@@ -389,6 +389,15 @@
    "year": null,
    "places": 329,
    "with_boundary": 171
+  },
+  "DE": {
+   "level": "Gemeinde (municipality)",
+   "source": "Bundesamt für Kartographie und Geodäsie (BKG), VG250 administrative areas, 31 December 2025",
+   "licence": "Data licence Germany, attribution, version 2.0 (dl-de/by-2-0), © GeoBasis-DE / BKG 2026",
+   "licence_url": "https://www.govdata.de/dl-de/by-2-0",
+   "year": 2025,
+   "places": 10978,
+   "with_boundary": 10929
   }
  }
 }

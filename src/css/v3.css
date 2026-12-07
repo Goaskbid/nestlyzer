@@ -581,3 +581,10 @@ html.bizmode,body.bizmode{--navy:#0B4D4C;--blue:#0F7C7A;--cyan:#2AA59F;--r0:#E5E
 .map-atlas{text-decoration:none;display:inline-flex;align-items:center}
 @media (min-width:901px){body.place-open .map-ctx .mc-m span{display:none}}
 .nat{list-style:none;padding:0;margin:6px 0}.nat li{display:flex;gap:10px;align-items:baseline;padding:4px 0}.nat b{min-width:2.2em;text-align:right}
+/* r27: on phones the tour invitation sat on top of the map key and the zoom buttons; while it shows, they step aside */
+@media (max-width:900px){body:has(#tour-invite) .legend,body:has(#tour-invite) .maplibregl-ctrl-bottom-right,body:has(#tour-invite) .maplibregl-ctrl-bottom-left{visibility:hidden}}
+/* r27: country groups next to the continent scopes */
+.ggroup{display:inline-flex}.ggroup select{min-height:36px;padding:5px 30px 5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:var(--step--1);max-width:100%}
+
+/* r28: the evidence actions under the result count wrap instead of hiding three of four chips in a 230px scroller */
+#nz-evidence-actions{flex-wrap:wrap;overflow:visible;row-gap:6px}

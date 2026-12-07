@@ -1,6 +1,6 @@
 {
   "mode": "download_and_reduce",
-  "version": "2026-12-05-r26",
+  "version": "2026-12-06-r28",
   "scope": "Nestlyzer r20 data intake: area and urbanisation per municipality (fixes missing densities), Census 2021 age, birthplace and moves per municipality, healthcare and education sites, NO2 and PM2.5, home prices (FR, England and Wales, NL, BE, AT, FI, IE), Swiss municipal mutations, French broadband and recorded crime. Also: postcode lookups (GeoNames, TERCET listing) and monthly climate normals (WorldClim 2.1) for every place.",
   "production_writes": false,
   "missing_values_must_not_be_imputed": true,
@@ -486,10 +486,10 @@
     },
     {
       "id": "whc_tentative_wd",
-      "source": "wikidata_world_heritage_tentative_list_P1550",
+      "source": "wikidata_world_heritage_tentative_list_by_formatter_url",
       "order": 0,
       "urls": [
-        "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Fid%20%3Flabel%20%3Fcoord%20%3Fcc%20WHERE%20%7B%20%3Fitem%20wdt%3AP1550%20%3Fid%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP625%20%3Fcoord%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%27en%27%29%20%7D%20%7D"
+        "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Fid%20%3Flabel%20%3Fcoord%20%3Fcc%20WHERE%20%7B%20%3Fp%20wdt%3AP1630%20%3Ffmt%20.%20FILTER%28CONTAINS%28STR%28%3Ffmt%29%2C%20%22whc.unesco.org%2Fen%2Ftentativelists%22%29%29%20%3Fp%20wikibase%3AdirectClaim%20%3Fpd%20.%20%3Fitem%20%3Fpd%20%3Fid%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP625%20%3Fcoord%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%22en%22%29%20%7D%20%7D"
       ],
       "reduce": "keep",
       "ext": ".json",
@@ -498,7 +498,7 @@
         "name": "Wikidata, CC0 1.0",
         "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
         "commercial_use_confirmed": true,
-        "notes": "Items with a World Heritage Tentative List ID (P1550); positions as recorded on Wikidata."
+        "notes": "r28: the identifier property is found by its formatter URL (whc.unesco.org/en/tentativelists), not by number; r26 asked for P1550, which is the Orphanet ID and returned diseases."
       }
     },
     {

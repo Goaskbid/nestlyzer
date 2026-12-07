@@ -211,6 +211,7 @@ function startFromLanding(kind) {
 function onChange(ev) {
   var t = ev.target;
   if (t.id === 'start-country') { store('homecc', t.value); return syncStartHref(); }
+  if (t.hasAttribute && t.hasAttribute('data-ggroup')) { S.gscope = t.value || ''; S.listTab = 'ranking'; renderResultsHead(); renderResults(); pushHash(false); return; }   // r27: country groups
   if (/^f-(country|region|area|sort)$/.test(t.id) && window.innerWidth < 900) { var rl = $('.rail'); if (rl) { rl.classList.remove('scope-open'); var tg = $('[data-scopetoggle]'); if (tg) tg.setAttribute('aria-expanded', 'false'); } }
   if (t.id === 'f-country') { S.region = 'ALL'; S.area = 'ALL'; return switchCountry(t.value); }
   if (t.id === 'f-region') { S.region = t.value; S.area = 'ALL'; S.selected = null; return update({ fit: true, autoSelect: true, push: true }); }
@@ -224,7 +225,7 @@ function onInput(ev) {
   if (MOREX && MOREX.ptInput(t)) return;
   if ($('#modal').classList.contains('open') && builderInput(t)) return;
   if (t.id === 'f-conf') { S.minConf = +t.value; $('#o-conf').textContent = S.minConf + '%'; return liveUpdate(); }
-  if (t.dataset.f) { S.f[t.dataset.f] = t.dataset.f === 'daywMin' && +t.value <= +t.min ? 0 : +t.value; var o = { popMin: 'o-popmin', cityKm: 'o-city', airportKm: 'o-air', coastKm: 'o-coast' }[t.dataset.f] || ('xo-' + t.dataset.f); var oe = $('#' + o); if (oe) oe.textContent = xfLabel(t.dataset.f, +t.value); return liveUpdate(); }
+  if (t.dataset.f) { var xff = typeof XF !== 'undefined' && XF[t.dataset.f]; S.f[t.dataset.f] = xff && xff.off ? ((xff.off === 'min' ? +t.value <= +t.min : +t.value >= +t.max) ? 0 : +t.value + xff.enc) : t.dataset.f === 'daywMin' && +t.value <= +t.min ? 0 : +t.value; var o = { popMin: 'o-popmin', cityKm: 'o-city', airportKm: 'o-air', coastKm: 'o-coast' }[t.dataset.f] || ('xo-' + t.dataset.f); var oe = $('#' + o); if (oe) oe.textContent = xfLabel(t.dataset.f, xff && xff.off ? S.f[t.dataset.f] : +t.value); return liveUpdate(); }
   if (t.dataset.note) { setNote(t.dataset.note, t.value); return; }
   if (t.id === 'f-q') { S.q = t.value; return liveUpdate(); }
   if (t.id === 'pal-q') return renderPalette(t.value);

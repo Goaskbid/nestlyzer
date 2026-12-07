@@ -293,3 +293,9 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
 .cap-toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}.cap-toc a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
 .cap-grid>.card+.card{margin-top:0}.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.cap h3{margin:0 0 6px;font-size:1.05rem}.cap p{margin:0 0 6px}
 .cap-hist{padding-left:18px}.cap-hist li{margin:0 0 6px}.cap-hist time{font-weight:700;margin-right:6px}
+/* r27: the generated overview on /capabilities/ */
+.cap-stats{margin:8px 0 4px;grid-template-columns:repeat(4,minmax(0,1fr))!important}@media (max-width:640px){.cap-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.cap-q{columns:2 300px;column-gap:28px;padding-left:18px;margin:0}.cap-q li{break-inside:avoid;margin:0 0 6px}
+.cap-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.cap-m details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 14px}.cap-m summary{cursor:pointer;min-height:28px;display:flex;align-items:center;gap:8px}.cap-m p{margin:8px 0 2px}
+.cap-cc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.more-list{margin-top:10px}.more-list>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600}.more-list[open]>summary{margin-bottom:10px}

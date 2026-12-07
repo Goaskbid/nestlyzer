@@ -9,8 +9,8 @@ import {slimPages,inventory} from './slim_place_pages.mjs';
 import {packRows} from './pack_place_rows.mjs';
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/meta.json'), 'utf8'));
 const slug = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const dirs = ['assets', 'vendor', 'data', 'best', 'method', 'legal', 'about', 'press', 'validation', 'business', 'insights', 'world', 'incentives', 'districts', 'immigration', 'evidence-lab', 'places', 'rankings', 'sources', 'atlas', 'capabilities', 'feeds', ...meta.countries.map((c) => slug(c.name))];
-const files = ['index.html', '404.html', 'ads.txt', 'favicon.ico', 'favicon.svg', 'robots.txt', 'site.webmanifest', 'sw.js', 'offline.html', 'CNAME', '.nojekyll', 'VERSION.txt', '.well-known/tdmrep.json', 'llms.txt', 'llms-full.txt', 'humans.txt', 'opensearch.xml', 'feed.xml', '.well-known/security.txt'];
+const dirs = ['assets', 'vendor', 'data', 'best', 'method', 'legal', 'about', 'press', 'validation', 'business', 'insights', 'world', 'incentives', 'districts', 'immigration', 'evidence-lab', 'places', 'rankings', 'sources', 'atlas', 'capabilities', 'feeds', 'poster', ...meta.countries.map((c) => slug(c.name))];
+const files = ['index.html', '404.html', 'ads.txt', 'favicon.ico', 'favicon.svg', 'robots.txt', 'site.webmanifest', 'sw.js', 'offline.html', 'CNAME', '.nojekyll', 'VERSION.txt', '.well-known/tdmrep.json', 'llms.txt', 'llms-full.txt', 'humans.txt', 'opensearch.xml', 'feed.xml', '.well-known/security.txt', '10d1fe31fae5454020e7e29c54922234.txt'];
 // Reject destructive destinations BEFORE removing any output. This command never writes outside this checkout.
 const relOut = path.relative(ROOT, OUT);
 const protectedRoots = [...dirs, 'src', 'build', 'tools', 'tests', '.git', '.github', '.cache', 'node_modules'];
@@ -87,8 +87,9 @@ if (!fs.existsSync(path.join(OUT, 'sitemap.xml'))) { console.error('Missing requ
 // app bundles switch to the gzip loader (src/js/01-gunzip.js); the plain copies stay in the repository for the
 // single-file builds and the tests. About 95 MB of publication headroom.
 { const zlib = await import('node:zlib'); let before = 0, after = 0, nf = 0;
-  for (const d of ['c', 'x', '.', 'geo', 'geo/w', 'district-evidence', 'rank']) { const dir = path.join(OUT, 'data', d); if (!fs.existsSync(dir)) continue;   // r25: also the place search and page index (5 MB each)
-    for (const f of fs.readdirSync(dir)) { if (!f.endsWith('.json') || (d === '.' && !['search.json', 'pages.json', 'facilities.json', 'zones_geo.json', 'anchors.json', 'anchors_ror.json'].includes(f))) continue;   /* geo: the topojson and world outlines (about 4 MB) */ const fp = path.join(dir, f), raw = fs.readFileSync(fp), gz = zlib.gzipSync(raw, { level: 9, mtime: 0 });
+  for (const d of ['c', 'x', '.', 'geo', 'geo/w', 'district-evidence', 'rank', 'arms', 'evidence/lab-detail', 'place-detail'])   /* r28: coats-of-arms files and the evidence lab (about 4 MB), read gzip-first */
+    { const dir = path.join(OUT, 'data', d); if (!fs.existsSync(dir)) continue;   // r25: also the place search and page index (5 MB each)
+    for (const f of fs.readdirSync(dir)) { if (!f.endsWith('.json') || (d === 'place-detail' && f !== 'meta.json') || (d === '.' && !['search.json', 'pages.json', 'facilities.json', 'zones_geo.json', 'anchors.json', 'anchors_ror.json'].includes(f))) continue;   /* geo: the topojson and world outlines (about 4 MB) */ const fp = path.join(dir, f), raw = fs.readFileSync(fp), gz = zlib.gzipSync(raw, { level: 9, mtime: 0 });
       if (gz[0] !== 0x1f || zlib.gunzipSync(gz).compare(raw) !== 0) { console.error('Stopped: gzip round trip failed for', fp); process.exit(1); }
       fs.writeFileSync(fp + '.gz', gz); fs.rmSync(fp); before += raw.length; after += gz.length; nf++; } }
   let sw = 0; for (const f of fs.readdirSync(path.join(OUT, 'assets'))) { if (!f.endsWith('.js')) continue; const fp = path.join(OUT, 'assets', f), t = fs.readFileSync(fp, 'utf8'); if (t.includes('__NZ_DATA_GZ__')) { fs.writeFileSync(fp, t.split('__NZ_DATA_GZ__').join('1')); sw++; } }

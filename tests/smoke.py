@@ -97,4 +97,10 @@ if __name__ == '__main__':
     for n in notes + fails:
         print(n)
     print('SMOKE TEST:', 'PASS' if not fails else f'{len(fails)} FAIL')
+    if not fails:   # r27: after every check passed, tell IndexNow what changed (sends only from the publishing workflow)
+        try:
+            import subprocess
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build', 'indexnow.py'), SITE], timeout=300, check=False)
+        except Exception as e:
+            print('IndexNow skipped:', e)
     sys.exit(1 if fails else 0)

@@ -37,6 +37,22 @@
      "coverage": "all places",
      "since": "2026-11",
      "link": "/#/explore?cc=CH&p=young_family"
+    },
+    {
+     "name": "Printable posters with QR code",
+     "description": "Turn any place, ranking or country page into an A4, A3 or Letter poster; its QR code leads back to every figure, with source and year.",
+     "status": "available",
+     "coverage": "every place, ranking and country page",
+     "since": "2026-12",
+     "link": "/poster/?u=%2Fgermany%2Fbrandenburg%2Fcottbus-chosebuz%2F"
+    },
+    {
+     "name": "Climate filters",
+     "description": "Keep only places whose coldest month stays above a low you choose, whose warmest month stays below a high you choose, or that get less rain and snow, from measured climate normals 1970-2000 (WorldClim 2.1).",
+     "status": "available",
+     "coverage": "all countries",
+     "since": "2026-12",
+     "link": "/#/explore?cc=CH&p=young_family"
     }
    ]
   },
@@ -76,7 +92,7 @@
      "name": "Real municipal boundaries",
      "description": "The results map draws each municipality's official outline; places without a matching outline stay points.",
      "status": "available",
-     "coverage": "44 countries",
+     "coverage": "45 countries",
      "since": "2026-11-30",
      "link": "/#/explore?cc=FR&p=young_family"
     },
@@ -90,7 +106,7 @@
     },
     {
      "name": "Landmarks and infrastructure layers",
-     "description": "World Heritage sites, airports, seaports, inland terminals, power stations, chemical parks and learning cities on the atlas.",
+     "description": "World Heritage sites, UNESCO biosphere reserves and Global Geoparks, airports, seaports, inland terminals, power stations, chemical parks and learning cities on the atlas.",
      "status": "available",
      "coverage": "worldwide",
      "since": "2026-11",
@@ -165,7 +181,976 @@
    ]
   }
  ],
+ "coverage": {
+  "places": 145532,
+  "countries": 63,
+  "residents": 3043063477,
+  "household_profiles": 26,
+  "business_profiles": 16,
+  "measures": 281,
+  "measure_groups": 17,
+  "source_families": 35,
+  "boundary_countries": 45,
+  "atlas_point_layers": 10
+ },
+ "household_profiles": [
+  {
+   "key": "young_family",
+   "name": "Young family",
+   "who": "young families",
+   "url": "https://nestlyzer.com/best/young-family/"
+  },
+  {
+   "key": "low_income",
+   "name": "Low-income household",
+   "who": "low-income households",
+   "url": "https://nestlyzer.com/best/low-income-household/"
+  },
+  {
+   "key": "single_parent",
+   "name": "Single parent or low-income family",
+   "who": "single parents",
+   "url": "https://nestlyzer.com/best/single-parent-or-low-income-family/"
+  },
+  {
+   "key": "pensioner",
+   "name": "Retirees (couple or single)",
+   "who": "retired couples",
+   "url": "https://nestlyzer.com/best/retirees-couple-or-single/"
+  },
+  {
+   "key": "early_retiree",
+   "name": "Early retiree",
+   "who": "early retirees",
+   "url": "https://nestlyzer.com/best/early-retiree/"
+  },
+  {
+   "key": "young_professional",
+   "name": "Single or young professional",
+   "who": "young professionals",
+   "url": "https://nestlyzer.com/best/single-or-young-professional/"
+  },
+  {
+   "key": "dinks",
+   "name": "DINKS",
+   "who": "couples without children (DINKs)",
+   "url": "https://nestlyzer.com/best/dinks/"
+  },
+  {
+   "key": "remote",
+   "name": "Remote worker",
+   "who": "remote workers",
+   "url": "https://nestlyzer.com/best/remote-worker/"
+  },
+  {
+   "key": "commuter",
+   "name": "Commuter",
+   "who": "commuters",
+   "url": "https://nestlyzer.com/best/commuter/"
+  },
+  {
+   "key": "car_free",
+   "name": "Car-free household",
+   "who": "car-free households",
+   "url": "https://nestlyzer.com/best/car-free-household/"
+  },
+  {
+   "key": "student",
+   "name": "Student",
+   "who": "students",
+   "url": "https://nestlyzer.com/best/student/"
+  },
+  {
+   "key": "first_home",
+   "name": "First-home buyer",
+   "who": "first-time home buyers",
+   "url": "https://nestlyzer.com/best/first-home-buyer/"
+  },
+  {
+   "key": "budget",
+   "name": "Budget-constrained mover",
+   "who": "movers on a budget",
+   "url": "https://nestlyzer.com/best/budget-constrained-mover/"
+  },
+  {
+   "key": "urban",
+   "name": "Urban lifestyle seeker",
+   "who": "city lovers",
+   "url": "https://nestlyzer.com/best/urban-lifestyle-seeker/"
+  },
+  {
+   "key": "expat_professional",
+   "name": "Expat professional",
+   "who": "expat professionals",
+   "url": "https://nestlyzer.com/best/expat-professional/"
+  },
+  {
+   "key": "healthcare_first",
+   "name": "Healthcare-first mover",
+   "who": "people who put healthcare first",
+   "url": "https://nestlyzer.com/best/healthcare-first-mover/"
+  },
+  {
+   "key": "nature",
+   "name": "Nature-focused household",
+   "who": "nature lovers",
+   "url": "https://nestlyzer.com/best/nature-focused-household/"
+  },
+  {
+   "key": "sun_retiree",
+   "name": "Retiring abroad (sun and coast)",
+   "who": "sun-seeking retirees",
+   "url": "https://nestlyzer.com/best/retiring-abroad-sun-and-coast/"
+  },
+  {
+   "key": "cross_border",
+   "name": "Cross-border commuter",
+   "who": "cross-border commuters",
+   "url": "https://nestlyzer.com/best/cross-border-commuter/"
+  },
+  {
+   "key": "outdoor",
+   "name": "Outdoor and mountain lover",
+   "who": "outdoor and mountain lovers",
+   "url": "https://nestlyzer.com/best/outdoor-and-mountain-lover/"
+  },
+  {
+   "key": "rural_value",
+   "name": "Rural value seeker",
+   "who": "rural value seekers",
+   "url": "https://nestlyzer.com/best/rural-value-seeker/"
+  },
+  {
+   "key": "hnw",
+   "name": "High-net-worth household",
+   "who": "high-net-worth movers",
+   "url": "https://nestlyzer.com/best/high-net-worth-household/"
+  },
+  {
+   "key": "climate",
+   "name": "Climate-resilient relocation",
+   "who": "climate-conscious movers",
+   "url": "https://nestlyzer.com/best/climate-resilient-relocation/"
+  },
+  {
+   "key": "coastal",
+   "name": "Coastal living",
+   "who": "people who want to live by the sea",
+   "url": "https://nestlyzer.com/best/coastal-living/"
+  },
+  {
+   "key": "business_owner",
+   "name": "Business owner",
+   "who": "business owners",
+   "url": "https://nestlyzer.com/best/business-owner/"
+  },
+  {
+   "key": "digital_native",
+   "name": "Digital native",
+   "who": "digital natives",
+   "url": "https://nestlyzer.com/best/digital-native/"
+  }
+ ],
+ "business_profiles": [
+  {
+   "key": "biz_manufacturing",
+   "name": "Manufacturing plant",
+   "url": "https://nestlyzer.com/business/manufacturing-plant/"
+  },
+  {
+   "key": "biz_logistics",
+   "name": "Logistics and distribution hub",
+   "url": "https://nestlyzer.com/business/logistics-and-distribution-hub/"
+  },
+  {
+   "key": "biz_tech",
+   "name": "Software and tech office",
+   "url": "https://nestlyzer.com/business/software-and-tech-office/"
+  },
+  {
+   "key": "biz_services",
+   "name": "Shared-service and back-office centre",
+   "url": "https://nestlyzer.com/business/shared-service-and-back-office-centre/"
+  },
+  {
+   "key": "biz_lab",
+   "name": "Research and life-science lab",
+   "url": "https://nestlyzer.com/business/research-and-life-science-lab/"
+  },
+  {
+   "key": "biz_hq",
+   "name": "Regional headquarters",
+   "url": "https://nestlyzer.com/business/regional-headquarters/"
+  },
+  {
+   "key": "biz_port_industry",
+   "name": "Port-based industry and trade",
+   "url": "https://nestlyzer.com/business/port-based-industry-and-trade/"
+  },
+  {
+   "key": "biz_energy_intensive",
+   "name": "Energy-intensive production",
+   "url": "https://nestlyzer.com/business/energy-intensive-production/"
+  },
+  {
+   "key": "biz_datacenter",
+   "name": "Data centre",
+   "url": "https://nestlyzer.com/business/data-centre/"
+  },
+  {
+   "key": "biz_pharma_production",
+   "name": "Pharma and medtech production",
+   "url": "https://nestlyzer.com/business/pharma-and-medtech-production/"
+  },
+  {
+   "key": "biz_finance",
+   "name": "Financial services office",
+   "url": "https://nestlyzer.com/business/financial-services-office/"
+  },
+  {
+   "key": "biz_semis",
+   "name": "Semiconductor and electronics plant",
+   "url": "https://nestlyzer.com/business/semiconductor-and-electronics-plant/"
+  },
+  {
+   "key": "biz_auto",
+   "name": "Automotive plant or supplier",
+   "url": "https://nestlyzer.com/business/automotive-plant-or-supplier/"
+  },
+  {
+   "key": "biz_cleantech",
+   "name": "Battery and clean-tech plant",
+   "url": "https://nestlyzer.com/business/battery-and-clean-tech-plant/"
+  },
+  {
+   "key": "biz_media",
+   "name": "Film, media and games studio",
+   "url": "https://nestlyzer.com/business/film-media-and-games-studio/"
+  },
+  {
+   "key": "biz_clinic",
+   "name": "Private clinic or hospital",
+   "url": "https://nestlyzer.com/business/private-clinic-or-hospital/"
+  }
+ ],
+ "measures_by_theme": {
+  "Jobs and economy": [
+   "Working-age share",
+   "Jobs per 1,000 residents",
+   "Share of jobs in industry",
+   "Working-age share",
+   "Residents within 30 km",
+   "Median disposable income per consumption unit",
+   "Unemployment (census, 15-64)",
+   "Median disposable income per consumption unit",
+   "Average net income per person",
+   "Average net income per household",
+   "Average gross income per person",
+   "Average standardised household income",
+   "Households in the highest 20% of incomes",
+   "Median weekly pay",
+   "Household disposable income per head",
+   "Unemployment benefit claimants",
+   "Employment rate (16-64)",
+   "Unemployment rate (modelled)",
+   "GDP per head",
+   "Employment rate (20-64)",
+   "Unemployment rate",
+   "Median household income",
+   "Unemployment rate",
+   "Socio-economic index",
+   "Socio-economic cluster (1 lowest, 10 highest)",
+   "Average monthly wage of employees",
+   "Residents receiving unemployment benefit",
+   "Jobs per resident of working age",
+   "New businesses (share of all businesses)",
+   "Declared gross income per taxpayer",
+   "Average gross monthly wage",
+   "Economic output per person (PPS)",
+   "Household disposable income per person (PPS)",
+   "Average disposable income per person",
+   "Average taxable income per person",
+   "Median household income after tax",
+   "Median net income per adult",
+   "Median household income",
+   "Median household income",
+   "Unemployment rate in the region",
+   "Employment rate in the region (20-64)",
+   "Municipal income-tax revenue per resident",
+   "Taxable income per taxpayer",
+   "Unemployment rate (census)",
+   "Long-term unemployed (share of labour force)"
+  ],
+  "Affordability": [
+   "Vacant dwellings",
+   "New housing units",
+   "Median house sale price",
+   "Median apartment sale price",
+   "Average home sale price",
+   "Average home price per m²",
+   "Average rent paid per month",
+   "National price level (PPP ÷ exchange rate, US = 1)",
+   "Average home value (WOZ)",
+   "Asking rent for a flat, per m²",
+   "Asking rent for a 1-2 room flat, per m²",
+   "Asking rent for a 3+ room flat, per m²",
+   "Asking rent for a house, per m²",
+   "Median rent of new leases",
+   "Average house price",
+   "House price to earnings ratio",
+   "Households in fuel poverty",
+   "Households paying half their income or more for housing",
+   "Households with severe housing problems",
+   "Median home sale price per m²",
+   "Average home price per m²",
+   "Detached house price per m²",
+   "Average detached house price",
+   "Median home value",
+   "Median gross rent",
+   "Median rent",
+   "Median mortgage repayment",
+   "Median dwelling value",
+   "Median monthly rent",
+   "Average net rent per m² (census 2022)",
+   "Average net rent per m² in the municipality (census grid estimate)",
+   "Home price per m² (OMI)",
+   "Rent per m² (OMI)",
+   "Housing cost pressure (estimate)",
+   "Housing cost pressure (estimate from local incomes)"
+  ],
+  "Safety and community": [
+   "Divorce rate (shown, not scored)",
+   "Social-assistance rate",
+   "Poverty rate",
+   "Income inequality (Gini)",
+   "Income gap: top fifth vs bottom fifth",
+   "Households in the lowest 40% of incomes",
+   "Share of income from minimum social benefits",
+   "Children in relative poverty (after housing costs)",
+   "Children in relative poverty (before housing costs)",
+   "Poverty rate",
+   "Homicides per 100,000",
+   "Firearm deaths per 100,000",
+   "Road deaths per 100,000",
+   "Drug overdose deaths per 100,000",
+   "Injury deaths per 100,000",
+   "Food insecurity",
+   "Income gap: top fifth vs bottom fifth",
+   "Wage inequality (Gini)",
+   "Road accidents with casualties per 1,000",
+   "Adults convicted per 1,000",
+   "Homicides per 100,000 (national)",
+   "Police-recorded assaults and robberies in the district",
+   "Police-recorded home burglaries in the district",
+   "Police-recorded assaults in the district",
+   "Police-recorded robberies in the district",
+   "Recorded crime per 1,000 residents",
+   "Violent crime per 1,000 residents",
+   "Home burglaries per 1,000",
+   "Reported criminal offences per 1,000",
+   "Reported criminal offences (12 months)",
+   "Reported crimes per 100,000",
+   "Road deaths per million in the region",
+   "People at risk of poverty or social exclusion",
+   "Recorded crime per 1,000 (prefecture)"
+  ],
+  "Industry cluster (similar companies already here)": [
+   "Industry cluster for manufacturing plant",
+   "Industry cluster for energy-intensive production",
+   "Industry cluster for port-based industry and trade",
+   "Industry cluster for logistics and distribution hub",
+   "Industry cluster for e-commerce fulfilment centre",
+   "Industry cluster for food and beverage processing",
+   "Industry cluster for pharma and medtech production",
+   "Industry cluster for software and tech office",
+   "Industry cluster for data centre",
+   "Industry cluster for research and life-science lab",
+   "Industry cluster for shared-service and back-office centre",
+   "Industry cluster for regional headquarters",
+   "Industry cluster for contact centre",
+   "Industry cluster for bank or capital-markets office",
+   "Industry cluster for private bank, wealth manager or family office",
+   "Industry cluster for broker, trading or asset-management firm",
+   "Industry cluster for insurer or reinsurer",
+   "Industry cluster for fund domicile and fund administration",
+   "Industry cluster for commodity trading, gold and trade finance",
+   "Industry cluster for crypto and digital-asset firm",
+   "Industry cluster for sovereign-wealth or pension-fund office",
+   "Industry cluster for financial services office",
+   "Industry cluster for semiconductor and electronics plant",
+   "Industry cluster for automotive plant or supplier",
+   "Industry cluster for aerospace and defence site",
+   "Industry cluster for battery and clean-tech plant",
+   "Industry cluster for film, media and games studio",
+   "Industry cluster for private clinic or hospital"
+  ],
+  "Education and family": [
+   "Children and youth share",
+   "Birth rate",
+   "Average household size",
+   "Children and youth share",
+   "Births per 1,000 residents (first half 2026)",
+   "Nearest university town",
+   "Universities seated within 25 km",
+   "Road distance to a primary school",
+   "Households in detached or terraced houses",
+   "Child poverty",
+   "Adults who finished high school",
+   "Adults 25-44 with some college",
+   "Residents 35-55 with a university degree",
+   "Pupils passing the school-leaving exam",
+   "Adults with A-level (level 3) or higher",
+   "Adults without qualifications",
+   "Pupils meeting the expected standard at the end of primary school",
+   "Children at the expected level in communication at age 5",
+   "Children (0-15) in the population",
+   "Adults (25-64) with a university degree in the region",
+   "Adults with a bachelor's degree or higher",
+   "Young people leaving education early",
+   "Average household size",
+   "Adults with a higher certificate or above"
+  ],
+  "Health and elderly": [
+   "Share of residents aged 65+",
+   "Share of residents aged 65+",
+   "Nearest hospital",
+   "Hospitals within 25 km",
+   "Nearest general hospital",
+   "Road distance to a GP",
+   "Life expectancy",
+   "Primary care doctors per 100,000",
+   "Dentists per 100,000",
+   "Mental health providers per 100,000",
+   "People without health insurance (under 65)",
+   "Suicides per 100,000",
+   "Premature deaths (under 75) per 100,000",
+   "Adult obesity",
+   "Adult smoking",
+   "Healthy life expectancy",
+   "Doctors per 100,000 residents in the region",
+   "Hospital beds per 100,000 residents in the region",
+   "Life expectancy, men",
+   "Life expectancy, women",
+   "Life expectancy in the region",
+   "Doctors per 100,000 (prefecture)"
+  ],
+  "Taxes and wealth": [
+   "Single income tax burden, CHF 100k (2018)",
+   "Single income tax burden, CHF 150k (2018)",
+   "Family income tax burden, CHF 100k (2018)",
+   "Retiree tax burden, CHF 100k (2018)",
+   "Wealth tax burden, CHF 1m (2018)",
+   "Wealth tax burden, CHF 5m (2018)",
+   "Property tax rate (taxe foncière, total)",
+   "Household waste tax rate",
+   "Property tax multiplier (Grundsteuer B, 2024)",
+   "Property tax multiplier (Grundsteuer B, 2025 reform)",
+   "Business tax multiplier (Gewerbesteuer)",
+   "Municipal income tax",
+   "Council tax, Band D",
+   "Council tax, Band D (district share)",
+   "Municipal income tax, municipality part",
+   "Municipal income tax, region part",
+   "Church tax rate (members only)",
+   "Land tax rate (grundskyld)",
+   "Tax on wages, average earner (national)",
+   "Overall tax take (national, % of GDP)"
+  ],
+  "Mobility and connectivity": [
+   "Hub airport distance",
+   "Distance to a city of 100,000+",
+   "Homes that can get gigabit broadband",
+   "Residents within a 30-minute walk of a station",
+   "Area with outdoor 4G from all operators",
+   "Area with outdoor 5G",
+   "Nearest railway station",
+   "Railway stations within 10 km",
+   "Cars per household",
+   "Households with broadband",
+   "Car commuters driving over 30 minutes",
+   "Workers driving alone to work",
+   "Peripherality (higher = more central)",
+   "Peripherality cluster (1 most remote, 10 most central)",
+   "Public electric-car chargers per 100,000",
+   "Households with internet access",
+   "Workers working mainly from home",
+   "Workers commuting 45 minutes or more",
+   "Workers commuting under 15 minutes"
+  ],
+  "Demographics": [
+   "Population growth, 2019 to 2024",
+   "Population growth",
+   "Population growth, 2020 to 2025",
+   "Population growth, latest year",
+   "Net moves into the municipality, per 1,000 residents (first half 2026)",
+   "Population change per 1,000 residents (first half 2026)",
+   "Deaths per 1,000 residents (first half 2026)",
+   "Population change since 2019/2020",
+   "Residents aged 65+",
+   "Net migration into the district per 1,000",
+   "Population change per 1,000 in the district",
+   "Median age in the district",
+   "People 65+ per 100 of working age",
+   "Population change over five years",
+   "Residents born abroad",
+   "Residents without Irish citizenship"
+  ],
+  "Lifestyle and amenities": [
+   "Business establishments per 1,000 residents",
+   "Service-sector job share",
+   "Supermarkets per 10,000 residents",
+   "Road distance to a supermarket",
+   "People near parks or recreation facilities",
+   "How happy residents say they are",
+   "How anxious residents say they are",
+   "Places to eat per 1,000 residents",
+   "Sports facilities per 10,000 residents",
+   "Residents within a 30-minute walk of a library",
+   "Adults who engaged with the arts in the last year",
+   "Tourist nights per 1,000 residents"
+  ],
+  "Green space": [
+   "Crowding (people per km² nearby)",
+   "Green and open land share",
+   "Wooded area share",
+   "Built-up share of the land",
+   "Fine-dust air pollution (PM2.5)",
+   "Rural population",
+   "Traffic volume on major roads",
+   "Greenhouse gas emissions per person",
+   "Average daily traffic on roads"
+  ],
+  "Real estate": [
+   "Households renting their home",
+   "Homeownership",
+   "New homes per 1,000 existing homes",
+   "First-time buyer mortgages per 1,000 homes",
+   "Detached houses sold",
+   "Households owning their home",
+   "Households renting privately",
+   "Households in social housing"
+  ],
+  "Foundation": [
+   "Population scale",
+   "Population density",
+   "Population density"
+  ],
+  "Governance and fiscal strength": [
+   "Municipal fiscal strength",
+   "Share of revenue tied up in fixed costs",
+   "Real debt service ratio"
+  ],
+  "Commuter access": [
+   "Major employment-center access"
+  ],
+  "Campus access": [
+   "University or campus access"
+  ],
+  "Sea or lake shore": [
+   "Distance to the sea or a large lake"
+  ]
+ },
+ "countries": [
+  {
+   "code": "AL",
+   "name": "Albania",
+   "places": 61,
+   "url": "https://nestlyzer.com/albania/"
+  },
+  {
+   "code": "AR",
+   "name": "Argentina",
+   "places": 880,
+   "url": "https://nestlyzer.com/argentina/"
+  },
+  {
+   "code": "AU",
+   "name": "Australia",
+   "places": 2034,
+   "url": "https://nestlyzer.com/australia/"
+  },
+  {
+   "code": "AT",
+   "name": "Austria",
+   "places": 2093,
+   "url": "https://nestlyzer.com/austria/"
+  },
+  {
+   "code": "BE",
+   "name": "Belgium",
+   "places": 581,
+   "url": "https://nestlyzer.com/belgium/"
+  },
+  {
+   "code": "BR",
+   "name": "Brazil",
+   "places": 2327,
+   "url": "https://nestlyzer.com/brazil/"
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria",
+   "places": 265,
+   "url": "https://nestlyzer.com/bulgaria/"
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
+   "places": 2929,
+   "url": "https://nestlyzer.com/canada/"
+  },
+  {
+   "code": "CN",
+   "name": "China",
+   "places": 2056,
+   "url": "https://nestlyzer.com/china/"
+  },
+  {
+   "code": "CO",
+   "name": "Colombia",
+   "places": 606,
+   "url": "https://nestlyzer.com/colombia/"
+  },
+  {
+   "code": "HR",
+   "name": "Croatia",
+   "places": 556,
+   "url": "https://nestlyzer.com/croatia/"
+  },
+  {
+   "code": "CY",
+   "name": "Cyprus",
+   "places": 615,
+   "url": "https://nestlyzer.com/cyprus/"
+  },
+  {
+   "code": "CZ",
+   "name": "Czechia",
+   "places": 6258,
+   "url": "https://nestlyzer.com/czechia/"
+  },
+  {
+   "code": "DK",
+   "name": "Denmark",
+   "places": 99,
+   "url": "https://nestlyzer.com/denmark/"
+  },
+  {
+   "code": "EG",
+   "name": "Egypt",
+   "places": 229,
+   "url": "https://nestlyzer.com/egypt/"
+  },
+  {
+   "code": "EE",
+   "name": "Estonia",
+   "places": 79,
+   "url": "https://nestlyzer.com/estonia/"
+  },
+  {
+   "code": "FI",
+   "name": "Finland",
+   "places": 310,
+   "url": "https://nestlyzer.com/finland/"
+  },
+  {
+   "code": "FR",
+   "name": "France",
+   "places": 34999,
+   "url": "https://nestlyzer.com/france/"
+  },
+  {
+   "code": "DE",
+   "name": "Germany",
+   "places": 10978,
+   "url": "https://nestlyzer.com/germany/"
+  },
+  {
+   "code": "EL",
+   "name": "Greece",
+   "places": 6139,
+   "url": "https://nestlyzer.com/greece/"
+  },
+  {
+   "code": "HK",
+   "name": "Hong Kong",
+   "places": 154,
+   "url": "https://nestlyzer.com/hong-kong/"
+  },
+  {
+   "code": "HU",
+   "name": "Hungary",
+   "places": 3155,
+   "url": "https://nestlyzer.com/hungary/"
+  },
+  {
+   "code": "IS",
+   "name": "Iceland",
+   "places": 66,
+   "url": "https://nestlyzer.com/iceland/"
+  },
+  {
+   "code": "IN",
+   "name": "India",
+   "places": 3619,
+   "url": "https://nestlyzer.com/india/"
+  },
+  {
+   "code": "ID",
+   "name": "Indonesia",
+   "places": 445,
+   "url": "https://nestlyzer.com/indonesia/"
+  },
+  {
+   "code": "IE",
+   "name": "Ireland",
+   "places": 166,
+   "url": "https://nestlyzer.com/ireland/"
+  },
+  {
+   "code": "IL",
+   "name": "Israel",
+   "places": 688,
+   "url": "https://nestlyzer.com/israel/"
+  },
+  {
+   "code": "IT",
+   "name": "Italy",
+   "places": 7924,
+   "url": "https://nestlyzer.com/italy/"
+  },
+  {
+   "code": "JP",
+   "name": "Japan",
+   "places": 1979,
+   "url": "https://nestlyzer.com/japan/"
+  },
+  {
+   "code": "LV",
+   "name": "Latvia",
+   "places": 104,
+   "url": "https://nestlyzer.com/latvia/"
+  },
+  {
+   "code": "LI",
+   "name": "Liechtenstein",
+   "places": 11,
+   "url": "https://nestlyzer.com/liechtenstein/"
+  },
+  {
+   "code": "LT",
+   "name": "Lithuania",
+   "places": 60,
+   "url": "https://nestlyzer.com/lithuania/"
+  },
+  {
+   "code": "LU",
+   "name": "Luxembourg",
+   "places": 100,
+   "url": "https://nestlyzer.com/luxembourg/"
+  },
+  {
+   "code": "MY",
+   "name": "Malaysia",
+   "places": 497,
+   "url": "https://nestlyzer.com/malaysia/"
+  },
+  {
+   "code": "MT",
+   "name": "Malta",
+   "places": 68,
+   "url": "https://nestlyzer.com/malta/"
+  },
+  {
+   "code": "MX",
+   "name": "Mexico",
+   "places": 626,
+   "url": "https://nestlyzer.com/mexico/"
+  },
+  {
+   "code": "MA",
+   "name": "Morocco",
+   "places": 302,
+   "url": "https://nestlyzer.com/morocco/"
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "places": 360,
+   "url": "https://nestlyzer.com/netherlands/"
+  },
+  {
+   "code": "NZ",
+   "name": "New Zealand",
+   "places": 631,
+   "url": "https://nestlyzer.com/new-zealand/"
+  },
+  {
+   "code": "MK",
+   "name": "North Macedonia",
+   "places": 80,
+   "url": "https://nestlyzer.com/north-macedonia/"
+  },
+  {
+   "code": "NO",
+   "name": "Norway",
+   "places": 359,
+   "url": "https://nestlyzer.com/norway/"
+  },
+  {
+   "code": "PH",
+   "name": "Philippines",
+   "places": 511,
+   "url": "https://nestlyzer.com/philippines/"
+  },
+  {
+   "code": "PL",
+   "name": "Poland",
+   "places": 2477,
+   "url": "https://nestlyzer.com/poland/"
+  },
+  {
+   "code": "PT",
+   "name": "Portugal",
+   "places": 3092,
+   "url": "https://nestlyzer.com/portugal/"
+  },
+  {
+   "code": "RO",
+   "name": "Romania",
+   "places": 3181,
+   "url": "https://nestlyzer.com/romania/"
+  },
+  {
+   "code": "RU",
+   "name": "Russia",
+   "places": 2609,
+   "url": "https://nestlyzer.com/russia/"
+  },
+  {
+   "code": "SA",
+   "name": "Saudi Arabia",
+   "places": 147,
+   "url": "https://nestlyzer.com/saudi-arabia/"
+  },
+  {
+   "code": "RS",
+   "name": "Serbia",
+   "places": 169,
+   "url": "https://nestlyzer.com/serbia/"
+  },
+  {
+   "code": "SG",
+   "name": "Singapore",
+   "places": 113,
+   "url": "https://nestlyzer.com/singapore/"
+  },
+  {
+   "code": "SK",
+   "name": "Slovakia",
+   "places": 2927,
+   "url": "https://nestlyzer.com/slovakia/"
+  },
+  {
+   "code": "SI",
+   "name": "Slovenia",
+   "places": 212,
+   "url": "https://nestlyzer.com/slovenia/"
+  },
+  {
+   "code": "ZA",
+   "name": "South Africa",
+   "places": 578,
+   "url": "https://nestlyzer.com/south-africa/"
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "places": 149,
+   "url": "https://nestlyzer.com/south-korea/"
+  },
+  {
+   "code": "ES",
+   "name": "Spain",
+   "places": 8132,
+   "url": "https://nestlyzer.com/spain/"
+  },
+  {
+   "code": "SE",
+   "name": "Sweden",
+   "places": 290,
+   "url": "https://nestlyzer.com/sweden/"
+  },
+  {
+   "code": "CH",
+   "name": "Switzerland",
+   "places": 2110,
+   "url": "https://nestlyzer.com/switzerland/"
+  },
+  {
+   "code": "TW",
+   "name": "Taiwan",
+   "places": 78,
+   "url": "https://nestlyzer.com/taiwan/"
+  },
+  {
+   "code": "TH",
+   "name": "Thailand",
+   "places": 447,
+   "url": "https://nestlyzer.com/thailand/"
+  },
+  {
+   "code": "TR",
+   "name": "Türkiye",
+   "places": 833,
+   "url": "https://nestlyzer.com/turkiye/"
+  },
+  {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "places": 88,
+   "url": "https://nestlyzer.com/united-arab-emirates/"
+  },
+  {
+   "code": "UK",
+   "name": "United Kingdom",
+   "places": 388,
+   "url": "https://nestlyzer.com/united-kingdom/"
+  },
+  {
+   "code": "US",
+   "name": "United States",
+   "places": 21184,
+   "url": "https://nestlyzer.com/united-states/"
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "places": 329,
+   "url": "https://nestlyzer.com/vietnam/"
+  }
+ ],
+ "atlas_point_layers": [
+  "World Heritage sites",
+  "airports",
+  "seaports",
+  "inland terminals",
+  "nuclear and coal power stations",
+  "chemical parks",
+  "special economic and free zones",
+  "learning cities",
+  "internet exchange points",
+  "data centres"
+ ],
  "history": [
+  {
+   "date": "2026-12-06",
+   "text": "Measured climate for every place (WorldClim 2.1: warmest-month highs, coldest-month lows, rain and snow, solar energy) on place pages, as map layers and as filters; fixed broadband for every French commune (Arcep); all large lakes on the country Atlases; city names never under the map controls."
+  },
+  {
+   "date": "2026-12-06",
+   "text": "Real municipal boundaries for Germany (10,929 municipalities, BKG VG250). Atlas: UNESCO biosphere reserves and Global Geoparks as layers; lakes and rivers on every country map; the full railway and road network from the first view; real hill-shading with rock and snow, waves, sandy coasts and bevelled tiles; no cells in the sea; the map key fades after 5 seconds. Printable posters with a QR code for every place, ranking and country; a complete generated overview of everything the site covers; the five-site line on every page; changed pages are announced to search engines through IndexNow."
+  },
   {
    "date": "2026-12-05",
    "text": "Atlas: the coastline follows the real coast; richer, varied landscape textures; quick measure chips; one tap back to the world. Collection of internet exchanges and data centres started."
@@ -176,7 +1161,7 @@
   },
   {
    "date": "2026-11-30",
-   "text": "Real municipal boundaries on the results map in 44 countries; the Atlas Explorer becomes the Atlas tab."
+   "text": "Real municipal boundaries on the results map in 45 countries; the Atlas Explorer becomes the Atlas tab."
   },
   {
    "date": "2026-11-30",

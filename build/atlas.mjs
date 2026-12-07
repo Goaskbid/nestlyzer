@@ -57,7 +57,7 @@ function railIn(x0, y0, x1, y1) { return linesIn('world_rail.json', x0, y0, x1, 
 
 // r24: points of interest shared by the world map and every country atlas: UNESCO World Heritage (cultural, natural, mixed),
 // power and industry, ports and zones, learning cities and airports (OurAirports, public domain)
-const FK = ['nuclear', 'coal', 'chemical', 'seaport', 'terminal', 'zone', 'learning', 'airport', 'ixp', 'datacentre'];   // r26: internet exchanges and data centres (when collected)
+const FK = ['nuclear', 'coal', 'chemical', 'seaport', 'terminal', 'zone', 'learning', 'airport', 'ixp', 'datacentre', 'biosphere', 'geopark'];   // r27: UNESCO biosphere reserves and Global Geoparks   // r26: internet exchanges and data centres (when collected)
 let POIS = null;
 function poiSources() {
   if (POIS) return POIS;
@@ -72,6 +72,10 @@ function poiSources() {
   try { const IN = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/internet_nodes.json'), 'utf8'));
     for (const [list, kind, lab] of [[IN.ixp, 'ixp', (o) => (o.members ? o.members + ' member networks' : 'Internet exchange point') + (o.at === 'town' ? ' (town position)' : '')], [IN.dc, 'datacentre', (o) => (o.op ? 'Operator: ' + o.op : 'Data centre') + (o.at === 'town' ? ' (town position)' : '')]])
       for (const o of list || []) if (ok(o.lat) && ok(o.lon)) pts.push({ cc: o.cc || null, k: FK.indexOf(kind), name: String(o.name).slice(0, 60), lat: o.lat, lon: o.lon, label: lab(o).slice(0, 60) }); } catch (e) { /* not collected yet */ }
+  // r27: UNESCO biosphere reserves and Global Geoparks (UNESCO Data Hub, collected once by the release collector)
+  try { const US = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/unesco_sites.json'), 'utf8'));
+    for (const [list, kind, lab] of [[US.biosphere, 'biosphere', 'UNESCO biosphere reserve'], [US.geopark, 'geopark', 'UNESCO Global Geopark']])
+      for (const o of list || []) if (ok(o.lat) && ok(o.lon)) pts.push({ cc: o.cc || null, k: FK.indexOf(kind), name: String(o.name).slice(0, 60), lat: o.lat, lon: o.lon, label: lab, detail: '', by: 'UNESCO' }); } catch (e) { /* not collected */ }
   /* NZ15-03: Nestlyzer's own country codes are UK and EL; the heritage and airport sources use ISO GB and GR. Source codes stay as
      published (provenance); they are compared through this one mapping. */
   let wcc = {}; try { wcc = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/whs_countries.json'), 'utf8')).sites; } catch (e) {}
@@ -83,15 +87,23 @@ let LAKES = null;
 // r26: the coast. Natural Earth 1:50m land decides whether a drawn cell is land; a place always keeps the cell it stands in.
 import { createRequire as __cr } from 'node:module';
 let LAND = null;
+/* r27 (owner: "still city hexes in the water"): the land is Natural Earth 1:10m (world-atlas countries-10m, ISC), tested
+   by even-odd crossing over every coastline edge, indexed in 0.1-degree latitude bands. A cell counts as land when at
+   least 3 of 7 sample points (centre and six around it) fall on land, so a cell that is mostly sea is left out. */
 function inLand(lon, lat) {
-  if (!LAND) { try { const topojson = __cr(import.meta.url)('topojson-client'), topo = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/natural-earth_land-50m.topo.json'), 'utf8')), fc = topojson.feature(topo, topo.objects[Object.keys(topo.objects)[0]]); LAND = [];
-      for (const f of fc.features || [fc]) { const g = f.geometry; if (!g) continue; for (const poly of g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []) { const r = poly[0]; let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of r) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } LAND.push({ r, holes: poly.slice(1), a, b, c, d }); } } } catch (e) { LAND = []; } }
-  if (!LAND.length) return true;
-  const ins = (x, y, r) => { let o = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) o = !o; } return o; };
-  return LAND.some((p) => lon >= p.a && lon <= p.c && lat >= p.b && lat <= p.d && ins(lon, lat, p.r) && !p.holes.some((h) => ins(lon, lat, h)));
+  if (!LAND) { LAND = { bands: new Map() };
+    try { const topojson = __cr(import.meta.url)('topojson-client'), topo = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/natural_earth/countries-10m.json'), 'utf8')), fc = topojson.feature(topo, topo.objects.land);
+      const add = (r) => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [x1, y1] = r[j], [x2, y2] = r[i]; if (y1 === y2) continue; const b0 = Math.floor(Math.min(y1, y2) * 10), b1 = Math.floor(Math.max(y1, y2) * 10); for (let b = b0; b <= b1; b++) { let L = LAND.bands.get(b); if (!L) LAND.bands.set(b, L = []); L.push(x1, y1, x2, y2); } } };
+      for (const f of fc.features || [fc]) { const g = f.geometry; if (!g) continue; for (const poly of g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []) for (const r of poly) add(r); } } catch (e) { LAND.bands = null; } }
+  if (!LAND.bands) return true;
+  const L = LAND.bands.get(Math.floor(lat * 10)); if (!L) return false; let o = false;
+  for (let k = 0; k < L.length; k += 4) { const x1 = L[k], y1 = L[k + 1], x2 = L[k + 2], y2 = L[k + 3]; if ((y1 > lat) !== (y2 > lat) && lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1) o = !o; }
+  return o;
 }
+// share of a hexagon on land: 7 samples, offsets in drawing units converted by toLL(x, y) -> [lon, lat]
+function landShare(x, y, rad, toLL) { let n = 0; for (let k = -1; k < 6; k++) { const a = k < 0 ? 0 : Math.PI / 6 + k * Math.PI / 3, d = k < 0 ? 0 : rad * 0.62, [lo, la] = toLL(x + Math.cos(a) * d, y + Math.sin(a) * d); if (inLand(lo, la)) n++; } return n / 7; }
 function inLake(lon, lat) {
-  if (!LAKES) { try { LAKES = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/ne_50m_lakes_simple.json'), 'utf8')).rings.map((r) => { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; r.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); return { r, x0, x1, y0, y1 }; }); } catch (e) { LAKES = []; } }
+  if (!LAKES) { try { LAKES = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/ne_10m_lakes_simple.json'), 'utf8')).rings.map((r) => { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; r.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); return { r, x0, x1, y0, y1 }; }); } catch (e) { LAKES = []; } }
   for (const L of LAKES) { if (lon < L.x0 || lon > L.x1 || lat < L.y0 || lat > L.y1) continue; let ins = false; const r = L.r; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { if ((r[i][1] > lat) !== (r[j][1] > lat) && lon < (r[j][0] - r[i][0]) * (lat - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) ins = !ins; } if (ins) return true; }
   return false;
 }
@@ -235,7 +247,7 @@ export function buildAtlas(H) {
       // r26 (owner: "settlements in the water", Baltic coast): cells whose centre lies in the sea are not drawn, unless a place stands in it
       { const S3c = Math.sqrt(3), home = new Set(); recs.forEach((r, i) => { if (grpOf[i] < 0) return; const [x, y] = B.P[i]; let fq = (S3c / 3 * x - y / 3) / sf, fr = (2 / 3 * y) / sf, fs3 = -fq - fr, rq = Math.round(fq), rr = Math.round(fr), rs = Math.round(fs3); const dq = Math.abs(rq - fq), dr = Math.abs(rr - fr), ds = Math.abs(rs - fs3); if (dq > dr && dq > ds) rq = -rr - rs; else if (dr > ds) rr = -rq - rs; home.add(rq + ',' + rr); });
         const per = new Map(); for (const [, c] of cells) per.set(c[0], (per.get(c[0]) || 0) + 1);
-        let cut = 0; for (const [k, c] of [...cells]) { if (home.has(k) || per.get(c[0]) <= 1) continue; const lon = sf * S3c * (c[2] + c[3] / 2) / B.kx, lat = sf * 1.5 * c[3]; if (!inLand(lon, lat)) { cells.delete(k); per.set(c[0], per.get(c[0]) - 1); cut++; } }
+        let cut = 0; for (const [k, c] of [...cells]) { if (home.has(k) || per.get(c[0]) <= 1) continue; if (landShare(sf * S3c * (c[2] + c[3] / 2), sf * 1.5 * c[3], sf, (x, y) => [x / B.kx, y]) < 3 / 7) { cells.delete(k); per.set(c[0], per.get(c[0]) - 1); cut++; } }
         if (cut) console.log('  coast: ' + cut + ' sea cells left out'); }
       // NZ13-01: the complete roster of every place is built first and is what search, filters, ranks, look-alikes, catchments and
       // exports use; the mesh only refers to it (fi: roster index of each drawn place). Drawing choices never remove a place from analysis.
@@ -267,11 +279,17 @@ export function buildAtlas(H) {
           const flush = () => { if (run.length >= 4) rail.push([l[0], ...run]); run = []; };
           for (let j = 1; j + 1 < l.length; j += 2) { const x = l[j] * B.kx, y = l[j + 1]; if (onLand(x, y)) run.push(q2(x), q2(y)); else flush(); }
           flush(); } }
+      // r27 (beauty): lakes (Natural Earth 1:10m, with the 1:10m Europe supplement; r28) drawn as water over the cells, and rivers (Natural Earth 1:50m, as on the world map)
+      const lakes = [], rivers = []; { const [bx0, by0, bx1, by1] = B.bbox, q2 = (v) => Math.round(v / B.s * 100) / 100, lx0 = bx0 / B.kx - 0.2, lx1 = bx1 / B.kx + 0.2;
+        inLake(0, 0); for (const L of LAKES) { if (L.x1 < lx0 || L.x0 > lx1 || L.y1 < by0 - 0.2 || L.y0 > by1 + 0.2) continue; if (!L.r.some(([lo, la]) => onLand(lo * B.kx, la))) continue; lakes.push(L.r.flatMap(([lo, la]) => [q2(lo * B.kx), q2(la)])); }
+        const um = (y) => (Math.atan(Math.exp(y * Math.PI / 180 / 1.25)) - Math.PI / 4) / 0.4 * 180 / Math.PI;
+        for (const rv of (poiSources().WG.rivers || [])) { let run = []; const flush = () => { if (run.length >= 4) rivers.push([rv[0], ...run]); run = []; };
+          for (let j = 1; j + 1 < rv.length; j += 2) { const lo = rv[j], la = um(rv[j + 1]); if (lo < lx0 || lo > lx1 || la < by0 - 0.2 || la > by1 + 0.2) { flush(); continue; } const x = lo * B.kx; if (onLand(x, la)) run.push(q2(x), q2(la)); else flush(); } flush(); } }
       const inCells = (lon, lat) => { const x = lon * B.kx, y = lat, q = Math.round((S3 / 3 * x - y / 3) / sf), r0 = Math.round((2 / 3 * y) / sf); for (const [a, b] of [[0, 0], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]]) { const e = cells.get((q + a) + ',' + (r0 + b)); if (e && grpOf[e[0]] === 0) return true; } return false; };   // the mainland map (insets are drawn apart), or right beside its coast
       const PS = poiSources(), q3 = (v) => Math.round(v / B.s * 1000) / 1000, PLB = [], plb = (t) => { let i = PLB.indexOf(t); if (i < 0) { i = PLB.length; PLB.push(t); } return i; };
       const whs = PS.whs.filter((w) => (!PS.wcc[w.id] || !PS.wcc[w.id].length || PS.wcc[w.id].some((x) => ccIs(x, c.cc))) && inCells(w.lon, w.lat)).map((w) => [w.id, w.name, w.cat, q3(w.lon * B.kx), q3(w.lat), w.year]);
       const poi = PS.pts.filter((x) => (!x.cc || ccIs(x.cc, c.cc)) && inCells(x.lon, x.lat)).map((x) => [x.k, x.name, q3(x.lon * B.kx), q3(x.lat), plb(x.label), x.detail]);
-      return { f: Math.round(sf / B.s * 1e5) / 1e5, n: cells.size, rows: enc, pl: PL, fi: FI, nall: ROSTER.length, rail, whs, poi, fk: FK, plb: PLB, roster: ROSTER, roads };
+      return { f: Math.round(sf / B.s * 1e5) / 1e5, n: cells.size, rows: enc, pl: PL, fi: FI, nall: ROSTER.length, rail, whs, poi, fk: FK, plb: PLB, roster: ROSTER, roads, lakes, rivers };
     })();
     const big = recs.slice().sort((a, b) => (b.popNow || b.population || 0) - (a.popNow || a.population || 0)).slice(0, 18);
     // r21: 60 largest places with their scores, for the city markers (first 18) and the daily games
@@ -387,6 +405,13 @@ ${dataTag(p.replace(/^\//, ''), data)}<script defer src="/assets/${jsName}"></sc
   // r23: the whole Earth as fine hexagons (build/make_world_grid.py), with rivers, physical names, World Heritage and facilities
   const WG = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/source/world_grid.json'), 'utf8'));
   const CCI = new Map(WORLD.countries.map((c, i) => [c.cc, i]));
+  { // r27: world cells that are mostly sea at 1:10m are left out (never a country's last cell)
+    const S3w = Math.sqrt(3), cells = [], per = new Map();
+    for (const row of WG.rows) { const r = row[0]; let q = row[1]; for (let k = 2; k < row.length; k++) { const v = row[k]; if (v < 0) { q += -v; continue; } cells.push([q, r, v]); per.set(WG.pal[v][0], (per.get(WG.pal[v][0]) || 0) + 1); q++; } }
+    const keep = cells.filter(([q, r, v]) => { const ci = WG.pal[v][0]; if (per.get(ci) <= 2) return true; if (landShare(WG.s * S3w * (q + r / 2), WG.s * 1.5 * r, WG.s, (x, y) => [x, (Math.atan(Math.exp(y * Math.PI / 180 / 1.25)) - Math.PI / 4) / 0.4 * 180 / Math.PI]) >= 3 / 7) return true; per.set(ci, per.get(ci) - 1); return false; });
+    const rows = new Map(); keep.forEach(([q, r, v]) => { let L = rows.get(r); if (!L) rows.set(r, L = []); L.push([q, v]); });
+    WG.rows = [...rows.keys()].sort((a, b) => a - b).map((r) => { const c = rows.get(r).sort((a, b) => a[0] - b[0]), out = [r, c[0][0]]; let q = c[0][0]; for (const [cq, v] of c) { if (cq > q) out.push(-(cq - q)); out.push(v); q = cq + 1; } return out; });
+    console.log('  world coast: ' + (cells.length - keep.length) + ' mostly-sea cells left out of ' + cells.length); WG.n = keep.length; }
   const wfine = { f: Math.round(WG.s / 0.55 * 1e5) / 1e5, n: WG.n, rows: WG.rows, ctry: WG.ctry.map((c) => c[1]), cc: WG.ctry.map((c) => c[0]),   // NZX-08: stable country codes for uncovered selections
 
     pl: WG.pal.map(([ci, t]) => { const cc = WG.ctry[ci][0], ri = CCI.has(cc) ? CCI.get(cc) : -1; return [WG.ctry[ci][1], 0, t, null, -1, null, '', 0, 0, ri, 0, 0, ci]; }) };

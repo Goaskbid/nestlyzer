@@ -180,7 +180,7 @@ function selected() { return S.selected ? BYID[S.selected] : null; }
 function placeX(r) { return (RES && RES.byId[r.id]) || { r: r, id: r.id, catScores: ENGINE.categoriesFor(r, S.profile), overall: S.profile ? ((ENGINE.scoreRaw(r, S.profile, 0, S.cc) || {}).score) : null, coverage: (ENGINE.scoreRaw(r, S.profile, 0, S.cc) || {}).coverage, weighted: (ENGINE.scoreRaw(r, S.profile, 0, S.cc) || {}).weighted, measured: (ENGINE.scoreRaw(r, S.profile, 0, S.cc) || {}).measured }; }
 var PTABS = [['overview', 'Overview'], ['score', 'Scorecard'], ['story', 'Story'], ['politics', 'Politics'], ['photos', 'Photos'], ['facts', 'Facts'], ['around', 'Around'], ['similar', 'Similar'], ['data', 'All data']];
 function factsTableHTML(r) {
-  var groups = [['people', 'People and size'], ['access', 'Getting around'], ['nature', 'Land and water'], ['sky', 'Light through the year']];
+  var groups = [['people', 'People and size'], ['access', 'Getting around'], ['nature', 'Land and water'], ['sky', 'Light and climate through the year']];
   return '<section class="sec"><h3>All the numbers</h3><p class="sub">Each bar shows where ' + esc(r.name) + ' sits among all ' + esc(demonym(r.country)) + ' ' + unitWord(r.country) + '.</p>' + groups.map(function (g) {
     var rows = PARAMS.filter(function (p) { return p.group === g[0]; }).map(function (p) {
       var v = pval(r, p.k); if (v == null) return '';
@@ -189,7 +189,7 @@ function factsTableHTML(r) {
       return '<tr data-pk="' + p.k + '"><th scope="row">' + esc(p.label) + (nm ? '<div class="small muted">' + esc(nm) + '</div>' : '') + '</th><td class="num"><b>' + esc(pfmt(p.k, v)) + '</b></td><td class="pbar" title="' + (pc != null ? 'Higher than ' + pc + '% of ' + esc(demonym(r.country)) + ' municipalities' : '') + '">' + (pc != null ? '<span><i style="left:' + pc + '%"></i></span>' : '') + '</td></tr>';
     }).join('');
     return rows ? '<h4 class="fh">' + g[1] + '</h4><div class="tablewrap"><table class="table facts"><tbody>' + rows + '</tbody></table></div>' : '';
-  }).join('') + landSeaHTML(r) + '<p class="small muted">Low ← position among ' + esc(demonym(r.country)) + ' ' + unitWord(r.country, 2) + ' → high. Sources: ' + esc(isWorld(r.country) ? PARAM_SOURCES.world : PARAM_SOURCES.stat) + '; ' + esc(PARAM_SOURCES.ne) + '; ' + esc(PARAM_SOURCES.terrain) + '; ' + esc(PARAM_SOURCES.sun) + '.</p>' +
+  }).join('') + landSeaHTML(r) + '<p class="small muted">Low ← position among ' + esc(demonym(r.country)) + ' ' + unitWord(r.country, 2) + ' → high. Sources: ' + esc(isWorld(r.country) ? PARAM_SOURCES.world : PARAM_SOURCES.stat) + '; ' + esc(PARAM_SOURCES.ne) + '; ' + esc(PARAM_SOURCES.terrain) + '; ' + esc(PARAM_SOURCES.sun) + (r.x && fin(r.x.fi_m2) ? '; ' + esc(PARAM_SOURCES.statfi) : '') + (r.x && fin(r.x.bb100_pct) ? '; ' + esc(PARAM_SOURCES.arcep) : '') + (r.x && fin(r.x.wc_hi) ? '; ' + esc(PARAM_SOURCES.wc) : '') + '.</p>' +
     (climateOf(r) ? '<p class="small">Climate type ' + esc(climateOf(r).code) + ' (' + esc(climateOf(r).name) + ')' + (climateOf(r).text ? ': ' + esc(climateOf(r).text) : '') + '. Köppen-Geiger classification, Rubel et al. 2017.</p>' : '') + '</section>';
 }
 function landSeaHTML(r) {

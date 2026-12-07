@@ -28,7 +28,7 @@ function renderOverview(){const c=manifest.countries.find(c=>c.cc===state.countr
 }
 function renderSearch(){content.innerHTML='<label class="nx-label" for="nx-search">Country, place, region or landmark</label><input id="nx-search" class="nx-input" type="search" autocomplete="off" placeholder="Search names, including accents"><div class="nx-chip-row"><button data-search-kind="all" aria-pressed="true">All</button><button data-search-kind="places">Places</button><button data-search-kind="points">Landmarks & facilities</button><button data-search-kind="countries">Countries</button></div><p class="nx-help" id="nx-search-help">'+(state.country==='WORLD'?'Choose a country to search its complete local roster.':'All '+fmt(records.length,0)+' active records are searchable, independently of drawing cells.')+'</p><ul class="nx-result-list" id="nx-results"></ul>';let kind='all';const input=$('#nx-search');
  function results(){const q=A.normalize(input.value),out=[];const matches=n=>!q||A.normalize(n).includes(q);const order=(a,b)=>{const x=A.normalize(a.name),y=A.normalize(b.name);return Number(y===q)-Number(x===q)||Number(y.startsWith(q))-Number(x.startsWith(q))||(b.population||0)-(a.population||0)||x.localeCompare(y);};
- if(kind==='all'||kind==='countries'){const cs=manifest.countries.filter(c=>matches(c.name)||q===c.cc.toLowerCase());if(matches('World'))out.push({kind:'country',id:'WORLD',name:'World',detail:'All covered countries'});cs.slice(0,kind==='countries'?80:q?8:6).forEach(c=>out.push({kind:'country',id:c.cc,name:c.name,detail:fmt(c.n,0)+' place records'}));}
+ if(kind==='all'||kind==='countries'){const cs=manifest.countries.filter(c=>matches(c.name)||q===c.cc.toLowerCase());if(matches('World'))out.push({kind:'country',id:'WORLD',name:'World',detail:'All covered countries'});Object.entries(GROUPS).filter(([k,g])=>matches(g[0])||g[1].split(' ').some(cc=>{const c=manifest.countries.find(x=>x.cc===cc);return c&&q&&matches(c.name);})).slice(0,q?4:12).forEach(([k,g])=>out.push({kind:'group',id:k,name:g[0],detail:g[1].split(' ').map(cc=>(manifest.countries.find(x=>x.cc===cc)||{}).name||cc).join(', ')}));cs.slice(0,kind==='countries'?80:q?8:6).forEach(c=>out.push({kind:'country',id:c.cc,name:c.name,detail:fmt(c.n,0)+' place records'}));}
  if(kind==='all'||kind==='places'){records.filter(r=>matches(r.name)||matches(r.latin||r.officialName||r.name)||q===r.id.toLowerCase()).sort(order).slice(0,35).forEach(r=>out.push({kind:'place',id:r.id,name:r.name,detail:[r.cantonName||r.region||r.rc,fmt(r.popNow||r.population,0)+' residents'].filter(Boolean).join(' · ')}));}
  if(kind==='all'){api.regions().map((r,i)=>({...r,i})).filter(r=>matches(r.name)).slice(0,8).forEach(r=>out.push({kind:'region',id:r.i,name:r.name,detail:state.country==='WORLD'?'Country overview':'Region overview'}));}
  if(kind==='all'||kind==='points')pointList.filter(p=>matches(p.name)).slice(0,35).forEach(p=>out.push({kind:'point',id:p.id,name:p.name,detail:p.kind}));
@@ -99,13 +99,13 @@ function exportCSV(){let d=current();if(!d&&state.profile&&profileResult){const 
 // Delegated controls keep keyboard, pointer and dynamic panels on the same code path.
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
  if(t.dataset.open){e.preventDefault();showPanel(t.dataset.open,t.dataset.open==='search');return;}
- if(t.dataset.hit){const {hit,id}=t.dataset;if(hit==='country')changeCountry(id);if(hit==='place')selectPlace(id);if(hit==='region')api.region(Number(id));if(hit==='point'){const p=pointList.find(x=>x.id===id);if(p)api.point(p);}return;}
+ if(t.dataset.hit){const {hit,id}=t.dataset;if(hit==='country')changeCountry(id);if(hit==='group')location.assign('/atlas/explorer/?country=WORLD&group='+encodeURIComponent(id));if(hit==='place')selectPlace(id);if(hit==='region')api.region(Number(id));if(hit==='point'){const p=pointList.find(x=>x.id===id);if(p)api.point(p);}return;}
  if(t.dataset.select){selectPlace(t.dataset.select);return;}if(t.dataset.saved){const id=t.dataset.saved,cc=id.split(':')[0];if(cc!==state.country)changeCountry(cc,id);else selectPlace(id);return;}
  if(t.dataset.profileMeasure){showProfileMeasure();return;}if(t.dataset.quick){const q=t.dataset.quick;if(q==='profile')showProfileMeasure();else if(q.startsWith('native:'))nativeLayer(q.slice(7));else useField(q.slice(6));quickChips();return;}if(t.dataset.field){useField(t.dataset.field);if(state.panel==='data')renderData();return;}if(t.dataset.native){nativeLayer(t.dataset.native);return;}
  if(t.dataset.mode){state.mode=t.dataset.mode;if(current())useField(state.field);else renderLayers();return;}
  if(t.dataset.pin&&t.dataset.pin.includes(':')){pin(t.dataset.pin);return;}if(t.dataset.removeFilter){delete state.filters[t.dataset.removeFilter];applyFilters();renderFilter();persist();return;}
  const action=t.dataset.action;if(action==='close')closePanel();if(action==='expand')ui.classList.toggle('nx-expanded');if(action==='fit')api?.fit();if(action==='share')share();
- if(action==='theme'){const v=document.documentElement.dataset.theme|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=v==='dark'?'light':'dark';try{localStorage.setItem('nz:theme',document.documentElement.dataset.theme);}catch{}}
+ if(action==='theme'){const v=document.documentElement.dataset.theme|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=v==='dark'?'light':'dark';try{localStorage.setItem('nz:theme',document.documentElement.dataset.theme);}catch{}thIcon();}
  if(action==='add-filter'){const id=$('#nx-filter-field').value,a=$('#nx-min').value,b=$('#nx-max').value,lo=a===''?null:Number(a),hi=b===''?null:Number(b);if((lo!=null&&!Number.isFinite(lo))||(hi!=null&&!Number.isFinite(hi))||(lo!=null&&hi!=null&&lo>hi)){toast('Use a valid minimum and maximum.');return;}if(lo==null&&hi==null)delete state.filters[id];else state.filters[id]={min:lo,max:hi};applyFilters();renderFilter();persist();}
  if(action==='clear-filters'){state.filters={};state.evidence='all';applyFilters();renderFilter();persist();}if(action==='export')exportCSV();
  // The original renderer owns shortlist saving and compare pins. Synchronize after its handler.
@@ -120,6 +120,20 @@ document.addEventListener('nz-explorer:view',persist);
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.('[data-hit="country"]');if(b)prefetch(b.dataset.id);});
 document.addEventListener('focusin',e=>{const b=e.target.closest?.('[data-hit="country"]');if(b)prefetch(b.dataset.id);});
 window.addEventListener('storage',e=>{if(e.key==='nz:saved'&&state.panel==='saved')renderSaved();});
+/* r27 (owner 5 Dec: "in hex and map have bundles of countries like Benelux"): a country group opens on the world atlas,
+   framed on its members, with the group's best places for the chosen profile as numbered pins and a list beside it */
+const GROUPS={benelux:['Benelux','BE NL LU'],dach:['DACH','DE AT CH LI'],nordics:['Nordics','DK FI IS NO SE'],baltics:['Baltics','EE LV LT'],iberia:['Iberia','ES PT'],british_isles:['British Isles','UK IE'],visegrad:['Visegrád','CZ HU PL SK'],balkans:['Balkans','AL BG HR MK RO RS SI'],north_america:['North America','US CA'],latin_america:['Latin America','AR BR CO MX'],east_asia:['East Asia','CN HK JP KR TW'],southeast_asia:['Southeast Asia','ID MY PH SG TH VN']};
+async function openGroup(g){const G=GROUPS[g];if(!G||state.country!=='WORLD'||!window.NZAtlas)return;const prof=state.profile&&!/^biz_|^self_fit/.test(state.profile)?state.profile:'young_family';
+ let data=null;try{data=await A.json('/data/rank/'+g+'.json?v='+encodeURIComponent(manifest.version||''));}catch(e){data=null;}
+ const pr=data&&data.profiles&&data.profiles[prof],top=pr?pr.top.filter(t=>t[8]!=null):[];
+ window.NZAtlas.pins(top.map((t,i)=>({id:t[0],name:t[1],lat:t[8],lon:t[9],rank:i+1})));window.NZAtlas.fit(36);
+ const name=cc=>(manifest.countries.find(x=>x.cc===cc)||{}).name||cc,pname=engine?.profiles?.[prof]?.name||'Young family';
+ content.innerHTML='<p class="nx-help">'+esc(G[0])+': '+G[1].split(' ').map(name).map(esc).join(', ')+'. Best places for <b>'+esc(pname)+'</b> across the group, one per metro area'+(pr?' ('+fmt(pr.ranked,0)+' ranked)':'')+'. Each score combines the country\'s standing on comparable national figures with the place\'s own measures.</p>'
+  +'<div class="nx-chip-row">'+G[1].split(' ').filter(cc=>manifest.countries.some(x=>x.cc===cc)).map(cc=>'<button data-hit="country" data-id="'+cc+'">'+esc(name(cc))+' atlas</button>').join('')+'</div>'
+  +(top.length?'<ol class="nx-result-list nx-group-list">'+top.slice(0,20).map((t,i)=>{const cc=t[0].split(':')[0];return '<li><button class="nx-result" data-group-place="'+esc(t[0])+'"><span><b>'+(i+1)+'. '+esc(t[1])+'</b><small>'+esc(name(cc))+' · score '+fmt(t[2],1)+'</small></span><span aria-hidden="true">›</span></button></li>';}).join('')+'</ol>':'<p class="nx-help">No cross-country ranking for this profile in this group yet.</p>')
+  +'<p class="nx-help"><a href="/#/explore?cc='+G[1].split(' ')[0]+'&p='+prof+'&g='+g+'">Open this group ranking in Nestlyzer</a></p>';
+ $('#nx-panel-title').textContent=G[0];state.panel='overview';ui.dataset.panel='overview';$('#at-panel').setAttribute('aria-hidden','false');$('#nx-country span').textContent=G[0];}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-group-place]');if(!b)return;const id=b.dataset.groupPlace,cc=id.split(':')[0];location.assign('/atlas/explorer/?country='+cc+'#'+A.encodeView({...state,country:cc,panel:'details',selection:{type:'place',id}}));});
 async function start(){
  [manifest,meta]=await Promise.all([A.json('/assets/atlas-explorer/manifest.json'),A.json('/data/meta.json')]);
  if(state.country!=='WORLD'&&!manifest.countries.some(c=>c.cc===state.country))state.country='WORLD';const country=manifest.countries.find(c=>c.cc===state.country),config=country||manifest.world;
@@ -144,6 +158,18 @@ async function start(){
  $('#nx-scope').textContent=country?country.name+' · '+fmt(records.length,0)+' active places':'World · '+manifest.countries.length+' countries';
  window.NZAtlasExplorer={version:'1.0.0',getState:()=>JSON.parse(JSON.stringify({...state,map:api.getView().query})),debug:()=>({country:state.country,records:records.length,mapped:api.roster()?.length||0,fields:fields.length,registeredFactors:meta.factors.length,panel:ui.dataset.panel,map:api.debug()}),select:selectPlace,field:useField,profile:profileSelect,open:showPanel,close:closePanel,records:()=>records,fields:()=>fields,exportText:()=>current()?A.dataCSV(eligibleRecords(),current(),meta,state.mode):'',viewURL:()=>location.origin+'/atlas/explorer/?country='+state.country+'#'+A.encodeView({...state,map:api.getView().query,pins:api.getPins()}),ready:true};
  document.dispatchEvent(new CustomEvent('nz-atlas-explorer-ready'));
+ {const g=new URLSearchParams(location.search).get('group');if(g&&GROUPS[g])setTimeout(()=>openGroup(g),300);}
 }
 start().catch(error);
+/* r27 (owner 5 Dec, "we need the space"): the map key and the grid note show for 5 seconds after the map or its measure
+   changes, then fade away. Tapping the place count brings them back for another 5 seconds. */
+(function(){const leg=document.getElementById('at-legend'),note=document.querySelector('.nx-map-note'),meta=document.querySelector('.nx-map-meta');if(!leg)return;let tm=0;
+ const show=()=>{[leg,note].forEach((e)=>e&&e.classList.remove('nx-hint-off'));clearTimeout(tm);tm=setTimeout(()=>[leg,note].forEach((e)=>e&&e.classList.add('nx-hint-off')),5000);};
+ try{new MutationObserver(show).observe(leg,{childList:true,subtree:true,characterData:true});}catch(e){}
+ if(meta){meta.setAttribute('role','button');meta.setAttribute('tabindex','0');meta.setAttribute('aria-label','Show the map key');meta.addEventListener('click',show);meta.addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}});}
+ show();})();
 })();
+
+// r28: the theme button shows the theme it switches to (sun in dark, moon in light), as on every other page
+function thIcon(){const d=document.documentElement,dk=d.dataset.theme==='dark'||(!d.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches),b=document.querySelector('[data-action="theme"]');if(b)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(dk?'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>':'<path d="M20 14A8 8 0 0 1 10 4a8.5 8.5 0 1 0 10 10z"/>')+'</svg>';}
+thIcon();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',thIcon);}catch{}

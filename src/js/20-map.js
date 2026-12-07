@@ -1,5 +1,5 @@
 /* Map: MapLibre GL (self-hosted), OpenFreeMap basemap with offline-safe fallback */
-var MUNI_CC = ' AL AT BE BG BR CA CN CO CY CZ DK EG ES FI FR HR HU ID IE IN IS IT JP KR LI LT LU MK MT NL NO PL PT RO RS RU SA SE SI SK TH TR VN ';   // countries with confirmed municipal outlines in /data/geo/m/
+var MUNI_CC = ' AL AT BE BG BR CA CN CO CY CZ DE DK EG ES FI FR HR HU ID IE IN IS IT JP KR LI LT LU MK MT NL NO PL PT RO RS RU SA SE SI SK TH TR VN ';   // countries with confirmed municipal outlines in /data/geo/m/
 var MUNI_P = {};
 function muniPrefetch(cc) { if (MUNI_CC.indexOf(' ' + cc + ' ') < 0) return Promise.resolve(null); if (window.NZ_STANDALONE) return Promise.resolve(null);   // the upload copy carries no outline archives: places stay points
   return MUNI_P[cc] || (MUNI_P[cc] = fetch('/data/geo/m/' + cc + '.json.gz?v=' + VERSION, { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('outlines ' + r.status); return r.arrayBuffer(); }).then(nzGunzipText).then(JSON.parse).catch(function () { delete MUNI_P[cc]; return null; })); }   // fetched together with the country's data
@@ -36,7 +36,7 @@ function ensureMap() {
     })
     .then(function (style) {
       return new Promise(function (resolve) {
-        MAP = new maplibregl.Map({ container: 'map', style: style, center: [8.2, 46.8], zoom: 6.6, attributionControl: { compact: true, customAttribution: 'Municipal boundaries: <a href="/method/#sources">geoBoundaries, swisstopo</a>' }, dragRotate: false, pitchWithRotate: false, maxZoom: 15, minZoom: 2.5, cooperativeGestures: false });
+        MAP = new maplibregl.Map({ container: 'map', style: style, center: [8.2, 46.8], zoom: 6.6, attributionControl: { compact: true, customAttribution: 'Municipal boundaries: <a href="/method/#sources">geoBoundaries, swisstopo, © GeoBasis-DE / BKG</a>' }, dragRotate: false, pitchWithRotate: false, maxZoom: 15, minZoom: 2.5, cooperativeGestures: false });
         MAP.touchZoomRotate.disableRotation();
         MAP.once('idle', function () { $$('.maplibregl-ctrl-attrib.maplibregl-compact-show').forEach(function (e) { e.classList.remove('maplibregl-compact-show'); e.removeAttribute('open'); }); });   // r25: credits fold into the (i) button, never under the legend
         MAP.on('movestart', function (e) { if (e && e.originalEvent) FIT_USER = true; });   // r25: once you move the map yourself, turning the phone keeps your view

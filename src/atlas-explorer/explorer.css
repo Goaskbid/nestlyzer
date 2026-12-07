@@ -65,3 +65,5 @@
 .nx-world{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
 .nx-world:hover{border-color:var(--accent,#d9a400)}
 @media (max-width:700px){.nx-quick{left:10px;top:44px;max-width:calc(100% - 76px)}.nx-world span{display:none}.nx-world{padding:0 11px}}
+
+.nx-legend,.nx-map-note{transition:opacity .45s ease,visibility 0s linear 0s}.nx-hint-off{opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}.nx-map-meta[role=button]{cursor:pointer}@media (prefers-reduced-motion:reduce){.nx-legend,.nx-map-note,.nx-hint-off{transition:none}}

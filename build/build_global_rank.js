@@ -115,6 +115,9 @@ function pctMap(list, get) {   // mean-rank percentile across the scope
   return out;
 }
 const SC = { world: () => true, europe: (p) => p.cont === 'europe', americas: (p) => p.cont === 'americas', asia_pacific: (p) => p.cont === 'asia_pacific', mideast_africa: (p) => p.cont === 'mideast_africa' };
+// r27 (owner 5 Dec: "bundles of countries like Benelux"): country groups as their own scopes, written as separate files only
+const GROUPS = { benelux: ['BE', 'NL', 'LU'], dach: ['DE', 'AT', 'CH', 'LI'], nordics: ['DK', 'FI', 'IS', 'NO', 'SE'], baltics: ['EE', 'LV', 'LT'], iberia: ['ES', 'PT'], british_isles: ['UK', 'IE'], visegrad: ['CZ', 'HU', 'PL', 'SK'], balkans: ['AL', 'BG', 'HR', 'MK', 'RO', 'RS', 'SI'], north_america: ['US', 'CA'], latin_america: ['AR', 'BR', 'CO', 'MX'], east_asia: ['CN', 'HK', 'JP', 'KR', 'TW'], southeast_asia: ['ID', 'MY', 'PH', 'SG', 'TH', 'VN'] };
+for (const [g, L] of Object.entries(GROUPS)) SC[g] = (p) => L.includes(p.cc);
 const MODEL = 'world-4 (evidence-weighted place level, one entry per metro area, 2.14)';
 const res = { model: MODEL, bizClimate: { keys: BC_KEYS, mix: BC_MIX, default: BC_DEFAULT, share: BC_SHARE }, version: 4, depth: DEPTH, method: 'Two levels per category: the country\'s standing on comparable national figures (alpha) and the place\'s own score inside its country (1 - alpha); absolute measures (residents within 100 km, terrain) re-scored across the scope. Only places that meet the profile\'s requirements in their own country; at least 60% of the profile weight scored.',
   alpha: ALPHA, national: Object.fromEntries(Object.entries(NAT.countries).map(([cc, v]) => [cc, v.cats])), scopes: {} };
@@ -152,12 +155,12 @@ for (const [sk, inScope] of Object.entries(SC)) {
     // then its latitude and longitude for the world map (columns 8, 9)
     const top = [], cell = {}, perCC = {}, CC_CAP = 20, near = (a, b) => { const p1 = a[0] * Math.PI / 180, p2 = b[0] * Math.PI / 180, dl = (b[1] - a[1]) * Math.PI / 180; return 6371 * Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl))) < 25; };
     for (const o of out) {
-      const q = XY[o[0]]; if (!q || q[0] == null) { if (top.length < 100) top.push(o.concat(0, null, null)); continue; }
+      const q = XY[o[0]]; if (!q || q[0] == null) { if (top.length < (GROUPS[sk] ? 50 : 100)) top.push(o.concat(0, null, null)); continue; }
       const gx = Math.floor(q[0] / 0.5), gy = Math.floor(q[1] / 0.5); let host = null;
       for (let dx = -1; dx <= 1 && !host; dx++) for (let dy = -1; dy <= 1 && !host; dy++) for (const t of cell[gx + dx + ',' + (gy + dy)] || []) if (near(q, t.q)) { host = t; break; }
       if (host) { host.o[7]++; continue; }
-      if (top.length >= 100) continue;
-      const occ = o[0].split(':')[0]; if ((perCC[occ] = (perCC[occ] || 0) + 1) > CC_CAP) continue;   // a world list shows at most 20 places per country; the country ranking shows the rest
+      if (top.length >= (GROUPS[sk] ? 50 : 100)) continue;
+      const occ = o[0].split(':')[0]; if ((perCC[occ] = (perCC[occ] || 0) + 1) > (GROUPS[sk] ? 50 : CC_CAP)) continue;   // a world list shows at most 20 places per country; the country ranking shows the rest
       const e = o.concat(0, Math.round(q[0] * 1000) / 1000, Math.round(q[1] * 1000) / 1000); top.push(e); (cell[gx + ',' + gy] = cell[gx + ',' + gy] || []).push({ q, o: e });
     }
     // 2.15.19: the best place of every country for the world map, so the map shows the whole world, not only the
@@ -171,7 +174,7 @@ for (const [sk, inScope] of Object.entries(SC)) {
   }
 }
 fs.mkdirSync(path.join(ROOT, 'data/rank'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'data/rank/global.json'), JSON.stringify(res));
+fs.writeFileSync(path.join(ROOT, 'data/rank/global.json'), JSON.stringify({ ...res, scopes: Object.fromEntries(Object.entries(res.scopes).filter(([k]) => !GROUPS[k])) }));   // r27: groups only in their own files
 // one file per scope for the app, so opening Europe does not load the world list as well
 for (const sk of Object.keys(res.scopes)) fs.writeFileSync(path.join(ROOT, 'data/rank', sk + '.json'), JSON.stringify({ version: res.version, model: MODEL, method: res.method, scope: sk, profiles: res.scopes[sk].profiles }));
 if (process.env.NZ_BENCH) { fs.mkdirSync(path.join(ROOT, 'build/.cache'), { recursive: true }); full.country = CTRY; full.country_scores = CTRYS; fs.writeFileSync(path.join(ROOT, 'build/.cache/global_full.json'), JSON.stringify(full)); }

@@ -39,6 +39,10 @@ for r in rel:
 check(open(os.path.join(SITE, 'CNAME')).read().strip() == 'nestlyzer.com', 'CNAME is nestlyzer.com')
 meta_cc, ngrp = [], 0
 for r in rel:
+    if r.startswith('nzdata-p-') and r.endswith('-x.json'):   # r28: extra columns of a large country in a second file
+        d = json.load(open(os.path.join(SITE, r)))
+        if not (d.get('x') and d['x'].get('cols')): check(False, 'extra-column file without columns: ' + r)
+        continue
     if r.startswith('nzdata-p-'):
         d = json.load(open(os.path.join(SITE, r)))
         parts = d['g'] if 'g' in d else {r[len('nzdata-p-'):len('nzdata-p-')+2]: d}

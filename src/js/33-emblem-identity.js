@@ -23,19 +23,21 @@ var NZEmblemIdentity=(function(){
  /* 2.15.30-r13: coats of arms collected once by Nestlyzer's own collector (Wikidata P94, matched by official code, openly
     licensed files only), one small same-origin file per country. Gives the Commons file name without asking Wikidata. */
  var collected={},HASH={};
+ /* r28: the arms files are published gzipped (about 2 MB less); read .gz first, then the plain file (repository, tests) */
+ function gzf(u,o){if(typeof fetch!=='function')return Promise.reject(Error('no fetch'));var plain=function(){return fetch(u,o);};var dz=typeof nzGunzipText==='function',ds=typeof DecompressionStream==='function'&&typeof Response==='function';if(!dz&&!ds)return plain();return fetch(u+'.gz',o).then(function(r){if(!r.ok)return plain();if(dz)return r.arrayBuffer().then(function(b){var t=nzGunzipText(b);return {ok:true,json:function(){return Promise.resolve(JSON.parse(t));}};});return new Response(r.body.pipeThrough(new DecompressionStream('gzip')));}).catch(plain);}
  function decode(doc,code){if(doc.v===2){HASH.last=code.slice(0,2);code=code.slice(2);}var k=code.indexOf('~');if(k<0)return null;var i=code.slice(0,k),rest=code.slice(k+1),name=(i?doc.p[parseInt(i,36)]||'':'')+rest;return name.slice(-1)==='\u0000'?name.slice(0,-1):name+'.svg';}
  function collectedFile(cc,oid){
   if(!cc||!/^[A-Z]{2}$/.test(cc)||oid==null||typeof fetch!=='function')return Promise.resolve(null);
   var own=typeof document!=='undefined'&&document.querySelector('[data-sarms][data-af]');if(own&&own.dataset.oid===String(oid)&&own.dataset.cc===cc){var nf=own.dataset.af;if(own.dataset.ah)HASH[nf]=own.dataset.ah;return Promise.resolve(nf);}   // speed: the page names its own arms
-  if(!collected._i)collected._i=fetch('/data/arms/index.json',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});
-  if(!collected[cc])collected[cc]=collected._i.then(function(ix){return ix&&ix[cc]?fetch('/data/arms/'+cc+'.json',{credentials:'same-origin'}):null;}).then(function(r){return r&&r.ok?r.json():null;}).then(function(d){return d&&(d.v===1||d.v===2)&&d.m&&Array.isArray(d.p)?d:null;}).catch(function(){collected[cc]=null;return null;});
+  if(!collected._i)collected._i=gzf('/data/arms/index.json',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});
+  if(!collected[cc])collected[cc]=collected._i.then(function(ix){return ix&&ix[cc]?gzf('/data/arms/'+cc+'.json',{credentials:'same-origin'}):null;}).then(function(r){return r&&r.ok?r.json():null;}).then(function(d){return d&&(d.v===1||d.v===2)&&d.m&&Array.isArray(d.p)?d:null;}).catch(function(){collected[cc]=null;return null;});
   return collected[cc].then(function(d){var c=d&&d.m[String(oid)];if(!c)return null;var n=decode(d,c);if(n&&d.v===2)HASH[n]=HASH.last;return n;});
  }
  /* r14: state and province arms by exact ISO 3166-2 code (P300), from the same collection: {code:[file,name]} */
  var regions=null;
  function collectedRegion(code){
   if(!/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(String(code||''))||typeof fetch!=='function')return Promise.resolve(null);
-  if(!regions)regions=fetch('/data/arms/regions.json',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{};}).catch(function(){regions=null;return {};});
+  if(!regions)regions=gzf('/data/arms/regions.json',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{};}).catch(function(){regions=null;return {};});
   return regions.then(function(m){var v=m&&m[code];if(!(Array.isArray(v)&&v[0]))return null;if(/^[0-9a-f]{2}$/.test(v[2]||''))HASH[v[0]]=v[2];return {file:v[0],name:v[1]||code};});
  }
  /* r14: a collected file is shown straight from upload.wikimedia.org (its folder is stored with the name), so no Commons

@@ -1,0 +1,8 @@
+{
+  "head" : {
+    "vars" : [ "item", "label", "coord", "lcoord", "cc", "site", "members" ]
+  },
+  "results" : {
+    "bindings" : [ ]
+  }
+}

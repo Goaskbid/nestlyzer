@@ -16,3 +16,18 @@ var on=false,raf=0;function u(){raf=0;var y=window.scrollY||document.documentEle
 addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(u);},{passive:true});addEventListener('resize',u);u();
 b.addEventListener('click',function(){var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;try{scrollTo({top:0,behavior:r?'auto':'smooth'});}catch(e){scrollTo(0,0);}var h=document.querySelector('main h1,h1');if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true});}catch(e){}}});
 })();
+/* r30 (benchmark: badges and links for towns, schools and media): a ready-made link on place and ranking pages */
+(function(){'use strict';try{var p=location.pathname,main=document.querySelector('main.page'),h1=main&&main.querySelector('h1');if(!main||!h1||document.querySelector('.nz-embed'))return;
+var kind=/^\/rankings\/|^\/best\/|^\/business\/[a-z-]+\/$/.test(p)?'ranking':(main.querySelector('.nz-story')&&/^\/[a-z-]+\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(p))?'place':'';if(!kind)return;
+var t0=h1.textContent.replace(/\s+/g,' ').trim(),u='https://nestlyzer.com'+p,code='<a href="'+u+'">'+t0.replace(/[<>&"]/g,'')+': facts and rankings on Nestlyzer</a>';
+var em=document.createElement('details');em.className='nz-embed';em.innerHTML='<summary>Link to this page from your website</summary><p class="small">For town halls, schools, clubs and local media: paste this where you want the link.</p><textarea readonly rows="3" style="width:100%;font:13px/1.4 ui-monospace,monospace"></textarea><button type="button" class="btn btn-sm">Copy</button>';
+em.querySelector('textarea').value=code;em.querySelector('button').addEventListener('click',function(){var b=this,ta=em.querySelector('textarea');function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1800);}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(ok,function(){ta.select();try{document.execCommand('copy');ok();}catch(e){}});else{ta.select();try{document.execCommand('copy');ok();}catch(e){}}});
+var after=main.querySelector('.lede')||h1;after.insertAdjacentElement('afterend',em);}catch(e){}})();
+/* r30: the Atlas opens faster: pointing at an Atlas link warms its renderer and data in the background (nothing before that) */
+(function(){'use strict';var done=0;function warm(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="/atlas"]');if(!a||done)return;done=1;fetch('/assets/atlas-explorer/warm.json').then(function(r){return r.ok?r.json():[];}).then(function(L){(L||[]).slice(0,8).forEach(function(u){var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);});}).catch(function(){});}
+['pointerover','touchstart','focusin'].forEach(function(ev){document.addEventListener(ev,warm,{passive:true});});})();
+/* r31: copy buttons on the press kit (paste-ready descriptions and citations) */
+(function(){'use strict';document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;var t=document.getElementById(b.getAttribute('data-copy'));if(!t)return;var s=t.textContent.replace(/\s+/g,' ').trim();
+function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done');},1800);}
+function old(){var a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(x){}document.body.removeChild(a);}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,old);else old();});})();

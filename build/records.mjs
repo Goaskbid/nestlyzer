@@ -17,6 +17,7 @@ export function buildRecords(X) {
     const fr = d.fr || {}, g5 = fr.common_population_growth_5y || [], coast = fr.geo_coast_km || [], city = fr.geo_major_city_km || [];
     const metroPop = {};
     d.rows.forEach((r, i) => {
+      if (ci.sup != null && r[ci.sup] === 1) return;   // r30 (owner audit A2/A7): former municipalities merged into another are not places of their own
       const pop = r[ci.pop], area = r[ci.area];
       const p = { cc, id: cc + ':' + r[ci.oid], name: String(r[ci.name] || ''), pop: fin(pop) ? pop : null, area: fin(area) && area > 0 ? area : null, dens: fin(r[ci.dens]) ? r[ci.dens] : null,
         g5: fin(g5[i]) ? g5[i] : null, alt: fin((xc.alt || [])[i]) ? xc.alt[i] : null, coast: fin(coast[i]) ? coast[i] : null, city: fin(city[i]) ? city[i] : null,

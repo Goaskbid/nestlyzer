@@ -1,0 +1,335 @@
+{
+ "schema": "nz-facts-1",
+ "places": 145532,
+ "countries": 63,
+ "household_profiles": 26,
+ "business_profiles": 16,
+ "profiles": 42,
+ "former_municipalities": 1531,
+ "measures": 281,
+ "sources": 35,
+ "definitions": {
+  "places": "Current places that are ranked: municipalities and, where a country publishes them, city districts or settlements. Former municipalities merged into another are not counted.",
+  "former_municipalities": "Former municipalities kept only so that old links and data keep working; they are not ranked or counted as places.",
+  "household_profiles": "Standard household profiles a visitor can pick.",
+  "business_profiles": "Standard business-site profiles a visitor can pick."
+ },
+ "countries_detail": {
+  "AL": {
+   "name": "Albania",
+   "official_units": 61,
+   "former_municipalities": 0
+  },
+  "AR": {
+   "name": "Argentina",
+   "official_units": 880,
+   "former_municipalities": 0
+  },
+  "AU": {
+   "name": "Australia",
+   "official_units": 2034,
+   "former_municipalities": 0
+  },
+  "AT": {
+   "name": "Austria",
+   "official_units": 2093,
+   "former_municipalities": 0
+  },
+  "BE": {
+   "name": "Belgium",
+   "official_units": 581,
+   "former_municipalities": 26
+  },
+  "BR": {
+   "name": "Brazil",
+   "official_units": 2327,
+   "former_municipalities": 0
+  },
+  "BG": {
+   "name": "Bulgaria",
+   "official_units": 265,
+   "former_municipalities": 0
+  },
+  "CA": {
+   "name": "Canada",
+   "official_units": 2929,
+   "former_municipalities": 0
+  },
+  "CN": {
+   "name": "China",
+   "official_units": 2056,
+   "former_municipalities": 0
+  },
+  "CO": {
+   "name": "Colombia",
+   "official_units": 606,
+   "former_municipalities": 0
+  },
+  "HR": {
+   "name": "Croatia",
+   "official_units": 556,
+   "former_municipalities": 0
+  },
+  "CY": {
+   "name": "Cyprus",
+   "official_units": 615,
+   "former_municipalities": 0
+  },
+  "CZ": {
+   "name": "Czechia",
+   "official_units": 6258,
+   "former_municipalities": 0
+  },
+  "DK": {
+   "name": "Denmark",
+   "official_units": 99,
+   "former_municipalities": 0
+  },
+  "EG": {
+   "name": "Egypt",
+   "official_units": 229,
+   "former_municipalities": 0
+  },
+  "EE": {
+   "name": "Estonia",
+   "official_units": 79,
+   "former_municipalities": 8
+  },
+  "FI": {
+   "name": "Finland",
+   "official_units": 310,
+   "former_municipalities": 1
+  },
+  "FR": {
+   "name": "France",
+   "official_units": 34999,
+   "former_municipalities": 360
+  },
+  "DE": {
+   "name": "Germany",
+   "official_units": 10978,
+   "former_municipalities": 0
+  },
+  "EL": {
+   "name": "Greece",
+   "official_units": 6139,
+   "former_municipalities": 500
+  },
+  "HK": {
+   "name": "Hong Kong",
+   "official_units": 154,
+   "former_municipalities": 0
+  },
+  "HU": {
+   "name": "Hungary",
+   "official_units": 3155,
+   "former_municipalities": 0
+  },
+  "IS": {
+   "name": "Iceland",
+   "official_units": 66,
+   "former_municipalities": 13
+  },
+  "IN": {
+   "name": "India",
+   "official_units": 3619,
+   "former_municipalities": 0
+  },
+  "ID": {
+   "name": "Indonesia",
+   "official_units": 445,
+   "former_municipalities": 0
+  },
+  "IE": {
+   "name": "Ireland",
+   "official_units": 166,
+   "former_municipalities": 0
+  },
+  "IL": {
+   "name": "Israel",
+   "official_units": 688,
+   "former_municipalities": 0
+  },
+  "IT": {
+   "name": "Italy",
+   "official_units": 7924,
+   "former_municipalities": 63
+  },
+  "JP": {
+   "name": "Japan",
+   "official_units": 1979,
+   "former_municipalities": 0
+  },
+  "LV": {
+   "name": "Latvia",
+   "official_units": 104,
+   "former_municipalities": 58
+  },
+  "LI": {
+   "name": "Liechtenstein",
+   "official_units": 11,
+   "former_municipalities": 0
+  },
+  "LT": {
+   "name": "Lithuania",
+   "official_units": 60,
+   "former_municipalities": 0
+  },
+  "LU": {
+   "name": "Luxembourg",
+   "official_units": 100,
+   "former_municipalities": 4
+  },
+  "MY": {
+   "name": "Malaysia",
+   "official_units": 497,
+   "former_municipalities": 0
+  },
+  "MT": {
+   "name": "Malta",
+   "official_units": 68,
+   "former_municipalities": 0
+  },
+  "MX": {
+   "name": "Mexico",
+   "official_units": 626,
+   "former_municipalities": 0
+  },
+  "MA": {
+   "name": "Morocco",
+   "official_units": 302,
+   "former_municipalities": 0
+  },
+  "NL": {
+   "name": "Netherlands",
+   "official_units": 360,
+   "former_municipalities": 0
+  },
+  "NZ": {
+   "name": "New Zealand",
+   "official_units": 631,
+   "former_municipalities": 0
+  },
+  "MK": {
+   "name": "North Macedonia",
+   "official_units": 80,
+   "former_municipalities": 0
+  },
+  "NO": {
+   "name": "Norway",
+   "official_units": 359,
+   "former_municipalities": 421
+  },
+  "PH": {
+   "name": "Philippines",
+   "official_units": 511,
+   "former_municipalities": 0
+  },
+  "PL": {
+   "name": "Poland",
+   "official_units": 2477,
+   "former_municipalities": 1
+  },
+  "PT": {
+   "name": "Portugal",
+   "official_units": 3092,
+   "former_municipalities": 0
+  },
+  "RO": {
+   "name": "Romania",
+   "official_units": 3181,
+   "former_municipalities": 0
+  },
+  "RU": {
+   "name": "Russia",
+   "official_units": 2609,
+   "former_municipalities": 0
+  },
+  "SA": {
+   "name": "Saudi Arabia",
+   "official_units": 147,
+   "former_municipalities": 0
+  },
+  "RS": {
+   "name": "Serbia",
+   "official_units": 169,
+   "former_municipalities": 0
+  },
+  "SG": {
+   "name": "Singapore",
+   "official_units": 113,
+   "former_municipalities": 0
+  },
+  "SK": {
+   "name": "Slovakia",
+   "official_units": 2927,
+   "former_municipalities": 0
+  },
+  "SI": {
+   "name": "Slovenia",
+   "official_units": 212,
+   "former_municipalities": 0
+  },
+  "ZA": {
+   "name": "South Africa",
+   "official_units": 578,
+   "former_municipalities": 0
+  },
+  "KR": {
+   "name": "South Korea",
+   "official_units": 149,
+   "former_municipalities": 0
+  },
+  "ES": {
+   "name": "Spain",
+   "official_units": 8132,
+   "former_municipalities": 0
+  },
+  "SE": {
+   "name": "Sweden",
+   "official_units": 290,
+   "former_municipalities": 0
+  },
+  "CH": {
+   "name": "Switzerland",
+   "official_units": 2110,
+   "former_municipalities": 62
+  },
+  "TW": {
+   "name": "Taiwan",
+   "official_units": 78,
+   "former_municipalities": 0
+  },
+  "TH": {
+   "name": "Thailand",
+   "official_units": 447,
+   "former_municipalities": 0
+  },
+  "TR": {
+   "name": "Türkiye",
+   "official_units": 833,
+   "former_municipalities": 0
+  },
+  "AE": {
+   "name": "United Arab Emirates",
+   "official_units": 88,
+   "former_municipalities": 0
+  },
+  "UK": {
+   "name": "United Kingdom",
+   "official_units": 388,
+   "former_municipalities": 14
+  },
+  "US": {
+   "name": "United States",
+   "official_units": 21184,
+   "former_municipalities": 0
+  },
+  "VN": {
+   "name": "Vietnam",
+   "official_units": 329,
+   "former_municipalities": 0
+  }
+ },
+ "version": "2.15.30"
+}

@@ -5,7 +5,9 @@
    boasts, hidden gem, tapestry, bustling, whether you are, in conclusion). */
 const h = (s) => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; };
 const pick = (seed, slot, arr) => arr[h(seed + '|' + slot) % arr.length];
-const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (v[k] == null ? '' : String(v[k])));
+// r30 (owner audit A5): a sentence with any missing, empty or non-finite value is dropped whole, never printed half-filled
+const OPTIONAL = new Set(['seaOf', 'seaOfComma']);   // fragments that are meant to be empty when there is no sea
+const fill = (t, v) => { let miss = false; const o = t.replace(/\{(\w+)\}/g, (m, k) => { const x = v[k]; if (OPTIONAL.has(k) && x === '') return ''; if (x == null || String(x).trim() === '' || (typeof x === 'number' && !Number.isFinite(x))) { miss = true; return ''; } return String(x); }); return miss ? '' : o; };
 const n0 = (x) => Math.round(x).toLocaleString('en-US');
 const n1 = (x) => (Math.round(x * 10) / 10).toLocaleString('en-US');
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -109,8 +111,8 @@ export function placeStory(v) {
   const V = { ...v, pop: n0(v.pop), dens: typeof v.density === 'number' && Number.isFinite(v.density) && v.density > 0 ? n0(v.density) : '', alt: v.alt != null ? n0(Math.round(v.alt / 10) * 10) : '', relief: v.relief != null ? n0(Math.round(v.relief / 10) * 10) : '',
     lakeKm: v.lakeKm != null ? n1(v.lakeKm) : '', seaKm: v.seaKm != null ? n0(v.seaKm) : '', metroKm: v.metroKm != null ? n0(v.metroKm) : '',
     seaOf: v.sea ? ' of the ' + String(v.sea).replace(/^The /, '') : '', seaOfComma: v.sea ? ', on the ' + String(v.sea).replace(/^The /, '') : '', sea: v.sea ? String(v.sea).replace(/^The /, '') : 'sea' };
-  const p1 = [sizeLine(s, v), densityLine(s, v), settingLine(s, v)].filter(Boolean).map((t) => fill(t, V)).join(' ');
-  const p2 = [growthLine(s, v), metroLine(s, v), lightLine(s, v)].filter(Boolean).map((t) => fill(t, V)).join(' ');
+  const p1 = [sizeLine(s, v), densityLine(s, v), settingLine(s, v)].filter(Boolean).map((t) => fill(t, V)).filter(Boolean).join(' ');
+  const p2 = [growthLine(s, v), metroLine(s, v), lightLine(s, v)].filter(Boolean).map((t) => fill(t, V)).filter(Boolean).join(' ');
   const p3 = fill(rankLine(s, v), V);
   const title = pick(s, 'h', ['The short version', 'In a nutshell', 'What the numbers say', 'First impressions, by the numbers', 'The quick read']);
   const paras = [p1, p2, p3].filter((t) => t && t.trim());
@@ -131,7 +133,7 @@ export function rankingTake(v) {
   if (v.regionTop && v.regionTop.count >= 5) lines.push(fill(pick(s, 'r', ['{count} of the top ten are in {region}. If this profile is you, start looking there.', '{region} owns this list: {count} of the top ten.', 'Geography is not shy here: {count} of the top ten sit in {region}.']), { region: v.regionTop.region, count: WORDS[v.regionTop.count] || v.regionTop.count }).replace(/^([a-z])/, (m) => m.toUpperCase()));
   lines.push(pick(s, 'e', ['{n} places in {cname} pass the minimums for this profile.', 'In total {n} places in {cname} qualify.', '{n} places made the cut in {cname}.']));
   if (v.lead) lines.unshift(v.lead);
-  return '<div class="nz-take"><p>' + esc(lines.filter(Boolean).map((t) => fill(t, V)).join(' ')) + '</p></div>';
+  return '<div class="nz-take"><p>' + esc(lines.filter(Boolean).map((t) => fill(t, V)).filter(Boolean).join(' ')) + '</p></div>';
 }
 
 /* A country in three or four sentences: its biggest place, how lopsided it is, who grows, who sits highest. */

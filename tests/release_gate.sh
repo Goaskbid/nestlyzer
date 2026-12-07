@@ -39,6 +39,8 @@ step voice python3 tests/test_r15_voice.py _site
 step city_maps python3 tests/test_city_maps.py _site
 step r19_audit python3 tests/test_r19_audit.py _site
 step seovis python3 tests/test_seo_visibility.py _site
+step integrity python3 tests/site_integrity.py _site   # owner master mandate 7 Dec 2026: docs/ANTI-REGRESSION.md
+step release_label python3 tests/test_release_label.py "${NZ_PREVIOUS_LIVE:-}"
 step swupgrade python3 tests/test_sw_upgrade.py _site tests/fixtures/sw_2.15.30_r5.js
 step profiles node tests/profile_audit.js
 step sanity node tests/profile_sanity.js

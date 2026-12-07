@@ -20,8 +20,9 @@ c['regions page: picker, scatter, anchor chips, sections with ids'] = 'class="rk
 hh = rd('rankings/households/index.html'); c['households hub: picker, chart, countries and scopes as chips'] = 'data-aud="households"' in hh and 'data-pick="1"' in hh and hh.count('<ul class="chips">') >= 5 and '<ul class="columns">' not in hh
 c['regions page: profile sections in a two-column grid'] = 'class="rk-grid"' in rd('rankings/regions/fr/index.html')
 hub = rd('rankings/index.html'); c['hub: picker and region scatter'] = 'data-aud="all"' in hub and 'data-pick="1"' in hub
-pl = glob.glob(os.path.join(ROOT, 'places/fr/07010/index.html'))
-c['place page: featured ranks in their own list style'] = bool(pl) and '<ul class="feat">' in rd('places/fr/07010/index.html')
+pl = glob.glob(os.path.join(ROOT, 'france/ile-de-france/paris/index.html'))
+# r30: the compact record pages (and their featured-rank list) are no longer published; full place pages carry the facts as a spec sheet
+c['place page: facts as a spec sheet and the place story'] = bool(pl) and 'class="facts"' in rd('france/ile-de-france/paris/index.html') and 'nz-story' in rd('france/ile-de-france/paris/index.html')
 pc = rd('src/place/place.css'); c['place.css: no fixed white panels'] = 'background:#fff}' not in pc and 'background:#f5f7f8' not in pc
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
@@ -42,13 +43,13 @@ with sync_playwright() as pw:
         q = page(u, 'light', 1200); q.evaluate("window.scrollTo(0, 2500)"); q.wait_for_timeout(500)
         if not q.evaluate("!!document.querySelector('.nz-top.on')"): return False
         q.click('.nz-top'); q.wait_for_timeout(1500); return q.evaluate("window.scrollY") < 5
-    tt = {u: totop(u) for u in ['/rankings/households/de/young-family/', '/method/', '/places/fr/07010/', '/world/', '/']}
+    tt = {u: totop(u) for u in ['/rankings/households/de/young-family/', '/method/', '/france/ile-de-france/paris/', '/world/', '/']}
     c['back-to-top arrow appears after scrolling and returns to the top (%s)' % ', '.join(k for k, v in tt.items() if not v)] = all(tt.values())
     p = page('/rankings/', 'light', 1200); c['hub draws a region scatter for a country'] = p.evaluate("document.querySelectorAll('.rk-fig svg circle').length") >= 5
-    p = page('/places/fr/07010/', 'dark')
-    look = p.evaluate("""(()=>{const s=document.querySelector('#place-rich section');const tr=document.querySelectorAll('#place-rich tbody tr');const L=c=>{const m=c.match(/\\d+(\\.\\d+)?/g).map(Number);return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};
-      return s?[L(getComputedStyle(s).backgroundColor),L(getComputedStyle(tr[1].cells[1]).color),getComputedStyle(document.querySelector('.feat a')).display, tr[0].cells[2].textContent]:null})()""")
-    c['place page in dark mode: dark panels, light text, inline featured links, best rank first (%s)' % (look,)] = bool(look) and look[0] < .3 and look[1] > .6 and look[2] == 'inline' and look[3].startswith('#')
+    p = page('/france/ile-de-france/paris/', 'dark')
+    look = p.evaluate("""(()=>{const L=c=>{const m=c.match(/\\d+(\\.\\d+)?/g).map(Number);return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};const b=getComputedStyle(document.body).backgroundColor,f=document.querySelector('main .facts .fact b'),h=document.querySelector('main h1');
+      return f&&h?[L(b),L(getComputedStyle(f).color),L(getComputedStyle(h).color)]:null})()""")
+    c['place page in dark mode: dark page, light facts and headline (%s)' % (look,)] = bool(look) and look[0] < .3 and look[1] > .6 and look[2] > .5
     q = page('/places/ch/291/'); tr = q.evaluate("document.querySelectorAll('.trend-cells li').length")
     c['place page: population change over 1/3/5/10 years with a sentence (%d cells)' % tr] = tr >= 1 and len(q.evaluate("(document.querySelector('.trend p')||{}).textContent||''")) > 30
     br.close()

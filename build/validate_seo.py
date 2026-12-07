@@ -129,7 +129,7 @@ def validate(root: Path, origin: str, *, allow_missing_native: bool=False, max_b
     coverage=None
     if registry:
         r=json.loads(registry.read_text());locs=r['byId'];missing_records=[k for k,v in locs.items() if v.get('legacy') and v['url'] not in ids]   # 2.15.30 SEO brief R7: full place pages must be indexed; compact record pages are noindex,follow by design
-        thin_noindex=[k for k,v in locs.items() if not v.get('legacy') and not (root/v['url'].strip('/')/'index.html').exists()]
+        thin_noindex=[k for k,v in locs.items() if not v.get('legacy') and v.get('pub',True)!=False and not (root/v['url'].strip('/')/'index.html').exists()]
         if thin_noindex:error('Compact record pages missing on disk: '+str(thin_noindex[:8]))
         if missing_records:error('Active place records absent from indexable sitemap: '+str(missing_records[:8]))
         unlisted=[k for k,v in locs.items() if v['url'] not in ids and (root/v['url'].strip('/')/'index.html').exists() and not re.search(r'<meta[^>]+name=["\']?robots["\']?[^>]+noindex',(root/v['url'].strip('/')/'index.html').read_text(encoding='utf-8',errors='replace')[:4000],re.I)]   # 2.15.30-r4: an indexable place page must be in the sitemap
@@ -152,5 +152,12 @@ def validate(root: Path, origin: str, *, allow_missing_native: bool=False, max_b
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--site',required=True,type=Path);p.add_argument('--origin',default='https://nestlyzer.com');p.add_argument('--registry',type=Path);p.add_argument('--report',required=True,type=Path);p.add_argument('--allow-missing-native',action='store_true');p.add_argument('--max-bytes',type=int,default=900000000);a=p.parse_args()
     result=validate(a.site,a.origin.rstrip('/'),allow_missing_native=a.allow_missing_native,max_bytes=a.max_bytes,registry=a.registry)
+    # owner master mandate 7 Dec 2026: the site integrity gate runs wherever the site is validated (release gate and the
+    # publishing workflow), so nothing is published that fails it. docs/ANTI-REGRESSION.md
+    import subprocess
+    ig=subprocess.run([sys.executable,str(Path(__file__).resolve().parent.parent/'tests'/'site_integrity.py'),str(a.site)],capture_output=True,text=True)
+    print(ig.stdout[-4000:],flush=True)
+    if ig.returncode!=0:
+        result['passed']=False;result.setdefault('errors',[]).append('Site integrity gate failed: '+' | '.join(l for l in ig.stdout.splitlines() if l.startswith('FAIL'))[:2000]);result['errors_total']=result.get('errors_total',0)+1
     a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:result.get(k) for k in ['passed','sitemap_urls','html_checked','reachable_sitemap_urls','deploy_bytes','errors_total','errors','warnings','seconds']},indent=2));return 0 if result['passed'] else 1
 if __name__=='__main__':sys.exit(main())

@@ -1,5 +1,7 @@
 # Changelog
 
+> From 2.15.30-r30 (7 December 2026) the dated changelog is the file `CHANGELOG.md` at the repository root.
+
 ## 2.11.1 (October 2026)
 
 - **US industry clusters switched on:** Census County Business Patterns 2023 (employees by NAICS per county; build/build_us_cbp.py). 21,151 of 21,184 US places (99.8%) are linked to their county by point in polygon; the cluster figure is labelled as a county figure. Location quotient against the published all-industry total, exact codes at their own level (no nested double counting), employees and establishments never mixed. Cluster weight per project type (logistics, chemicals, manufacturing 30 ... data centres 0).

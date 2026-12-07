@@ -16,7 +16,9 @@ function openEvidence(){var key=S.profile,r=BYID[S.selected]||(RES&&RES.scored[0
    Households: population change 2019-2024 (official counts). Businesses: where this industry already operates (registers).
    Colour = position within the places in view (red = weakest fifth, green = strongest fifth); the score is not changed. */
 function showObserved(){
- if(!MAP||!MAP.isStyleLoaded()){toast('Open map','The context layer needs a loaded map view.');return;}
+ if(!MAP){toast('Open map','The context layer needs a loaded map view.');return;}
+ /* r30: the style counts as not loaded while tiles or a source update are pending; wait for the map to settle instead of refusing the tap */
+ if(!MAP.isStyleLoaded()){if(!MAP._nzObsWait){MAP._nzObsWait=1;var go=function(){MAP._nzObsWait=0;showObserved();};MAP.once('idle',go);}return;}
  if(MAP.getLayer('nz-observed')){if(MAP._nzObservedClick)MAP.off('click','nz-observed',MAP._nzObservedClick);MAP.removeLayer('nz-observed');MAP.removeSource('nz-observed');MAP._nzObservedClick=null;toast('Observed reality','Layer hidden.');return;}
  var biz=!!(META.config.profiles[S.profile]||{}).business,groups=new Map(),contextKey=S.cc+'|'+S.profile;
  (RES&&RES.scored||[]).forEach(function(s,i){var r=s.r,o=observedOf(r,biz);if(!o||!fin(o.v)||!fin(r.lat)||!fin(r.lon)||Math.abs(r.lat)>90||Math.abs(r.lon)>180)return;var k=o.k+'|'+o.period+'|'+o.u;if(!groups.has(k))groups.set(k,[]);groups.get(k).push({r:r,o:o,rank:i+1});});

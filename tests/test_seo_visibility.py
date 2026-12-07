@@ -44,7 +44,8 @@ c['full place pages indexable and in the sitemap'] = idx_ok == 60
 allsm = ''.join(rd(f) for f in os.listdir(SITE) if f.startswith('sitemap') and f.endswith('.xml'))
 inmap = set(re.findall(r'<loc>https?://[^/]+(/[^<]*)</loc>', allsm))
 cn = [u for u in comp if 'noindex' in (meta(rd(u.strip('/') + '/index.html'), 'robots') or '')]
-c['compact ID pages: noindex,follow and not in any sitemap'] = len(cn) > 20 and not [u for u in cn if u in inmap]
+# r30: the short noindex records are no longer written as pages; old addresses open the place in the app via 404.html
+c['compact ID pages: any left are noindex,follow and not in any sitemap; old addresses forward to the app'] = not [u for u in cn if u in inmap] and "new RegExp('^/places/([a-z]{2})/([^/]+)/?$')" in rd('404.html')
 c['every indexable ID page is in the sitemap'] = all(u in inmap for u in comp if u not in cn)
 s = rd(full[0].strip('/') + '/index.html')
 c['footer: press, sources, rankings'] = all(re.search(r'href=["\']?' + h, s) for h in ['/press/', '/sources/', '/rankings/'])

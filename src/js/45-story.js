@@ -4,7 +4,8 @@ var DEMONYM = { CH: 'Swiss', DE: 'German', AT: 'Austrian', FR: 'French', IT: 'It
 function demonym(cc) { return DEMONYM[cc] || countryName(cc); }
 function hashStr(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function pick(arr, seed) { return arr[hashStr(seed) % arr.length]; }
-function fill(t, o) { return t.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : ''; }); }
+/* r30 (owner audit A5): a sentence with a missing, empty or non-finite value is dropped whole */
+function fill(t, o) { var miss = false, r = t.replace(/\{(\w+)\}/g, function (m, k) { var x = o[k]; if (x == null || String(x).trim() === '' || (typeof x === 'number' && !isFinite(x))) { miss = true; return ''; } return x; }); return miss ? '' : r; }
 function nWord(n) { return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || fmtInt(n); }
 function pctTxt(p) { return p >= 99 ? '99' : p <= 1 ? '1' : String(p); }
 
@@ -134,7 +135,7 @@ function geoEvidence(r, cat) {
 function storyFor(r, xr) {
   var x = xr || placeX(r), cats = x.catScores || ENGINE.categories(r), w = ENGINE.weightsFor(r, S.profile), p = profileDef(S.profile) || {};
   var seed = r.id, used = {}, out = { good: [], bad: [], unusual: [], interesting: [], nice: [] };
-  function say(list, key, o, i) { var tpls = STORY_T[key].filter(function (t) { return !used[t]; }); if (!tpls.length) tpls = STORY_T[key]; var t = pick(tpls, seed + key + (i || 0)); used[t] = 1; var s = fill(t, o); list.push(s.charAt(0).toUpperCase() + s.slice(1)); }
+  function say(list, key, o, i) { var tpls = STORY_T[key].filter(function (t) { return !used[t]; }); if (!tpls.length) tpls = STORY_T[key]; var t = pick(tpls, seed + key + (i || 0)); used[t] = 1; var s = fill(t, o); if (s) list.push(s.charAt(0).toUpperCase() + s.slice(1)); }
   var dem = demonym(r.country), who = (p.name || 'this profile').toLowerCase();
   // good and bad: weighted categories with evidence
   var ranked = Object.keys(w).filter(function (k) { return fin(cats[k]) && !(k === 'coast' && !(shoreKm(r) <= 150)); }).sort(function (a, b) { return cats[b] - cats[a]; });

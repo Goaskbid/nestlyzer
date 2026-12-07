@@ -1,0 +1,97 @@
+/* r31 (owner 7 Dec: "we still look very homemade and 2005 ... more modern and less AI generated").
+   One editorial system for every static page (places, rankings, countries, guides): the page reads like a printed field
+   almanac, not a stack of boxes. Facts are a spec sheet with hairlines, sections are separated by space and a rule, the
+   display type carries the hierarchy. Nestlyzer's identity stays: Bricolage + Public Sans, paper, navy, one yellow accent. */
+:root{--r31-measure:68ch;--r31-gap:clamp(28px,4vw,48px)}
+main.page{font-size:1.0625rem;line-height:1.62}
+main.page>h1{font-size:clamp(2.3rem,5.4vw,4.2rem);line-height:.98;letter-spacing:-.025em;max-width:16ch;margin:14px 0 18px;color:var(--navy,#0B2E5C)}
+main.page>.lede{font-size:clamp(1.12rem,1.6vw,1.32rem);line-height:1.55;color:var(--ink-2);max-width:60ch;margin-bottom:20px}
+main.page h2{font-family:var(--font-display);letter-spacing:-.01em}
+
+/* the legal note stays visible, but as a quiet line, not a box above the title */
+main.page>.nz-note{font-size:12.5px;max-width:var(--r31-measure);margin:4px 0 10px;border-left-width:2px}
+
+/* spec sheet: label over value, hairline above each, values may wrap without breaking the grid */
+main.page>.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:0 28px;margin:26px 0 var(--r31-gap)}
+main.page>.facts .fact{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 14px}
+main.page>.facts .fact span{font-size:.8125rem;color:var(--ink-3);letter-spacing:.01em}
+main.page>.facts .fact b{font:600 clamp(1.08rem,1.4vw,1.28rem)/1.3 var(--font-display);margin-top:4px;color:var(--ink);text-wrap:balance}
+
+/* sections: open, separated by a rule and space; the first story keeps a light yellow edge */
+main.page>.card,main.page>details.card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:26px 0 4px;margin-top:var(--r31-gap)!important}
+main.page>.card>h2,main.page>details.card>summary h2{font-size:clamp(1.45rem,2.4vw,1.9rem)!important;line-height:1.15;margin:0 0 14px!important;color:var(--navy,#0B2E5C)}
+main.page>.card p,main.page>.card li{max-width:var(--r31-measure)}
+main.page>.card.nz-story{border-top:3px solid var(--amber,#F2B705);padding-top:24px}
+main.page>.card.nz-story>p:first-of-type{font-size:clamp(1.12rem,1.5vw,1.28rem);line-height:1.55;color:var(--ink)}
+main.page>details.card>summary{cursor:pointer;list-style:none}
+main.page>details.card>summary::-webkit-details-marker{display:none}
+main.page>details.card>summary h2::after{content:"";display:inline-block;width:.55em;height:.55em;margin-left:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.18em) rotate(45deg);transition:transform .2s}
+main.page>details.card[open]>summary h2::after{transform:translateY(.05em) rotate(-135deg)}
+@media (prefers-reduced-motion:reduce){main.page>details.card>summary h2::after{transition:none}}
+main.page>section[id]{scroll-margin-top:84px}
+
+/* the map call to action */
+main.page>.cta-band{border-radius:18px;padding:clamp(22px,3.5vw,36px);margin-top:var(--r31-gap)}
+main.page>.cta-band h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+
+/* actions under the lede: poster and website link side by side, same size */
+main .nz-poster-l{display:inline-block;margin:0 10px 10px 0;vertical-align:top}
+main .nz-embed{display:inline-block;margin:0 0 10px;vertical-align:top}
+main .nz-embed summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem;list-style:none;cursor:pointer}
+main .nz-embed summary::-webkit-details-marker{display:none}
+main .nz-embed[open]{display:block}
+main .nz-embed[open] summary{margin-bottom:6px}
+
+/* rankings: content first, the other profiles one tap away (see src/rk/rk.js) */
+.rk-more{margin:10px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rk-more>summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px}
+.rk-more>summary::-webkit-details-marker{display:none}
+.rk-more>summary b{font-family:var(--font-display);font-size:1.1rem;color:var(--navy,#0B2E5C)}
+.rk-more>summary::after{content:"Change";margin-left:auto;font-size:.9rem;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.rk-more[open]>summary::after{content:"Close"}
+
+/* footer: one column width with the page, quieter type */
+.site-footer{font-size:.875rem;line-height:1.55}
+.studio-line{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px)}
+
+@media (max-width:640px){main.page>.facts{grid-template-columns:1fr 1fr;gap:0 18px}main.page>h1{max-width:none}}
+
+/* r31 press kit (owner 7 Dec): one download, paste-ready texts with a copy button, logos on the background they are made
+   for, screenshots that open at full size. Citation boxes set their own ink and paper so they read in both themes. */
+.pk-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:6px 0 4px}
+.pk-actions a{font-weight:600}
+.pk-actions .pk-dl{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;background:#0B2E5C;color:#fff;text-decoration:none}
+.pk-actions .pk-dl span{font-weight:400;opacity:.8;font-size:.9rem}
+.pk-actions .pk-dl:hover{background:#123f7a}
+.pk-actions .pk-dl:focus-visible{outline:3px solid var(--sun,#F5B700);outline-offset:3px}
+.pk-text{position:relative;border-top:1px solid var(--line);padding:16px 92px 16px 0;max-width:76ch}
+.pk-text h3{font:600 .875rem/1.3 var(--font-body,inherit);color:var(--ink-3);margin:0 0 6px}
+.pk-text p{margin:0;color:var(--ink)}
+.pk-copy{position:absolute;right:0;top:14px;min-height:38px;min-width:76px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink);font:600 .875rem/1 inherit;cursor:pointer}
+.pk-copy:hover{border-color:var(--blue)}
+.pk-copy:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pk-copy.done{background:#E6F2E8;border-color:#3E9B4F;color:#1E5E2B}
+.pk-cite{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:14px 100px 14px 16px;margin:8px 0 16px}
+.pk-cite p{color:var(--ink);font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
+.pk-cite .pk-copy{top:10px;right:10px}
+.pk-logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px;margin-top:18px}
+.pk-logo{margin:0}
+.pk-swatch{display:grid;place-items:center;height:132px;border-radius:14px;padding:18px;box-sizing:border-box}
+.pk-swatch img{width:86%;height:auto;max-height:100%}
+.pk-swatch img.pk-pin{width:auto;height:88px}
+.pk-light{background:#fff;border:1px solid #DCE1DA}
+.pk-dark{background:#22303f}
+.pk-navy{background:#0B2E5C;padding:0;overflow:hidden}
+.pk-navy img{width:100%;height:100%;object-fit:contain}
+.pk-logo figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:.92rem}
+.pk-logo figcaption span{color:var(--ink-2)}
+.pk-files{display:flex;gap:16px;margin-top:4px}
+.pk-files a{font-weight:600}
+.pk-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 22px;margin-top:18px;align-items:start}
+.pk-shot{margin:0}
+.pk-shot>a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
+.pk-shot img{display:block;width:100%;height:auto}
+.pk-phone>a{max-width:240px}
+.pk-shot figcaption{margin-top:8px;font-size:.9rem;color:var(--ink-2);line-height:1.45}
+.pk-shot figcaption a{font-weight:600;white-space:nowrap;margin-left:4px}
+@media (max-width:640px){.pk-text{padding-right:0}.pk-copy{position:static;margin-top:10px}.pk-cite{padding-right:16px}}

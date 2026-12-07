@@ -25,8 +25,9 @@ ok(not any(BAN.search(b) for b in bodies), 'no machine words in stories')
 ok(not any(re.search(r'up \+|lost -|\{\w+\}|undefined|NaN', b) for b in bodies), 'no template slips (signs, braces, NaN)')
 firsts = {b.split('.')[0].split(' ', 3)[-1] for b in bodies}
 ok(len(firsts) >= 12, f'opening sentences vary: {len(firsts)} distinct')
-c = txt('places/sg/1880226/index.html')
-ok(len(c.encode()) < 1700 and 'interactive view below' not in c and 'empirically validated' in c, f'compact page slimmer ({len(c.encode())} bytes), disclaimer kept')
+# r30: short noindex records are no longer pages; any compact page left stays slim, and old addresses open the app (404.html)
+cp = [t for t in (pathlib.Path(p).read_text(encoding='utf-8') for p in sorted(glob.glob(str(S / 'places/*/*/index.html')))[:400]) if 'noindex' in t and 'nz-story' not in t][:20]
+ok(all(len(c.encode()) < 1700 and 'interactive view below' not in c and 'empirically validated' in c for c in cp) and "new RegExp('^/places/([a-z]{2})/([^/]+)/?$')" in txt('404.html'), f'compact pages slim, disclaimer kept ({len(cp)} left); old compact addresses open the app')
 css = ''.join(pathlib.Path(p).read_text() for p in glob.glob(str(S / 'assets/seo-*.css')))
 ok('mark.svg' in css and 'nz-take' in css, 'compact pages share the main header look and commentary style')
 ok(not BAN.search((R / 'build/voice.mjs').read_text().split('*/', 1)[1].split('export const BANNED')[0]), 'voice templates avoid machine words')

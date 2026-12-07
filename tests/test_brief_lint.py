@@ -8,7 +8,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, '_site')
 meta = json.load(open(os.path.join(ROOT, 'data/meta.json')))
 ks = [k for k in meta['config']['profiles'] if k not in ('self_fit', 'biz_custom_fit')]
-NB = sum(k.startswith('biz_') for k in ks); NH = len(ks) - NB; NALL = len(ks)
+# r30 (owner audit A1): the public profile count is the profiles a visitor can pick (config.order / config.bizOrder), as in data/facts.json
+_cfg = json.load(open(os.path.join(ROOT, 'data/meta.json')))['config']; NH = len([k for k in _cfg.get('order', []) if k in ks]); NB = len([k for k in _cfg.get('bizOrder', []) if k in ks]); NALL = NH + NB
 EMPTY = re.compile(r"\b(?:at|with|of|in|by|from|to|is|was|are|and|than|until|after)\s+[.,;:!?)](?!\w)")
 JUNK = re.compile(r"\{\w+\}|\bundefined\b|\bNaN\b|\bnull\b")
 FORBID = re.compile(r'href="?https?://(?:www\.)?(goaskbid\.com|parleymap\.com|ticketfomo\.com|starppl\.com|captainleague\.ch|solce\.ch)', re.I)

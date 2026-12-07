@@ -12,10 +12,11 @@ grep -q '"pattern": "nestlyzer.com", "custom_domain": true' cloudflare/wrangler.
 $W dev --config cloudflare/wrangler.jsonc --port $P --ip 127.0.0.1 > /tmp/wdev.log 2>&1 & DP=$!
 for i in $(seq 1 80); do curl -s -o /dev/null $B/VERSION.txt && break; sleep 3; done
 s(){ curl -s -o /dev/null -w '%{http_code}' "$B$1"; }
-for p in / /VERSION.txt /sitemap.xml /robots.txt /.well-known/tdmrep.json /rankings/ /insights/dutch-business-base-by-municipality/ $(cd _site && find places -mindepth 2 -maxdepth 2 -type d | sort | awk 'NR % 15000 == 1' | sed 's|^|/|; s|$|/|'); do [ "$(s $p)" = 200 ] && ok "200 $p" || no "$(s $p) $p"; done
+for p in / /VERSION.txt /sitemap.xml /robots.txt /.well-known/tdmrep.json /rankings/ /insights/dutch-business-base-by-municipality/ $(cd _site && find places -mindepth 2 -maxdepth 3 -name index.html | sed 's|/index.html$||' | sort | awk 'NR % 400 == 1' | sed 's|^|/|; s|$|/|'); do [ "$(s $p)" = 200 ] && ok "200 $p" || no "$(s $p) $p"; done
 for p in /places/zz/1/ /places/fr/99999x/ /.env /app.js.map /build/seo_expand.mjs; do [ "$(s $p)" = 404 ] && ok "404 $p" || no "$(s $p) $p (must be 404)"; done
 [ "$(s /places/fr/50457)" = 301 ] && ok "301 place page without slash" || no "slash redirect"
-for p in places/de/07133035 about insights/cost-of-living-malaysian-states; do curl -s $B/$p/ | cmp -s - _site/$p/index.html && ok "identical /$p/" || no "differs /$p/"; done
+# r30: short records are no longer pages; a directory page stands in for the old record page
+for p in places/de/page/2 about insights/cost-of-living-malaysian-states; do curl -s $B/$p/ | cmp -s - _site/$p/index.html && ok "identical /$p/" || no "differs /$p/"; done
 curl -sI $B/sw.js | grep -qi 'cache-control: no-cache' && ok "sw.js never cached (latest release loads)" || no "sw.js cache header"
 curl -sI $B/ | grep -qi 'strict-transport-security' && ok "security headers" || no "security headers"
 kill $DP 2>/dev/null; pkill -f "wrangler@4.151.3 dev" 2>/dev/null; pkill -f workerd 2>/dev/null; rm -rf cf_site

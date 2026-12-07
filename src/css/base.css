@@ -142,7 +142,7 @@ button.chip:hover{border-color:var(--line-2)}
 .menu{display:none;position:relative}
 .menu summary{list-style:none;cursor:pointer}
 .menu summary::-webkit-details-marker{display:none}
-.menu-panel{position:absolute;right:0;top:48px;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px;display:grid;z-index:50}
+.menu-panel{position:absolute;right:0;top:48px;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px;display:grid;z-index:50;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}/* r30: the menu scrolls on short phones instead of running off the screen */
 .menu-panel a{padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:550}
 .menu-panel a:hover{background:var(--surface-2)}
 @media (max-width:860px){.menu{display:block}}
@@ -299,3 +299,6 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
 .cap-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.cap-m details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 14px}.cap-m summary{cursor:pointer;min-height:28px;display:flex;align-items:center;gap:8px}.cap-m p{margin:8px 0 2px}
 .cap-cc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
 .more-list{margin-top:10px}.more-list>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600}.more-list[open]>summary{margin-bottom:10px}
+
+/* r30: eight menu links fit beside the header tools at every desktop width (boom audit: no sideways scroll) */
+@media (min-width:901px) and (max-width:1600px){.nav a{padding-left:7px;padding-right:7px}.nav{gap:2px}}

@@ -1,14 +1,14 @@
 {
  "site": "https://nestlyzer.com",
  "version": "2.15.30",
- "scope": "Nestlyzer ranks 145,532 places in 63 countries for 65 profiles (30 households and 35 business sites), from public statistics, maps and registers. Every ranking shows the figures behind it.",
+ "scope": "Nestlyzer ranks 145,532 places in 63 countries for 42 profiles (26 households and 16 business sites), from public statistics, maps and registers. Every ranking shows the figures behind it.",
  "categories": [
   {
    "name": "Find where you fit",
    "capabilities": [
     {
      "name": "Profile rankings",
-     "description": "Rank every place in a country for one of 30 household profiles, such as young families, students, retirees or remote workers.",
+     "description": "Rank every place in a country for one of 26 household profiles, such as young families, students, retirees or remote workers.",
      "status": "available",
      "coverage": "63 countries, 145,532 places",
      "since": "2026-11",
@@ -61,7 +61,7 @@
    "capabilities": [
     {
      "name": "Business site profiles",
-     "description": "35 profiles for business locations, from logistics hubs and data centres to research sites, scored on labour market reach, transport, power prices and costs.",
+     "description": "16 profiles for business locations, from logistics hubs and data centres to research sites, scored on labour market reach, transport, power prices and costs.",
      "status": "available",
      "coverage": "63 countries",
      "since": "2026-11",
@@ -1143,6 +1143,10 @@
   "data centres"
  ],
  "history": [
+  {
+   "date": "2026-12-07",
+   "text": "The Atlas draws the far north correctly again, keeps towns on land and inside their own country, has twice as many hexagons and no pins that lead nowhere. Rankings link every place that has a page of its own; the counts on every page come from one published source (data/facts.json); a new Key facts page explains coverage, sources and method. The page design is calmer and the press page is a full press kit."
+  },
   {
    "date": "2026-12-07",
    "text": "Official home and land prices for Austria (STATISTIK AUSTRIA), Belgium (Statbel) and the Netherlands (CBS WOZ values) on place pages, in the app and on the Atlas; stronger text contrast across the site (WCAG AA), finger-sized breadcrumbs on phones, fuller search descriptions for the ranking directories."

@@ -154,7 +154,7 @@ test('r22 design: chart labels never clip or sit on the line; the atlas frame fo
 
 test('r22 atlas v3: ten times the cells, every cell a real place, and the analyst tool kit', () => {
   const A = src('src/atlas/atlas.js'), B = src('build/atlas.mjs');
-  assert.match(B, /const target = Math\.min\(16000, Math\.max\(600, tiles\.length \* 10\)\)/, 'about ten cells per tile');
+  assert.match(B, /const target = Math\.min\(32000, Math\.max\(1200, tiles\.length \* 20\)\)/, 'about twenty cells per tile (r30: owner asked for twice the cells)');
   assert.match(B, /fine: FINEPAGE, rstat[,}]/, 'the mesh ships with the page data');
   assert.match(B, /gaps inside the land/, 'interior gaps are filled from their neighbours');
   for (const f of ['function openPlace(', 'function filterUI(', 'function cmpUI(', 'function togglePin(', 'function flyTo(', "id=\"at-q\"", "id=\"at-xs\"", 'data-csv', 'function placeNames(']) assert.ok(A.includes(f), 'tool kit: ' + f);

@@ -20,6 +20,6 @@
     "mideast_africa": "Middle East and Africa"
   },
   "legacyRegistry": "seo-legacy-paths.json.gz",
-  "minNewPlacePopulation": 0,
-  "budgetNote": "All active place identities receive pages, including population below 1,000 or unknown. Existing rich URLs remain unchanged. Shared lazy details reduce duplication. The unchanged 850,000,000-byte public budget remains a hard release gate."
+  "minNewPlacePopulation": 1000000000000,
+  "budgetNote": "r30 (owner, 7 Dec 2026): only places with a full page are pages; short records (about 60 words, noindex) are no longer written, which frees about 250 MB and keeps crawlers on the 16,000+ full pages. Every place stays in the country directory and opens in the app; old record addresses open the app from the 404 page. The 850,000,000-byte public budget remains a hard release gate."
 }

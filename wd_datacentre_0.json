@@ -1,0 +1,4619 @@
+{
+  "head" : {
+    "vars" : [ "item", "label", "coord", "lcoord", "cc", "op" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141502440"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Univision Tower"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-96.808888888 32.779166666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-96.7941724 32.787307)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141545657"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Project Jupiter"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-106.778333 32.312222)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-106.656388888 31.813055555)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141545657"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Project Jupiter"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-106.0 34.0)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-106.656388888 31.813055555)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141658651"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stargate UAE Abu Dhabi"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "AE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(54.0 23.666666666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(54.4478407 24.1482608)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141807581"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Campus IA"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.778611111 48.585833333)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.7484 48.5828)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068358"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sparkle Sicily Hub"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IT"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.361261944 38.115658055)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.31538 38.161167)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telecom Italia Sparkle"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068471"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yotta NM1"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(73.1 18.98)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068474"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CtrlS Chennai Datacenter Park"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(80.1622 13.0983)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068475"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sify Rabale Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(73.008611111 19.144166666)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sify"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068478"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "AdaniConneX Chennai 1"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(80.2011 12.8352)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068478"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "AdaniConneX Chennai 1"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(80.2 12.835)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068476"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yotta D1"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(77.536011111 28.496152777)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068695"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "NEXTDC M3 Melbourne"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "AU"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(144.281111111 -36.854166666)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068692"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CDC Brooklyn Campus"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "AU"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(144.281111111 -36.854166666)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068698"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "AirTrunk MEL1"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "AU"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(144.281111111 -36.854166666)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068699"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ODATA SP04"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "BR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-46.791944444 -23.532777777)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142068701"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vantage QC2 Quebec City Campus"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CA"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-71.224167 46.816111)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142308481"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "LvLiang Cloud Computing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.13545 37.52028)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.14 37.52)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139741696"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "MinersHub"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "AE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(55.175053 24.985275)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139760640"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Data center Westpoort"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(4.83429 52.394772)"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(4.883333333 52.366666666)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139846713"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CYFRONET AGH"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "PL"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139890262"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten Milton Keynes"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139890276"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten Swindon"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139890302"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten Bristol"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139890318"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten Chester"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139890335"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten Liverpool"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139890350"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten Leeds"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139890366"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten Nottingham"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nLighten"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139898564"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hamilton Clermont Cooperative"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140089116"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Microsoft Data Center Campus Middenmeer"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.037557 52.761418)"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(4.8114 52.8783)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140451650"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "600 West 7th Street"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-118.2574095 34.0474645)"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-118.24368 34.05223)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140451650"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "600 West 7th Street"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-118.2574095 34.0474645)"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-118.24368 34.05223)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140561982"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hut 8 River Bend AI Data Center Campus"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-91.42 30.87)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140561983"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Applied Digital Project Lightning"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-92.54 31.2)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140561981"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amazon Louisiana data center campuses"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-93.6 32.68)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140561981"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amazon Louisiana data center campuses"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-93.88 32.58)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140782808"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Canadian Forces Data Centre Borden"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CA"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141237030"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alastyr Datacenter"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "TR"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(27.1859 38.421333)"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(27.2190721 38.4660651)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alastyr"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141434882"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Akashi Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "KZ"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115674884"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Google Data Center Fredericia"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DK"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.766666666 55.583333333)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.6536 55.5579)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115707655"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bologna Technopole"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IT"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.342777777 44.493888888)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.359949659 44.520469333)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116217571"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University Computing Centre Heidelberg"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q119855829"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse South"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.006111111 51.51)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.0034 51.5071)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse Europe"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q119982151"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ICSC Centro Nazionale di Ricerca in High Performance Computing, Big Data e Quantum Computing"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IT"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.283333333 44.483333333)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q120808068"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Computation Centre, University of Toronto"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CA"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-79.386666666 43.670277777)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123495573"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lehmann Center Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.7381437 51.0493286)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.72213 51.02478)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124526182"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Solar Data Analysis Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-76.885399 38.99467)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124757813"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Indian Biological Data Centre"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125698075"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Syracuse University Green Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-76.144423 43.046899)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-76.115887155 43.012101013)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125763500"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Laboratory of Southeast Mexico"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "MX"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-98.217777777 19.051388888)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127164861"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Datasur"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "SR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-55.268055555 5.749722222)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-55.27225 5.749277777)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q227873"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "375 Pearl Street"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-73.994166666 40.728333333)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-74.0012 40.7108)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q520438"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Swiss Fort Knox"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CH"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.6 46.84)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.25417 46.4856)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q872555"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Leibniz Supercomputing Centre"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.65 48.25)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.6667 48.2617)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bavarian Academy of Sciences and Humanities"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1054195"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Strasbourg Astronomical Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.752222222 48.573333333)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.767752032 48.582531296)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1205784"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "German Climate Computing Centre"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(10.0 53.55)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.976509 53.566857)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1205896"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Deutsches Rechenzentrum"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(8.65 49.866666666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(8.638231 49.871441)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1277574"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "earthDATAsafe"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "AT"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(15.289444444 47.439444444)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(15.3382 47.4492)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cancom Austria AG"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1532461"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Scientific Computing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(8.4 49.016666666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(8.40803 49.0121)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1643268"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "High Performance Computing Center, Stuttgart"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.18 48.7775)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.09719 48.7395)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Stuttgart"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1780330"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kommunale Informationsverarbeitung Reutlingen-Ulm (KIRU)"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1780328"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kommunale Informationsverarbeitung Baden-Franken"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2135258"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Max Planck Computing and Data Facility"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.65 48.25)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.673612 48.262967)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2138362"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Leibniz Universität IT Services"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.738611111 52.374444444)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.72328 52.3794)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2138360"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Regional Computing Centre of Erlangen"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.0277 49.5737)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2945262"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Research and Technology Computing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2984436"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Colosse de Québec"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CA"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-71.224167 46.816111)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3947008"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San Diego Supercomputer Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-120.0 37.0)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-117.239 32.8844)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4739424"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Amalka Supercomputing facility"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CZ"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5157282"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Computational Center for Nanotechnology Innovations"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-75.0 43.0)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-73.6973 42.6805)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5157635"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Computing Centre of Madrid Complutense University"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "ES"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5227251"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Data center predictive modeling"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5635665"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "HP Flexible Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5968481"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "iAsiaWorks"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6784277"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Massachusetts Green High Performance Computing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-72.618055555 42.204166666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-72.607933 42.202521)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6953527"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "NERC Data Centres"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6974619"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Oceanographic Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6978767"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Center in Shenzhen"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.984467 22.599314)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6978767"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Center in Shenzhen"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.984467 22.599314)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6978768"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputer Center of Tianjin"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.720672 39.042342)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7073703"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oak Ridge Leadership Computing Facility"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-84.316666666 35.933333333)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7199401"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pittsburgh Supercomputing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-80.0 40.441666666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-79.949326 40.445566)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7315073"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Research Computing Services"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7455609"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Server sprawl"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7488513"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Shanghai Supercomputer Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.6103 31.20781)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.596478 31.214042)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7573309"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Spanish Supercomputing Network"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Barcelona Supercomputing Center"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8046516"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yadanabon Cyber City"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "MM"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10515295"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "HPC2N"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "SE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(20.270566462 63.828453583)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10902368"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telegraph Building"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.397 39.907583333)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.373955036 39.906517697)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10902368"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telegraph Building"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.3678 39.907558333)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.373955036 39.906517697)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10902368"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telegraph Building"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.407526 39.90403)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.373955036 39.906517697)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11236058"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "NTT Telepark Dojima"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "JP"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(135.51 34.705555555)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(135.491381 34.695447)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12601351"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seoul Data Center"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12857142"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Utah Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-111.944444444 40.473333333)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-111.933092 40.43153)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Security Agency"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127304226"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Centersquare"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-96.808888888 32.779166666)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127304226"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Centersquare"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-100.0 31.0)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130313979"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "SBG2"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "OVHcloud"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130755727"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Center in Zhengzhou"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.5610593 34.8130338)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q132721642"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nscale Glomfjord DC"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "NO"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.939444 66.815833)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q134103589"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zentrales EDV-Gebäude"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.5722 48.1361)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.5665 48.1381)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q134103589"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zentrales EDV-Gebäude"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.575 48.1375)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.5665 48.1381)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135095520"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Center in Chengdu"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.063333333 30.66)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135184424"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Erlangen National High Performance Computing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.005 49.5925)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135398226"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Center in Kunshan"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.97655 31.38674)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135433243"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nouakchott Data Hub"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "MR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-15.9785 18.08581)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136745002"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Google Data Center, Elmina Business Park"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "MY"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.583333333 3.2)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.519730362 3.222618484)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136814847"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "datacenter Lübbenau"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.968828 51.867874)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Schwarz Digits"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.96534 51.84783)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137656034"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hexagon data center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "SA"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(45.5 23.0)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137850450"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gothenburg University Computing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "SE"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137909343"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vertiv OneCore"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137918052"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vertiv SmartRun"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137931787"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CDC Maddington Campus"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "AU"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.0 -26.0)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CDC"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138001063"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hyperion"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-91.76 32.42)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Meta Platforms"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-91.632333 32.477149)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138391540"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix LD3"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138391574"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix LD9"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138392979"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix LD8"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.006111111 51.51)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138393192"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix LD4"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138393321"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix LD5"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138393462"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix LD6"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138393622"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix LD7"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138393970"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix LD10"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138394186"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix LD11x"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138394549"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne LON1"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426503"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus LONDON5"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426515"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus LONDON6"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426527"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus LONDON7"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426549"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus LONDON8"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426644"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne LON2"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426651"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse North"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse Europe"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.00198 51.51206)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426653"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse North Two"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse Europe"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.3E-4 51.51211)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426664"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse East"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse Europe"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.00126 51.51152)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426670"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse West"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telehouse Europe"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.0023 51.51129)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426707"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Global Switch London East"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Global Switch"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.00348 51.51096)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426766"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Global Switch London South"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Global Switch"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.00547 51.51071)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426781"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LHR20"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.01108 51.49984)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426793"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LGW14"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.58835 51.32389)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426835"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LGW15"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426839"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LGW16"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426847"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LHR13"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138426855"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LHR17"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427007"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LHR18"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427019"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LHR19"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427034"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LHR26"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427045"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty LHR27"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Digital Realty Trust"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427139"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Global Technical Realty London GB One"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Global Technical Realty"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427185"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne LON4"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427203"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne LON5"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427235"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne LON3"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.56667 51.5)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyrusOne"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427542"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "VIRTUS LONDON2"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138427609"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus LONDON1"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virtus"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138440073"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stellanor London East"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stellanor"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138440597"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stellanor London North"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stellanor"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138441403"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redcentric London City"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redcentric"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138443230"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redcentric London West"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redcentric"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138443880"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redcentric Reading"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redcentric"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138446583"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redcentric Byfleet"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redcentric"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138447656"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Unit B, Beddington Lane"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CapitaLand Ascendas REIT"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138447821"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Chess Building"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CapitaLand Ascendas REIT"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138640571"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Polar DC"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139492468"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Verne London"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Verne Global"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139564666"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Resita Data Infrastructure SRL"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "RO"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139609394"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Meta Henrico Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-77.4 37.55)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-77.237311146 37.483928208)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139700465"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "PANTAMI CBT CENTRE"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "NG"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.163333333 10.281388888)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.167978 10.2700551)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139731413"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Almere Data Center"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.225555555 52.375833333)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.268341 52.36449)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13518432"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Center in Guangzhou"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.3932 23.0486)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.38861111 23.07305556)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17023538"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Center in Jinan"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.11594 36.67247)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(117.125847 36.673356)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17023539"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Center in Changsha"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.93714 28.16452)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.938211 28.176403)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17088113"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Irish Centre for High-End Computing"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.260277777 53.349722222)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-6.239382 53.3426)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19721053"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Foulum Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DK"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.366669444 56.45)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.5739 56.4834)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23787696"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ex U-Boot-Bunker Martha"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.376388888 43.296666666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.346583333 43.338555555)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24259253"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "NCAR-Wyoming Supercomputing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-104.801944444 41.145555555)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-104.8974 41.1289)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24993366"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hartree Centre"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-1.0 53.0)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-2.6383 53.3446)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q26263559"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Global Switch London North"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.006111111 51.51)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.005613739 51.51112753)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Global Switch"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37979269"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Communication, Information, Media Centre of the University of Konstanz"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.175277777 47.663333333)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.18772 47.68994)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48632515"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Distributed Research using Advanced Computing (DiRAC)"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50310137"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Supercomputing Center in Wuxi"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.25651 31.54646)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.248038888 31.548613888)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51078337"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maui High Performance Computing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-156.61706 20.86774)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-156.440136421 20.748752579)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Air Force Maui Optical and Supercomputing observatory"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51078337"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maui High Performance Computing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-156.61706 20.86774)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-156.440136421 20.748752579)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Hawaiʻi System"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q52843748"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CAS Cloud Computing Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.74928 23.04749)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(113.748957 23.027781)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54869682"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "EPCC"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.19333 55.94973)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.174 55.9217)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55334292"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Komm.ONE"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55342974"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jülich Supercomputing Centre"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Forschungszentrum Jülich"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58218722"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "IBM-Haus"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.283333333 52.5)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.321567 52.511481)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "IBM"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63127225"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bunker Kloetinge"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(3.8258 51.5147)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(3.907180555 51.502163888)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "CyberBunker"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65963874"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Data center of Université Laval"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CA"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-71.308333 46.766667)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-71.281102777 46.781336111)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97023425"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Computer Uitwijk Centrum"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.483333333 52.516666666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(5.472417 52.505194)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101243026"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Socioeconomic Data and Applications Center"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Center for International Earth Science Information Network"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104649226"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rechenzentrum Potsdam"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.0591397 52.4009309)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.053455 52.395901)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104649226"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rechenzentrum Potsdam"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DD"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.0591397 52.4009309)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.053455 52.395901)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105465719"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Neutron Data Compilation Centre"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106859609"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Meta Odense Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DK"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(10.388536111 55.395966666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(10.48479 55.36668)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107322008"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "DataBank DFW1"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-96.808888888 32.779166666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-96.798970576 32.77812773)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "DataBank"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110718700"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix SV5"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110718700"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equinix SV5"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110720565"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hurricane Electric Fremont 1"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110720565"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hurricane Electric Fremont 1"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110741267"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hurricane Electric Fremont 2"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110910028"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "OPCORE DC2"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.392777777 48.7875)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.41181 48.79476)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Scaleway"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110914855"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "OPCORE DC3"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.392777777 48.7875)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.37929 48.77487)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Scaleway"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110914878"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Scaleway DC4"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.300291666 48.841327777)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.29597 48.82949)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Scaleway"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110914894"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "OPCORE DC5"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.110277777 49.044166666)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.1379 49.05378)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Scaleway"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111679093"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mayoral Drive Exchange"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "NZ"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(174.783333333 -36.9)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(174.7639 -36.85414)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113134265"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bryant Building"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-94.583333333 39.05)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-94.581047222 39.100808333)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113134265"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bryant Building"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-94.583333333 39.05)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-94.581047222 39.100808333)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113557752"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cultybraggan nuclear bunker"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.48333333 56.41666667)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.994579 56.357843)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113648846"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Astronomical Data Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.407526 39.90403)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.385246268 40.004644434)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115454559"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Uvumbuzi Center"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "KE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(36.817222222 -1.286388888)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q880247"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.85 47.995)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.84829 48.0034)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5796983"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "ES"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10647972"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "SE"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12020374"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CZ"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16424746"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "IS"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-22.575443 63.976906)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24863647"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "JP"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(141.3 43.17777778)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44521152"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(8.78503 53.1019)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(8.790554 53.0939)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q52110660"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CZ"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.5244 50.0489)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.530259666 50.060138666)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "VSHosting"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124246670"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(6.533333333 51.5)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126617156"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.7381437 51.0493286)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(13.744565 51.04603)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130313934"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "OVHcloud"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130313959"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "OVHcloud"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130659763"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.393055555 52.756111111)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136261897"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CI"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136906102"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FI"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136906100"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FI"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136906101"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FI"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137836568"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "CZ"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137900358"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.76436 52.26448)"
+      },
+      "coord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.778503 52.258242)"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Finanz Informatik"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138057502"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139594994"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(10.15 50.05)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139594994"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(10.233333333 50.05)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140739232"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "lcoord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.415 53.628888888)"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140908160"
+      },
+      "cc" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "op" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Interxion"
+      }
+    } ]
+  }
+}

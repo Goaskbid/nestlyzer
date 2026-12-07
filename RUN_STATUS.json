@@ -1,0 +1,1205 @@
+{
+ "started_at": "2026-12-07T04:45:24.895467+00:00",
+ "plan_version": "2026-12-06-r28",
+ "tasks": {
+  "unesco_biosphere": {
+   "source": "unesco_mab_biosphere_reserves",
+   "licence": {
+    "name": "UNESCO Data Hub dataset terms (CC BY-SA as published on the dataset page)",
+    "url": "https://data.unesco.org/",
+    "commercial_use_confirmed": null,
+    "notes": "Licence to be confirmed from the dataset metadata before any value reaches the site; attribution to UNESCO required."
+   },
+   "files": [
+    {
+     "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/mab001/exports/csv?delimiter=%2C",
+     "bytes": 2430443,
+     "content_type": "text/csv; charset=utf-8",
+     "seconds": 2.1,
+     "sha256": "928de87884371aea7ed54532461e0c1d117d6d75dd069d84bd885e3def58c5c6"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "unesco_biosphere_0.csv"
+   ],
+   "rows": {
+    "unesco_biosphere_0.csv": 10
+   }
+  },
+  "unesco_geoparks": {
+   "source": "unesco_global_geoparks",
+   "licence": {
+    "name": "UNESCO Data Hub dataset terms (CC BY-SA as published on the dataset page)",
+    "url": "https://data.unesco.org/",
+    "commercial_use_confirmed": null,
+    "notes": "Licence to be confirmed from the dataset metadata before any value reaches the site; attribution to UNESCO required."
+   },
+   "files": [
+    {
+     "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/eg0001/exports/csv?delimiter=%2C",
+     "bytes": 945917,
+     "content_type": "text/csv; charset=utf-8",
+     "seconds": 1.7,
+     "sha256": "b9b57d52f6e769263043bf1da6ceaa065fdd6a064f1be2ef3dbcf4d8a6ac697b"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "unesco_geoparks_0.csv"
+   ],
+   "rows": {
+    "unesco_geoparks_0.csv": 10
+   }
+  },
+  "whc_tentative_wd": {
+   "source": "wikidata_world_heritage_tentative_list_by_formatter_url",
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "r28: the identifier property is found by its formatter URL (whc.unesco.org/en/tentativelists), not by number; r26 asked for P1550, which is the Orphanet ID and returned diseases."
+   },
+   "files": [
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Fid%20%3Flabel%20%3Fcoord%20%3Fcc%20WHERE%20%7B%20%3Fp%20wdt%3AP1630%20%3Ffmt%20.%20FILTER%28CONTAINS%28STR%28%3Ffmt%29%2C%20%22whc.unesco.org%2Fen%2Ftentativelists%22%29%29%20%3Fp%20wikibase%3AdirectClaim%20%3Fpd%20.%20%3Fitem%20%3Fpd%20%3Fid%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP625%20%3Fcoord%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%22en%22%29%20%7D%20%7D",
+     "bytes": 1293278,
+     "content_type": "application/sparql-results+json;charset=utf-8",
+     "seconds": 1.0,
+     "sha256": "e422dad598e01b379ac417978c551ea1d9586883816cda823c620700921468da"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "whc_tentative_wd_0.json"
+   ],
+   "rows": {
+    "whc_tentative_wd_0.json": 2
+   }
+  },
+  "wd_ixp": {
+   "source": "wikidata_internet_exchange_points_Q1153554",
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "Internet exchange points (instances of Q1153554 and subclasses), with their own or their town position, country, website and member count where recorded."
+   },
+   "files": [
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Flabel%20%3Fcoord%20%3Flcoord%20%3Fcc%20%3Fsite%20%3Fmembers%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ1153554%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP625%20%3Fcoord%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP131%20%3Floc%20.%20%3Floc%20wdt%3AP625%20%3Flcoord%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP856%20%3Fsite%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP2124%20%3Fmembers%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%27en%27%29%20%7D%20%7D",
+     "bytes": 139,
+     "content_type": "application/sparql-results+json;charset=utf-8",
+     "seconds": 0.3,
+     "sha256": "f1dfee76ee8b49b7560a8341cabbaa76d421f2b21eae849ccbc0526d0bb29f76"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "wd_ixp_0.json"
+   ],
+   "rows": {
+    "wd_ixp_0.json": 2
+   }
+  },
+  "wd_datacentre": {
+   "source": "wikidata_data_centres_Q671224",
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "Data centres (instances of Q671224 and subclasses), with position, country and operator where recorded."
+   },
+   "files": [
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Flabel%20%3Fcoord%20%3Flcoord%20%3Fcc%20%3Fop%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ671224%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP625%20%3Fcoord%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP131%20%3Floc%20.%20%3Floc%20wdt%3AP625%20%3Flcoord%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP137%20%3Fo%20.%20%3Fo%20rdfs%3Alabel%20%3Fop%20.%20FILTER%28LANG%28%3Fop%29%20%3D%20%27en%27%29%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%27en%27%29%20%7D%20%7D",
+     "bytes": 119772,
+     "content_type": "application/sparql-results+json;charset=utf-8",
+     "seconds": 0.7,
+     "sha256": "fd14ce4dfd545f8dfddcdf184b7e56c3ad17699b33d6671b86a3bc7765f6f203"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "wd_datacentre_0.json"
+   ],
+   "rows": {
+    "wd_datacentre_0.json": 2
+   }
+  },
+  "wd_lau_qid": {
+   "source": "wikidata_municipality_LAU_codes_P782",
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "Wikidata item IDs of municipalities by their EU LAU code (P782): one shared, stable entity ID per place, matched by official code, never by name."
+   },
+   "files": [
+    {
+     "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Flau%20%3Fcc%20WHERE%20%7B%20%3Fitem%20wdt%3AP782%20%3Flau%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20%7D",
+     "bytes": 5302376,
+     "content_type": "application/sparql-results+json;charset=utf-8",
+     "seconds": 0.9,
+     "sha256": "43837ca915d16b7fcf9ade1a3271dd2b9a025b6257dd48fc259f9b64a3cd26b8"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "wd_lau_qid_0.json"
+   ],
+   "rows": {
+    "wd_lau_qid_0.json": 2
+   }
+  },
+  "lau2024_csv": {
+   "source": "eu_lau_boundaries_2024",
+   "licence": {
+    "name": "GISCO / EuroGeographics statistical-unit download conditions",
+    "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units",
+    "commercial_use_confirmed": false,
+    "notes": "The LAU landing page explicitly links the statistical-unit download rules. Those rules prohibit commercial use without separate permission and require EuroGeographics attribution. Public access is not commercial-reuse clearance."
+   },
+   "files": [
+    {
+     "url": "https://gisco-services.ec.europa.eu/distribution/v2/lau/csv/LAU_RG_01M_2024_3035.csv",
+     "bytes": 5602622,
+     "content_type": "text/csv",
+     "seconds": 2.0,
+     "sha256": "23091333583ea40828c747c23134f059290ffd184e702379ede7a35f09db5201"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "lau2024_csv_0.csv"
+   ],
+   "rows": {
+    "lau2024_csv_0.csv": 10
+   }
+  },
+  "de_vg250": {
+   "source": "de_bkg_vg250_municipal_boundaries",
+   "licence": {
+    "name": "Datenlizenz Deutschland - Namensnennung - Version 2.0 (dl-de/by-2-0)",
+    "url": "https://www.govdata.de/dl-de/by-2-0",
+    "commercial_use_confirmed": true,
+    "notes": "Attribution: (c) GeoBasis-DE / BKG (year). Municipal boundaries (layer vg250_gem) for the results map; geoBoundaries has no German municipality level."
+   },
+   "files": [
+    {
+     "url": "https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_0101/aktuell/vg250_01-01.utm32s.gpkg.ebenen.zip",
+     "bytes": 70630747,
+     "content_type": "application/zip",
+     "seconds": 12.5,
+     "sha256": "6b096eb4862b4eafda9294e425fb5a6d0e7773eb5815a4d4edc78b639ec2728f"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "de_vg250_0.zip"
+   ],
+   "rows": {
+    "de_vg250_0.zip": "binary"
+   }
+  },
+  "ch_mutations": {
+   "source": "ch_bfs_municipal_mutations_2017_2026",
+   "licence": {
+    "name": null,
+    "url": null,
+    "commercial_use_confirmed": null,
+    "notes": "The official REST documentation describes free access; a named reuse licence was not confirmed."
+   },
+   "files": [
+    {
+     "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?includeTerritoryExchange=false&startPeriod=01-01-2017&endPeriod=24-11-2026",
+     "bytes": 50116,
+     "content_type": "text/plain; charset=utf-8",
+     "seconds": 1.8,
+     "sha256": "32c9f3e694cf2c79afe713627976dc9053ee3f1c75f4fca5c5a66bbf5ab586f3"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "ch_mutations_0.json"
+   ],
+   "rows": {
+    "ch_mutations_0.json": "binary"
+   }
+  },
+  "fr_dvf": {
+   "source": "fr_dvf_commune_aggregates",
+   "licence": {
+    "name": "Licence Ouverte / Open Licence 2.0",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "commercial_use_confirmed": true,
+    "notes": "Official dataset API declares license=lov2; rechecked on 2026-11-24."
+   },
+   "files": [
+    {
+     "url": "https://www.data.gouv.fr/api/1/datasets/r/851d342f-9c96-41c1-924a-11a7a7aae8a6",
+     "bytes": 30643518,
+     "content_type": "text/csv",
+     "seconds": 3.4,
+     "sha256": "eca12b1b1b45274e315859135d5f4ac15137f3e084712ea9b614b11c4a100722"
+    },
+    {
+     "url": "https://www.data.gouv.fr/api/1/datasets/r/03fba98d-885b-43c0-8986-d299cabc29da",
+     "bytes": 271826428,
+     "content_type": "text/csv",
+     "seconds": 8.0,
+     "sha256": "c42f8ae0b9755ac28964fbcca043993432f3ba2108f43e48a897e98bc4566498"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "fr_dvf_0.csv",
+    "fr_dvf_1.csv.gz"
+   ],
+   "rows": {
+    "fr_dvf_0.csv": 10,
+    "fr_dvf_1.csv.gz": 10
+   }
+  },
+  "world_postcodes": {
+   "source": "GeoNames postal codes (allCountries), CC BY 4.0",
+   "licence": "Creative Commons Attribution 4.0 (GeoNames)",
+   "files": [
+    {
+     "url": "https://download.geonames.org/export/zip/allCountries.zip",
+     "bytes": 20001623,
+     "content_type": "application/zip",
+     "seconds": 4.4,
+     "sha256": "f8e11ae97c52baae97cb7947a81f26e48d4971d2a0884de38500fc7c99f3c7d5"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "world_postcodes_0.zip"
+   ],
+   "rows": {
+    "world_postcodes_0.zip": "binary"
+   }
+  },
+  "eu_tercet_index": {
+   "source": "Eurostat GISCO TERCET postcode to LAU correspondence: file listing",
+   "licence": "Eurostat/GISCO reuse policy (EuroGeographics for LAU)",
+   "files": [
+    {
+     "url": "https://gisco-services.ec.europa.eu/tercet/flat-files",
+     "bytes": 855,
+     "content_type": "text/html; charset=utf-8",
+     "seconds": 0.5,
+     "sha256": "5b4a3be365535c9f25e9af00e4ce87ea1c6cc6f6c806f5eea4ace6ae37bd6fd0"
+    }
+   ],
+   "status": "kept (listing page for a later request)",
+   "output_files": [
+    "eu_tercet_index_0.html"
+   ],
+   "rows": {
+    "eu_tercet_index_0.html": "binary"
+   }
+  },
+  "nl_woz": {
+   "source": "nl_cbs_woz_municipal",
+   "licence": {
+    "name": "CBS reuse conditions; exact named licence not independently confirmed",
+    "url": "https://www.cbs.nl/nl-nl/cijfers/detail/85036NED",
+    "commercial_use_confirmed": null,
+    "notes": null
+   },
+   "files": [
+    {
+     "url": "https://datasets.cbs.nl/CSV/CBS/nl/85036NED",
+     "bytes": 126962,
+     "content_type": "application/octet-stream",
+     "seconds": 1.6,
+     "sha256": "9a1b5a0e633891dd07daf6649413256fa8ab0faf6ed0c959798ffaac47fdb2a1"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "nl_woz_0.zip"
+   ],
+   "rows": {
+    "nl_woz_0.zip": "binary"
+   }
+  },
+  "be_prices": {
+   "source": "be_statbel_municipal_property_prices",
+   "licence": {
+    "name": null,
+    "url": null,
+    "commercial_use_confirmed": null,
+    "notes": "The workbook download links are official; the exact reuse licence was not independently confirmed."
+   },
+   "files": [
+    {
+     "url": "https://statbel.fgov.be/sites/default/files/files/documents/Bouwen%20%26%20wonen/2.1%20Vastgoedprijzen/NM/FR_immo_statbel_annee.xlsx",
+     "bytes": 1456666,
+     "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "seconds": 3.7,
+     "sha256": "4dd90f6c2a87a532c3a08624af5643b3e49dfd2f87f70704686dcabe3a8f4b27"
+    },
+    {
+     "url": "https://statbel.fgov.be/sites/default/files/files/documents/Bouwen%20%26%20wonen/2.1%20Vastgoedprijzen/NM/FR_immo_statbel_semestre.xlsx",
+     "bytes": 2839271,
+     "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "seconds": 4.8,
+     "sha256": "c7c05fbe1980473b29d561c91ea551636faed26129cfc0631f19156354d8f480"
+    },
+    {
+     "url": "https://statbel.fgov.be/sites/default/files/files/documents/Bouwen%20%26%20wonen/2.1%20Vastgoedprijzen/NM/FR_immo_statbel_trimestre_par_commune.xlsx",
+     "bytes": 4406338,
+     "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "seconds": 6.0,
+     "sha256": "ccefa83d882a4e4c32e6803b6a4934997c05967216ac0e84f4c47a5eaee70584"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "be_prices_0.xlsx",
+    "be_prices_1.xlsx",
+    "be_prices_2.xlsx"
+   ],
+   "rows": {
+    "be_prices_0.xlsx": "binary",
+    "be_prices_1.xlsx": "binary",
+    "be_prices_2.xlsx": "binary"
+   }
+  },
+  "at_prices": {
+   "source": "at_statistik_property_prices",
+   "licence": {
+    "name": null,
+    "url": null,
+    "commercial_use_confirmed": null,
+    "notes": "Official data files are publicly reachable; exact reuse licence not independently confirmed."
+   },
+   "files": [
+    {
+     "url": "https://www.statistik.at/fileadmin/pages/222/Baugrundstueckspreise2025.ods",
+     "bytes": 77506,
+     "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+     "seconds": 1.4,
+     "sha256": "70f6df6356e0bb91fa820d23f5ab45ea2b91e96129c5e885fc9eb0009f14d3a5"
+    },
+    {
+     "url": "https://www.statistik.at/fileadmin/pages/222/Haeuserpreise2025.ods",
+     "bytes": 52301,
+     "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+     "seconds": 0.8,
+     "sha256": "5d20fa487002c529469e201fd45143b132d2dfc2f40cb6484bf04599fc169886"
+    },
+    {
+     "url": "https://www.statistik.at/fileadmin/pages/222/Wohnungspreise2025.ods",
+     "bytes": 37276,
+     "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+     "seconds": 0.6,
+     "sha256": "516c26cd7a3390c68ccdf73373dee081249c04bf35d2e65a76741ed743e86225"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "at_prices_0.ods",
+    "at_prices_1.ods",
+    "at_prices_2.ods"
+   ],
+   "rows": {
+    "at_prices_0.ods": "binary",
+    "at_prices_1.ods": "binary",
+    "at_prices_2.ods": "binary"
+   }
+  },
+  "fi_prices": {
+   "source": "fi_statfin_13mx_municipal_prices",
+   "licence": {
+    "name": "Creative Commons Attribution 4.0",
+    "url": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use",
+    "commercial_use_confirmed": true,
+    "notes": null
+   },
+   "files": [
+    {
+     "url": "https://statfin.stat.fi/PxWeb/Resources/PX/Databases/StatFin/ashi/13mx.px",
+     "bytes": 286948,
+     "content_type": "text/x-pcaxis",
+     "seconds": 2.0,
+     "sha256": "2160a843cf1ed46cd09160d5ca803d4ad7eaea955c60343db7a96270c1bcbe6e"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "fi_prices_0.px"
+   ],
+   "rows": {
+    "fi_prices_0.px": 10
+   }
+  },
+  "fr_broadband": {
+   "source": "extra_fr_broadband_eligibility",
+   "licence": {
+    "name": "Licence Ouverte / Open Licence 2.0",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "commercial_use_confirmed": true,
+    "notes": "Official data.gouv.fr dataset API declares license=lov2; rechecked on 2026-11-24."
+   },
+   "files": [
+    {
+     "url": "https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/commune.csv",
+     "bytes": 1537706,
+     "content_type": "text/csv; charset=utf-8",
+     "seconds": 2.7,
+     "sha256": "4a9f15f6b32c613759ea08f119b4c3cba1d1bbd61231763e0468f2e53bebd98b"
+    },
+    {
+     "url": "https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/commune_debit.csv",
+     "bytes": 2456056,
+     "content_type": "text/csv; charset=utf-8",
+     "seconds": 2.1,
+     "sha256": "b89f7b9f35ddf098660e2db4471038bdd8f264e458d8795d1f72a8d49217eddb"
+    },
+    {
+     "url": "https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/commune_techno.csv",
+     "bytes": 2262503,
+     "content_type": "text/csv; charset=utf-8",
+     "seconds": 2.0,
+     "sha256": "f3cc3d17d7ce99db3fe4d7a7be7a65c14b070691d2111a0c3e645f6426adfba6"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "fr_broadband_0.csv",
+    "fr_broadband_1.csv",
+    "fr_broadband_2.csv"
+   ],
+   "rows": {
+    "fr_broadband_0.csv": 10,
+    "fr_broadband_1.csv": 10,
+    "fr_broadband_2.csv": 10
+   }
+  },
+  "eu_healthcare": {
+   "source": "eu_gisco_healthcare",
+   "licence": {
+    "name": "National source licences listed in GISCO metadata",
+    "url": "https://gisco-services.ec.europa.eu/pub/healthcare/metadata.pdf",
+    "commercial_use_confirmed": null,
+    "notes": "GISCO reports no additional common restriction; the national-source terms and attribution still apply."
+   },
+   "files": [
+    {
+     "url": "https://gisco-services.ec.europa.eu/pub/healthcare/2023/csv/EU.csv",
+     "bytes": 4309016,
+     "content_type": "text/csv",
+     "seconds": 1.8,
+     "sha256": "0d8f05d6ca31bd9c845bb3e016ae66e0e475c3e0f4a31db2761e02684a51ce44"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "eu_healthcare_0.csv"
+   ],
+   "rows": {
+    "eu_healthcare_0.csv": 10
+   }
+  },
+  "eu_education": {
+   "source": "eu_gisco_education",
+   "licence": {
+    "name": "National source licences listed in GISCO metadata",
+    "url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf",
+    "commercial_use_confirmed": null,
+    "notes": "GISCO reports no additional common restriction; the national-source terms and attribution still apply."
+   },
+   "files": [
+    {
+     "url": "https://gisco-services.ec.europa.eu/pub/education/2023/csv/EU.csv",
+     "bytes": 64986440,
+     "content_type": "text/csv",
+     "seconds": 3.6,
+     "sha256": "35e4d42300d073c4abab17757023c0c50686cfbd532a4b083edf34c56ef76ae1"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "eu_education_0.csv"
+   ],
+   "rows": {
+    "eu_education_0.csv": 10
+   }
+  },
+  "eu_degurba": {
+   "source": "eu_degurba_lau_2021",
+   "licence": {
+    "name": null,
+    "url": null,
+    "commercial_use_confirmed": null,
+    "notes": "Statistical classification reuse and the accompanying administrative geometry can have different conditions; both need checking."
+   },
+   "files": [
+    {
+     "url": "https://ec.europa.eu/eurostat/documents/7116161/15125332/DGURBA_RG_01M_2021_4258.zip/09a07de6-f16e-af72-1178-123259fadefd?t=1748954595744",
+     "bytes": 44911361,
+     "content_type": "application/zip",
+     "seconds": 53.6,
+     "sha256": "1c4f5d5df8b32f5d3a3773c7fc751b4c0e8be5e9a6e34b86b35a25f44cf23134"
+    }
+   ],
+   "result": [
+    "eu_degurba_0__DGURBA_RG_01M_2021_4258.csv.gz"
+   ],
+   "status": "reduced",
+   "output_files": [
+    "eu_degurba_0__DGURBA_RG_01M_2021_4258.csv.gz"
+   ],
+   "rows": {
+    "eu_degurba_0__DGURBA_RG_01M_2021_4258.csv.gz": 10
+   }
+  },
+  "eu_ghsl_lau": {
+   "source": "extra_ghsl_lau_built_surface",
+   "licence": {
+    "name": "Creative Commons Attribution 4.0",
+    "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/copyright.txt",
+    "commercial_use_confirmed": true,
+    "notes": null
+   },
+   "files": [
+    {
+     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_LAUSTAT_EUROPE_R2023A/V1-0/GHS-BUILT-LAUSTAT_EUROPE_R2023A.zip",
+     "bytes": 25714639,
+     "content_type": "application/zip",
+     "seconds": 3.8,
+     "sha256": "e6b5d7f527d9970231eac37e19361e6dd5064523d9e136e563e4d5b7a4b91a3f"
+    }
+   ],
+   "result": [
+    "eu_ghsl_lau_0__GHS-BUILT-LAUSTAT_EUROPE_R2023A.xlsx"
+   ],
+   "status": "reduced",
+   "output_files": [
+    "eu_ghsl_lau_0__GHS-BUILT-LAUSTAT_EUROPE_R2023A.xlsx"
+   ],
+   "rows": {
+    "eu_ghsl_lau_0__GHS-BUILT-LAUSTAT_EUROPE_R2023A.xlsx": "binary"
+   }
+  },
+  "lau2024_gpkg": {
+   "source": "eu_lau_boundaries_2024",
+   "licence": {
+    "name": "GISCO / EuroGeographics statistical-unit download conditions",
+    "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units",
+    "commercial_use_confirmed": false,
+    "notes": "The LAU landing page explicitly links the statistical-unit download rules. Those rules prohibit commercial use without separate permission and require EuroGeographics attribution. Public access is not commercial-reuse clearance."
+   },
+   "files": [
+    {
+     "url": "https://gisco-services.ec.europa.eu/distribution/v2/lau/gpkg/LAU_RG_01M_2024_3035.gpkg",
+     "bytes": 78225408,
+     "content_type": "application/geopackage+sqlite3",
+     "seconds": 4.3,
+     "sha256": "b1fe431909fd2dca4f5ec4712bb14c073690713bf72b154384a662c94c1d2945"
+    }
+   ],
+   "status": "downloaded for a later task (not kept)"
+  },
+  "eu_census2021": {
+   "source": "eu_census_grid_2021",
+   "licence": {
+    "name": null,
+    "url": null,
+    "commercial_use_confirmed": null,
+    "notes": "Dataset-specific reuse terms were not confirmed. Do not apply the older GEOSTAT restrictions or a generic EU licence without checking the Census package."
+   },
+   "files": [
+    {
+     "url": "https://gisco-services.ec.europa.eu/census/2021/Eurostat_Census-GRID_2021_V3.zip",
+     "bytes": 566125577,
+     "content_type": "application/zip",
+     "seconds": 30.4,
+     "sha256": "18a467e3d96b71dd89f0440cc184751bded45721cdff8ba778ece79d7a4f5843"
+    }
+   ],
+   "result": {
+    "file": "census2021_grid_by_lau2024.csv.gz",
+    "lau_with_cells": 97259,
+    "cells": 4595919,
+    "cells_outside_lau": 97566,
+    "variables": [
+     "T",
+     "M",
+     "F",
+     "Y_LT15",
+     "Y_1564",
+     "Y_GE65",
+     "EMP",
+     "NAT",
+     "EU_OTH",
+     "OTH",
+     "SAME",
+     "CHG_IN",
+     "CHG_OUT"
+    ]
+   },
+   "status": "reduced",
+   "output_files": [
+    "census2021_grid_by_lau2024.csv.gz"
+   ],
+   "rows": {
+    "census2021_grid_by_lau2024.csv.gz": 10
+   }
+  },
+  "eu_no2": {
+   "source": "eea_air_no2_2025_interim",
+   "licence": {
+    "name": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use_confirmed": true,
+    "notes": null
+   },
+   "files": [
+    {
+     "url": "https://sdi.eea.europa.eu/datashare/s/MqaoYXK4DKtAw2c/download",
+     "error": "HTTP Error 503: Service Temporarily Unavailable"
+    }
+   ],
+   "status": "failed: nothing downloaded"
+  },
+  "wc_tavg": {
+   "source": "WorldClim 2.1 monthly climate normals 1970-2000, 10 arc-minutes (tavg)",
+   "licence": "CC BY 4.0 (Fick and Hijmans 2017)",
+   "files": [
+    {
+     "url": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_tavg.zip",
+     "bytes": 37364656,
+     "content_type": "application/zip",
+     "seconds": 0.6,
+     "sha256": "5e567dcfe94379b94229492849ce91078b1c6e5210aaf435fba449fae6b95405"
+    }
+   ],
+   "result": {
+    "file": "wc_tavg_at_places.csv.gz",
+    "layers": [
+     "wc2.1_10m_tavg_01",
+     "wc2.1_10m_tavg_02",
+     "wc2.1_10m_tavg_03",
+     "wc2.1_10m_tavg_04",
+     "wc2.1_10m_tavg_05",
+     "wc2.1_10m_tavg_06",
+     "wc2.1_10m_tavg_07",
+     "wc2.1_10m_tavg_08",
+     "wc2.1_10m_tavg_09",
+     "wc2.1_10m_tavg_10",
+     "wc2.1_10m_tavg_11",
+     "wc2.1_10m_tavg_12"
+    ],
+    "expected_layers": 12,
+    "partial": false
+   },
+   "status": "reduced",
+   "output_files": [
+    "wc_tavg_at_places.csv.gz"
+   ],
+   "rows": {
+    "wc_tavg_at_places.csv.gz": 10
+   }
+  },
+  "wc_tmin": {
+   "source": "WorldClim 2.1 monthly climate normals 1970-2000, 10 arc-minutes (tmin)",
+   "licence": "CC BY 4.0 (Fick and Hijmans 2017)",
+   "files": [
+    {
+     "url": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_tmin.zip",
+     "bytes": 37605037,
+     "content_type": "application/zip",
+     "seconds": 0.7,
+     "sha256": "918edb6cc60786ec3335c544237074fe2ce50c1d83f0fa7bfd47921b26f3df9b"
+    }
+   ],
+   "result": {
+    "file": "wc_tmin_at_places.csv.gz",
+    "layers": [
+     "wc2.1_10m_tmin_01",
+     "wc2.1_10m_tmin_02",
+     "wc2.1_10m_tmin_03",
+     "wc2.1_10m_tmin_04",
+     "wc2.1_10m_tmin_05",
+     "wc2.1_10m_tmin_06",
+     "wc2.1_10m_tmin_07",
+     "wc2.1_10m_tmin_08",
+     "wc2.1_10m_tmin_09",
+     "wc2.1_10m_tmin_10",
+     "wc2.1_10m_tmin_11",
+     "wc2.1_10m_tmin_12"
+    ],
+    "expected_layers": 12,
+    "partial": false
+   },
+   "status": "reduced",
+   "output_files": [
+    "wc_tmin_at_places.csv.gz"
+   ],
+   "rows": {
+    "wc_tmin_at_places.csv.gz": 10
+   }
+  },
+  "wc_tmax": {
+   "source": "WorldClim 2.1 monthly climate normals 1970-2000, 10 arc-minutes (tmax)",
+   "licence": "CC BY 4.0 (Fick and Hijmans 2017)",
+   "files": [
+    {
+     "url": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_tmax.zip",
+     "bytes": 37446442,
+     "content_type": "application/zip",
+     "seconds": 0.7,
+     "sha256": "599d56a7745a2cd0a50dbe77e15fcb19d06a2c57e5c6922a18155388a58f4f20"
+    }
+   ],
+   "result": {
+    "file": "wc_tmax_at_places.csv.gz",
+    "layers": [
+     "wc2.1_10m_tmax_01",
+     "wc2.1_10m_tmax_02",
+     "wc2.1_10m_tmax_03",
+     "wc2.1_10m_tmax_04",
+     "wc2.1_10m_tmax_05",
+     "wc2.1_10m_tmax_06",
+     "wc2.1_10m_tmax_07",
+     "wc2.1_10m_tmax_08",
+     "wc2.1_10m_tmax_09",
+     "wc2.1_10m_tmax_10",
+     "wc2.1_10m_tmax_11",
+     "wc2.1_10m_tmax_12"
+    ],
+    "expected_layers": 12,
+    "partial": false
+   },
+   "status": "reduced",
+   "output_files": [
+    "wc_tmax_at_places.csv.gz"
+   ],
+   "rows": {
+    "wc_tmax_at_places.csv.gz": 10
+   }
+  },
+  "wc_prec": {
+   "source": "WorldClim 2.1 monthly climate normals 1970-2000, 10 arc-minutes (prec)",
+   "licence": "CC BY 4.0 (Fick and Hijmans 2017)",
+   "files": [
+    {
+     "url": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_prec.zip",
+     "bytes": 7258539,
+     "content_type": "application/zip",
+     "seconds": 0.4,
+     "sha256": "1090f578f6402672a2b6438e252156f6cf867a25002a8ad6ffcbfa19e516ddc6"
+    }
+   ],
+   "result": {
+    "file": "wc_prec_at_places.csv.gz",
+    "layers": [
+     "wc2.1_10m_prec_01",
+     "wc2.1_10m_prec_02",
+     "wc2.1_10m_prec_03",
+     "wc2.1_10m_prec_04",
+     "wc2.1_10m_prec_05",
+     "wc2.1_10m_prec_06",
+     "wc2.1_10m_prec_07",
+     "wc2.1_10m_prec_08",
+     "wc2.1_10m_prec_09",
+     "wc2.1_10m_prec_10",
+     "wc2.1_10m_prec_11",
+     "wc2.1_10m_prec_12"
+    ],
+    "expected_layers": 12,
+    "partial": false
+   },
+   "status": "reduced",
+   "output_files": [
+    "wc_prec_at_places.csv.gz"
+   ],
+   "rows": {
+    "wc_prec_at_places.csv.gz": 10
+   }
+  },
+  "wc_srad": {
+   "source": "WorldClim 2.1 monthly climate normals 1970-2000, 10 arc-minutes (srad)",
+   "licence": "CC BY 4.0 (Fick and Hijmans 2017)",
+   "files": [
+    {
+     "url": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_srad.zip",
+     "bytes": 16233364,
+     "content_type": "application/zip",
+     "seconds": 0.4,
+     "sha256": "c72ee7f4f9a0eb4b5f6cd7a003eddc05bda22a2e5666d968ed4e817fd36b9026"
+    }
+   ],
+   "result": {
+    "file": "wc_srad_at_places.csv.gz",
+    "layers": [
+     "wc2.1_10m_srad_01",
+     "wc2.1_10m_srad_02",
+     "wc2.1_10m_srad_03",
+     "wc2.1_10m_srad_04",
+     "wc2.1_10m_srad_05",
+     "wc2.1_10m_srad_06",
+     "wc2.1_10m_srad_07",
+     "wc2.1_10m_srad_08",
+     "wc2.1_10m_srad_09",
+     "wc2.1_10m_srad_10",
+     "wc2.1_10m_srad_11",
+     "wc2.1_10m_srad_12"
+    ],
+    "expected_layers": 12,
+    "partial": false
+   },
+   "status": "reduced",
+   "output_files": [
+    "wc_srad_at_places.csv.gz"
+   ],
+   "rows": {
+    "wc_srad_at_places.csv.gz": 10
+   }
+  },
+  "eu_pm25": {
+   "source": "eea_air_pm25",
+   "licence": {
+    "name": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use_confirmed": true,
+    "notes": null
+   },
+   "files": [
+    {
+     "url": "https://sdi.eea.europa.eu/datashare/s/EPTpArzSfoHwLpR/download",
+     "error": "HTTP Error 503: Service Temporarily Unavailable"
+    }
+   ],
+   "status": "failed: nothing downloaded"
+  },
+  "uk_price_paid": {
+   "source": "ew_hmlr_price_paid",
+   "licence": {
+    "name": "Open Government Licence v3.0, with separate address-data rights",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "commercial_use_confirmed": true,
+    "notes": "OGL does not remove Royal Mail/Ordnance Survey address-data conditions. The publisher permits residential property price information services; other address reuse may need permission."
+   },
+   "files": [],
+   "result": {
+    "file": "hmlr_price_paid_by_district_year.csv",
+    "rows_read": 31791593,
+    "groups": 1966
+   },
+   "status": "reduced"
+  },
+  "ie_ppr": {
+   "source": "ie_property_price_register",
+   "licence": {
+    "name": null,
+    "url": null,
+    "commercial_use_confirmed": null,
+    "notes": "Public download confirmed at endpoint level; a commercial bulk-reuse licence was not confirmed."
+   },
+   "files": [
+    {
+     "url": "https://www.propertypriceregister.ie/website/npsra/ppr/npsra-ppr.nsf/Downloads/PPR-ALL.zip/%24FILE/PPR-ALL.zip",
+     "bytes": 19456289,
+     "content_type": "application/x-zip",
+     "seconds": 21.0,
+     "sha256": "b6e16779f3d0e309951a9ee1bbd1cb83da0525c9d901e816e21bd28d099b3b08"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "ie_ppr_0.zip"
+   ],
+   "rows": {
+    "ie_ppr_0.zip": "binary"
+   }
+  },
+  "fr_crime": {
+   "source": "extra_fr_recorded_crime_communes",
+   "licence": {
+    "name": "Licence Ouverte / Open Licence 2.0",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "commercial_use_confirmed": true,
+    "notes": "Official data.gouv.fr dataset API declares license=lov2; rechecked on 2026-11-24."
+   },
+   "files": [
+    {
+     "url": "https://static.data.gouv.fr/resources/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales/20260709-120017/donnee-comm-data.gouv-parquet-2025-geographie2026-produit-le2026-06-25.parquet",
+     "bytes": 16095547,
+     "content_type": "application/vnd.apache.parquet",
+     "seconds": 3.3,
+     "sha256": "09f0897e99bd7b34c65f8dfa9adb43bb5994e9515b8e173c0300ef5fbcb28a52"
+    },
+    {
+     "url": "https://static.data.gouv.fr/resources/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales/20260709-115942/donnee-data.gouv-2025-geographie2026-produit-le2026-06-25.csv.gz",
+     "bytes": 39932450,
+     "content_type": "application/gzip",
+     "seconds": 3.4,
+     "sha256": "bb17d7c142c96da85297071c8505c1fde32779909cd1f7463c0421a43ec2ee74"
+    }
+   ],
+   "status": "kept",
+   "output_files": [
+    "fr_crime_0.csv.gz",
+    "fr_crime_1.csv.gz"
+   ],
+   "rows": {
+    "fr_crime_0.csv.gz": "binary",
+    "fr_crime_1.csv.gz": 10
+   }
+  },
+  "imf_gg_debt": {
+   "source": "imf_weo",
+   "licence": {
+    "name": "IMF copyright and usage terms",
+    "url": "https://www.imf.org/external/terms.htm",
+    "commercial_use_confirmed": false,
+    "notes": "IMF data may be reused with attribution; confirm before any commercial redistribution of the raw file."
+   },
+   "files": [
+    {
+     "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP",
+     "error": "HTTP Error 403: Forbidden"
+    }
+   ],
+   "status": "failed: nothing downloaded"
+  },
+  "fr_commune_accounts": {
+   "source": "ofgl_comptes_communes",
+   "licence": {
+    "name": "Licence Ouverte / Open Licence 2.0",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "commercial_use_confirmed": true,
+    "notes": "OFGL aggregates from DGFiP commune balances; attribution: OFGL, data.gouv.fr."
+   },
+   "files": [],
+   "status": "skipped: time budget (stopped after 76 s)"
+  }
+ },
+ "finished_at": "2026-12-07T05:04:40.262902+00:00",
+ "seconds": 1155,
+ "pip": [
+  {
+   "pip": [
+    "numpy==2.1.3",
+    "shapely==2.0.6",
+    "pyogrio==0.10.0",
+    "geopandas==1.0.1"
+   ],
+   "flags": [
+    "--user",
+    "--break-system-packages"
+   ],
+   "error": "nked versions: 2.4.0\nERROR: Could not find a version that satisfies the requirement numpy==2.1.3 (from versions: 2.3.2, 2.3.3, 2.3.4, 2.3.5, 2.4.0rc1, 2.4.1, 2.4.2, 2.4.3, 2.4.4, 2.4.5, 2.4.6, 2.5.0rc1, 2.5.0, 2.5.1, 2.5.2, 2.5.3, 2.5.4, 2.5.5)\nERROR: No matching distribution found for numpy==2.1.3\n",
+   "python": "3.14.4"
+  },
+  {
+   "pip": [
+    "numpy",
+    "shapely",
+    "pyogrio",
+    "geopandas"
+   ],
+   "flags": [
+    "--user",
+    "--break-system-packages"
+   ],
+   "ok": true,
+   "python": "3.14.4"
+  },
+  {
+   "pip": [
+    "numpy==2.1.3",
+    "rasterio==1.4.3",
+    "pyproj==3.7.0"
+   ],
+   "flags": [
+    "--user",
+    "--break-system-packages"
+   ],
+   "error": "nked versions: 2.4.0\nERROR: Could not find a version that satisfies the requirement numpy==2.1.3 (from versions: 2.3.2, 2.3.3, 2.3.4, 2.3.5, 2.4.0rc1, 2.4.1, 2.4.2, 2.4.3, 2.4.4, 2.4.5, 2.4.6, 2.5.0rc1, 2.5.0, 2.5.1, 2.5.2, 2.5.3, 2.5.4, 2.5.5)\nERROR: No matching distribution found for numpy==2.1.3\n",
+   "python": "3.14.4"
+  },
+  {
+   "pip": [
+    "numpy",
+    "rasterio",
+    "pyproj"
+   ],
+   "flags": [
+    "--user",
+    "--break-system-packages"
+   ],
+   "ok": true,
+   "python": "3.14.4"
+  }
+ ],
+ "files": {
+  "at_prices_0.ods": {
+   "bytes": 77506,
+   "sha256": "70f6df6356e0bb91fa820d23f5ab45ea2b91e96129c5e885fc9eb0009f14d3a5"
+  },
+  "at_prices_1.ods": {
+   "bytes": 52301,
+   "sha256": "5d20fa487002c529469e201fd45143b132d2dfc2f40cb6484bf04599fc169886"
+  },
+  "at_prices_2.ods": {
+   "bytes": 37276,
+   "sha256": "516c26cd7a3390c68ccdf73373dee081249c04bf35d2e65a76741ed743e86225"
+  },
+  "be_prices_0.xlsx": {
+   "bytes": 1456666,
+   "sha256": "4dd90f6c2a87a532c3a08624af5643b3e49dfd2f87f70704686dcabe3a8f4b27"
+  },
+  "be_prices_1.xlsx": {
+   "bytes": 2839271,
+   "sha256": "c7c05fbe1980473b29d561c91ea551636faed26129cfc0631f19156354d8f480"
+  },
+  "be_prices_2.xlsx": {
+   "bytes": 4406338,
+   "sha256": "ccefa83d882a4e4c32e6803b6a4934997c05967216ac0e84f4c47a5eaee70584"
+  },
+  "census2021_grid_by_lau2024.csv.gz": {
+   "bytes": 3917142,
+   "sha256": "7317297437565e08515941558515ec4869c61c3737a854915e5f8ca3233f2674"
+  },
+  "ch_mutations_0.json": {
+   "bytes": 50116,
+   "sha256": "32c9f3e694cf2c79afe713627976dc9053ee3f1c75f4fca5c5a66bbf5ab586f3"
+  },
+  "de_vg250_0.zip": {
+   "bytes": 70630747,
+   "sha256": "6b096eb4862b4eafda9294e425fb5a6d0e7773eb5815a4d4edc78b639ec2728f"
+  },
+  "eu_degurba_0__DGURBA_RG_01M_2021_4258.csv.gz": {
+   "bytes": 1175492,
+   "sha256": "138917cc7b88bf1b32ef39888de85d9240dfd906b5da9d5894d172a0c6ddf75a"
+  },
+  "eu_education_0.csv": {
+   "bytes": 64986440,
+   "sha256": "35e4d42300d073c4abab17757023c0c50686cfbd532a4b083edf34c56ef76ae1"
+  },
+  "eu_ghsl_lau_0__GHS-BUILT-LAUSTAT_EUROPE_R2023A.xlsx": {
+   "bytes": 12141952,
+   "sha256": "40e6f08e18690bb489d2ef596b8f316cdbf89f1c70c2af0df1a21cdcf5743a74"
+  },
+  "eu_healthcare_0.csv": {
+   "bytes": 4309016,
+   "sha256": "0d8f05d6ca31bd9c845bb3e016ae66e0e475c3e0f4a31db2761e02684a51ce44"
+  },
+  "eu_tercet_index_0.html": {
+   "bytes": 855,
+   "sha256": "5b4a3be365535c9f25e9af00e4ce87ea1c6cc6f6c806f5eea4ace6ae37bd6fd0"
+  },
+  "fi_prices_0.px": {
+   "bytes": 286948,
+   "sha256": "2160a843cf1ed46cd09160d5ca803d4ad7eaea955c60343db7a96270c1bcbe6e"
+  },
+  "fr_broadband_0.csv": {
+   "bytes": 1537706,
+   "sha256": "4a9f15f6b32c613759ea08f119b4c3cba1d1bbd61231763e0468f2e53bebd98b"
+  },
+  "fr_broadband_1.csv": {
+   "bytes": 2456056,
+   "sha256": "b89f7b9f35ddf098660e2db4471038bdd8f264e458d8795d1f72a8d49217eddb"
+  },
+  "fr_broadband_2.csv": {
+   "bytes": 2262503,
+   "sha256": "f3cc3d17d7ce99db3fe4d7a7be7a65c14b070691d2111a0c3e645f6426adfba6"
+  },
+  "fr_crime_0.csv.gz": {
+   "bytes": 16095547,
+   "sha256": "09f0897e99bd7b34c65f8dfa9adb43bb5994e9515b8e173c0300ef5fbcb28a52"
+  },
+  "fr_crime_1.csv.gz": {
+   "bytes": 39932450,
+   "sha256": "bb17d7c142c96da85297071c8505c1fde32779909cd1f7463c0421a43ec2ee74"
+  },
+  "fr_dvf_0.csv": {
+   "bytes": 30643518,
+   "sha256": "eca12b1b1b45274e315859135d5f4ac15137f3e084712ea9b614b11c4a100722"
+  },
+  "fr_dvf_1.csv.gz": {
+   "bytes": 49736585,
+   "sha256": "05cbb1210166266b658f4bd6e2752a15ad397ef9a6a611694bcd1a20aa129e2f"
+  },
+  "hmlr_price_paid_by_district_year.csv": {
+   "bytes": 97656,
+   "sha256": "93391d52ee5d3c44804d5c7a00d6278d84a87b36c4683036c089c7d19c0cbb64"
+  },
+  "ie_ppr_0.zip": {
+   "bytes": 19456289,
+   "sha256": "b6e16779f3d0e309951a9ee1bbd1cb83da0525c9d901e816e21bd28d099b3b08"
+  },
+  "lau2024_csv_0.csv": {
+   "bytes": 5602622,
+   "sha256": "23091333583ea40828c747c23134f059290ffd184e702379ede7a35f09db5201"
+  },
+  "nl_woz_0.zip": {
+   "bytes": 126962,
+   "sha256": "9a1b5a0e633891dd07daf6649413256fa8ab0faf6ed0c959798ffaac47fdb2a1"
+  },
+  "unesco_biosphere_0.csv": {
+   "bytes": 2430443,
+   "sha256": "928de87884371aea7ed54532461e0c1d117d6d75dd069d84bd885e3def58c5c6"
+  },
+  "unesco_geoparks_0.csv": {
+   "bytes": 945917,
+   "sha256": "b9b57d52f6e769263043bf1da6ceaa065fdd6a064f1be2ef3dbcf4d8a6ac697b"
+  },
+  "wc_prec_at_places.csv.gz": {
+   "bytes": 1472757,
+   "sha256": "a9cf3dcbdf772d142a71442c035f09f12bb81012d74d8b61f45fa508a0c47536"
+  },
+  "wc_srad_at_places.csv.gz": {
+   "bytes": 2491847,
+   "sha256": "1aa934e8bd3aaeb2a5f75ebfe42dfa66a85a9eaec144f493335a7118b386a1a1"
+  },
+  "wc_tavg_at_places.csv.gz": {
+   "bytes": 2003282,
+   "sha256": "4a854ec38c8544b3ae1efb012dfd7ac2cee12c0c65180e9c686cbac559fe07ef"
+  },
+  "wc_tmax_at_places.csv.gz": {
+   "bytes": 2023688,
+   "sha256": "502bb01892073b6a1096572c14cdb66d16d2d8b54f5905502fc029937a6f0e05"
+  },
+  "wc_tmin_at_places.csv.gz": {
+   "bytes": 1994370,
+   "sha256": "07bd102dd30233609e7cbbd86558974ba48b5a3bee591f95decf27c6bceb0c22"
+  },
+  "wd_datacentre_0.json": {
+   "bytes": 119772,
+   "sha256": "fd14ce4dfd545f8dfddcdf184b7e56c3ad17699b33d6671b86a3bc7765f6f203"
+  },
+  "wd_ixp_0.json": {
+   "bytes": 139,
+   "sha256": "f1dfee76ee8b49b7560a8341cabbaa76d421f2b21eae849ccbc0526d0bb29f76"
+  },
+  "wd_lau_qid_0.json": {
+   "bytes": 5302376,
+   "sha256": "43837ca915d16b7fcf9ade1a3271dd2b9a025b6257dd48fc259f9b64a3cd26b8"
+  },
+  "whc_tentative_wd_0.json": {
+   "bytes": 1293278,
+   "sha256": "e422dad598e01b379ac417978c551ea1d9586883816cda823c620700921468da"
+  },
+  "world_postcodes_0.zip": {
+   "bytes": 20001623,
+   "sha256": "f8e11ae97c52baae97cb7947a81f26e48d4971d2a0884de38500fc7c99f3c7d5"
+  }
+ },
+ "note": "Downloaded once from the listed official sources and reduced without estimation. Not published; folded into a release only after review and tests.",
+ "acceptance": {
+  "tasks": 35,
+  "completed": 31,
+  "partial": 0,
+  "failed_or_skipped": 4,
+  "accepted_for_review": false,
+  "note": "Raw acquisitions (kept) still need an adapter before any value reaches the site; production_writes stays false."
+ }
+}

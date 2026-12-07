@@ -100,6 +100,12 @@ var PARAMS = [
   { k: 'sets', label: 'Sunset in late June', unit: 'clock', get: function (r) { var s = sunDay(r, true); return s && s.set; }, dir: 1, src: 'sun', group: 'sky' },
   /* r28: Finland, price per m² of older homes in housing companies (Statistics Finland 13mx) */
   { k: 'fim2', label: 'Older flats and terraced houses, price per m²', unit: 'eur', get: function (r) { return (r.x || {}).fi_m2; }, dir: -1, src: 'statfi', group: 'people', name: function (r) { return (r.x || {}).fi_m2_y ? 'sales in ' + r.x.fi_m2_y : null; } },
+  /* r29: official prices, Austria, Belgium, Netherlands (facts; never scored) */
+  { k: 'atland', label: 'Building land, price per m²', unit: 'eur', get: function (r) { return (r.x || {}).at_land_m2; }, dir: -1, src: 'statat', group: 'people' },
+  { k: 'atflat', label: 'Newer flats in the district, price per m²', unit: 'eur', get: function (r) { return (r.x || {}).at_flat_m2; }, dir: -1, src: 'statat', group: 'people' },
+  { k: 'behouse', label: 'Houses sold, median price', unit: 'eur', get: function (r) { return (r.x || {}).be_house_med; }, dir: -1, src: 'statbel', group: 'people' },
+  { k: 'beflat', label: 'Flats sold, median price', unit: 'eur', get: function (r) { return (r.x || {}).be_flat_med; }, dir: -1, src: 'statbel', group: 'people' },
+  { k: 'nlwoz', label: 'Average home value (WOZ)', unit: 'eur', get: function (r) { return (r.x || {}).nl_woz; }, dir: -1, src: 'cbswoz', group: 'people' },
   /* r28: fixed broadband (France: Arcep, June 2026) */
   { k: 'bb100', label: 'Homes and premises that can get 100 Mbit/s', unit: '%p', get: function (r) { return (r.x || {}).bb100_pct; }, dir: 1, src: 'arcep', group: 'access' },
   { k: 'ftth', label: 'Homes and premises that can get fibre', unit: '%p', get: function (r) { return (r.x || {}).ftth_pct; }, dir: 1, src: 'arcep', group: 'access' },
@@ -116,6 +122,9 @@ var PARAM_SOURCES = {
   ne: 'Computed from Natural Earth 1:10m (public domain)',
   terrain: 'Mapzen terrain, 5 arc-minute grid (coarse: describes the surroundings, not the village itself)',
   sun: 'Computed from latitude, longitude and the local time zone (NOAA solar formulas)',
+  statat: 'STATISTIK AUSTRIA, Immobiliendurchschnittspreise 2025 (sales 2021–2025 at 2025 prices)',
+  statbel: 'Statbel, real estate prices by municipality (CC BY 4.0)',
+  cbswoz: 'CBS, average WOZ value of homes on 1 January, table 85036NED (CC BY 4.0)',
   statfi: 'Statistics Finland, prices of dwellings in housing companies, table 13mx (CC BY 4.0)',
   arcep: 'Arcep, Ma connexion internet, status June 2026 (Licence Ouverte 2.0)',
   wc: 'WorldClim 2.1 climate normals 1970–2000, about 18 km grid (Fick and Hijmans 2017, CC BY 4.0)'
@@ -151,7 +160,7 @@ function pctOf(r, k) {
 function valueAtPct(cc, k, pct) { var sh = SHARDS[cc]; if (!sh) return null; pctOf(sh.records[0] || {}, k); var arr = sh._pct && sh._pct[k]; if (!arr || !arr.length) return null; return arr[Math.min(arr.length - 1, Math.floor(pct / 100 * arr.length))]; }
 
 /* map layers for parameters: colour by position within the country; "near is nice" layers are inverted */
-var PLAYERS = [['p:city', 'Close to a big city', 'city'], ['p:rail', 'Close to a railway', 'rail'], ['p:lake', 'Close to a lake', 'lake'], ['p:coast', 'Close to the sea', 'coast'], ['p:alt', 'Terrain height', 'alt'], ['p:relief', 'Mountainous terrain', 'relief'], ['p:pop10', 'Residents within 10 km', 'pop10'], ['p:g5', 'Population growth', 'g5'], ['p:border', 'Close to a border', 'border'], ['p:cap', 'Close to the capital', 'cap'], ['p:dayw', 'Winter daylight', 'dayw'], ['p:setw', 'Late winter sunsets', 'setw'], ['p:wclo', 'Mild winters', 'wclo'], ['p:wchi', 'Warm summers', 'wchi'], ['p:wcpr', 'Dry climate', 'wcpr'], ['p:wcsun', 'Sunny climate', 'wcsun'], ['p:bb100', 'Fast broadband', 'bb100'], ['p:fim2', 'Home prices (Finland)', 'fim2']];
+var PLAYERS = [['p:city', 'Close to a big city', 'city'], ['p:rail', 'Close to a railway', 'rail'], ['p:lake', 'Close to a lake', 'lake'], ['p:coast', 'Close to the sea', 'coast'], ['p:alt', 'Terrain height', 'alt'], ['p:relief', 'Mountainous terrain', 'relief'], ['p:pop10', 'Residents within 10 km', 'pop10'], ['p:g5', 'Population growth', 'g5'], ['p:border', 'Close to a border', 'border'], ['p:cap', 'Close to the capital', 'cap'], ['p:dayw', 'Winter daylight', 'dayw'], ['p:setw', 'Late winter sunsets', 'setw'], ['p:wclo', 'Mild winters', 'wclo'], ['p:wchi', 'Warm summers', 'wchi'], ['p:wcpr', 'Dry climate', 'wcpr'], ['p:wcsun', 'Sunny climate', 'wcsun'], ['p:bb100', 'Fast broadband', 'bb100'], ['p:fim2', 'Home prices (Finland)', 'fim2'], ['p:atland', 'Building land (Austria)', 'atland'], ['p:behouse', 'House prices (Belgium)', 'behouse'], ['p:nlwoz', 'Home values (Netherlands)', 'nlwoz']];
 function playerKey(layer) { var m = /^p:(.+)$/.exec(layer || ''); return m ? m[1] : null; }
 function paramSurface(r, k) { var pc = pctOf(r, k); if (pc == null) return null; return PARAM[k].dir < 0 ? 100 - pc : pc; }
 

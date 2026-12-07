@@ -588,3 +588,9 @@ html.bizmode,body.bizmode{--navy:#0B4D4C;--blue:#0F7C7A;--cyan:#2AA59F;--r0:#E5E
 
 /* r28: the evidence actions under the result count wrap instead of hiding three of four chips in a 230px scroller */
 #nz-evidence-actions{flex-wrap:wrap;overflow:visible;row-gap:6px}
+
+/* r29: phones and tablets: breadcrumbs and footer links get a finger-sized tap area (audit found 20-23 px) */
+@media (pointer:coarse){.crumbs a{display:inline-block;padding:7px 2px;margin:-4px 0}.studio-line a,.studio a{display:inline-block;padding:6px 0}}
+
+/* r29 accessibility (axe, WCAG AA): the amber labels on the home cards were 2.3:1 */
+.td-card>small{color:color-mix(in srgb,var(--amber) 50%,var(--ink))}

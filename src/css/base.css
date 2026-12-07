@@ -5,8 +5,8 @@
 @font-face{font-family:"Public Sans";font-style:normal;font-display:swap;font-weight:100 900;src:url(/assets/fonts/public-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
-  --paper:#F2F4F0; --surface:#FFFFFF; --surface-2:#F7F8F5; --ink:#132238; --ink-2:#465467; --ink-3:#6B7686;
-  --line:#DCE1DA; --line-2:#C9D0C7; --navy:#0B2E5C; --brand-ink:#0B2E5C; --blue:#1E6FD9; --cyan:#1FA3C8; --green:#3E9B4F; --amber:#E89B16; --sun:#F5B700;
+  --paper:#F2F4F0; --surface:#FFFFFF; --surface-2:#F7F8F5; --ink:#132238; --ink-2:#465467; --ink-3:#5C6777;
+  --line:#DCE1DA; --line-2:#C9D0C7; --navy:#0B2E5C; --brand-ink:#0B2E5C; --blue:#1A62C2; --cyan:#1FA3C8; --green:#3E9B4F; --amber:#E89B16; --sun:#F5B700;
   --good:#1D7A55; --good-bg:#E4F3EA; --mid:#8A6100; --mid-bg:#FBF1D6; --bad:#B23A3A; --bad-bg:#FBE7E5;
   --r0:#E7ECF1; --r1:#C5E4D2; --r2:#86C9A2; --r3:#35A6A3; --r4:#1E6FD9; --r5:#0B2E5C;
   --out:#D3D8D2; --novalue:#EEF1EC;
@@ -289,7 +289,7 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
 .studio{margin:28px auto;max-width:1100px}.studio h2{margin:0 0 12px}
 .studio-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .studio-l li{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.studio-l a{font-weight:700}.studio-l span{font-size:.9em;color:var(--muted,#5b6670)}
+.studio-l a{font-weight:700}.studio-l span{font-size:.9em;color:var(--ink-3)}
 .cap-toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}.cap-toc a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
 .cap-grid>.card+.card{margin-top:0}.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.cap h3{margin:0 0 6px;font-size:1.05rem}.cap p{margin:0 0 6px}
 .cap-hist{padding-left:18px}.cap-hist li{margin:0 0 6px}.cap-hist time{font-weight:700;margin-right:6px}

@@ -39,7 +39,7 @@ var NZCardUI = (function () {
   }
   function emblem(record) {
     record=record||{};
-    return '<span class="nz-emblem" data-place-emblem="'+escape(record.id||'')+'" data-emblem-name="'+escape(record.name||'this place')+'" aria-label="Municipal arms unavailable for '+escape(record.name||'this place')+'"><svg class="nz-shield" viewBox="0 0 24 28" width="22" height="26" aria-hidden="true"><path d="M2 2h20v11c0 7-5 11-10 13C7 24 2 20 2 13z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/></svg></span>';
+    return '<span class="nz-emblem" data-place-emblem="'+escape(record.id||'')+'" data-emblem-name="'+escape(record.name||'this place')+'" role="img" aria-label="Municipal arms unavailable for '+escape(record.name||'this place')+'"><svg class="nz-shield" viewBox="0 0 24 28" width="22" height="26" aria-hidden="true"><path d="M2 2h20v11c0 7-5 11-10 13C7 24 2 20 2 13z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/></svg></span>';
   }
   function validEmblem(item,id) {
     return !!(item && item.place_id===id && item.permitted_use_reviewed===true && /^\/assets\/arms\/[A-Za-z0-9_.-]+\.(svg|png|webp)$/.test(item.asset||'') && !item.asset.includes('..') && /^[a-f0-9]{64}$/.test(item.sha256||'') && item.attribution && item.licence && /^https:\/\//.test(item.source_url||'') && item.reviewed_by && /^\d{4}-\d{2}-\d{2}$/.test(item.reviewed_on||''));

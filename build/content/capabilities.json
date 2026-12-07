@@ -182,6 +182,10 @@
  ],
  "history": [
   {
+   "date": "2026-12-07",
+   "text": "Official home and land prices for Austria (STATISTIK AUSTRIA), Belgium (Statbel) and the Netherlands (CBS WOZ values) on place pages, in the app and on the Atlas; stronger text contrast across the site (WCAG AA), finger-sized breadcrumbs on phones, fuller search descriptions for the ranking directories."
+  },
+  {
    "date": "2026-12-06",
    "text": "Measured climate for every place (WorldClim 2.1: warmest-month highs, coldest-month lows, rain and snow, solar energy) on place pages, as map layers and as filters; fixed broadband for every French commune (Arcep); all large lakes on the country Atlases; city names never under the map controls."
   },

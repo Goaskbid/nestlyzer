@@ -164,5 +164,15 @@ check('A4 no retired product name in published sources', 'MunicipalityRank' not 
 today = datetime.date.today().isoformat()
 cap = json.load(open(os.path.join(SITE, 'data/capabilities.json')))
 check('I no change-history date in the future', all(h['date'] <= today for h in cap.get('history', [])), str([h['date'] for h in cap.get('history', []) if h['date'] > today]))
+# r31 (owner: copyright everywhere): every kind of page names the rights holder
+cp_miss = [f for f in ['index.html', 'press/index.html', 'embed/index.html', 'atlas/explorer/index.html', 'rankings/households/ch/young-family/index.html', 'switzerland/zurich/meilen/index.html'] if os.path.isfile(os.path.join(SITE, f)) and not re.search(r'name="?copyright"? content="?\u00a9 2026', rd(f))]
+check('IP every kind of page carries a copyright notice', not cp_miss, str(cp_miss))
+# r31 widgets for other websites: every credit link in the generated code points to a published page
+EI = os.path.join(SITE, 'data/embed/index.json')
+if os.path.isfile(EI):
+    ei = json.load(open(EI)); miss = [u for c in ei['rankPaths'].values() for u in c.values() if not exists(u)] + [u for u in ei['countryPaths'].values() if not exists(u)]
+    check('W widget credit links point to published pages', not miss, str(miss[:5]))
+    check('W every country has widget data', all(os.path.isfile(os.path.join(SITE, 'data/embed/' + c[0] + '.json')) for c in ei['countries']))
+    check('W the widget page exists and is not indexed', exists('/embed/w/') and 'noindex' in rd('embed/w/index.html'))
 print(f'SITE INTEGRITY: {"PASS" if not fails else "FAIL"} ({len(urls)} sitemap URLs, {len(fails)} failed checks)')
 sys.exit(1 if fails else 0)

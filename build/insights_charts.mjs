@@ -120,6 +120,47 @@ export function charts({ esc, fmt }) {
     }
     return '';
   }
+  /* r31 (owner: "really strong explanations, non AI sounding text for all charts"): every bar, before-and-after and
+     small-multiple chart gets a short plain reading computed from its own numbers. Sentences the caption already makes
+     (the same leader named) are left out, so nothing is said twice. */
+  const r1 = (x) => x < 10 ? fmt(x, 1) : fmt(x, 0);
+  const said = (cap, name) => !!name && plain(cap || '').toLowerCase().includes(name.toLowerCase());
+  const nameOf = (h) => plain(h).replace(/\s*\(.*$/, '').slice(0, 60);
+  function barsRead(rows, o) {
+    const R = rows.filter((r) => fin(r.v)); if (R.length < 4) return '';
+    const by = R.slice().sort((a, b) => b.v - a.v), hi = by[0], lo = by[by.length - 1], sec = by[1], f = (r) => plain(o.fmt(r.v, r)), md = median(R.map((r) => r.v));
+    const H = nameOf(hi.label), L = nameOf(lo.label), out = [];
+    if (!said(o.caption, H) || !said(o.caption, L)) {
+      let s = `${H} is highest at ${f(hi)}, ${L} lowest at ${f(lo)}.`;
+      if (lo.v > 0 && hi.v / lo.v >= 1.5) s += ` The top value is ${r1(hi.v / lo.v)} times the bottom one.`;
+      else if (lo.v < 0 && hi.v > 0) { const pos = R.filter((r) => r.v > 0).length; s += ` ${pos} of ${R.length} are above zero, ${R.length - pos} below.`; }
+      out.push(s);
+    }
+    const near = md ? R.filter((r) => Math.abs(r.v - md) <= Math.abs(md) * 0.1).length : 0, span = hi.v - lo.v;
+    if (span && Math.abs(hi.v - sec.v) / span > 0.25) out.push(`${H} stands well clear: the gap to ${nameOf(sec.label)} in second place is larger than a quarter of the whole range.`);
+    else if (md && near / R.length >= 0.6) out.push(`Most entries sit within ten per cent of the middle value (${plain(o.fmt(md, by[Math.floor(by.length / 2)]))}), so neighbouring places in the order differ only slightly.`);
+    else if (md && R.length >= 8) out.push(`The middle of the list is ${plain(o.fmt(md, by[Math.floor(by.length / 2)]))}.`);
+    return out.join(' ');
+  }
+  function arrowsRead(rows, o) {
+    const R = rows.filter((r) => fin(r.a) && fin(r.b)); if (R.length < 4) return '';
+    const g = (r) => (r.b - r.a) * (o.better || 1), by = R.slice().sort((x, y) => g(y) - g(x)), top = by[0], bot = by[by.length - 1], f = (v) => plain(o.fmt(v));
+    const T = nameOf(top.label), B = nameOf(bot.label), s = [];
+    if (o.better && !o.neutral) { const ok = R.filter((r) => g(r) > 0).length; s.push(`${ok} of ${R.length} moved the right way, ${R.length - ok} did not.`); }
+    else { const up = R.filter((r) => r.b > r.a).length; s.push(`${up} of ${R.length} rose, ${R.length - up} fell or held.`); }
+    if (!said(o.caption, T) && g(top) > 0) s.push(`The largest ${o.better && !o.neutral ? 'improvement' : 'rise'} was in ${T}, from ${f(top.a)} to ${f(top.b)}.`);
+    if (!said(o.caption, B) && g(bot) < 0) s.push(`The largest ${o.better && !o.neutral ? 'step back' : 'fall'} was in ${B}, from ${f(bot.a)} to ${f(bot.b)}.`);
+    return s.join(' ');
+  }
+  function multiplesRead(items, o) {
+    if (o.mixed) return '';
+    const R = items.filter((it) => it.y && it.y.length > 1).map((it) => ({ n: nameOf(it.label), a: it.y[0], b: it.y[it.y.length - 1] })); if (R.length < 3) return '';
+    const f = (v) => plain(o.fmt ? o.fmt(v) : nf(v)), by = R.slice().sort((x, y) => (y.b[1] - y.a[1]) - (x.b[1] - x.a[1])), up = by[0], dn = by[by.length - 1], s = [];
+    if (up.b[1] > up.a[1]) s.push(`${up.n} rose the most, from ${f(up.a[1])} in ${up.a[0]} to ${f(up.b[1])} in ${up.b[0]}.`);
+    if (dn.b[1] < dn.a[1]) s.push(`${dn.n} fell the most, from ${f(dn.a[1])} in ${dn.a[0]} to ${f(dn.b[1])} in ${dn.b[0]}.`);
+    return s.join(' ');
+  }
+  const readP = (t) => t ? `<p class="ins-read"><b>What it shows.</b> ${esc(t)}</p>` : '';
   function fig(title, d, m, caption, extra) {
     return `<figure class="ins-fig"><figcaption class="ins-ft">${esc(title)}</figcaption><div class="v-d">${d}</div><div class="v-m">${m}</div>${extra || ''}${caption ? `<p class="ins-cap">${caption}</p>` : ''}</figure>`;
   }
@@ -137,13 +178,13 @@ export function charts({ esc, fmt }) {
         const md = median(vals), rel = md ? (r.v - md) / Math.abs(md) * 100 : null, tip = `${plain(r.label)}: ${plain(o.fmt(r.v, r))}, number ${i + 1} of ${rows.length}` + (fin(rel) && Math.abs(rel) >= 1 && Math.abs(rel) < 1000 ? `, ${fmt(Math.abs(rel), 0)}% ${rel > 0 ? 'above' : 'below'} the middle value` : '') + (r.note ? ` (${plain(r.note)})` : '');
         return `<li${r.hl ? ' class="hl"' : ''}${tipA(tip)}>${o.noMedal ? '' : `<span class="hb-r">${medal(i) || `<small>${i + 1}</small>`}</span>`}<span class="hb-l">${r.label}</span><span class="hb-t">${lo < 0 ? `<b class="z" style="left:${z.toFixed(1)}%"></b>` : ''}<i class="${tone}" style="left:${left.toFixed(1)}%;width:${w.toFixed(1)}%"></i></span><span class="hb-v">${esc(o.fmt(r.v, r))}${r.note ? `<small>${esc(r.note)}</small>` : ''}</span></li>`;
       }).join('');
-      return `<figure class="ins-fig">${o.title ? `<figcaption class="ins-ft">${esc(o.title)}</figcaption>` : ''}<ol class="hb${o.noMedal ? ' nm' : ''}">${li}</ol>${o.caption ? `<p class="ins-cap">${o.caption}</p>` : ''}</figure>`;
+      return `<figure class="ins-fig">${o.title ? `<figcaption class="ins-ft">${esc(o.title)}</figcaption>` : ''}<ol class="hb${o.noMedal ? ' nm' : ''}">${li}</ol>${o.noRead ? '' : readP(barsRead(rows, o))}${o.caption ? `<p class="ins-cap">${o.caption}</p>` : ''}</figure>`;
     },
     /* before -> after rows: [{label, a, b}] */
     arrows(rows, o) {
       const all = rows.flatMap((r) => [r.a, r.b]), lo = Math.min(...all, o.zero ? 0 : Infinity), hi = Math.max(...all), span = hi - lo || 1, P = (v) => ((v - lo) / span * 96 + 2).toFixed(1);
       const li = rows.map((r) => { const up = (r.b > r.a) === (o.better >= 0), l = Math.min(r.a, r.b), w = Math.abs(r.b - r.a); return `<li${tipA(`${plain(r.label)}: from ${plain(o.fmt(r.a))} to ${plain(o.fmt(r.b))}` + (r.note ? `, ${plain(r.note)}` : '') + (o.better ? (up ? ', the right direction' : ', the wrong direction') : ''))}><span class="hb-l">${r.label}</span><span class="ar-t">${o.zero && lo < 0 ? `<b class="z" style="left:${P(0)}%"></b>` : ''}<i class="ln ${up ? 'g' : 'b'}" style="left:${P(l)}%;width:${(w / span * 96).toFixed(1)}%"></i><i class="a" style="left:${P(r.a)}%"></i><i class="h ${up ? 'g' : 'b'}" style="left:${P(r.b)}%"></i></span><span class="hb-v">${esc(o.fmt(r.a))} → <b>${esc(o.fmt(r.b))}</b></span></li>`; }).join('');
-      return `<figure class="ins-fig"><figcaption class="ins-ft">${esc(o.title)}</figcaption><ol class="ar">${li}</ol><div class="ins-leg"><span><i class="a"></i> ${esc(o.aLabel)}</span>${o.neutral ? `<span><i class="h g"></i> ${esc(o.bLabel)}: rose</span><span><i class="h b"></i> fell</span>` : `<span><i class="h g"></i> ${esc(o.bLabel)}: better</span><span><i class="h b"></i> worse</span>`}</div>${o.caption ? `<p class="ins-cap">${o.caption}</p>` : ''}</figure>`;
+      return `<figure class="ins-fig"><figcaption class="ins-ft">${esc(o.title)}</figcaption><ol class="ar">${li}</ol><div class="ins-leg"><span><i class="a"></i> ${esc(o.aLabel)}</span>${o.neutral ? `<span><i class="h g"></i> ${esc(o.bLabel)}: rose</span><span><i class="h b"></i> fell</span>` : `<span><i class="h g"></i> ${esc(o.bLabel)}: better</span><span><i class="h b"></i> worse</span>`}</div>${readP(arrowsRead(rows, o))}${o.caption ? `<p class="ins-cap">${o.caption}</p>` : ''}</figure>`;
     },
     /* small multiples: items [{label (html), y: [[year, v]], note}] with a shared or own scale */
     multiples(items, o) {
@@ -156,13 +197,13 @@ export function charts({ esc, fmt }) {
         const step = Math.max(1, Math.ceil(it.y.length / 8)), pick = it.y.filter((p, k) => k % step === 0 || k === it.y.length - 1);
         return `<div class="sm${it.hl ? ' hl' : ''}"${tipA(plain(it.label) + ': ' + pick.map((p) => p[0] + ' ' + plain(o.fmt ? o.fmt(p[1]) : nf(p[1]))).join(', '))}><div class="sm-h">${it.label}</div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${zero}<polyline points="${it.y.map((p) => X(p[0]) + ',' + Y(p[1])).join(' ')}" class="sl ${it.tone || ''}" vector-effect="non-scaling-stroke"/></svg><div class="sm-v"><b>${esc(o.fmt(last[1]))}</b> <span>${last[0]}</span>${it.note ? ` <em class="${it.tone || ''}">${esc(it.note)}</em>` : ''}</div></div>`;
       }).join('');
-      return `<figure class="ins-fig"><figcaption class="ins-ft">${esc(o.title)}</figcaption><div class="sms">${cards}</div>${o.caption ? `<p class="ins-cap">${o.caption}</p>` : ''}</figure>`;
+      return `<figure class="ins-fig"><figcaption class="ins-ft">${esc(o.title)}</figcaption><div class="sms">${cards}</div>${readP(multiplesRead(items, o))}${o.caption ? `<p class="ins-cap">${o.caption}</p>` : ''}</figure>`;
     },
     /* league table that turns into cards on phones (page() labels every cell) */
     league(head, rows) { const lab = head.map((h) => String(h).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')); return `<div class="ins-tw"><table class="ins-league"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-l="${lab[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; },
     CSS: `<style>
 .ins-fig{max-width:1000px;margin:18px 0 10px;background:var(--surface,#fff);border:1px solid var(--line,#dde3e8);border-radius:16px;padding:14px 14px 8px;max-width:100%;overflow:hidden}
-.ins-ft{font-weight:700;font-size:16px;line-height:1.35;margin:0 0 8px}.ins-cap{font-size:14px;color:var(--ink-2,#46505c);line-height:1.55;margin:8px 2px 4px}
+.ins-ft{font-weight:700;font-size:16px;line-height:1.35;margin:0 0 8px}.ins-read{font-size:14.5px;line-height:1.6;margin:12px 2px 4px;color:var(--ink,#132238)}.ins-read b{font-weight:700}.ins-cap{font-size:14px;color:var(--ink-2,#46505c);line-height:1.55;margin:8px 2px 4px}
 .ins-fig svg{width:100%;height:auto;display:block;font-family:inherit;overflow:visible}.v-m{display:none}.v-d svg{max-width:860px;margin:0 auto}
 @media (max-width:640px){.v-d{display:none}.v-m{display:block}.ins-fig{padding:10px 8px 6px;border-radius:12px;margin-left:-4px;margin-right:-4px}}
 .ins-fig .g{stroke:var(--line,#dde3e8);stroke-width:1}.ins-fig .md{stroke:#8a97a6;stroke-dasharray:4 4;stroke-width:1}.ins-fig .tk{font-size:11px;fill:var(--ink-3,#6b7785)}.ins-fig .ax{font-size:12.5px;font-weight:650;fill:var(--ink,#132238)}

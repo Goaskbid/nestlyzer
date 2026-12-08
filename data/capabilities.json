@@ -1145,6 +1145,10 @@
  "history": [
   {
    "date": "2026-12-07",
+   "text": "Country groups such as Benelux, DACH and the Nordics open as one detailed hexagon map built from their members' own places. Place pages show the climate month by month (WorldClim 2.1). Places link to their Wikidata item where the official code matches, and the Atlas shows data centres from Wikidata."
+  },
+  {
+   "date": "2026-12-07",
    "text": "The Atlas draws the far north correctly again, keeps towns on land and inside their own country, has twice as many hexagons and no pins that lead nowhere. Rankings link every place that has a page of its own; the counts on every page come from one published source (data/facts.json); a new Key facts page explains coverage, sources and method. The page design is calmer and the press page is a full press kit."
   },
   {

@@ -38,3 +38,35 @@ test('Citation boxes set their own ink and paper (readable in light and dark)', 
   const c = src('src/css/r31.css');
   assert.match(c, /\.pk-cite\{[^}]*background:var\(--surface-2\)/); assert.match(c, /\.pk-cite p\{color:var\(--ink\)/);
 });
+
+// owner 7 Dec: "atlas and site take forever to load", "atlas is unusable this way", "i instructed to always load some in
+// the back", "chart of the day needs really strong explanations; a nice non AI sounding text for all charts".
+test('Atlas speed: hexes are filled in short paths (one 100,000-cell path took Chrome 19 s on the world map)', () => {
+  const r = src('src/atlas-explorer/renderer.js');
+  assert.match(r, /q0 \+= 160/); assert.doesNotMatch(r, /byC\[c\]\.forEach\(function \(j\) \{ hexPath/);
+});
+test('Atlas speed: shard files are fetched once, without a 404 for a .gz copy that is not published', () => {
+  const e = src('src/atlas-explorer/explorer.js');
+  assert.doesNotMatch(e, /A\.json\('\/data\/[cx]\/'\+(cc|state\.country)\+'\.json'\)/); assert.doesNotMatch(e, /'\/data\/c\/'\+cc\+'\.json\.gz'/);
+});
+test('Background loading: every page warms the Atlas when the browser is idle, except on data saver or 2G', () => {
+  const t = src('src/top/top.js'); assert.match(t, /requestIdleCallback/); assert.match(t, /saveData/);
+});
+test('Charts explain themselves: a plain reading on bars, before-and-after and small multiples; the chart of the day carries it', () => {
+  const c = src('build/insights_charts.mjs');
+  for (const f of ['barsRead', 'arrowsRead', 'multiplesRead']) assert.match(c, new RegExp('function ' + f));
+  assert.match(c, /<b>What it shows\.<\/b>/);
+  assert.match(src('build/insights.mjs'), /ins-today-why/); assert.match(src('build/build_site.mjs'), /Why it matters\./); assert.match(src('src/today/today.js'), /What the chart shows\./);
+  assert.doesNotMatch(src('build/insights.mjs'), / — \$\{/, 'no dash-joined captions');
+  if (has('insights/cost-of-living/index.html')) assert.match(src('insights/cost-of-living/index.html'), /class="ins-read"/);
+});
+test('Widgets for other websites: place card, best places and place search, with a visible credit link (owner: "we need backlinks")', () => {
+  const b = src('build/build_site.mjs'), w = src('src/embed/widget.html'), e = src('src/embed/builder.js');
+  assert.match(b, /write\('data\/embed\/' \+ cc \+ '\.json'/); assert.match(b, /page\(\{ p: '\/embed\/'/); assert.match(b, /href="\/embed\/">Widgets for your website/);
+  for (const k of ["w==='place'", "w==='search'"]) assert.ok(w.includes(k), k);
+  assert.match(w, /noindex/); assert.match(w, /credentials:'omit'/); assert.doesNotMatch(w, /https?:\/\/(?!nestlyzer\.com)[a-z]/i, 'nothing loaded from other hosts');
+  assert.match(e, /<p style="font:13px\/1\.4 system-ui,sans-serif;margin:6px 0 0"><a href="/, 'the code carries a plain link back');
+  for (const k of ['town', 'agency', 'estate', 'school', 'press', 'operator']) assert.match(e, new RegExp(k + ': \\['));
+  assert.match(src('cloudflare/_headers'), /\/embed\/w\/\*\n  ! X-Frame-Options/);
+  assert.match(src('src/top/top.js'), /nz-share-b/); assert.match(src('src/top/top.js'), /embed\/w\/?/);
+});

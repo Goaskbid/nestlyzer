@@ -13,3 +13,6 @@
 /_packs/*
   Cache-Control: public, max-age=3600
   X-Robots-Tag: noindex
+/embed/w/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *

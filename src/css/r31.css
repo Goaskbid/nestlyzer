@@ -95,3 +95,10 @@ main .nz-embed[open] summary{margin-bottom:6px}
 .pk-shot figcaption{margin-top:8px;font-size:.9rem;color:var(--ink-2);line-height:1.45}
 .pk-shot figcaption a{font-weight:600;white-space:nowrap;margin-left:4px}
 @media (max-width:640px){.pk-text{padding-right:0}.pk-copy{position:static;margin-top:10px}.pk-cite{padding-right:16px}}
+/* r31: one-click "Add this to your website" band on place, ranking, country and region pages */
+main .nz-share{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin:14px 0 18px;padding:16px 18px;border:1px solid var(--line);border-left:5px solid var(--amber,#E8B53A);border-radius:14px;background:var(--surface);max-width:100%;box-sizing:border-box}
+main .nz-share-t{flex:1 1 320px;min-width:0}main .nz-share-t b{display:block;font-size:1.08rem;margin-bottom:4px;color:var(--ink)}main .nz-share-t span{display:block;color:var(--ink-2);font-size:.95rem;line-height:1.5}
+main .nz-share-a{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}main .nz-share-a a{font-weight:600}
+main .nz-share-b{min-height:44px;padding:0 20px;font-weight:700}
+main .nz-share-c{flex:1 1 100%;min-width:0}main .nz-share-c summary{cursor:pointer;color:var(--ink-2);font-size:.9rem}
+main .nz-share-c textarea{width:100%;box-sizing:border-box;margin-top:6px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2,#f3f5f7);color:var(--ink)}

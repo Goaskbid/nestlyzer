@@ -175,14 +175,18 @@ export function buildAtlas(H) {
   const dataTag = (dir, obj) => `<script type="application/json" id="at-data" data-src="${gzw(dir, 'data.json.gz', obj)}"></script>`;
   const NEAR = {};   // NZ15-02: real place records for the world map's nearby lists
   const index = []; const WORLD = { m: new Map(), countries: [], cities: [], info: [] };
-  for (const c of countries) {
-    let full; try { full = loadCountry(c.cc); } catch (e) { continue; }
+  /* r30 (owner: "when i select a country or cluster in hex, show me a granular hex map"): a country group is drawn by the same
+     pipeline as a country, from its members' own places, cells and figures (scores stay compared within each country). */
+  const GROUPS_A = [['benelux', 'Benelux', 'BE NL LU'], ['dach', 'DACH', 'DE AT CH LI'], ['nordics', 'Nordics', 'DK FI IS NO SE'], ['baltics', 'Baltics', 'EE LV LT'], ['iberia', 'Iberia', 'ES PT'], ['british_isles', 'British Isles', 'UK IE'], ['visegrad', 'Visegrád', 'CZ HU PL SK'], ['balkans', 'Balkans', 'AL BG HR MK RO RS SI'], ['north_america', 'North America', 'US CA'], ['latin_america', 'Latin America', 'AR BR CO MX'], ['east_asia', 'East Asia', 'CN HK JP KR TW'], ['southeast_asia', 'Southeast Asia', 'ID MY PH SG TH VN']];
+  const GROUP_OUT = {};
+  const ONE = (c, full, G) => {
+    const inC = (x) => G ? G.members.some((m) => ccIs(x, m)) : ccIs(x, c.cc);
     const recs = full.recs.filter((r) => fin(r.lat) && fin(r.lon) && !r.whole);
     const NP = recs.length === c.n ? fmtInt(c.n) + ' places' : fmtInt(recs.length) + ' mapped places';   // r30 (owner audit A7): the map's count is labelled when it differs from the country's ranked total
-    if (recs.length < 3) continue;
+    if (recs.length < 3) return;
     // world map: every place also lands in a coarse world tile (Miller projection, about 0.55 degrees)
-    const ci = WORLD.countries.length; WORLD.countries.push(c);
-    for (const r of recs) {
+    const ci = G ? -1 : WORLD.countries.length; if (!G) WORLD.countries.push(c);
+    for (const r of (G ? [] : recs)) {
       const x = r.lon, y = 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * r.lat * Math.PI / 180)) * 180 / Math.PI, s = 0.55;
       const q = (Math.sqrt(3) / 3 * x - y / 3) / s, rr = (2 / 3 * y) / s; let cx = q, cz = rr, cy = -cx - cz, rx = Math.round(cx), ry = Math.round(cy), rz = Math.round(cz); const dx = Math.abs(rx - cx), dy = Math.abs(ry - cy), dz = Math.abs(rz - cz); if (dx > dy && dx > dz) rx = -ry - rz; else if (dy > dz) ry = -rx - rz; else rz = -rx - ry;
       const k = rx + ',' + rz; let o = WORLD.m.get(k); if (!o) WORLD.m.set(k, o = { q: rx, r: rz, pop: 0, n: 0, area: 0, alt: 0, altN: 0, shore: Infinity, lake: 0, kg: {}, cc: {}, top: null, topP: -1 });
@@ -319,8 +323,8 @@ export function buildAtlas(H) {
           for (let j = 1; j + 1 < rv.length; j += 2) { const lo = rv[j], la = um(rv[j + 1]); if (lo < lx0 || lo > lx1 || la < by0 - 0.2 || la > by1 + 0.2) { flush(); continue; } const x = lo * B.kx; if (onLand(x, la)) run.push(q2(x), q2(la)); else flush(); } flush(); } }
       const inCells = (lon, lat) => { const x = lon * B.kx, y = lat, q = Math.round((S3 / 3 * x - y / 3) / sf), r0 = Math.round((2 / 3 * y) / sf); for (const [a, b] of [[0, 0], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]]) { const e = cells.get((q + a) + ',' + (r0 + b)); if (e && grpOf[e[0]] === 0) return true; } return false; };   // the mainland map (insets are drawn apart), or right beside its coast
       const PS = poiSources(), q3 = (v) => Math.round(v / B.s * 1000) / 1000, PLB = [], plb = (t) => { let i = PLB.indexOf(t); if (i < 0) { i = PLB.length; PLB.push(t); } return i; };
-      const whs = PS.whs.filter((w) => (!PS.wcc[w.id] || !PS.wcc[w.id].length || PS.wcc[w.id].some((x) => ccIs(x, c.cc))) && inCells(w.lon, w.lat)).map((w) => [w.id, w.name, w.cat, q3(w.lon * B.kx), q3(w.lat), w.year]);
-      const poi = PS.pts.filter((x) => (!x.cc || ccIs(x.cc, c.cc)) && inCells(x.lon, x.lat)).map((x) => [x.k, x.name, q3(x.lon * B.kx), q3(x.lat), plb(x.label), x.detail]);
+      const whs = PS.whs.filter((w) => (!PS.wcc[w.id] || !PS.wcc[w.id].length || PS.wcc[w.id].some((x) => inC(x))) && inCells(w.lon, w.lat)).map((w) => [w.id, w.name, w.cat, q3(w.lon * B.kx), q3(w.lat), w.year]);
+      const poi = PS.pts.filter((x) => (!x.cc || inC(x.cc)) && inCells(x.lon, x.lat)).map((x) => [x.k, x.name, q3(x.lon * B.kx), q3(x.lat), plb(x.label), x.detail]);
       return { f: Math.round(sf / B.s * 1e5) / 1e5, n: cells.size, rows: enc, pl: PL, fi: FI, nall: ROSTER.length, rail, whs, poi, fk: FK, plb: PLB, roster: ROSTER, roads, lakes, rivers };
     })();
     const big = recs.slice().sort((a, b) => (b.popNow || b.population || 0) - (a.popNow || a.population || 0)).slice(0, 18);
@@ -355,17 +359,19 @@ export function buildAtlas(H) {
       v('homicide') && ['shield', 'Homicides', fmt(v('homicide')[0], 1) + ' per 100,000', 'World Bank, ' + v('homicide')[1]],
     ].filter(Boolean);
     const has = (k) => k === 'terrain' || (k === 'people' ? tiles.some((t) => t[6] > 0) : k === 'growth' ? tiles.some((t) => t[7] != null) : tiles.some((t) => t[8 + CATS.indexOf(k)] >= 0));
-    WORLD.cities.push(...big.slice(0, 10).map((r) => [r.name, r.lon, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * r.lat * Math.PI / 180)) * 180 / Math.PI, r.popNow || r.population || 0, PAGES[r.id] || null]));
-    for (const r of recs) if (fin(r.lat) && fin(r.lon)) { const key = Math.floor(r.lon / 10) + '_' + Math.floor(r.lat / 10); (NEAR[key] = NEAR[key] || []).push([String(r.name).slice(0, 40), Math.round(r.lat * 1e4) / 1e4, Math.round(r.lon * 1e4) / 1e4, ci, String(r.oid), r.popNow || r.population || 0]); }
-    WORLD.info[ci] = { href: '/' + cslug(c.cc) + '/atlas/', n: recs.length, pop: totPop, v: { income: v('gni_pc_ppp') ? v('gni_pc_ppp')[0] : null, debt: fin(DEBT.values[c.cc]) ? DEBT.values[c.cc] : null, life: v('life_expectancy') ? v('life_expectancy')[0] : null, renew: v('renewable_power') ? v('renewable_power')[0] : null, broadband: v('broadband') ? v('broadband')[0] : null, unemp: v('unemployment') ? v('unemployment')[0] : null, homicide: v('homicide') ? v('homicide')[0] : null } };
+    if (!G) WORLD.cities.push(...big.slice(0, 10).map((r) => [r.name, r.lon, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * r.lat * Math.PI / 180)) * 180 / Math.PI, r.popNow || r.population || 0, PAGES[r.id] || null]));
+    for (const r of (G ? [] : recs)) if (fin(r.lat) && fin(r.lon)) { const key = Math.floor(r.lon / 10) + '_' + Math.floor(r.lat / 10); (NEAR[key] = NEAR[key] || []).push([String(r.name).slice(0, 40), Math.round(r.lat * 1e4) / 1e4, Math.round(r.lon * 1e4) / 1e4, ci, String(r.oid), r.popNow || r.population || 0]); }
+    if (!G) WORLD.info[ci] = { href: '/' + cslug(c.cc) + '/atlas/', n: recs.length, pop: totPop, v: { income: v('gni_pc_ppp') ? v('gni_pc_ppp')[0] : null, debt: fin(DEBT.values[c.cc]) ? DEBT.values[c.cc] : null, life: v('life_expectancy') ? v('life_expectancy')[0] : null, renew: v('renewable_power') ? v('renewable_power')[0] : null, broadband: v('broadband') ? v('broadband')[0] : null, unemp: v('unemployment') ? v('unemployment')[0] : null, homicide: v('homicide') ? v('homicide')[0] : null } };
     // NZ12-02: region figures come straight from the records of each region, never from the drawing grid
     const RST = RG.names.map(() => ({ pop: 0, n: 0, s: CATS.map(() => [0, 0]) }));
     recs.forEach((r) => { const o = RST[RG.of(r)]; if (!o) return; const pop = r.popNow || r.population || 0; o.pop += pop; o.n++; const cat = catOf(r); CATS.forEach((k, j) => { if (fin(cat[k])) { o.s[j][0] += cat[k] * pop; o.s[j][1] += pop; } }); });
     const rstat = RST.map((o) => [Math.round(o.pop), o.n, ...o.s.map(([a, b]) => b > 0 ? Math.round(a / b * 10) / 10 : -1)]);
     const FINEPAGE = Object.assign({}, FINE); delete FINEPAGE.roster;
     const data = { regions: RG.names, cc: c.cc, name: c.name, s: B.s, kx: B.kx, gc: GC, shown: Math.min(18, cities.length), ni: NI, layers: LAYERS.filter((l) => has(l[0])).map((l) => [l[0], l[1], l[2]]), cats: CATS, tiles, cities, fine: FINEPAGE, rstat, atl: countries.filter((x) => (x.n || 0) >= 3).map((x) => [x.cc, x.name, '/' + cslug(x.cc) + '/atlas/']).sort((a, b) => a[1].localeCompare(b[1])), evp: Object.fromEntries(CATS.map((k) => { const e = EVP[k]; return [k, { y: e.y1 ? (e.y0 === e.y1 ? String(e.y1) : e.y0 + '\u2013' + e.y1) : '', src: [...e.src.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]), n: e.n }]; })) };
-    const slug = cslug(c.cc), p = '/' + slug + '/atlas/';
+    if (G) { data.members = G.members; const RI = 12 + CATS.length; FINE.roster.forEach((e, i) => { if (recs[i]) e[RI] = recs[i].id; }); }   // group rosters carry full place ids (CC:oid)
+    const slug = G ? '' : cslug(c.cc), p = G ? '/atlas/groups/' + G.id + '/' : '/' + slug + '/atlas/';
     data.fine.rsrc = gzw(p.replace(/^\//, ''), 'places.json.gz', { v: 1, cc: c.cc, n: FINE.roster.length, rows: FINE.roster }); // the complete roster
+    if (G) { GROUP_OUT[G.id] = { name: c.name, members: G.members, n: recs.length, data: gzw(p.replace(/^\//, ''), 'data.json.gz', data) }; return; }
     // crawlable text: what the map shows, in figures
     const bestPlace = (k) => recs.filter((r) => (r.popNow || r.population || 0) >= 5000 && fin(catOf(r)[k])).sort((a, b) => catOf(b)[k] - catOf(a)[k])[0];
     const bf = bestPlace('family'), bj = bestPlace('jobs'), ba = bestPlace('affordability'), TN17 = (r) => r.name;
@@ -426,7 +432,11 @@ ${dataTag(p.replace(/^\//, ''), data)}<script defer src="/assets/${jsName}"></sc
     index.push({ c, p, tiles: tiles.length, n: recs.length, whs: FINE.whs.length, poi: FINE.poi.length, mini: (() => { const main = tiles.filter((t) => !t[GI]), f = Math.max(1, Math.ceil(Math.sqrt(main.length / 240))), m = new Map();
       for (const t of main) { const x = Math.sqrt(3) * (t[0] + t[1] / 2) / f, y = 1.5 * t[1] / f, k = Math.round(x / Math.sqrt(3)) + ',' + Math.round(y / 1.5); const o = m.get(k) || { x: Math.round(x / Math.sqrt(3)) * Math.sqrt(3), y: Math.round(y / 1.5) * 1.5, c: {} }; o.c[t[4]] = (o.c[t[4]] || 0) + 1; m.set(k, o); }
       return [...m.values()].map((o) => [o.x, o.y, +Object.entries(o.c).sort((a, b) => b[1] - a[1])[0][0]]); })() });
-  }
+  };
+  for (const c of countries) { let full; try { full = loadCountry(c.cc); } catch (e) { continue; } ONE(c, full, null); }
+  for (const [id, name, mem] of GROUPS_A) { const members = mem.split(' ').filter((m) => countries.some((c) => c.cc === m)); const fulls = []; for (const m of members) { try { fulls.push(loadCountry(m)); } catch (e) {} }
+    if (fulls.length < 2) continue; ONE({ cc: 'G-' + id, name, n: members.reduce((a, m) => a + (countries.find((c) => c.cc === m).n || 0), 0) }, { recs: fulls.flatMap((f) => f.recs) }, { id, members }); console.log('  group ' + id + ': ' + (GROUP_OUT[id] ? GROUP_OUT[id].n + ' places' : 'skipped')); }
+  H.write('atlas/groups/index.json', JSON.stringify(GROUP_OUT));
   // index with a small terrain thumbnail per country (inline SVG, a sample of its tiles)
   const TC = ['#E6D39A', '#8DBF62', '#4F8F55', '#A3A86A', '#8B8A86', '#EEF1F4', '#D9B66D', '#C9B776', '#2F7D49', '#4C7A63', '#B9C5C0', '#93C4A2', '#B8B2A2'];
   const thumb = (o) => { const pts = o.mini; if (!pts.length) return ''; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; pts.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); const w = x1 - x0 + 2, h = y1 - y0 + 2, k = 100 / Math.max(w, h); return `<svg viewBox="0 0 100 100" aria-hidden="true">${pts.map(([x, y, t]) => `<circle cx="${((x - x0 + 1) * k + (100 - w * k) / 2).toFixed(1)}" cy="${(100 - ((y - y0 + 1) * k + (100 - h * k) / 2)).toFixed(1)}" r="${Math.max(1.2, Math.min(6, k * 0.95)).toFixed(1)}" fill="${TC[t]}"/>`).join('')}</svg>`; };

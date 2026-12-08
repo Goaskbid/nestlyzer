@@ -117,7 +117,7 @@ test('Sister-site links: only the owner-approved sites are ever linked', () => {
 test('Country atlas: separate pages, layers, daily games, insets; the app map is untouched', () => {
   const a = src('src/atlas/atlas.js'), b = src('build/atlas.mjs');
   assert.match(a, /\.at-l\[data-layer\]/, 'game buttons never change the layer'); assert.match(a, /function pin\(\)/); assert.match(a, /function duel\(\)/); assert.match(a, /function lens\(\)/);
-  assert.match(a, /prefers-reduced-motion/); assert.match(b, /p = '\/' \+ slug \+ '\/atlas\/'/);
+  assert.match(a, /prefers-reduced-motion/); assert.match(b, /'\/' \+ slug \+ '\/atlas\/'/);   // r31: group maps share the pipeline
   assert.doesNotMatch(src('src/js/20-map.js'), /atlas/i, 'the existing map view does not load the atlas');
 });
 test('Rail and debt context: punctuality and IMF levels for all countries', () => {

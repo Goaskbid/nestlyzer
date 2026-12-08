@@ -102,7 +102,7 @@
   function pcat(p, c) { var j = D.cats.indexOf(c); return j < 0 ? -1 : PL[p][12 + j]; }
   function pval(p, lay) {
     var r = PL[p];
-    if(lay==='ex:field' && EXTERNAL){var ap=AP&&AP[FI?FI[p]:p], id=ap&&D.cc+':'+ap[12+D.cats.length], v=id&&EXTERNAL.values[id];return Number.isFinite(v)?(EXTERNAL.hi===EXTERNAL.lo?.5:(v-EXTERNAL.lo)/(EXTERNAL.hi-EXTERNAL.lo)):null;}
+    if(lay==='ex:field' && EXTERNAL){var ap=AP&&AP[FI?FI[p]:p], id=ap&&PIDF(ap[12+D.cats.length]), v=id&&EXTERNAL.values[id];return Number.isFinite(v)?(EXTERNAL.hi===EXTERNAL.lo?.5:(v-EXTERNAL.lo)/(EXTERNAL.hi-EXTERNAL.lo)):null;}
     if (lay === 'people') return r[4] > 0 ? (Math.log10(r[4]) - dLo) / (dHi - dLo || 1) : null;
     if (lay === 'growth') return r[5] == null ? null : (Math.max(-10, Math.min(10, r[5])) + 10) / 20;
     if (NAT[lay]) { var inf = D.info[r[9]], v = inf && inf.v[lay], o = NAT[lay]; if (v == null) return null; var f = (v - o.lo) / ((o.hi - o.lo) || 1); return o.rev ? 1 - f : f; }
@@ -115,7 +115,7 @@
   function useAll(rows) { AP = rows; NAP = rows.length; FIP = new Int32Array(NAP).fill(-1); FI.forEach(function (fi, p) { FIP[fi] = p; }); applyFilter(); recolor(); redraw(); var ft = document.getElementById('at-filter'); if (ft && !ft.hidden) filterUI(); if (WANT >= 0) { var w = WANT; WANT = -1; openPlace(w); } if (PENDP) { var oid = PENDP, ix = 12 + D.cats.length; PENDP = ''; for (var q = 0; q < NAP; q++) if (String(AP[q][ix]) === oid) { openPlace(q); break; } } }
   if (FI) gunzipJSON(D.fine.rsrc || location.pathname.replace(/[^\/]*$/, '') + 'places.json.gz').then(function (j) { if (j && Array.isArray(j.rows) && j.rows.length === D.fine.nall) useAll(j.rows); else throw new Error('incomplete'); }).catch(function () { var q = document.getElementById('at-q'); if (q) q.placeholder = 'Place list unavailable; reload or update this browser'; });
   var LIM = {}, PASS = new Uint8Array(NP).fill(1), nLim = 0;
-  function applyFilter() { var ks = Object.keys(LIM).filter(function (k) { return LIM[k] > 0; }); nLim = ks.length+(EXTRA_PASS?1:0); if (!AP) return; PASSA = new Uint8Array(NAP); for (var p = 0; p < NAP; p++) { var ok = 1; for (var j = 0; j < ks.length; j++) { var v = apcat(p, ks[j]); if (!(v >= LIM[ks[j]])) { ok = 0; break; } } if(EXTRA_PASS){var exid=D.cc+':'+AP[p][12+D.cats.length];if(!EXTRA_PASS.has(exid))ok=0;}PASSA[p] = ok; } for (var q = 0; q < NP; q++) PASS[q] = PASSA[FI ? FI[q] : q]; }
+  function applyFilter() { var ks = Object.keys(LIM).filter(function (k) { return LIM[k] > 0; }); nLim = ks.length+(EXTRA_PASS?1:0); if (!AP) return; PASSA = new Uint8Array(NAP); for (var p = 0; p < NAP; p++) { var ok = 1; for (var j = 0; j < ks.length; j++) { var v = apcat(p, ks[j]); if (!(v >= LIM[ks[j]])) { ok = 0; break; } } if(EXTRA_PASS){var exid=PIDF(AP[p][12+D.cats.length]);if(!EXTRA_PASS.has(exid))ok=0;}PASSA[p] = ok; } for (var q = 0; q < NP; q++) PASS[q] = PASSA[FI ? FI[q] : q]; }
   // patchwork: settled land is a quilt of fields, forests a mix of canopies (stable per cell)
   var TROP = [[44, 122, 69], [52, 134, 74], [38, 110, 62], [70, 140, 70]], SAND = [[221, 184, 108], [230, 196, 124], [212, 172, 98], [226, 190, 140]], STEP = [[205, 185, 119], [196, 180, 112], [214, 196, 132]], ICE = [[238, 243, 247], [228, 238, 245], [246, 249, 251]], TUND = [[185, 198, 193], [170, 186, 172], [196, 204, 190]];
   var FIELD = [[166, 201, 108], [196, 194, 112], [143, 190, 94], [181, 207, 122], [208, 194, 126], [156, 186, 96]], WOOD = [[79, 142, 82], [70, 128, 74], [88, 150, 88], [64, 120, 70]], TAIGA = [[74, 120, 96], [66, 110, 88], [82, 128, 100]];
@@ -158,7 +158,7 @@
     (main ? [0] : insets).forEach(function (g) { var rg = sk(g) * F; [[3.2, 'rgba(126,196,224,.16)'], [1.7, 'rgba(150,214,236,.26)']].forEach(function (b) { ctx.beginPath(); for (i = 0; i < M; i++) { if (!VIS[i] || !CB[i] || CG[i] !== g) continue; for (var d = 0; d < 6; d++) if (CB[i] & (1 << d)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d); } ctx.lineWidth = Math.max(2, Math.min(40, rg * b[0])); ctx.strokeStyle = b[1]; ctx.stroke(); }); });
     if (main) seaWaves();
     var byC = {}; for (i = 0; i < M; i++) { if (!ok(i)) continue; (byC[COL[i]] || (byC[COL[i]] = [])).push(i); }
-    var grow = 1.02; Object.keys(byC).forEach(function (c) { ctx.beginPath(); byC[c].forEach(function (j) { hexPath(ctx, SXC[j], SYC[j], SRC[j] * grow); }); ctx.fillStyle = c; ctx.fill(); });
+    var grow = 1.02; Object.keys(byC).forEach(function (c) { ctx.fillStyle = c; var L = byC[c]; for (var q0 = 0; q0 < L.length; q0 += 160) { ctx.beginPath(); for (var q = q0; q < Math.min(L.length, q0 + 160); q++) { var j = L[q]; hexPath(ctx, SXC[j], SYC[j], SRC[j] * grow); } ctx.fill(); } });   /* r31: paths in chunks of 160 cells; one path of 100,000 cells took Chrome 19 s to close */
     if (main && layer === 'terrain' && rad0 >= 2.6) bevel(ok, rad0);
     if (main && layer === 'terrain') beach(ok, rad0);
     if (main && !WORLD && layer === 'terrain') drawLakes(); if (main && (WORLD || layer === 'terrain')) drawRivers(rad0); if (main && SHOWR) drawRoads(rad0); if (main) drawRail(rad0);
@@ -279,7 +279,7 @@
   var PD = WORLD ? D : (D.fine || {}), PK = WORLD ? D.s : 1;
   var POIK = (PD.fk || []).map(function (k) { return { biosphere: ['UNESCO biosphere reserve', '#2e9d5b', 'biosphere'], geopark: ['UNESCO Global Geopark', '#a0673a', 'geopark'], ixp: ['Internet exchange point', '#2f7de1', 'ixp'], datacentre: ['Data centre', '#5b6ee8', 'datacentre'], nuclear: ['Nuclear power station', '#f2c230', 'nuclear'], coal: ['Coal power station', '#8a8f96', 'coal'], chemical: ['Chemical park or refinery', '#c05ad8', 'chemical'], seaport: ['Seaport', '#3aa0e0', 'seaport'], terminal: ['Inland terminal or dry port', '#3fc28a', 'terminal'], zone: ['Special economic zone or free port', '#e0763a', 'zone'], learning: ['UNESCO Learning City', '#b98af0', 'learning'], airport: ['Airport', '#e8eef6', 'airport'] }[k] || [k, '#999', k]; });
   var WHC = { c: ['wc', 'cultural', '#b8862a', 'rgba(240,196,80,.95)'], n: ['wn', 'natural', '#2f8a4e', 'rgba(110,200,120,.95)'], m: ['wm', 'mixed', '#2b7f8f', 'rgba(100,190,210,.95)'] };
-  var SHOWP = { wc: true, wn: true, wm: true, nuclear: true, coal: true, chemical: true, seaport: true, terminal: true, zone: true, airport: !WORLD, learning: false, rail: true, biosphere: !WORLD, geopark: !WORLD }, PHIT = [];
+  var SHOWP = { wc: true, wn: true, wm: true, nuclear: true, coal: true, chemical: true, seaport: true, terminal: true, zone: true, airport: !WORLD, learning: false, rail: true, biosphere: !WORLD, geopark: !WORLD, ixp: true, datacentre: true }, PHIT = [];
   function badge(x, y, r, fill, ring, draw) { ctx.beginPath(); ctx.arc(x + 1, y + 2, r, 0, 7); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); var gr = ctx.createRadialGradient(x - r * .35, y - r * .45, r * .1, x, y, r); var fc = hx(fill); gr.addColorStop(0, rgb(fc, 1.35)); gr.addColorStop(1, rgb(fc, .85)); ctx.fillStyle = gr; ctx.fill(); ctx.lineWidth = Math.max(1.5, r * .16); ctx.strokeStyle = ring; ctx.stroke(); ctx.save(); ctx.translate(x, y); ctx.scale(r / 10, r / 10); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; draw(); ctx.restore(); }
   var ICON = {
     cultural: function () { ctx.fillRect(-6, 4, 12, 2); ctx.fillRect(-6, -5, 12, 1.6); ctx.beginPath(); ctx.moveTo(-7, -5); ctx.lineTo(0, -9); ctx.lineTo(7, -5); ctx.fill(); [-4.5, -1.5, 1.5, 4.5].forEach(function (x) { ctx.fillRect(x - .7, -3.5, 1.4, 7.5); }); },
@@ -455,7 +455,7 @@
     if (i < 0) { tip.hidden = true; return; }
     if (WORLD && FINE) return worldTip(i, px, py);
     var p = CPI[i], r = PL[p], v;
-    if(layer==='ex:field'&&EXTERNAL){var aa=AP&&AP[FI?FI[p]:p],ii=aa&&D.cc+':'+aa[12+D.cats.length],vv=EXTERNAL.values[ii];v=EXTERNAL.label+': '+(Number.isFinite(vv)?fmtN(vv,2)+' '+(EXTERNAL.unit||''):'No observation');}
+    if(layer==='ex:field'&&EXTERNAL){var aa=AP&&AP[FI?FI[p]:p],ii=aa&&PIDF(aa[12+D.cats.length]),vv=EXTERNAL.values[ii];v=EXTERNAL.label+': '+(Number.isFinite(vv)?fmtN(vv,2)+' '+(EXTERNAL.unit||''):'No observation');}
     else if (layer === 'terrain') v = 'Map style: ' + TNAME[r[2]] + (r[3] ? ', about ' + fmtN(r[3]) + ' m' : '');
     else if (layer === 'people') v = r[4] > 0 ? fmtN(r[4]) + ' residents per km²' : 'no area figure';
     else if (layer === 'growth') v = r[5] == null ? 'no figure' : (r[5] > 0 ? '+' : '') + r[5] + '% in about five years';
@@ -518,7 +518,9 @@
   function crumb(items) { return '<ol class="at-crumb" aria-label="Where you are">' + items.map(function (it, i) { var last = i === items.length - 1; return '<li>' + (last || !it[1] ? '<span' + (last ? ' aria-current="location"' : '') + '>' + esc(it[0]) + '</span>' : '<button type="button" ' + it[1] + '>' + esc(it[0]) + '</button>') + '</li>'; }).join('') + '</ol>'; }
   function rootCrumb() { return WORLD ? ['World', 'data-list'] : [D.name, 'data-list']; }
   /* r24: the selected place joins the same shortlist as the rest of Nestlyzer (stored on this device, merged with other tabs there) */
-  function placeId(p) { var r = AP && AP[p], o = r && r[12 + D.cats.length]; return o ? D.cc + ':' + o : null; }
+  function placeId(p) { var r = AP && AP[p], o = r && r[12 + D.cats.length]; return o ? PIDF(o) : null; }
+  /* r30: group maps carry full place ids (CC:oid); country maps carry the oid alone */
+  function PIDF(o) { o = String(o); return D.members && o.indexOf(':') > 0 ? o : D.cc + ':' + o; }
   function shortlist() { try { var v = JSON.parse(localStorage.getItem('nz:saved')); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function isSavedId(id) { return shortlist().some(function (e) { return e && e.id === id; }); }
   function toggleSaved(p) { var id = placeId(p); if (!id) return false; var L = shortlist(), had = L.some(function (e) { return e && e.id === id; }); var r = AP[p], R = REG[r[9]];
@@ -726,7 +728,7 @@
   };
   size(); applyFilter(); recolor(); legend(); requestAnimationFrame(draw); VIEWREADY = true;
 
-  var EXINDEX=null,EXINDEXSOURCE=null;function exIndex(id){if(!AP||String(id).split(':')[0]!==D.cc)return -1;if(EXINDEXSOURCE!==AP){EXINDEX=Object.create(null);AP.forEach(function(r,i){EXINDEX[D.cc+':'+r[12+D.cats.length]]=i;});EXINDEXSOURCE=AP;}var n=EXINDEX[String(id)];return n==null?-1:n;}
+  var EXINDEX=null,EXINDEXSOURCE=null;function exIndex(id){var icc=String(id).split(':')[0];if(!AP||(D.members?D.members.indexOf(icc)<0:icc!==D.cc))return -1;if(EXINDEXSOURCE!==AP){EXINDEX=Object.create(null);AP.forEach(function(r,i){EXINDEX[PIDF(r[12+D.cats.length])]=i;});EXINDEXSOURCE=AP;}var n=EXINDEX[String(id)];return n==null?-1:n;}
   function exPoints(){var a=[];(PD.whs||[]).forEach(function(o){a.push({id:'whs:'+o[0],name:o[1],kind:'World Heritage',handle:[0,0,0,'w',o]});});(PD.poi||[]).forEach(function(o,i){var k=POIK[o[0]];a.push({id:'facility:'+i,name:o[1],kind:k?k[0]:'Facility',handle:[0,0,0,'p',o]});});return a;}
   window.NZExplorerMap={
     data:D, canvas:cv, redraw:redraw, resize:function(){size();redraw();},

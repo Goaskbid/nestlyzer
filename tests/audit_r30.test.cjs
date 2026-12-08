@@ -55,6 +55,15 @@ test('Mandate A3/A4/A5: static links in rankings; no internal source links; no h
   assert.doesNotMatch(src('build/policy_pages.mjs'), /<a href="#" data-goal/);
 });
 test('Benchmark addition: a ready-made link for town halls, schools and media; the Atlas warms on intent', () => {
-  const t = src('src/top/top.js'); assert.match(t, /Link to this page from your website/); assert.match(t, /warm\.json/);
+  const t = src('src/top/top.js'); assert.match(t, /Add this to your website, free/);   // r31: the r30 link box became the one-click band (link included) assert.match(t, /warm\.json/);
   assert.match(src('build/build_atlas_explorer.mjs'), /assets\/atlas-explorer\/warm\.json/);
+});
+test('Open items closed in r31: country groups as detailed maps, monthly climate, Wikidata links, data centres', () => {
+  const a = src('build/atlas.mjs'), e = src('src/atlas-explorer/explorer.js'), r = src('src/atlas-explorer/renderer.js'), b = src('build/build_site.mjs');
+  assert.match(a, /const ONE = \(c, full, G\) =>/); assert.match(a, /H\.write\('atlas\/groups\/index\.json'/);
+  assert.match(e, /G-\[a-z_\]\{2,20\}/); assert.match(r, /function PIDF\(o\)/); assert.match(src('build/build_atlas_explorer.mjs'), /countries,groups\}/);
+  if (has('atlas/groups/index.json')) { const g = JSON.parse(src('atlas/groups/index.json')); assert.ok(Object.keys(g).length >= 10, Object.keys(g).length + ' group maps'); }
+  assert.match(b, /function climateMonths\(r\)/); assert.match(b, /sameAs: 'https:\/\/www\.wikidata\.org\/wiki\/'/);
+  assert.ok(has('build/source/worldclim_monthly.json.gz') && has('build/source/wikidata_lau_qid.json.gz') && has('build/source/internet_nodes.json'));
+  assert.match(r, /ixp: true, datacentre: true/);
 });

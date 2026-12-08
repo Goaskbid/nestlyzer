@@ -4,7 +4,7 @@ const R = path.join(__dirname, '..'), A = fs.readFileSync(path.join(R, 'src/atla
 test('r24 atlas: overlays are separate layers on the world map and in every country atlas', () => {
   for (const k of ["['wc', 'Cultural heritage'", "['wn', 'Natural heritage'", "['wm', 'Cultural and natural'", "['airport',", "['rail', 'Railways'", "['learning', 'UNESCO Learning Cities'"]) assert.ok(A.includes(k), 'layer ' + k);
   assert.match(A, /drawPoi\(rad0\); drawRank\(\);/, 'points of interest are drawn on country maps too (no WORLD-only guard)');
-  assert.match(B, /const whs = PS\.whs\.filter\(\(w\) => \(!PS\.wcc\[w\.id\][^\n]*ccIs\(x, c\.cc\)\)\) && inCells/, 'country atlases carry their own World Heritage sites on their own mainland cells');
+  assert.match(B, /const inC = \(x\) => G \? G\.members\.some\(\(m\) => ccIs\(x, m\)\) : ccIs\(x, c\.cc\);/, 'r31: one country, or each member of a group'); assert.match(B, /const whs = PS\.whs\.filter\(\(w\) => \(!PS\.wcc\[w\.id\][^\n]*inC\(x\)\)\) && inCells/, 'country atlases carry their own World Heritage sites on their own mainland cells');
   assert.match(A, /one dot per cluster/, 'small points are clustered instead of piling up');
 });
 test('r24 atlas: on brand, measures apart from overlays, legend with scope', () => {

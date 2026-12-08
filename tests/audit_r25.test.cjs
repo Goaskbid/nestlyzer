@@ -67,7 +67,7 @@ test('NZ15-02 the world map finds nearby places among real place records, loaded
     assert.strictEqual(best[1], 'Ticul'); assert.ok(Math.abs(best[0] - 24.84) < 0.3, 'Ticul about 24.8 km from Uxmal'); assert.ok(Object.keys(W.near).length < 900, 'one folder stays under the GitHub listing limit'); }
 });
 test('NZ15-03 UK and EL match the GB and GR codes of the heritage and airport sources', () => {
-  assert.match(B, /const CC_ALIAS = \{ UK: \['UK', 'GB'\], EL: \['EL', 'GR'\] \};/); assert.match(B, /PS\.wcc\[w\.id\]\.some\(\(x\) => ccIs\(x, c\.cc\)\)/); assert.match(B, /\(!x\.cc \|\| ccIs\(x\.cc, c\.cc\)\)/);
+  assert.match(B, /const CC_ALIAS = \{ UK: \['UK', 'GB'\], EL: \['EL', 'GR'\] \};/); assert.match(B, /PS\.wcc\[w\.id\]\.some\(\(x\) => inC\(x\)\)/); assert.match(B, /: ccIs\(x, c\.cc\);/);   // r31: inC = ccIs for a country assert.match(B, /\(!x\.cc \|\| ccIs\(x\.cc, c\.cc\)\)/);
   for (const [slug, site] of [['united-kingdom', /Stonehenge/], ['greece', /Acropolis/]]) { const g = roster(slug); if (!g) continue; assert.ok(g.d.fine.whs.some((w) => site.test(w[1])), slug + ' keeps its heritage'); assert.ok(g.d.fine.poi.some((x) => g.d.fine.fk[x[0]] === 'airport'), slug + ' keeps its airports'); }
 });
 test('NZ15-04 a shared view restores exactly one selection, the comparison and the open panel', () => {

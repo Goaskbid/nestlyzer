@@ -15,7 +15,7 @@
   }
   function chart(c) {
     var el = box.querySelector('.td-ch'); if (!el || !c) return;
-    el.innerHTML = '<a class="td-t" href="' + esc(c[0]) + '"><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span></a>';
+    el.innerHTML = '<a class="td-t" href="' + esc(c[0]) + '"><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span></a>' + (c[3] || c[4] ? '<div class="td-why">' + (c[3] ? '<p><b>Why it matters.</b> ' + esc(c[3]) + '</p>' : '') + (c[4] ? '<p><b>What the chart shows.</b> ' + esc(c[4]) + '</p>' : '') + '</div>' : '');   /* r31: each chart arrives with its explanation */
     if (!window.DOMParser || window.NZ_STANDALONE) return;   /* the single-file build has no chapter pages to preview */
     fetch(c[0]).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
       if (!t) return;

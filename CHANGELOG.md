@@ -3,6 +3,42 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-08: v2.15.30-r32
+
+Repair of a live defect from r31 (owner, 8 December: "Benelux doesnt work"):
+- r31 made the Atlas ask for the uncompressed country files (/data/c/CC.json), which the site does not publish (only the
+  gzipped copies are published). Every country and group map in the Atlas explorer failed on the live site ("This Atlas
+  could not be opened"). The Atlas reads the published gzipped files again. The local tests had passed because the build
+  folder still held unpublished copies. New gate step `atlas_published` opens the world, eight countries and all twelve
+  groups from the published files and fails on any error or failed request.
+
+Owner requests of 8 December on the Atlas ("boring", "the hex are all the same", "start with all of them overlapping",
+"Western Europe only has roads and eastern europe only rail", "add objects and info and things on every fucking map layer"):
+- Every Atlas visit opens with "Everything": illustrated terrain with all objects (heritage, airports, ports, railways,
+  industry, power stations, internet exchanges, data centres, biosphere reserves, geoparks, learning cities) and roads.
+  This replaces r30's "a different theme on every visit".
+- Every theme keeps heritage sites, airports, seaports and railways on the map, plus its own symbols.
+- Roads and railways of every class are drawn everywhere (the source ranks lines differently by country: Germany has no
+  top-class railway, Poland few top-class roads, which is why one half of Europe showed only roads and the other only rail).
+- Every view keeps the relief: hill-shading, bevelled tiles, the sandy coast, lakes, rivers and fainter terrain symbols
+  also over a measure, so the cells no longer look all the same.
+- The app's place card has the "Add this place to your website" box with one-click code (owner: "no embed button?").
+
+Owner requests of 8 December ("work down open items and make the site faster and better"; "more and better written
+content anywhere. non ai but varied human like language"):
+- Faster first visit on every page: the display font (Bricolage Grotesque) keeps only the weights and widths the site
+  uses, at a fixed optical size; the Latin file drops from 132 KB to 76 KB, the extended file from 53 KB to 31 KB.
+  `tools/make_fonts.py` rebuilds them from the originals in `build/source/fonts/` (OFL 1.1 allows modified versions).
+- The app fetched the 216 KB map outline file twice (map and postcards); it is now fetched once.
+- Every region page (cantons, states, provinces) opens with its own portrait in three short paragraphs, from its own
+  figures: size and how people are spread, growth and the lie of the land, and which place leads for families,
+  retirees, remote workers and commuters, plus whether the region does better or worse for families than its size
+  suggests. Wording varies by region and avoids the usual machine phrases.
+- Ranking pages no longer say the number of qualifying places twice; place pages say "road and rail are equally close"
+  instead of repeating one distance.
+- Open item closed: internet exchange points in the Atlas (Economy theme), 134 cities in 48 countries, each point naming
+  every exchange in that city (from Wikipedia's list of exchange points by size, CC BY-SA 4.0), at the town position.
+
 ## 2026-12-07: v2.15.30-r31
 
 Closes the r30 open items that could be closed from the data at hand:

@@ -1,5 +1,5 @@
 import {validateEmblems} from './validate_emblems.mjs';
-import {placeStory, rankingTake, countryStory} from './voice.mjs';
+import {placeStory, rankingTake, countryStory, regionStory} from './voice.mjs';
 import {placeStoryRich} from './voice_place.mjs';
 // Nestlyzer static site build: bundles the app shell and renders the SEO pages.
 //   node build/build_site.mjs
@@ -768,6 +768,17 @@ function regionPage(cc, code) {
   const linked = cc === 'CH' ? recs.slice().sort((a, b) => a.name.localeCompare(b.name)) : big.filter((r) => PAGES[r.id]);
   const shown = KEY_PROFILES.filter((p) => engine.profiles[p]);
   const body = `<h1>Best places to live in ${esc(reg.name)}</h1><p class="lede">${units(cc, recs.length)} and ${fmtInt(pop)} residents in ${esc(reg.name)}, ${esc(cname)}, ranked for ${SHOWN.length} household profiles. ${esc(depthText(cc))}</p>
+${(() => { if (recs.length < 3) return ''; const R0 = recs.filter((r) => Number.isFinite(r.popNow) && r.popNow > 0); if (R0.length < 3) return '';
+  const cpop = SH[cc].recs.filter((r) => !r.superseded && Number.isFinite(r.popNow)).reduce((a0, r) => a0 + r.popNow, 0), tot = R0.reduce((a0, r) => a0 + r.popNow, 0), by = R0.slice().sort((a0, b0) => b0.popNow - a0.popNow);
+  const g5 = (r) => Number.isFinite((r.trend || {}).population_5y_pct) ? r.trend.population_5y_pct : (r.factorRaw || {}).common_population_growth_5y;
+  const G = R0.map((r) => [r, g5(r)]).filter((x) => Number.isFinite(x[1]) && x[1] < 80), GL = G.filter((x) => x[0].popNow >= 2000).sort((a0, b0) => b0[1] - a0[1]);
+  const AL = R0.filter((r) => r.x && Number.isFinite(r.x.alt)).sort((a0, b0) => a0.x.alt - b0.x.alt), lk = {}; for (const r of R0) if (r.x && r.x.lake && Number.isFinite(r.x.lake_km) && r.x.lake_km < 1) lk[r.x.lake] = (lk[r.x.lake] || 0) + 1;
+  const lake = Object.entries(lk).sort((a0, b0) => b0[1] - a0[1])[0], lead = {}; for (const p of ['young_family', 'pensioner', 'remote', 'commuter']) { const L = R.p[p] && R.p[p].list; if (L && L.length && R.p[p].n >= 5) lead[p] = L[0].r.name; }
+  const YF = RANK[cc].young_family, inReg = recs.filter((r) => YF.byId[r.id]).length, top100 = recs.filter((r) => { const a0 = YF.byId[r.id]; return a0 && a0.rank <= 100; }).length;
+  return regionStory({ cc, code, name: reg.name, cname, n: recs.length, pop: tot, share: cpop ? 100 * tot / cpop : null, big: { name: by[0].name, pop: by[0].popNow }, small: { name: by[by.length - 1].name, pop: by[by.length - 1].popNow }, median: by[Math.floor(by.length / 2)].popNow,
+    grow: GL[0] && GL[0][1] > 2 ? { name: GL[0][0].name, g: GL[0][1] } : null, shrink: GL.length > 3 && GL[GL.length - 1][1] < -1 ? { name: GL[GL.length - 1][0].name, g: GL[GL.length - 1][1] } : null, upShare: G.length >= 10 ? 100 * G.filter((x) => x[1] > 0).length / G.length : null,
+    alt: AL.length >= 3 ? { lo: AL[0].x.alt, hi: AL[AL.length - 1].x.alt, hiName: AL[AL.length - 1].name } : null, lake: lake ? { name: lake[0], n: lake[1] } : null, lead,
+    top100: YF.n >= 300 && inReg >= 5 ? top100 : null, fair: YF.n >= 300 && inReg >= 5 ? 100 * inReg / YF.n : null }); })()}
 ${recs.length >= 8 ? dotMap(cc, 'young_family', `Young family fit across ${reg.name}, one dot per place${recs.length > 1500 ? ' (the 1,500 largest shown)' : ''}; numbers mark the top 10`, recs, R.p.young_family, 1500) : ''}
 <div class="cta-band"><h2>Rank ${esc(reg.name)} for your household</h2><a class="btn" href="${appLink({ cc, p: 'young_family', ...(cc === 'CH' ? { a: code } : { r: code }) })}">Open the map</a></div>
 <div class="grid-2">${shown.map((p) => `<section class="card"><h2 style="font-size:var(--step-2)"><a href="${profilePath(p)}" style="color:inherit">For ${esc(AUDIENCE[p])}</a></h2>${topList(R.p[p].list.slice(0, 10).map((x) => x), cc, p)}</section>`).join('')}</div>

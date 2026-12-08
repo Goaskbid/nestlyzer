@@ -149,3 +149,46 @@ export function countryStory(v) {
   if (v.high && v.high.alt > 600) out.push(pick(s, 'h', ['The highest setting belongs to {hName}, where the land around averages about {alt} m.', 'For altitude, look at {hName}: the terrain around it averages some {alt} m.']));
   return out.length ? '<section class="card nz-story"><h2>' + esc(pick(s, 't', ['The country in a few lines', 'A quick portrait', 'Before the rankings'])) + '</h2><p>' + esc(out.map((t) => fill(t, V)).join(' ')) + '</p></section>' : '';
 }
+
+/* r32 (owner: "more and better written content anywhere. non ai but varied human like language"): a region in three
+   short paragraphs, from the region's own figures: how big it is and how its people are spread, how it is changing and
+   what the land is like, and who comes out on top for which household. Wording picked by a stable hash of the region. */
+export function regionStory(v) {
+  const s = 'r|' + v.cc + '|' + v.code, P = [[], [], []];
+  const the = (c) => /^(United States|United Kingdom|Netherlands|Philippines|United Arab Emirates|Czech Republic)$/.test(c) ? 'the ' + c : c;
+  const V = { r: v.name, c: the(v.cname), n: n0(v.n), pop: n0(v.pop), share: v.share != null ? n1(v.share) : '', big: v.big && v.big.name, bigPop: v.big && n0(v.big.pop), bigShare: v.big ? n0(100 * v.big.pop / v.pop) : '',
+    med: v.median != null ? n0(v.median) : '', small: v.small && v.small.name, smallPop: v.small && n0(v.small.pop),
+    gName: v.grow && v.grow.name, g: v.grow && n1(v.grow.g), sName: v.shrink && v.shrink.name, sg: v.shrink && n1(Math.abs(v.shrink.g)), up: v.upShare != null ? n0(v.upShare) : '',
+    lo: v.alt && n0(Math.round(v.alt.lo / 10) * 10), hi: v.alt && n0(Math.round(v.alt.hi / 10) * 10), hiName: v.alt && v.alt.hiName, lake: v.lake && v.lake.name, lakeN: v.lake && WORDS[v.lake.n] || (v.lake && n0(v.lake.n)),
+    fam: v.lead.young_family, ret: v.lead.pensioner, rem: v.lead.remote, com: v.lead.commuter, top: v.top100 != null ? n0(v.top100) : '', fair: v.fair != null ? (v.fair >= 3 ? n0(v.fair) : n1(v.fair)) : '' };
+  if (v.share != null) P[0].push(v.share >= 20 ? pick(s, 'a', ['{r} is a heavyweight: {pop} people, {share}% of everyone we count in {c}, spread over {n} places.', 'One in five or more of the residents we count in {c} lives in {r}: {pop} people in {n} places.'])
+    : v.share >= 5 ? pick(s, 'a', ['{r} holds {pop} people in {n} places, {share}% of the residents we count in {c}.', '{n} places and {pop} residents: that is {r}, about {share}% of {c} by headcount.', 'With {pop} residents across {n} places, {r} carries {share}% of {c}.'])
+    : pick(s, 'a', ['{r} is one of the smaller parts of {c}: {pop} people in {n} places, {share}% of the total.', 'Small on the national scale, {r} has {pop} residents in {n} places ({share}% of {c}).']));
+  if (v.big) P[0].push(+V.bigShare >= 40 ? pick(s, 'b', ['{big} alone holds {bigShare}% of them, so the region leans heavily on one town.', 'Everything turns around {big}: {bigShare}% of the region lives there.'])
+    : +V.bigShare >= 15 ? pick(s, 'b', ['The largest place is {big} with {bigPop} residents, about {bigShare}% of the region.', '{big} is the biggest name here ({bigPop}), but most people live elsewhere.'])
+    : pick(s, 'b', ['No single town dominates: even {big}, the largest, has only {bigShare}% of the residents.', 'It is a region of many small centres; the largest, {big}, has {bigPop} people.']));
+  if (v.median != null) P[0].push(v.median < 2000 ? pick(s, 'm', ['Half the places have fewer than {med} residents, and the smallest, {small}, counts just {smallPop}.', 'The typical place is a village of about {med} people. {small} is the smallest at {smallPop}.'])
+    : pick(s, 'm', ['The typical place has about {med} residents.', 'Half the places are larger than {med} residents, half smaller.']));
+  if (v.grow) P[1].push(pick(s, 'g', ['{gName} added {g}% in five years, more than any other place of its size here.', 'The fastest grower of the larger places is {gName}, up {g}% in five years.', 'If you want momentum, {gName} has it: {g}% more residents in five years.']));
+  if (v.shrink) P[1].push(pick(s, 'k', ['{sName} went the other way and lost {sg}%.', 'At the other end, {sName} shrank by {sg}%.']));
+  if (v.upShare != null) P[1].push(v.upShare >= 70 ? pick(s, 'u', ['Overall {up}% of the places grew, so this is a region people are moving into.', 'Most places are gaining people: {up}% grew over five years.'])
+    : v.upShare <= 35 ? pick(s, 'u', ['Only {up}% of the places grew; for most of the region the trend is flat or down.', 'Growth is the exception here: just {up}% of places added residents.'])
+    : pick(s, 'u', ['About {up}% of the places grew, the rest held steady or lost people.', 'Roughly {up}% of places are growing, which is a mixed picture rather than a boom.']));
+  if (v.alt && v.alt.hi - v.alt.lo >= 400) P[1].push(pick(s, 't', ['The land climbs from about {lo} m to {hi} m around {hiName}, so winters differ a lot from one end to the other.', 'Height matters here: from about {lo} m in the lowest places to {hi} m around {hiName}.']));
+  else if (v.alt) P[1].push(pick(s, 't', ['The terrain is fairly even, between about {lo} and {hi} m.', 'Most of it lies between {lo} and {hi} m, so the climate is much the same throughout.']));
+  if (v.lake && v.lake.n >= 2) P[1].push(pick(s, 'l', ['{lakeN} places sit on the shore of {lake}.', 'Water is part of the picture: {lakeN} places lie on {lake}.']).replace(/^([a-z])/, (m) => m.toUpperCase()));
+  const leads = [['fam', 'young families'], ['ret', 'retired couples'], ['rem', 'remote workers'], ['com', 'commuters']].filter(([k]) => V[k]);
+  const and = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  if (leads.length >= 2) { const G = []; for (const [k, w] of leads) { const g = G.find((x) => x.x === V[k]); if (g) g.w.push(w); else G.push({ x: V[k], w: [w] }); }
+    if (G.length === 1) P[2].push(fill(pick(s, 'w', ['{x} comes first for {who}. One place doing that well for such different households is rare.', 'Remarkably, {x} leads for {who} alike.']), { x: G[0].x, who: and(G[0].w) }));
+    else { const T = ['{W} do best in {x}.', 'For {w} it is {x}.', '{x} tops the list for {w}.'], o = h(s + '|wr') % T.length;
+      P[2].push(G.map((g, i) => fill(i === 0 ? pick(s, 'w0', ['For {w}, {x} is the best place in {r}.', '{x} leads the region for {w}.']) : T[(o + i) % T.length], { w: and(g.w), W: and(g.w).replace(/^([a-z])/, (m) => m.toUpperCase()), x: g.x, r: v.name })).join(' ')); }
+  }
+  if (v.top100 === 0 && v.fair >= 2) P[2].push(pick(s, 'f', ['None of the country\u2019s top 100 places for young families is here, although its size would suggest about {fair}.', 'For young families it lags: not one place in the national top 100, where its size would suggest about {fair}.']));
+  else if (v.top100 != null && v.fair != null && v.top100 > 0) P[2].push(v.top100 > v.fair * 1.5 && v.top100 >= 3 ? pick(s, 'f', ['{r} punches above its weight for families: {top} of the country’s top 100 places for young families are here, where its size alone would suggest about {fair}.', 'For young families the region does better than its size: {top} places in the national top 100, against about {fair} you would expect.'])
+    : v.top100 < v.fair * 0.5 ? pick(s, 'f', ['For young families it lags: {top} places in the national top 100, where its size would suggest about {fair}.', 'Families find fewer top choices here than the region’s size suggests: {top} in the national top 100 against an expected {fair}.'])
+    : pick(s, 'f', ['It holds {top} of the national top 100 for young families, about what its size would suggest.', '{top} of the country’s 100 best places for young families are in {r}, a fair share.']));
+  const cap = (t) => t.replace(/^([a-z])/, (m) => m.toUpperCase());
+  const paras = P.map((a) => a.map((t) => cap(fill(t, V))).filter(Boolean).join(' ')).filter(Boolean);
+  return paras.length ? '<section class="card nz-story"><h2>' + esc(pick(s, 'h', ['About ' + v.name, v.name + ' at a glance', 'What ' + v.name + ' is like', v.name + ' in a few lines'])) + '</h2>' + paras.map((p) => '<p>' + esc(p) + '</p>').join('') + '</section>' : '';
+}

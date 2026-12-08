@@ -35,7 +35,8 @@ var ART = { ch: null, nuts: null, loading: null };
 function ensureArtGeo() {
   if (ART.loading) return ART.loading;
   ART.loading = loadScript('/vendor/topojson-client.min.js?v=' + VERSION).then(function () {
-    return Promise.all([getJSONz('/data/geo/ch.topo.json?v=' + VERSION), getJSONz('/data/geo/nuts3.topo.json?v=' + VERSION)]);
+    var G = typeof geo === 'function' ? geo : getJSONz;   /* r32: shares the map's cache, so the 216 KB outline file is fetched once */
+    return Promise.all([G('/data/geo/ch.topo.json?v=' + VERSION), G('/data/geo/nuts3.topo.json?v=' + VERSION)]);
   }).then(function (a) {
     function index(fc, key) {
       var m = {};

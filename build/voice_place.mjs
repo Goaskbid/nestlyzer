@@ -131,10 +131,13 @@ function neighbourPara(s, v) {
   }
   if (v.cap && fin(v.capKm) && v.capKm > 3) out.push(pick(s, 'cp', ['{cap}, the capital, is {capKm} km away.', 'It is {capKm} km to {cap} as the crow flies.', '']));
   if (v.border && fin(v.borderKm) && v.borderKm < 40) out.push(pick(s, 'bd', ['The border with {border} is only {borderKm} km away.', '{border} begins {borderKm} km from here.', 'It lies {borderKm} km from the border with {border}.']));
-  const bits = [];
-  if (fin(v.mwayKm) && v.mwayKm < 60) bits.push(v.mwayKm < 1 ? 'a motorway passes within 1 km' : 'the nearest motorway is ' + n1(v.mwayKm) + ' km away');
-  if (fin(v.railKm) && v.railKm < 60) bits.push(v.railKm < 1 ? 'a main railway line passes within 1 km' : 'the nearest main railway line is ' + n1(v.railKm) + ' km away');
-  if (bits.length) { const t = bits.join(' and ') + '.'; out.push(pick(s, 'tr', [t.charAt(0).toUpperCase() + t.slice(1), 'In a straight line, ' + t, 'On the transport map, ' + t])); }
+  /* r32: when road and rail are about equally far, say it once ("both about 3.2 km away") instead of repeating the figure */
+  const mw = fin(v.mwayKm) && v.mwayKm < 60, rl = fin(v.railKm) && v.railKm < 60;
+  if (mw && rl && v.mwayKm >= 1 && v.railKm >= 1 && Math.abs(v.mwayKm - v.railKm) < 0.5) out.push(pick(s, 'tr', ['A motorway and a main railway line are both about ' + n1((v.mwayKm + v.railKm) / 2) + ' km away.', 'Road and rail are equally close: the nearest motorway and main line are each about ' + n1((v.mwayKm + v.railKm) / 2) + ' km off.']));
+  else { const bits = [];
+    if (mw) bits.push(v.mwayKm < 1 ? 'a motorway passes within 1 km' : 'the nearest motorway is ' + n1(v.mwayKm) + ' km away');
+    if (rl) bits.push(v.railKm < 1 ? 'a main railway line passes within 1 km' : (mw ? 'the main railway line ' : 'the nearest main railway line is ') + n1(v.railKm) + ' km' + (mw ? '' : ' away'));
+    if (bits.length) { const t = bits.join(mw && rl ? ', ' : ' and ') + '.'; out.push(pick(s, 'tr', [t.charAt(0).toUpperCase() + t.slice(1), 'In a straight line, ' + t, 'On the transport map, ' + t])); } }
   return out.filter(Boolean);
 }
 

@@ -51,7 +51,7 @@ test('Atlas: lines break only at real sea crossings (0.5 degrees in map units), 
 });
 test('Atlas: Switzerland shows its railway and road network from the first view, with lakes and rivers', () => {
   const r = src('src/atlas-explorer/renderer.js');
-  assert.match(r, /RAILN\[0\] < 25 \? \(z < 2\.2 \? 1 : 2\)/); assert.match(r, /ROADN\[0\] \+ ROADN\[1\] < 80/);
+  assert.equal((r.match(/minCls = 2;/g) || []).length, 2, 'r32: every road and rail class from the first view, in every country');
   if (!has('switzerland/atlas/data.json.gz')) return;
   const d = JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync(path.join(R, 'switzerland/atlas/data.json.gz'))));
   assert.ok(d.fine.rail.length > 80 && d.fine.roads.length > 60, 'network present');

@@ -21,7 +21,7 @@ test('Look and reading: deep sea, navy and gold banners, red is worse and green 
   const r = src('src/atlas-explorer/renderer.js'), c = src('src/atlas-explorer/explorer.css');
   assert.match(c, /radial-gradient\(ellipse at 50% 42%,#1d5a85/); assert.match(r, /small-caps 700 13px/); assert.match(r, /function shortName\(n\)/);
   assert.match(r, /rampc\(layer === 'people' \|\| layer === 'ex:field' \? RAMP : DIV, v\)/); assert.match(r, /lo \+= ' \(worse\)'; hi \+= ' \(better\)';/);
-  assert.match(r, /minCls = WORLD \? \(z < 3 \? -1 : z < 5 \? 0 : 1\)/); assert.match(r, /minCls = WORLD \? \(z < 3 \? -1 : 0\)/);
+  assert.match(r, /minCls = 2;   \/\* r32 \(owner: \"Western Europe only has roads/);   // r32: roads and rail together everywhere (supersedes r30's zoom rule)
   assert.match(r, /biosphere: !WORLD, geopark: !WORLD/);
 });
 test('Themes: one row on the map, own symbols per theme, a different theme per visit', () => {

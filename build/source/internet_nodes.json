@@ -1,1 +1,2570 @@
-{"source":"Wikidata (CC0), collected 2026-12-07 by the release collector; internet exchange points: the query returned none this time","ixp":[],"dc":[{"name":"Rechenzentrum Potsdam","lon":13.05345,"lat":52.3959,"cc":"DE","op":null,"qid":"Q104649226"},{"name":"HPC2N","lon":20.27057,"lat":63.82845,"cc":"SE","op":null,"qid":"Q10515295"},{"name":"Strasbourg Astronomical Data Center","lon":7.76775,"lat":48.58253,"cc":"FR","op":null,"qid":"Q1054195"},{"name":"Meta Odense Data Center","lon":10.48479,"lat":55.36668,"cc":"DK","op":null,"qid":"Q106859609"},{"name":"DataBank DFW1","lon":-96.79897,"lat":32.77813,"cc":"US","op":"DataBank","qid":"Q107322008"},{"name":"Telegraph Building","lon":116.37396,"lat":39.90652,"cc":"CN","op":null,"qid":"Q10902368"},{"name":"OPCORE DC2","lon":2.41181,"lat":48.79476,"cc":"FR","op":"Scaleway","qid":"Q110910028"},{"name":"OPCORE DC3","lon":2.37929,"lat":48.77487,"cc":"FR","op":"Scaleway","qid":"Q110914855"},{"name":"Scaleway DC4","lon":2.29597,"lat":48.82949,"cc":"FR","op":"Scaleway","qid":"Q110914878"},{"name":"OPCORE DC5","lon":2.1379,"lat":49.05378,"cc":"FR","op":"Scaleway","qid":"Q110914894"},{"name":"Mayoral Drive Exchange","lon":174.7639,"lat":-36.85414,"cc":"NZ","op":null,"qid":"Q111679093"},{"name":"NTT Telepark Dojima","lon":135.49138,"lat":34.69545,"cc":"JP","op":null,"qid":"Q11236058"},{"name":"Bryant Building","lon":-94.58105,"lat":39.10081,"cc":"US","op":null,"qid":"Q113134265"},{"name":"Cultybraggan nuclear bunker","lon":-3.99458,"lat":56.35784,"cc":"UK","op":null,"qid":"Q113557752"},{"name":"National Astronomical Data Center","lon":116.38525,"lat":40.00464,"cc":"CN","op":null,"qid":"Q113648846"},{"name":"Uvumbuzi Center","lon":36.81722,"lat":-1.28639,"cc":"KE","op":null,"qid":"Q115454559"},{"name":"Google Data Center Fredericia","lon":9.6536,"lat":55.5579,"cc":"DK","op":null,"qid":"Q115674884"},{"name":"Bologna Technopole","lon":11.35995,"lat":44.52047,"cc":"IT","op":null,"qid":"Q115707655"},{"name":"Telehouse South","lon":-0.0034,"lat":51.5071,"cc":"UK","op":"Telehouse Europe","qid":"Q119855829"},{"name":"ICSC Centro Nazionale di Ricerca in High Performance Computing, Big Data e Quantum Computing","lon":11.28333,"lat":44.48333,"cc":"IT","op":null,"qid":"Q119982151"},{"name":"German Climate Computing Centre","lon":9.97651,"lat":53.56686,"cc":"DE","op":null,"qid":"Q1205784"},{"name":"Deutsches Rechenzentrum","lon":8.63823,"lat":49.87144,"cc":"DE","op":null,"qid":"Q1205896"},{"name":"Computation Centre, University of Toronto","lon":-79.38667,"lat":43.67028,"cc":"CA","op":null,"qid":"Q120808068"},{"name":"Lehmann Center Data Center","lon":13.72213,"lat":51.02478,"cc":"DE","op":null,"qid":"Q123495573"},{"name":"Solar Data Analysis Center","lon":-76.8854,"lat":38.99467,"cc":"US","op":null,"qid":"Q124526182"},{"name":"Syracuse University Green Data Center","lon":-76.11589,"lat":43.0121,"cc":"US","op":null,"qid":"Q125698075"},{"name":"National Supercomputing Laboratory of Southeast Mexico","lon":-98.21778,"lat":19.05139,"cc":"MX","op":null,"qid":"Q125763500"},{"name":"Datasur","lon":-55.27225,"lat":5.74928,"cc":"SR","op":null,"qid":"Q127164861"},{"name":"Centersquare","lon":-100.0,"lat":31.0,"cc":"US","op":null,"qid":"Q127304226"},{"name":"earthDATAsafe","lon":15.3382,"lat":47.4492,"cc":"AT","op":"Cancom Austria AG","qid":"Q1277574"},{"name":"Utah Data Center","lon":-111.93309,"lat":40.43153,"cc":"US","op":"National Security Agency","qid":"Q12857142"},{"name":"National Supercomputing Center in Zhengzhou","lon":113.56106,"lat":34.81303,"cc":"CN","op":null,"qid":"Q130755727"},{"name":"Nscale Glomfjord DC","lon":13.93944,"lat":66.81583,"cc":"NO","op":null,"qid":"Q132721642"},{"name":"Zentrales EDV-Gebäude","lon":11.5665,"lat":48.1381,"cc":"DE","op":null,"qid":"Q134103589"},{"name":"National Supercomputing Center in Chengdu","lon":104.06333,"lat":30.66,"cc":"CN","op":null,"qid":"Q135095520"},{"name":"National Supercomputing Center in Guangzhou","lon":113.38861,"lat":23.07306,"cc":"CN","op":null,"qid":"Q13518432"},{"name":"Erlangen National High Performance Computing Center","lon":11.005,"lat":49.5925,"cc":"DE","op":null,"qid":"Q135184424"},{"name":"National Supercomputing Center in Kunshan","lon":120.97655,"lat":31.38674,"cc":"CN","op":null,"qid":"Q135398226"},{"name":"Nouakchott Data Hub","lon":-15.9785,"lat":18.08581,"cc":"MR","op":null,"qid":"Q135433243"},{"name":"Google Data Center, Elmina Business Park","lon":101.51973,"lat":3.22262,"cc":"MY","op":null,"qid":"Q136745002"},{"name":"datacenter Lübbenau","lon":13.96534,"lat":51.84783,"cc":"DE","op":"Schwarz Digits","qid":"Q136814847"},{"name":"Hexagon data center","lon":45.5,"lat":23.0,"cc":"SA","op":null,"qid":"Q137656034"},{"name":"CDC Maddington Campus","lon":121.0,"lat":-26.0,"cc":"AU","op":"CDC","qid":"Q137931787"},{"name":"Hyperion","lon":-91.63233,"lat":32.47715,"cc":"US","op":"Meta Platforms","qid":"Q138001063"},{"name":"Equinix LD8","lon":-0.00611,"lat":51.51,"cc":"UK","op":"Equinix","qid":"Q138392979"},{"name":"Equinix LD5","lon":-0.56667,"lat":51.5,"cc":"UK","op":"Equinix","qid":"Q138393321"},{"name":"Equinix LD6","lon":-0.56667,"lat":51.5,"cc":"UK","op":"Equinix","qid":"Q138393462"},{"name":"Equinix LD7","lon":-0.56667,"lat":51.5,"cc":"UK","op":"Equinix","qid":"Q138393622"},{"name":"Equinix LD10","lon":-0.56667,"lat":51.5,"cc":"UK","op":"Equinix","qid":"Q138393970"},{"name":"Equinix LD11x","lon":-0.56667,"lat":51.5,"cc":"UK","op":"Equinix","qid":"Q138394186"},{"name":"CyrusOne LON1","lon":-0.56667,"lat":51.5,"cc":"UK","op":"CyrusOne","qid":"Q138394549"},{"name":"Telehouse North","lon":-0.00198,"lat":51.51206,"cc":"UK","op":"Telehouse Europe","qid":"Q138426651"},{"name":"Telehouse East","lon":-0.00126,"lat":51.51152,"cc":"UK","op":"Telehouse Europe","qid":"Q138426664"},{"name":"Telehouse West","lon":-0.0023,"lat":51.51129,"cc":"UK","op":"Telehouse Europe","qid":"Q138426670"},{"name":"Global Switch London East","lon":-0.00348,"lat":51.51096,"cc":"UK","op":"Global Switch","qid":"Q138426707"},{"name":"Global Switch London South","lon":-0.00547,"lat":51.51071,"cc":"UK","op":"Global Switch","qid":"Q138426766"},{"name":"Digital Realty LHR20","lon":-0.01108,"lat":51.49984,"cc":"UK","op":"Digital Realty Trust","qid":"Q138426781"},{"name":"Digital Realty LGW14","lon":-0.58835,"lat":51.32389,"cc":"UK","op":"Digital Realty Trust","qid":"Q138426793"},{"name":"Global Technical Realty London GB One","lon":-0.56667,"lat":51.5,"cc":"UK","op":"Global Technical Realty","qid":"Q138427139"},{"name":"CyrusOne LON4","lon":-0.56667,"lat":51.5,"cc":"UK","op":"CyrusOne","qid":"Q138427185"},{"name":"CyrusOne LON5","lon":-0.56667,"lat":51.5,"cc":"UK","op":"CyrusOne","qid":"Q138427203"},{"name":"CyrusOne LON3","lon":-0.56667,"lat":51.5,"cc":"UK","op":"CyrusOne","qid":"Q138427235"},{"name":"Meta Henrico Data Center","lon":-77.23731,"lat":37.48393,"cc":"US","op":null,"qid":"Q139609394"},{"name":"PANTAMI CBT CENTRE","lon":11.16798,"lat":10.27006,"cc":"NG","op":null,"qid":"Q139700465"},{"name":"Almere Data Center","lon":5.26834,"lat":52.36449,"cc":null,"op":null,"qid":"Q139731413"},{"name":"MinersHub","lon":55.17505,"lat":24.98528,"cc":"AE","op":null,"qid":"Q139741696"},{"name":"Data center Westpoort","lon":4.83429,"lat":52.39477,"cc":null,"op":null,"qid":"Q139760640"},{"name":"Microsoft Data Center Campus Middenmeer","lon":5.03756,"lat":52.76142,"cc":null,"op":null,"qid":"Q140089116"},{"name":"600 West 7th Street","lon":-118.25741,"lat":34.04746,"cc":"US","op":"Digital Realty Trust","qid":"Q140451650"},{"name":"Amazon Louisiana data center campuses","lon":-93.88,"lat":32.58,"cc":"US","op":null,"qid":"Q140561981"},{"name":"Hut 8 River Bend AI Data Center Campus","lon":-91.42,"lat":30.87,"cc":"US","op":null,"qid":"Q140561982"},{"name":"Applied Digital Project Lightning","lon":-92.54,"lat":31.2,"cc":"US","op":null,"qid":"Q140561983"},{"name":"Alastyr Datacenter","lon":27.1859,"lat":38.42133,"cc":"TR","op":"Alastyr","qid":"Q141237030"},{"name":"Univision Tower","lon":-96.79417,"lat":32.78731,"cc":"US","op":null,"qid":"Q141502440"},{"name":"Project Jupiter","lon":-106.65639,"lat":31.81306,"cc":"US","op":null,"qid":"Q141545657"},{"name":"Stargate UAE Abu Dhabi","lon":54.44784,"lat":24.14826,"cc":"AE","op":null,"qid":"Q141658651"},{"name":"Campus IA","lon":2.7484,"lat":48.5828,"cc":"FR","op":null,"qid":"Q141807581"},{"name":"Sparkle Sicily Hub","lon":13.31538,"lat":38.16117,"cc":"IT","op":"Telecom Italia Sparkle","qid":"Q142068358"},{"name":"Yotta NM1","lon":73.1,"lat":18.98,"cc":"IN","op":null,"qid":"Q142068471"},{"name":"CtrlS Chennai Datacenter Park","lon":80.1622,"lat":13.0983,"cc":"IN","op":null,"qid":"Q142068474"},{"name":"Sify Rabale Data Center","lon":73.00861,"lat":19.14417,"cc":"IN","op":"Sify","qid":"Q142068475"},{"name":"Yotta D1","lon":77.53601,"lat":28.49615,"cc":"IN","op":null,"qid":"Q142068476"},{"name":"AdaniConneX Chennai 1","lon":80.2,"lat":12.835,"cc":"IN","op":null,"qid":"Q142068478"},{"name":"CDC Brooklyn Campus","lon":144.28111,"lat":-36.85417,"cc":"AU","op":null,"qid":"Q142068692"},{"name":"NEXTDC M3 Melbourne","lon":144.28111,"lat":-36.85417,"cc":"AU","op":null,"qid":"Q142068695"},{"name":"AirTrunk MEL1","lon":144.28111,"lat":-36.85417,"cc":"AU","op":null,"qid":"Q142068698"},{"name":"ODATA SP04","lon":-46.79194,"lat":-23.53278,"cc":"BR","op":null,"qid":"Q142068699"},{"name":"Vantage QC2 Quebec City Campus","lon":-71.22417,"lat":46.81611,"cc":"CA","op":null,"qid":"Q142068701"},{"name":"LvLiang Cloud Computing Center","lon":111.14,"lat":37.52,"cc":"CN","op":null,"qid":"Q142308481"},{"name":"Scientific Computing Center","lon":8.40803,"lat":49.0121,"cc":"DE","op":null,"qid":"Q1532461"},{"name":"High Performance Computing Center, Stuttgart","lon":9.09719,"lat":48.7395,"cc":"DE","op":"University of Stuttgart","qid":"Q1643268"},{"name":"National Supercomputing Center in Jinan","lon":117.12585,"lat":36.67336,"cc":"CN","op":null,"qid":"Q17023538"},{"name":"National Supercomputing Center in Changsha","lon":112.93821,"lat":28.1764,"cc":"CN","op":null,"qid":"Q17023539"},{"name":"Irish Centre for High-End Computing","lon":-6.23938,"lat":53.3426,"cc":"IE","op":null,"qid":"Q17088113"},{"name":"Foulum Data Center","lon":9.5739,"lat":56.4834,"cc":"DK","op":null,"qid":"Q19721053"},{"name":"Max Planck Computing and Data Facility","lon":11.67361,"lat":48.26297,"cc":"DE","op":null,"qid":"Q2135258"},{"name":"Regional Computing Centre of Erlangen","lon":11.0277,"lat":49.5737,"cc":"DE","op":null,"qid":"Q2138360"},{"name":"Leibniz Universität IT Services","lon":9.72328,"lat":52.3794,"cc":"DE","op":null,"qid":"Q2138362"},{"name":"375 Pearl Street","lon":-74.0012,"lat":40.7108,"cc":"US","op":null,"qid":"Q227873"},{"name":"ex U-Boot-Bunker Martha","lon":5.34658,"lat":43.33856,"cc":"FR","op":null,"qid":"Q23787696"},{"name":"NCAR-Wyoming Supercomputing Center","lon":-104.8974,"lat":41.1289,"cc":"US","op":null,"qid":"Q24259253"},{"name":"Hartree Centre","lon":-2.6383,"lat":53.3446,"cc":"UK","op":null,"qid":"Q24993366"},{"name":"Global Switch London North","lon":-0.00561,"lat":51.51113,"cc":"UK","op":"Global Switch","qid":"Q26263559"},{"name":"Colosse de Québec","lon":-71.22417,"lat":46.81611,"cc":"CA","op":null,"qid":"Q2984436"},{"name":"Communication, Information, Media Centre of the University of Konstanz","lon":9.18772,"lat":47.68994,"cc":"DE","op":null,"qid":"Q37979269"},{"name":"San Diego Supercomputer Center","lon":-117.239,"lat":32.8844,"cc":"US","op":null,"qid":"Q3947008"},{"name":"National Supercomputing Center in Wuxi","lon":120.24804,"lat":31.54861,"cc":"CN","op":null,"qid":"Q50310137"},{"name":"Maui High Performance Computing Center","lon":-156.44014,"lat":20.74875,"cc":"US","op":"University of Hawaiʻi System","qid":"Q51078337"},{"name":"Computational Center for Nanotechnology Innovations","lon":-73.6973,"lat":42.6805,"cc":"US","op":null,"qid":"Q5157282"},{"name":"Swiss Fort Knox","lon":7.25417,"lat":46.4856,"cc":"CH","op":null,"qid":"Q520438"},{"name":"CAS Cloud Computing Center","lon":113.74896,"lat":23.02778,"cc":"CN","op":null,"qid":"Q52843748"},{"name":"EPCC","lon":-3.174,"lat":55.9217,"cc":"UK","op":null,"qid":"Q54869682"},{"name":"IBM-Haus","lon":13.32157,"lat":52.51148,"cc":"DE","op":"IBM","qid":"Q58218722"},{"name":"Bunker Kloetinge","lon":3.90718,"lat":51.50216,"cc":null,"op":"CyberBunker","qid":"Q63127225"},{"name":"Data center of Université Laval","lon":-71.2811,"lat":46.78134,"cc":"CA","op":null,"qid":"Q65963874"},{"name":"Massachusetts Green High Performance Computing Center","lon":-72.60793,"lat":42.20252,"cc":"US","op":null,"qid":"Q6784277"},{"name":"National Supercomputing Center in Shenzhen","lon":113.98447,"lat":22.59931,"cc":"CN","op":null,"qid":"Q6978767"},{"name":"National Supercomputer Center of Tianjin","lon":117.72067,"lat":39.04234,"cc":"CN","op":null,"qid":"Q6978768"},{"name":"Oak Ridge Leadership Computing Facility","lon":-84.31667,"lat":35.93333,"cc":"US","op":null,"qid":"Q7073703"},{"name":"Pittsburgh Supercomputing Center","lon":-79.94933,"lat":40.44557,"cc":"US","op":null,"qid":"Q7199401"},{"name":"Shanghai Supercomputer Center","lon":121.59648,"lat":31.21404,"cc":"CN","op":null,"qid":"Q7488513"},{"name":"Leibniz Supercomputing Centre","lon":11.6667,"lat":48.2617,"cc":"DE","op":"Bavarian Academy of Sciences and Humanities","qid":"Q872555"},{"name":"Computer Uitwijk Centrum","lon":5.47242,"lat":52.50519,"cc":null,"op":null,"qid":"Q97023425"}]}
+{
+"source": "Data centres: Wikidata (CC0), collected 2026-12-07. Internet exchange points: Wikipedia, \"List of Internet exchange points by size\" (CC BY-SA 4.0), retrieved 2026-12-08; one point per city at the town position, naming every exchange present there.",
+"ixp": [
+{
+"name": "Dubai: DE-CIX, UAE-IX",
+"city": "Dubai",
+"cc": "AE",
+"lat": 25.2,
+"lon": 55.27,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"UAE-IX"
+]
+},
+{
+"name": "Tirana: NaMEx",
+"city": "Tirana",
+"cc": "AL",
+"lat": 41.33,
+"lon": 19.82,
+"at": "town",
+"ixs": [
+"NaMEx"
+]
+},
+{
+"name": "Vienna: VIX, NetIX",
+"city": "Vienna",
+"cc": "AT",
+"lat": 48.21,
+"lon": 16.37,
+"at": "town",
+"ixs": [
+"VIX",
+"NetIX"
+]
+},
+{
+"name": "Canberra: Equinix IX",
+"city": "Canberra",
+"cc": "AU",
+"lat": -35.28,
+"lon": 149.13,
+"at": "town",
+"ixs": [
+"Equinix IX"
+]
+},
+{
+"name": "Melbourne: Equinix IX",
+"city": "Melbourne",
+"cc": "AU",
+"lat": -37.81,
+"lon": 144.96,
+"at": "town",
+"ixs": [
+"Equinix IX"
+]
+},
+{
+"name": "Perth: Equinix IX",
+"city": "Perth",
+"cc": "AU",
+"lat": -31.95,
+"lon": 115.86,
+"at": "town",
+"ixs": [
+"Equinix IX"
+]
+},
+{
+"name": "Sydney: Equinix IX",
+"city": "Sydney",
+"cc": "AU",
+"lat": -33.87,
+"lon": 151.21,
+"at": "town",
+"ixs": [
+"Equinix IX"
+]
+},
+{
+"name": "Brussels: BNIX, NL-ix",
+"city": "Brussels",
+"cc": "BE",
+"lat": 50.85,
+"lon": 4.35,
+"at": "town",
+"ixs": [
+"BNIX",
+"NL-ix"
+]
+},
+{
+"name": "Sofia: DE-CIX, NetIX",
+"city": "Sofia",
+"cc": "BG",
+"lat": 42.7,
+"lon": 23.32,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"NetIX"
+]
+},
+{
+"name": "Belo Horizonte: IX.br",
+"city": "Belo Horizonte",
+"cc": "BR",
+"lat": -19.92,
+"lon": -43.94,
+"at": "town",
+"ixs": [
+"IX.br"
+]
+},
+{
+"name": "Brasília: IX.br",
+"city": "Brasília",
+"cc": "BR",
+"lat": -15.79,
+"lon": -47.88,
+"at": "town",
+"ixs": [
+"IX.br"
+]
+},
+{
+"name": "Curitiba: IX.br",
+"city": "Curitiba",
+"cc": "BR",
+"lat": -25.43,
+"lon": -49.27,
+"at": "town",
+"ixs": [
+"IX.br"
+]
+},
+{
+"name": "Fortaleza: IX.br",
+"city": "Fortaleza",
+"cc": "BR",
+"lat": -3.73,
+"lon": -38.53,
+"at": "town",
+"ixs": [
+"IX.br"
+]
+},
+{
+"name": "Porto Alegre: IX.br",
+"city": "Porto Alegre",
+"cc": "BR",
+"lat": -30.03,
+"lon": -51.23,
+"at": "town",
+"ixs": [
+"IX.br"
+]
+},
+{
+"name": "Recife: IX.br",
+"city": "Recife",
+"cc": "BR",
+"lat": -8.05,
+"lon": -34.88,
+"at": "town",
+"ixs": [
+"IX.br"
+]
+},
+{
+"name": "Rio de Janeiro: IX.br, Equinix IX",
+"city": "Rio de Janeiro",
+"cc": "BR",
+"lat": -22.91,
+"lon": -43.17,
+"at": "town",
+"ixs": [
+"IX.br",
+"Equinix IX"
+]
+},
+{
+"name": "Salvador: IX.br",
+"city": "Salvador",
+"cc": "BR",
+"lat": -12.97,
+"lon": -38.5,
+"at": "town",
+"ixs": [
+"IX.br"
+]
+},
+{
+"name": "São Paulo: IX.br, Equinix IX",
+"city": "São Paulo",
+"cc": "BR",
+"lat": -23.55,
+"lon": -46.63,
+"at": "town",
+"ixs": [
+"IX.br",
+"Equinix IX"
+]
+},
+{
+"name": "Calgary: YYCIX",
+"city": "Calgary",
+"cc": "CA",
+"lat": 51.05,
+"lon": -114.07,
+"at": "town",
+"ixs": [
+"YYCIX"
+]
+},
+{
+"name": "Montreal: QIX",
+"city": "Montreal",
+"cc": "CA",
+"lat": 45.5,
+"lon": -73.57,
+"at": "town",
+"ixs": [
+"QIX"
+]
+},
+{
+"name": "Toronto: TorIX",
+"city": "Toronto",
+"cc": "CA",
+"lat": 43.65,
+"lon": -79.38,
+"at": "town",
+"ixs": [
+"TorIX"
+]
+},
+{
+"name": "Vancouver: VANIX",
+"city": "Vancouver",
+"cc": "CA",
+"lat": 49.28,
+"lon": -123.12,
+"at": "town",
+"ixs": [
+"VANIX"
+]
+},
+{
+"name": "Geneva: Equinix IX",
+"city": "Geneva",
+"cc": "CH",
+"lat": 46.2,
+"lon": 6.14,
+"at": "town",
+"ixs": [
+"Equinix IX"
+]
+},
+{
+"name": "Zurich: Equinix IX, SwissIX",
+"city": "Zurich",
+"cc": "CH",
+"lat": 47.38,
+"lon": 8.54,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"SwissIX"
+]
+},
+{
+"name": "Bogotá: Equinix IX",
+"city": "Bogotá",
+"cc": "CO",
+"lat": 4.71,
+"lon": -74.07,
+"at": "town",
+"ixs": [
+"Equinix IX"
+]
+},
+{
+"name": "Prague: DE-CIX, NIX.CZ, NetIX, 1-IX",
+"city": "Prague",
+"cc": "CZ",
+"lat": 50.08,
+"lon": 14.44,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"NIX.CZ",
+"NetIX",
+"1-IX"
+]
+},
+{
+"name": "Berlin: DE-CIX, ECIX, BCIX",
+"city": "Berlin",
+"cc": "DE",
+"lat": 52.52,
+"lon": 13.4,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"ECIX",
+"BCIX"
+]
+},
+{
+"name": "Düsseldorf: DE-CIX, ECIX",
+"city": "Düsseldorf",
+"cc": "DE",
+"lat": 51.23,
+"lon": 6.78,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"ECIX"
+]
+},
+{
+"name": "Frankfurt: DE-CIX, Equinix IX, ECIX, NetIX, NL-ix, 1-IX",
+"city": "Frankfurt",
+"cc": "DE",
+"lat": 50.11,
+"lon": 8.68,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"Equinix IX",
+"ECIX",
+"NetIX",
+"NL-ix",
+"1-IX"
+]
+},
+{
+"name": "Hamburg: DE-CIX, ECIX",
+"city": "Hamburg",
+"cc": "DE",
+"lat": 53.55,
+"lon": 9.99,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"ECIX"
+]
+},
+{
+"name": "Leipzig: DE-CIX",
+"city": "Leipzig",
+"cc": "DE",
+"lat": 51.34,
+"lon": 12.37,
+"at": "town",
+"ixs": [
+"DE-CIX"
+]
+},
+{
+"name": "Munich: DE-CIX, ECIX, ALP-IX",
+"city": "Munich",
+"cc": "DE",
+"lat": 48.14,
+"lon": 11.58,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"ECIX",
+"ALP-IX"
+]
+},
+{
+"name": "Copenhagen: Netnod, STHIX, NL-ix",
+"city": "Copenhagen",
+"cc": "DK",
+"lat": 55.68,
+"lon": 12.57,
+"at": "town",
+"ixs": [
+"Netnod",
+"STHIX",
+"NL-ix"
+]
+},
+{
+"name": "Lyngby: DIX",
+"city": "Lyngby",
+"cc": "DK",
+"lat": 55.77,
+"lon": 12.5,
+"at": "town",
+"ixs": [
+"DIX"
+]
+},
+{
+"name": "Tallinn: Piter-IX",
+"city": "Tallinn",
+"cc": "EE",
+"lat": 59.44,
+"lon": 24.75,
+"at": "town",
+"ixs": [
+"Piter-IX"
+]
+},
+{
+"name": "Athens: DE-CIX, GR-IX, NetIX",
+"city": "Athens",
+"cc": "EL",
+"lat": 37.98,
+"lon": 23.73,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"GR-IX",
+"NetIX"
+]
+},
+{
+"name": "Thessaloniki: GR-IX, NetIX",
+"city": "Thessaloniki",
+"cc": "EL",
+"lat": 40.64,
+"lon": 22.94,
+"at": "town",
+"ixs": [
+"GR-IX",
+"NetIX"
+]
+},
+{
+"name": "Barcelona: DE-CIX, Equinix IX",
+"city": "Barcelona",
+"cc": "ES",
+"lat": 41.39,
+"lon": 2.17,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"Equinix IX"
+]
+},
+{
+"name": "Madrid: DE-CIX, Equinix IX, NetIX",
+"city": "Madrid",
+"cc": "ES",
+"lat": 40.42,
+"lon": -3.7,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"Equinix IX",
+"NetIX"
+]
+},
+{
+"name": "Espoo: FICIX",
+"city": "Espoo",
+"cc": "FI",
+"lat": 60.21,
+"lon": 24.66,
+"at": "town",
+"ixs": [
+"FICIX"
+]
+},
+{
+"name": "Helsinki: Equinix IX, FICIX",
+"city": "Helsinki",
+"cc": "FI",
+"lat": 60.17,
+"lon": 24.94,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"FICIX"
+]
+},
+{
+"name": "Oulu: FICIX",
+"city": "Oulu",
+"cc": "FI",
+"lat": 65.01,
+"lon": 25.47,
+"at": "town",
+"ixs": [
+"FICIX"
+]
+},
+{
+"name": "Bordeaux: France-IX",
+"city": "Bordeaux",
+"cc": "FR",
+"lat": 44.84,
+"lon": -0.58,
+"at": "town",
+"ixs": [
+"France-IX"
+]
+},
+{
+"name": "Grenoble: France-IX",
+"city": "Grenoble",
+"cc": "FR",
+"lat": 45.19,
+"lon": 5.72,
+"at": "town",
+"ixs": [
+"France-IX"
+]
+},
+{
+"name": "Lille: France-IX",
+"city": "Lille",
+"cc": "FR",
+"lat": 50.63,
+"lon": 3.06,
+"at": "town",
+"ixs": [
+"France-IX"
+]
+},
+{
+"name": "Lyon: France-IX, LyonIX",
+"city": "Lyon",
+"cc": "FR",
+"lat": 45.76,
+"lon": 4.84,
+"at": "town",
+"ixs": [
+"France-IX",
+"LyonIX"
+]
+},
+{
+"name": "Marseille: DE-CIX, France-IX",
+"city": "Marseille",
+"cc": "FR",
+"lat": 43.3,
+"lon": 5.37,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"France-IX"
+]
+},
+{
+"name": "Paris: Equinix IX, France-IX, SFINX, NetIX, NL-ix",
+"city": "Paris",
+"cc": "FR",
+"lat": 48.86,
+"lon": 2.35,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"France-IX",
+"SFINX",
+"NetIX",
+"NL-ix"
+]
+},
+{
+"name": "Toulouse: France-IX",
+"city": "Toulouse",
+"cc": "FR",
+"lat": 43.6,
+"lon": 1.44,
+"at": "town",
+"ixs": [
+"France-IX"
+]
+},
+{
+"name": "Hong Kong: Equinix IX, AMS-IX, HKIX",
+"city": "Hong Kong",
+"cc": "HK",
+"lat": 22.3,
+"lon": 114.17,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"AMS-IX",
+"HKIX"
+]
+},
+{
+"name": "Zagreb: NetIX",
+"city": "Zagreb",
+"cc": "HR",
+"lat": 45.81,
+"lon": 15.98,
+"at": "town",
+"ixs": [
+"NetIX"
+]
+},
+{
+"name": "Budapest: BIX",
+"city": "Budapest",
+"cc": "HU",
+"lat": 47.5,
+"lon": 19.04,
+"at": "town",
+"ixs": [
+"BIX"
+]
+},
+{
+"name": "Cork: INEX",
+"city": "Cork",
+"cc": "IE",
+"lat": 51.9,
+"lon": -8.47,
+"at": "town",
+"ixs": [
+"INEX"
+]
+},
+{
+"name": "Dublin: Equinix IX, INEX",
+"city": "Dublin",
+"cc": "IE",
+"lat": 53.35,
+"lon": -6.26,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"INEX"
+]
+},
+{
+"name": "Ahmedabad: NIXI",
+"city": "Ahmedabad",
+"cc": "IN",
+"lat": 23.02,
+"lon": 72.57,
+"at": "town",
+"ixs": [
+"NIXI"
+]
+},
+{
+"name": "Bangalore: NIXI",
+"city": "Bangalore",
+"cc": "IN",
+"lat": 12.97,
+"lon": 77.59,
+"at": "town",
+"ixs": [
+"NIXI"
+]
+},
+{
+"name": "Chennai: DE-CIX, NIXI",
+"city": "Chennai",
+"cc": "IN",
+"lat": 13.08,
+"lon": 80.27,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"NIXI"
+]
+},
+{
+"name": "Delhi: DE-CIX, NIXI",
+"city": "Delhi",
+"cc": "IN",
+"lat": 28.61,
+"lon": 77.21,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"NIXI"
+]
+},
+{
+"name": "Guwahati: NIXI",
+"city": "Guwahati",
+"cc": "IN",
+"lat": 26.14,
+"lon": 91.74,
+"at": "town",
+"ixs": [
+"NIXI"
+]
+},
+{
+"name": "Hyderabad: NIXI",
+"city": "Hyderabad",
+"cc": "IN",
+"lat": 17.39,
+"lon": 78.49,
+"at": "town",
+"ixs": [
+"NIXI"
+]
+},
+{
+"name": "Kolkata: DE-CIX, AMS-IX, NIXI",
+"city": "Kolkata",
+"cc": "IN",
+"lat": 22.57,
+"lon": 88.36,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"AMS-IX",
+"NIXI"
+]
+},
+{
+"name": "Mumbai: DE-CIX, AMS-IX, Mumbai IX, NIXI",
+"city": "Mumbai",
+"cc": "IN",
+"lat": 19.08,
+"lon": 72.88,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"AMS-IX",
+"Mumbai IX",
+"NIXI"
+]
+},
+{
+"name": "Reykjavík: Múli-IXP, RIX",
+"city": "Reykjavík",
+"cc": "IS",
+"lat": 64.15,
+"lon": -21.94,
+"at": "town",
+"ixs": [
+"Múli-IXP",
+"RIX"
+]
+},
+{
+"name": "Bari: NaMEx",
+"city": "Bari",
+"cc": "IT",
+"lat": 41.12,
+"lon": 16.87,
+"at": "town",
+"ixs": [
+"NaMEx"
+]
+},
+{
+"name": "Milan: Equinix IX, MIX, NetIX",
+"city": "Milan",
+"cc": "IT",
+"lat": 45.46,
+"lon": 9.19,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"MIX",
+"NetIX"
+]
+},
+{
+"name": "Naples: NaMEx",
+"city": "Naples",
+"cc": "IT",
+"lat": 40.85,
+"lon": 14.27,
+"at": "town",
+"ixs": [
+"NaMEx"
+]
+},
+{
+"name": "Palermo: DE-CIX",
+"city": "Palermo",
+"cc": "IT",
+"lat": 38.12,
+"lon": 13.36,
+"at": "town",
+"ixs": [
+"DE-CIX"
+]
+},
+{
+"name": "Rome: NaMEx",
+"city": "Rome",
+"cc": "IT",
+"lat": 41.9,
+"lon": 12.5,
+"at": "town",
+"ixs": [
+"NaMEx"
+]
+},
+{
+"name": "Fukuoka: JPNAP",
+"city": "Fukuoka",
+"cc": "JP",
+"lat": 33.59,
+"lon": 130.4,
+"at": "town",
+"ixs": [
+"JPNAP"
+]
+},
+{
+"name": "Osaka: Equinix IX, JPNAP",
+"city": "Osaka",
+"cc": "JP",
+"lat": 34.69,
+"lon": 135.5,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"JPNAP"
+]
+},
+{
+"name": "Sapporo: JPNAP",
+"city": "Sapporo",
+"cc": "JP",
+"lat": 43.06,
+"lon": 141.35,
+"at": "town",
+"ixs": [
+"JPNAP"
+]
+},
+{
+"name": "Sendai: JPNAP",
+"city": "Sendai",
+"cc": "JP",
+"lat": 38.27,
+"lon": 140.87,
+"at": "town",
+"ixs": [
+"JPNAP"
+]
+},
+{
+"name": "Tokyo: Equinix IX, JPNAP",
+"city": "Tokyo",
+"cc": "JP",
+"lat": 35.68,
+"lon": 139.69,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"JPNAP"
+]
+},
+{
+"name": "Seoul: Equinix IX, KINX",
+"city": "Seoul",
+"cc": "KR",
+"lat": 37.57,
+"lon": 126.98,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"KINX"
+]
+},
+{
+"name": "Luxembourg: LU-CIX, NL-ix",
+"city": "Luxembourg",
+"cc": "LU",
+"lat": 49.61,
+"lon": 6.13,
+"at": "town",
+"ixs": [
+"LU-CIX",
+"NL-ix"
+]
+},
+{
+"name": "Riga: MSK-IX, Piter-IX",
+"city": "Riga",
+"cc": "LV",
+"lat": 56.95,
+"lon": 24.11,
+"at": "town",
+"ixs": [
+"MSK-IX",
+"Piter-IX"
+]
+},
+{
+"name": "Johor Bahru: DE-CIX",
+"city": "Johor Bahru",
+"cc": "MY",
+"lat": 1.49,
+"lon": 103.74,
+"at": "town",
+"ixs": [
+"DE-CIX"
+]
+},
+{
+"name": "Kuala Lumpur: DE-CIX",
+"city": "Kuala Lumpur",
+"cc": "MY",
+"lat": 3.14,
+"lon": 101.69,
+"at": "town",
+"ixs": [
+"DE-CIX"
+]
+},
+{
+"name": "Amsterdam: Equinix IX, AMS-IX, NetIX, NL-ix, 1-IX",
+"city": "Amsterdam",
+"cc": "NL",
+"lat": 52.37,
+"lon": 4.9,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"AMS-IX",
+"NetIX",
+"NL-ix",
+"1-IX"
+]
+},
+{
+"name": "Haarlem: AMS-IX",
+"city": "Haarlem",
+"cc": "NL",
+"lat": 52.39,
+"lon": 4.64,
+"at": "town",
+"ixs": [
+"AMS-IX"
+]
+},
+{
+"name": "Rotterdam: AMS-IX",
+"city": "Rotterdam",
+"cc": "NL",
+"lat": 51.92,
+"lon": 4.48,
+"at": "town",
+"ixs": [
+"AMS-IX"
+]
+},
+{
+"name": "Oslo: NIX Norway",
+"city": "Oslo",
+"cc": "NO",
+"lat": 59.91,
+"lon": 10.75,
+"at": "town",
+"ixs": [
+"NIX Norway"
+]
+},
+{
+"name": "Auckland: APE",
+"city": "Auckland",
+"cc": "NZ",
+"lat": -36.85,
+"lon": 174.76,
+"at": "town",
+"ixs": [
+"APE"
+]
+},
+{
+"name": "Manila: DE-CIX",
+"city": "Manila",
+"cc": "PH",
+"lat": 14.6,
+"lon": 120.98,
+"at": "town",
+"ixs": [
+"DE-CIX"
+]
+},
+{
+"name": "Katowice: EPIX",
+"city": "Katowice",
+"cc": "PL",
+"lat": 50.26,
+"lon": 19.02,
+"at": "town",
+"ixs": [
+"EPIX"
+]
+},
+{
+"name": "Poznań: EPIX",
+"city": "Poznań",
+"cc": "PL",
+"lat": 52.41,
+"lon": 16.93,
+"at": "town",
+"ixs": [
+"EPIX"
+]
+},
+{
+"name": "Warsaw: DE-CIX, Equinix IX, EPIX, NetIX, 1-IX",
+"city": "Warsaw",
+"cc": "PL",
+"lat": 52.23,
+"lon": 21.01,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"Equinix IX",
+"EPIX",
+"NetIX",
+"1-IX"
+]
+},
+{
+"name": "Lisbon: DE-CIX, Equinix IX, GigaPix",
+"city": "Lisbon",
+"cc": "PT",
+"lat": 38.72,
+"lon": -9.14,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"Equinix IX",
+"GigaPix"
+]
+},
+{
+"name": "Porto: GigaPix",
+"city": "Porto",
+"cc": "PT",
+"lat": 41.15,
+"lon": -8.61,
+"at": "town",
+"ixs": [
+"GigaPix"
+]
+},
+{
+"name": "Bucharest: DE-CIX, InterLAN, RoNIX, NetIX",
+"city": "Bucharest",
+"cc": "RO",
+"lat": 44.43,
+"lon": 26.1,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"InterLAN",
+"RoNIX",
+"NetIX"
+]
+},
+{
+"name": "Cluj-Napoca: RoNIX",
+"city": "Cluj-Napoca",
+"cc": "RO",
+"lat": 46.77,
+"lon": 23.59,
+"at": "town",
+"ixs": [
+"RoNIX"
+]
+},
+{
+"name": "Constanta: InterLAN",
+"city": "Constanta",
+"cc": "RO",
+"lat": 44.18,
+"lon": 28.63,
+"at": "town",
+"ixs": [
+"InterLAN"
+]
+},
+{
+"name": "Timișoara: InterLAN",
+"city": "Timișoara",
+"cc": "RO",
+"lat": 45.75,
+"lon": 21.23,
+"at": "town",
+"ixs": [
+"InterLAN"
+]
+},
+{
+"name": "Belgrade: NetIX",
+"city": "Belgrade",
+"cc": "RS",
+"lat": 44.79,
+"lon": 20.45,
+"at": "town",
+"ixs": [
+"NetIX"
+]
+},
+{
+"name": "Kazan: MSK-IX",
+"city": "Kazan",
+"cc": "RU",
+"lat": 55.8,
+"lon": 49.11,
+"at": "town",
+"ixs": [
+"MSK-IX"
+]
+},
+{
+"name": "Moscow: DE-CIX, MSK-IX, Piter-IX",
+"city": "Moscow",
+"cc": "RU",
+"lat": 55.76,
+"lon": 37.62,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"MSK-IX",
+"Piter-IX"
+]
+},
+{
+"name": "Novosibirsk: MSK-IX",
+"city": "Novosibirsk",
+"cc": "RU",
+"lat": 55.01,
+"lon": 82.93,
+"at": "town",
+"ixs": [
+"MSK-IX"
+]
+},
+{
+"name": "Saint Petersburg: DE-CIX, MSK-IX, Piter-IX",
+"city": "Saint Petersburg",
+"cc": "RU",
+"lat": 59.93,
+"lon": 30.34,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"MSK-IX",
+"Piter-IX"
+]
+},
+{
+"name": "Yekaterinburg: MSK-IX",
+"city": "Yekaterinburg",
+"cc": "RU",
+"lat": 56.84,
+"lon": 60.61,
+"at": "town",
+"ixs": [
+"MSK-IX"
+]
+},
+{
+"name": "Gothenburg: Netnod, STHIX, SONIX",
+"city": "Gothenburg",
+"cc": "SE",
+"lat": 57.71,
+"lon": 11.97,
+"at": "town",
+"ixs": [
+"Netnod",
+"STHIX",
+"SONIX"
+]
+},
+{
+"name": "Luleå: Netnod",
+"city": "Luleå",
+"cc": "SE",
+"lat": 65.58,
+"lon": 22.15,
+"at": "town",
+"ixs": [
+"Netnod"
+]
+},
+{
+"name": "Malmö: SONIX",
+"city": "Malmö",
+"cc": "SE",
+"lat": 55.6,
+"lon": 13.0,
+"at": "town",
+"ixs": [
+"SONIX"
+]
+},
+{
+"name": "Stockholm: Equinix IX, Netnod, STHIX, SONIX, NetIX",
+"city": "Stockholm",
+"cc": "SE",
+"lat": 59.33,
+"lon": 18.07,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"Netnod",
+"STHIX",
+"SONIX",
+"NetIX"
+]
+},
+{
+"name": "Sundsvall: Netnod",
+"city": "Sundsvall",
+"cc": "SE",
+"lat": 62.39,
+"lon": 17.31,
+"at": "town",
+"ixs": [
+"Netnod"
+]
+},
+{
+"name": "Singapore: DE-CIX, Equinix IX, SGIX, SOX, NetIX",
+"city": "Singapore",
+"cc": "SG",
+"lat": 1.29,
+"lon": 103.85,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"Equinix IX",
+"SGIX",
+"SOX",
+"NetIX"
+]
+},
+{
+"name": "Ljubljana: SIX Slovenia",
+"city": "Ljubljana",
+"cc": "SI",
+"lat": 46.06,
+"lon": 14.51,
+"at": "town",
+"ixs": [
+"SIX Slovenia"
+]
+},
+{
+"name": "Bratislava: NIX.CZ, NIX.SK, SIX Slovakia, 1-IX",
+"city": "Bratislava",
+"cc": "SK",
+"lat": 48.15,
+"lon": 17.11,
+"at": "town",
+"ixs": [
+"NIX.CZ",
+"NIX.SK",
+"SIX Slovakia",
+"1-IX"
+]
+},
+{
+"name": "Košice: SIX Slovakia",
+"city": "Košice",
+"cc": "SK",
+"lat": 48.72,
+"lon": 21.26,
+"at": "town",
+"ixs": [
+"SIX Slovakia"
+]
+},
+{
+"name": "Istanbul: DE-CIX, NetIX",
+"city": "Istanbul",
+"cc": "TR",
+"lat": 41.01,
+"lon": 28.98,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"NetIX"
+]
+},
+{
+"name": "Taipei: TPIX",
+"city": "Taipei",
+"cc": "TW",
+"lat": 25.03,
+"lon": 121.57,
+"at": "town",
+"ixs": [
+"TPIX"
+]
+},
+{
+"name": "Cardiff: LINX",
+"city": "Cardiff",
+"cc": "UK",
+"lat": 51.48,
+"lon": -3.18,
+"at": "town",
+"ixs": [
+"LINX"
+]
+},
+{
+"name": "Edinburgh: LINX",
+"city": "Edinburgh",
+"cc": "UK",
+"lat": 55.95,
+"lon": -3.19,
+"at": "town",
+"ixs": [
+"LINX"
+]
+},
+{
+"name": "London: Equinix IX, LINX, LONAP, NetIX, NL-ix, 1-IX",
+"city": "London",
+"cc": "UK",
+"lat": 51.51,
+"lon": -0.13,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"LINX",
+"LONAP",
+"NetIX",
+"NL-ix",
+"1-IX"
+]
+},
+{
+"name": "Manchester: Equinix IX, LINX",
+"city": "Manchester",
+"cc": "UK",
+"lat": 53.48,
+"lon": -2.24,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"LINX"
+]
+},
+{
+"name": "Ashburn: Equinix IX, LINX, Any2",
+"city": "Ashburn",
+"cc": "US",
+"lat": 39.04,
+"lon": -77.49,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"LINX",
+"Any2"
+]
+},
+{
+"name": "Boston: Any2",
+"city": "Boston",
+"cc": "US",
+"lat": 42.36,
+"lon": -71.06,
+"at": "town",
+"ixs": [
+"Any2"
+]
+},
+{
+"name": "Chicago: DE-CIX, Equinix IX, AMS-IX, Any2",
+"city": "Chicago",
+"cc": "US",
+"lat": 41.88,
+"lon": -87.63,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"Equinix IX",
+"AMS-IX",
+"Any2"
+]
+},
+{
+"name": "Dallas: DE-CIX, Equinix IX",
+"city": "Dallas",
+"cc": "US",
+"lat": 32.78,
+"lon": -96.8,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"Equinix IX"
+]
+},
+{
+"name": "Denver: Any2",
+"city": "Denver",
+"cc": "US",
+"lat": 39.74,
+"lon": -104.99,
+"at": "town",
+"ixs": [
+"Any2"
+]
+},
+{
+"name": "Detroit: DET-IX",
+"city": "Detroit",
+"cc": "US",
+"lat": 42.33,
+"lon": -83.05,
+"at": "town",
+"ixs": [
+"DET-IX"
+]
+},
+{
+"name": "Indianapolis: FD-IX",
+"city": "Indianapolis",
+"cc": "US",
+"lat": 39.77,
+"lon": -86.16,
+"at": "town",
+"ixs": [
+"FD-IX"
+]
+},
+{
+"name": "Kansas City: KCIX",
+"city": "Kansas City",
+"cc": "US",
+"lat": 39.1,
+"lon": -94.58,
+"at": "town",
+"ixs": [
+"KCIX"
+]
+},
+{
+"name": "Los Angeles: Equinix IX, NYIIX, Any2",
+"city": "Los Angeles",
+"cc": "US",
+"lat": 34.05,
+"lon": -118.24,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"NYIIX",
+"Any2"
+]
+},
+{
+"name": "Miami: Any2, NetIX",
+"city": "Miami",
+"cc": "US",
+"lat": 25.76,
+"lon": -80.19,
+"at": "town",
+"ixs": [
+"Any2",
+"NetIX"
+]
+},
+{
+"name": "Minneapolis: MICE",
+"city": "Minneapolis",
+"cc": "US",
+"lat": 44.98,
+"lon": -93.27,
+"at": "town",
+"ixs": [
+"MICE"
+]
+},
+{
+"name": "New York City: DE-CIX, Equinix IX, AMS-IX, NYIIX, Any2",
+"city": "New York City",
+"cc": "US",
+"lat": 40.71,
+"lon": -74.01,
+"at": "town",
+"ixs": [
+"DE-CIX",
+"Equinix IX",
+"AMS-IX",
+"NYIIX",
+"Any2"
+]
+},
+{
+"name": "Philadelphia: NYIIX",
+"city": "Philadelphia",
+"cc": "US",
+"lat": 39.95,
+"lon": -75.17,
+"at": "town",
+"ixs": [
+"NYIIX"
+]
+},
+{
+"name": "Phoenix: DE-CIX",
+"city": "Phoenix",
+"cc": "US",
+"lat": 33.45,
+"lon": -112.07,
+"at": "town",
+"ixs": [
+"DE-CIX"
+]
+},
+{
+"name": "Richmond: DE-CIX",
+"city": "Richmond",
+"cc": "US",
+"lat": 37.54,
+"lon": -77.44,
+"at": "town",
+"ixs": [
+"DE-CIX"
+]
+},
+{
+"name": "San Jose: Equinix IX, Any2",
+"city": "San Jose",
+"cc": "US",
+"lat": 37.34,
+"lon": -121.89,
+"at": "town",
+"ixs": [
+"Equinix IX",
+"Any2"
+]
+},
+{
+"name": "Seattle: SIX Seattle",
+"city": "Seattle",
+"cc": "US",
+"lat": 47.61,
+"lon": -122.33,
+"at": "town",
+"ixs": [
+"SIX Seattle"
+]
+},
+{
+"name": "Cape Town: NAPAfrica",
+"city": "Cape Town",
+"cc": "ZA",
+"lat": -33.92,
+"lon": 18.42,
+"at": "town",
+"ixs": [
+"NAPAfrica"
+]
+},
+{
+"name": "Durban: NAPAfrica",
+"city": "Durban",
+"cc": "ZA",
+"lat": -29.86,
+"lon": 31.02,
+"at": "town",
+"ixs": [
+"NAPAfrica"
+]
+},
+{
+"name": "Johannesburg: NAPAfrica",
+"city": "Johannesburg",
+"cc": "ZA",
+"lat": -26.2,
+"lon": 28.05,
+"at": "town",
+"ixs": [
+"NAPAfrica"
+]
+}
+],
+"dc": [
+{
+"name": "Rechenzentrum Potsdam",
+"lon": 13.05345,
+"lat": 52.3959,
+"cc": "DE",
+"op": null,
+"qid": "Q104649226"
+},
+{
+"name": "HPC2N",
+"lon": 20.27057,
+"lat": 63.82845,
+"cc": "SE",
+"op": null,
+"qid": "Q10515295"
+},
+{
+"name": "Strasbourg Astronomical Data Center",
+"lon": 7.76775,
+"lat": 48.58253,
+"cc": "FR",
+"op": null,
+"qid": "Q1054195"
+},
+{
+"name": "Meta Odense Data Center",
+"lon": 10.48479,
+"lat": 55.36668,
+"cc": "DK",
+"op": null,
+"qid": "Q106859609"
+},
+{
+"name": "DataBank DFW1",
+"lon": -96.79897,
+"lat": 32.77813,
+"cc": "US",
+"op": "DataBank",
+"qid": "Q107322008"
+},
+{
+"name": "Telegraph Building",
+"lon": 116.37396,
+"lat": 39.90652,
+"cc": "CN",
+"op": null,
+"qid": "Q10902368"
+},
+{
+"name": "OPCORE DC2",
+"lon": 2.41181,
+"lat": 48.79476,
+"cc": "FR",
+"op": "Scaleway",
+"qid": "Q110910028"
+},
+{
+"name": "OPCORE DC3",
+"lon": 2.37929,
+"lat": 48.77487,
+"cc": "FR",
+"op": "Scaleway",
+"qid": "Q110914855"
+},
+{
+"name": "Scaleway DC4",
+"lon": 2.29597,
+"lat": 48.82949,
+"cc": "FR",
+"op": "Scaleway",
+"qid": "Q110914878"
+},
+{
+"name": "OPCORE DC5",
+"lon": 2.1379,
+"lat": 49.05378,
+"cc": "FR",
+"op": "Scaleway",
+"qid": "Q110914894"
+},
+{
+"name": "Mayoral Drive Exchange",
+"lon": 174.7639,
+"lat": -36.85414,
+"cc": "NZ",
+"op": null,
+"qid": "Q111679093"
+},
+{
+"name": "NTT Telepark Dojima",
+"lon": 135.49138,
+"lat": 34.69545,
+"cc": "JP",
+"op": null,
+"qid": "Q11236058"
+},
+{
+"name": "Bryant Building",
+"lon": -94.58105,
+"lat": 39.10081,
+"cc": "US",
+"op": null,
+"qid": "Q113134265"
+},
+{
+"name": "Cultybraggan nuclear bunker",
+"lon": -3.99458,
+"lat": 56.35784,
+"cc": "UK",
+"op": null,
+"qid": "Q113557752"
+},
+{
+"name": "National Astronomical Data Center",
+"lon": 116.38525,
+"lat": 40.00464,
+"cc": "CN",
+"op": null,
+"qid": "Q113648846"
+},
+{
+"name": "Uvumbuzi Center",
+"lon": 36.81722,
+"lat": -1.28639,
+"cc": "KE",
+"op": null,
+"qid": "Q115454559"
+},
+{
+"name": "Google Data Center Fredericia",
+"lon": 9.6536,
+"lat": 55.5579,
+"cc": "DK",
+"op": null,
+"qid": "Q115674884"
+},
+{
+"name": "Bologna Technopole",
+"lon": 11.35995,
+"lat": 44.52047,
+"cc": "IT",
+"op": null,
+"qid": "Q115707655"
+},
+{
+"name": "Telehouse South",
+"lon": -0.0034,
+"lat": 51.5071,
+"cc": "UK",
+"op": "Telehouse Europe",
+"qid": "Q119855829"
+},
+{
+"name": "ICSC Centro Nazionale di Ricerca in High Performance Computing, Big Data e Quantum Computing",
+"lon": 11.28333,
+"lat": 44.48333,
+"cc": "IT",
+"op": null,
+"qid": "Q119982151"
+},
+{
+"name": "German Climate Computing Centre",
+"lon": 9.97651,
+"lat": 53.56686,
+"cc": "DE",
+"op": null,
+"qid": "Q1205784"
+},
+{
+"name": "Deutsches Rechenzentrum",
+"lon": 8.63823,
+"lat": 49.87144,
+"cc": "DE",
+"op": null,
+"qid": "Q1205896"
+},
+{
+"name": "Computation Centre, University of Toronto",
+"lon": -79.38667,
+"lat": 43.67028,
+"cc": "CA",
+"op": null,
+"qid": "Q120808068"
+},
+{
+"name": "Lehmann Center Data Center",
+"lon": 13.72213,
+"lat": 51.02478,
+"cc": "DE",
+"op": null,
+"qid": "Q123495573"
+},
+{
+"name": "Solar Data Analysis Center",
+"lon": -76.8854,
+"lat": 38.99467,
+"cc": "US",
+"op": null,
+"qid": "Q124526182"
+},
+{
+"name": "Syracuse University Green Data Center",
+"lon": -76.11589,
+"lat": 43.0121,
+"cc": "US",
+"op": null,
+"qid": "Q125698075"
+},
+{
+"name": "National Supercomputing Laboratory of Southeast Mexico",
+"lon": -98.21778,
+"lat": 19.05139,
+"cc": "MX",
+"op": null,
+"qid": "Q125763500"
+},
+{
+"name": "Datasur",
+"lon": -55.27225,
+"lat": 5.74928,
+"cc": "SR",
+"op": null,
+"qid": "Q127164861"
+},
+{
+"name": "Centersquare",
+"lon": -100.0,
+"lat": 31.0,
+"cc": "US",
+"op": null,
+"qid": "Q127304226"
+},
+{
+"name": "earthDATAsafe",
+"lon": 15.3382,
+"lat": 47.4492,
+"cc": "AT",
+"op": "Cancom Austria AG",
+"qid": "Q1277574"
+},
+{
+"name": "Utah Data Center",
+"lon": -111.93309,
+"lat": 40.43153,
+"cc": "US",
+"op": "National Security Agency",
+"qid": "Q12857142"
+},
+{
+"name": "National Supercomputing Center in Zhengzhou",
+"lon": 113.56106,
+"lat": 34.81303,
+"cc": "CN",
+"op": null,
+"qid": "Q130755727"
+},
+{
+"name": "Nscale Glomfjord DC",
+"lon": 13.93944,
+"lat": 66.81583,
+"cc": "NO",
+"op": null,
+"qid": "Q132721642"
+},
+{
+"name": "Zentrales EDV-Gebäude",
+"lon": 11.5665,
+"lat": 48.1381,
+"cc": "DE",
+"op": null,
+"qid": "Q134103589"
+},
+{
+"name": "National Supercomputing Center in Chengdu",
+"lon": 104.06333,
+"lat": 30.66,
+"cc": "CN",
+"op": null,
+"qid": "Q135095520"
+},
+{
+"name": "National Supercomputing Center in Guangzhou",
+"lon": 113.38861,
+"lat": 23.07306,
+"cc": "CN",
+"op": null,
+"qid": "Q13518432"
+},
+{
+"name": "Erlangen National High Performance Computing Center",
+"lon": 11.005,
+"lat": 49.5925,
+"cc": "DE",
+"op": null,
+"qid": "Q135184424"
+},
+{
+"name": "National Supercomputing Center in Kunshan",
+"lon": 120.97655,
+"lat": 31.38674,
+"cc": "CN",
+"op": null,
+"qid": "Q135398226"
+},
+{
+"name": "Nouakchott Data Hub",
+"lon": -15.9785,
+"lat": 18.08581,
+"cc": "MR",
+"op": null,
+"qid": "Q135433243"
+},
+{
+"name": "Google Data Center, Elmina Business Park",
+"lon": 101.51973,
+"lat": 3.22262,
+"cc": "MY",
+"op": null,
+"qid": "Q136745002"
+},
+{
+"name": "datacenter Lübbenau",
+"lon": 13.96534,
+"lat": 51.84783,
+"cc": "DE",
+"op": "Schwarz Digits",
+"qid": "Q136814847"
+},
+{
+"name": "Hexagon data center",
+"lon": 45.5,
+"lat": 23.0,
+"cc": "SA",
+"op": null,
+"qid": "Q137656034"
+},
+{
+"name": "CDC Maddington Campus",
+"lon": 121.0,
+"lat": -26.0,
+"cc": "AU",
+"op": "CDC",
+"qid": "Q137931787"
+},
+{
+"name": "Hyperion",
+"lon": -91.63233,
+"lat": 32.47715,
+"cc": "US",
+"op": "Meta Platforms",
+"qid": "Q138001063"
+},
+{
+"name": "Equinix LD8",
+"lon": -0.00611,
+"lat": 51.51,
+"cc": "UK",
+"op": "Equinix",
+"qid": "Q138392979"
+},
+{
+"name": "Equinix LD5",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "Equinix",
+"qid": "Q138393321"
+},
+{
+"name": "Equinix LD6",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "Equinix",
+"qid": "Q138393462"
+},
+{
+"name": "Equinix LD7",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "Equinix",
+"qid": "Q138393622"
+},
+{
+"name": "Equinix LD10",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "Equinix",
+"qid": "Q138393970"
+},
+{
+"name": "Equinix LD11x",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "Equinix",
+"qid": "Q138394186"
+},
+{
+"name": "CyrusOne LON1",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "CyrusOne",
+"qid": "Q138394549"
+},
+{
+"name": "Telehouse North",
+"lon": -0.00198,
+"lat": 51.51206,
+"cc": "UK",
+"op": "Telehouse Europe",
+"qid": "Q138426651"
+},
+{
+"name": "Telehouse East",
+"lon": -0.00126,
+"lat": 51.51152,
+"cc": "UK",
+"op": "Telehouse Europe",
+"qid": "Q138426664"
+},
+{
+"name": "Telehouse West",
+"lon": -0.0023,
+"lat": 51.51129,
+"cc": "UK",
+"op": "Telehouse Europe",
+"qid": "Q138426670"
+},
+{
+"name": "Global Switch London East",
+"lon": -0.00348,
+"lat": 51.51096,
+"cc": "UK",
+"op": "Global Switch",
+"qid": "Q138426707"
+},
+{
+"name": "Global Switch London South",
+"lon": -0.00547,
+"lat": 51.51071,
+"cc": "UK",
+"op": "Global Switch",
+"qid": "Q138426766"
+},
+{
+"name": "Digital Realty LHR20",
+"lon": -0.01108,
+"lat": 51.49984,
+"cc": "UK",
+"op": "Digital Realty Trust",
+"qid": "Q138426781"
+},
+{
+"name": "Digital Realty LGW14",
+"lon": -0.58835,
+"lat": 51.32389,
+"cc": "UK",
+"op": "Digital Realty Trust",
+"qid": "Q138426793"
+},
+{
+"name": "Global Technical Realty London GB One",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "Global Technical Realty",
+"qid": "Q138427139"
+},
+{
+"name": "CyrusOne LON4",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "CyrusOne",
+"qid": "Q138427185"
+},
+{
+"name": "CyrusOne LON5",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "CyrusOne",
+"qid": "Q138427203"
+},
+{
+"name": "CyrusOne LON3",
+"lon": -0.56667,
+"lat": 51.5,
+"cc": "UK",
+"op": "CyrusOne",
+"qid": "Q138427235"
+},
+{
+"name": "Meta Henrico Data Center",
+"lon": -77.23731,
+"lat": 37.48393,
+"cc": "US",
+"op": null,
+"qid": "Q139609394"
+},
+{
+"name": "PANTAMI CBT CENTRE",
+"lon": 11.16798,
+"lat": 10.27006,
+"cc": "NG",
+"op": null,
+"qid": "Q139700465"
+},
+{
+"name": "Almere Data Center",
+"lon": 5.26834,
+"lat": 52.36449,
+"cc": null,
+"op": null,
+"qid": "Q139731413"
+},
+{
+"name": "MinersHub",
+"lon": 55.17505,
+"lat": 24.98528,
+"cc": "AE",
+"op": null,
+"qid": "Q139741696"
+},
+{
+"name": "Data center Westpoort",
+"lon": 4.83429,
+"lat": 52.39477,
+"cc": null,
+"op": null,
+"qid": "Q139760640"
+},
+{
+"name": "Microsoft Data Center Campus Middenmeer",
+"lon": 5.03756,
+"lat": 52.76142,
+"cc": null,
+"op": null,
+"qid": "Q140089116"
+},
+{
+"name": "600 West 7th Street",
+"lon": -118.25741,
+"lat": 34.04746,
+"cc": "US",
+"op": "Digital Realty Trust",
+"qid": "Q140451650"
+},
+{
+"name": "Amazon Louisiana data center campuses",
+"lon": -93.88,
+"lat": 32.58,
+"cc": "US",
+"op": null,
+"qid": "Q140561981"
+},
+{
+"name": "Hut 8 River Bend AI Data Center Campus",
+"lon": -91.42,
+"lat": 30.87,
+"cc": "US",
+"op": null,
+"qid": "Q140561982"
+},
+{
+"name": "Applied Digital Project Lightning",
+"lon": -92.54,
+"lat": 31.2,
+"cc": "US",
+"op": null,
+"qid": "Q140561983"
+},
+{
+"name": "Alastyr Datacenter",
+"lon": 27.1859,
+"lat": 38.42133,
+"cc": "TR",
+"op": "Alastyr",
+"qid": "Q141237030"
+},
+{
+"name": "Univision Tower",
+"lon": -96.79417,
+"lat": 32.78731,
+"cc": "US",
+"op": null,
+"qid": "Q141502440"
+},
+{
+"name": "Project Jupiter",
+"lon": -106.65639,
+"lat": 31.81306,
+"cc": "US",
+"op": null,
+"qid": "Q141545657"
+},
+{
+"name": "Stargate UAE Abu Dhabi",
+"lon": 54.44784,
+"lat": 24.14826,
+"cc": "AE",
+"op": null,
+"qid": "Q141658651"
+},
+{
+"name": "Campus IA",
+"lon": 2.7484,
+"lat": 48.5828,
+"cc": "FR",
+"op": null,
+"qid": "Q141807581"
+},
+{
+"name": "Sparkle Sicily Hub",
+"lon": 13.31538,
+"lat": 38.16117,
+"cc": "IT",
+"op": "Telecom Italia Sparkle",
+"qid": "Q142068358"
+},
+{
+"name": "Yotta NM1",
+"lon": 73.1,
+"lat": 18.98,
+"cc": "IN",
+"op": null,
+"qid": "Q142068471"
+},
+{
+"name": "CtrlS Chennai Datacenter Park",
+"lon": 80.1622,
+"lat": 13.0983,
+"cc": "IN",
+"op": null,
+"qid": "Q142068474"
+},
+{
+"name": "Sify Rabale Data Center",
+"lon": 73.00861,
+"lat": 19.14417,
+"cc": "IN",
+"op": "Sify",
+"qid": "Q142068475"
+},
+{
+"name": "Yotta D1",
+"lon": 77.53601,
+"lat": 28.49615,
+"cc": "IN",
+"op": null,
+"qid": "Q142068476"
+},
+{
+"name": "AdaniConneX Chennai 1",
+"lon": 80.2,
+"lat": 12.835,
+"cc": "IN",
+"op": null,
+"qid": "Q142068478"
+},
+{
+"name": "CDC Brooklyn Campus",
+"lon": 144.28111,
+"lat": -36.85417,
+"cc": "AU",
+"op": null,
+"qid": "Q142068692"
+},
+{
+"name": "NEXTDC M3 Melbourne",
+"lon": 144.28111,
+"lat": -36.85417,
+"cc": "AU",
+"op": null,
+"qid": "Q142068695"
+},
+{
+"name": "AirTrunk MEL1",
+"lon": 144.28111,
+"lat": -36.85417,
+"cc": "AU",
+"op": null,
+"qid": "Q142068698"
+},
+{
+"name": "ODATA SP04",
+"lon": -46.79194,
+"lat": -23.53278,
+"cc": "BR",
+"op": null,
+"qid": "Q142068699"
+},
+{
+"name": "Vantage QC2 Quebec City Campus",
+"lon": -71.22417,
+"lat": 46.81611,
+"cc": "CA",
+"op": null,
+"qid": "Q142068701"
+},
+{
+"name": "LvLiang Cloud Computing Center",
+"lon": 111.14,
+"lat": 37.52,
+"cc": "CN",
+"op": null,
+"qid": "Q142308481"
+},
+{
+"name": "Scientific Computing Center",
+"lon": 8.40803,
+"lat": 49.0121,
+"cc": "DE",
+"op": null,
+"qid": "Q1532461"
+},
+{
+"name": "High Performance Computing Center, Stuttgart",
+"lon": 9.09719,
+"lat": 48.7395,
+"cc": "DE",
+"op": "University of Stuttgart",
+"qid": "Q1643268"
+},
+{
+"name": "National Supercomputing Center in Jinan",
+"lon": 117.12585,
+"lat": 36.67336,
+"cc": "CN",
+"op": null,
+"qid": "Q17023538"
+},
+{
+"name": "National Supercomputing Center in Changsha",
+"lon": 112.93821,
+"lat": 28.1764,
+"cc": "CN",
+"op": null,
+"qid": "Q17023539"
+},
+{
+"name": "Irish Centre for High-End Computing",
+"lon": -6.23938,
+"lat": 53.3426,
+"cc": "IE",
+"op": null,
+"qid": "Q17088113"
+},
+{
+"name": "Foulum Data Center",
+"lon": 9.5739,
+"lat": 56.4834,
+"cc": "DK",
+"op": null,
+"qid": "Q19721053"
+},
+{
+"name": "Max Planck Computing and Data Facility",
+"lon": 11.67361,
+"lat": 48.26297,
+"cc": "DE",
+"op": null,
+"qid": "Q2135258"
+},
+{
+"name": "Regional Computing Centre of Erlangen",
+"lon": 11.0277,
+"lat": 49.5737,
+"cc": "DE",
+"op": null,
+"qid": "Q2138360"
+},
+{
+"name": "Leibniz Universität IT Services",
+"lon": 9.72328,
+"lat": 52.3794,
+"cc": "DE",
+"op": null,
+"qid": "Q2138362"
+},
+{
+"name": "375 Pearl Street",
+"lon": -74.0012,
+"lat": 40.7108,
+"cc": "US",
+"op": null,
+"qid": "Q227873"
+},
+{
+"name": "ex U-Boot-Bunker Martha",
+"lon": 5.34658,
+"lat": 43.33856,
+"cc": "FR",
+"op": null,
+"qid": "Q23787696"
+},
+{
+"name": "NCAR-Wyoming Supercomputing Center",
+"lon": -104.8974,
+"lat": 41.1289,
+"cc": "US",
+"op": null,
+"qid": "Q24259253"
+},
+{
+"name": "Hartree Centre",
+"lon": -2.6383,
+"lat": 53.3446,
+"cc": "UK",
+"op": null,
+"qid": "Q24993366"
+},
+{
+"name": "Global Switch London North",
+"lon": -0.00561,
+"lat": 51.51113,
+"cc": "UK",
+"op": "Global Switch",
+"qid": "Q26263559"
+},
+{
+"name": "Colosse de Québec",
+"lon": -71.22417,
+"lat": 46.81611,
+"cc": "CA",
+"op": null,
+"qid": "Q2984436"
+},
+{
+"name": "Communication, Information, Media Centre of the University of Konstanz",
+"lon": 9.18772,
+"lat": 47.68994,
+"cc": "DE",
+"op": null,
+"qid": "Q37979269"
+},
+{
+"name": "San Diego Supercomputer Center",
+"lon": -117.239,
+"lat": 32.8844,
+"cc": "US",
+"op": null,
+"qid": "Q3947008"
+},
+{
+"name": "National Supercomputing Center in Wuxi",
+"lon": 120.24804,
+"lat": 31.54861,
+"cc": "CN",
+"op": null,
+"qid": "Q50310137"
+},
+{
+"name": "Maui High Performance Computing Center",
+"lon": -156.44014,
+"lat": 20.74875,
+"cc": "US",
+"op": "University of Hawaiʻi System",
+"qid": "Q51078337"
+},
+{
+"name": "Computational Center for Nanotechnology Innovations",
+"lon": -73.6973,
+"lat": 42.6805,
+"cc": "US",
+"op": null,
+"qid": "Q5157282"
+},
+{
+"name": "Swiss Fort Knox",
+"lon": 7.25417,
+"lat": 46.4856,
+"cc": "CH",
+"op": null,
+"qid": "Q520438"
+},
+{
+"name": "CAS Cloud Computing Center",
+"lon": 113.74896,
+"lat": 23.02778,
+"cc": "CN",
+"op": null,
+"qid": "Q52843748"
+},
+{
+"name": "EPCC",
+"lon": -3.174,
+"lat": 55.9217,
+"cc": "UK",
+"op": null,
+"qid": "Q54869682"
+},
+{
+"name": "IBM-Haus",
+"lon": 13.32157,
+"lat": 52.51148,
+"cc": "DE",
+"op": "IBM",
+"qid": "Q58218722"
+},
+{
+"name": "Bunker Kloetinge",
+"lon": 3.90718,
+"lat": 51.50216,
+"cc": null,
+"op": "CyberBunker",
+"qid": "Q63127225"
+},
+{
+"name": "Data center of Université Laval",
+"lon": -71.2811,
+"lat": 46.78134,
+"cc": "CA",
+"op": null,
+"qid": "Q65963874"
+},
+{
+"name": "Massachusetts Green High Performance Computing Center",
+"lon": -72.60793,
+"lat": 42.20252,
+"cc": "US",
+"op": null,
+"qid": "Q6784277"
+},
+{
+"name": "National Supercomputing Center in Shenzhen",
+"lon": 113.98447,
+"lat": 22.59931,
+"cc": "CN",
+"op": null,
+"qid": "Q6978767"
+},
+{
+"name": "National Supercomputer Center of Tianjin",
+"lon": 117.72067,
+"lat": 39.04234,
+"cc": "CN",
+"op": null,
+"qid": "Q6978768"
+},
+{
+"name": "Oak Ridge Leadership Computing Facility",
+"lon": -84.31667,
+"lat": 35.93333,
+"cc": "US",
+"op": null,
+"qid": "Q7073703"
+},
+{
+"name": "Pittsburgh Supercomputing Center",
+"lon": -79.94933,
+"lat": 40.44557,
+"cc": "US",
+"op": null,
+"qid": "Q7199401"
+},
+{
+"name": "Shanghai Supercomputer Center",
+"lon": 121.59648,
+"lat": 31.21404,
+"cc": "CN",
+"op": null,
+"qid": "Q7488513"
+},
+{
+"name": "Leibniz Supercomputing Centre",
+"lon": 11.6667,
+"lat": 48.2617,
+"cc": "DE",
+"op": "Bavarian Academy of Sciences and Humanities",
+"qid": "Q872555"
+},
+{
+"name": "Computer Uitwijk Centrum",
+"lon": 5.47242,
+"lat": 52.50519,
+"cc": null,
+"op": null,
+"qid": "Q97023425"
+}
+]
+}

@@ -113,6 +113,12 @@ function onClick(ev) {
   if (t.closest('[data-export]')) return exportCSV();
   if (t.closest('[data-share]')) { var hs = toHash(); if (S.selected && hs.indexOf('sel=') < 0) hs += '&sel=' + encodeURIComponent(S.selected); return share((selected() || {}).name + ' on Nestlyzer', (window.NZ_STANDALONE ? 'https://nestlyzer.com/' : location.origin + location.pathname) + hs); }
   if (t.closest('[data-booklet]')) return openBooklet();
+  var eb = t.closest('[data-embed]'); if (eb) { var id = eb.getAttribute('data-embed'), cc = id.slice(0, 2), nm = (eb.closest('.nz-share').querySelector('b').textContent || '').replace(/^Add | to your website, free$/g, '');
+    (PAGES_P || Promise.resolve({})).then(function (m) { var u = 'https://nestlyzer.com' + (m[id] || '/#/explore?cc=' + cc + '&sel=' + encodeURIComponent(id)), lt = nm + ' compared with other places on Nestlyzer';
+      var code = '<iframe src="https://nestlyzer.com/embed/w/?w=place&cc=' + cc + '&id=' + encodeURIComponent(id) + '" title="' + lt.replace(/"/g, '') + '" width="100%" height="430" style="border:1px solid #dde3e8;border-radius:12px;max-width:560px" loading="lazy"></iframe>\n<p style="font:13px/1.4 system-ui,sans-serif;margin:6px 0 0"><a href="' + u + '">' + lt.replace(/[<>&"]/g, '') + '</a></p>';
+      var done = function () { eb.textContent = 'Copied. Now paste it on your site'; setTimeout(function () { eb.textContent = 'Copy the code'; }, 4000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () { window.prompt('Copy this code', code); }); else window.prompt('Copy this code', code); });
+    return; }
   if (t.closest('[data-print]')) { if (onClick._p) return; onClick._p = setTimeout(function () { onClick._p = 0; }, 1500); return window.print(); }
   if (t.closest('[data-closeplace]')) { if (history.state && history.state.p) { history.back(); return; } S.selected = null; if (window.innerWidth < 900) S.tab = 'list'; renderPlace(); renderTabs(); if (MAP) { paintSelection(); paintMarkers(); if (window.innerWidth >= 900) MAP.easeTo({ padding: { right: 0, left: 0, top: 0, bottom: 0 }, duration: 400 }); } pushHash(true); return; }
   if ((b = t.closest('[data-xb]'))) return openCrossBorder((window.NZ_BOARD_XB || [])[+b.dataset.xb]);

@@ -594,3 +594,7 @@ html.bizmode,body.bizmode{--navy:#0B4D4C;--blue:#0F7C7A;--cyan:#2AA59F;--r0:#E5E
 
 /* r29 accessibility (axe, WCAG AA): the amber labels on the home cards were 2.3:1 */
 .td-card>small{color:color-mix(in srgb,var(--amber) 50%,var(--ink))}
+/* r32: "Add this place to your website" in the app's place card */
+.app-share{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 12px;padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--amber,#E8B53A);border-radius:14px;background:var(--surface)}
+.app-share .nz-share-t{flex:1 1 240px;min-width:0}.app-share .nz-share-t b{display:block;font-size:1rem;margin-bottom:3px;color:var(--ink)}.app-share .nz-share-t span{display:block;color:var(--ink-2);font-size:.9rem;line-height:1.45}
+.app-share .nz-share-a{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.app-share .nz-share-a a{font-weight:600}.app-share .nz-share-b{min-height:42px;padding:0 18px;font-weight:700}

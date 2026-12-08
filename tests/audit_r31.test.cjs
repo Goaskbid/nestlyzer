@@ -45,9 +45,9 @@ test('Atlas speed: hexes are filled in short paths (one 100,000-cell path took C
   const r = src('src/atlas-explorer/renderer.js');
   assert.match(r, /q0 \+= 160/); assert.doesNotMatch(r, /byC\[c\]\.forEach\(function \(j\) \{ hexPath/);
 });
-test('Atlas speed: shard files are fetched once, without a 404 for a .gz copy that is not published', () => {
+test('Atlas: shard files are read as published (gzipped); r31 asked for the plain copy, which the site does not publish (Benelux broke)', () => {
   const e = src('src/atlas-explorer/explorer.js');
-  assert.doesNotMatch(e, /A\.json\('\/data\/[cx]\/'\+(cc|state\.country)\+'\.json'\)/); assert.doesNotMatch(e, /'\/data\/c\/'\+cc\+'\.json\.gz'/);
+  assert.doesNotMatch(e, /\/data\/[cx]\/'\+(cc|state\.country)\+'\.json',\{plain:true\}/); assert.match(e, /'\/data\/c\/'\+cc\+'\.json\.gz'/);
 });
 test('Background loading: every page warms the Atlas when the browser is idle, except on data saver or 2G', () => {
   const t = src('src/top/top.js'); assert.match(t, /requestIdleCallback/); assert.match(t, /saveData/);

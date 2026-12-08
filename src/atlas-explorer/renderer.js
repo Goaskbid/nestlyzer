@@ -47,6 +47,8 @@
     PL = T.map(function (t, i) { return [t[NI], t[2], t[4], t[5], t[6], t[7], '', X[i], Y[i], RG[i], G[i], 0].concat(D.cats.map(function (c) { return t[CI[c]]; })); });
     T.forEach(function (t, i) { CQ.push(t[0]); CR.push(t[1]); CPI.push(i); });
   }
+  /* r32: neighbouring land (not this map's own country) as plain cells without data, so it is not mistaken for sea */
+  var GQX = [], GYY = [], GK = {}; if (FINE && D.fine.ghost) D.fine.ghost.forEach(function (row) { var r = row[0], q = 0; for (var j = 1; j + 1 < row.length; j += 2) { q += row[j]; for (var u = 0; u < row[j + 1]; u++) { GQX.push(S3 * ((q + u) + r / 2) * D.fine.f); GYY.push(1.5 * r * D.fine.f); GK[(q + u) + ',' + r] = 1; } q += row[j + 1]; } });
   var M = CQ.length, CX = new Float32Array(M), CY = new Float32Array(M), CG = new Uint8Array(M), KEYC = {}, PC = {}, NP = PL.length;
   for (var i0 = 0; i0 < M; i0++) { CX[i0] = S3 * (CQ[i0] + CR[i0] / 2) * F; CY[i0] = 1.5 * CR[i0] * F; CG[i0] = Math.max(0, PL[CPI[i0]][10] || 0); KEYC[CQ[i0] + ',' + CR[i0]] = i0; }
   // the cell nearest each place's own position carries its town; every place gets one
@@ -57,7 +59,7 @@
   function regKey(p) { return WORLD && FINE ? PL[p][12] : PL[p][9]; }   // world: borders between all countries, covered or not
   // edges, once: bit d set = no land neighbour (coast); RB = a different region; PB = a different place
   var CB = new Uint8Array(M), RB = new Uint8Array(M), PB = new Uint8Array(M), NB = new Int32Array(M * 6);
-  for (var i2 = 0; i2 < M; i2++) for (var d2 = 0; d2 < 6; d2++) { var nb = KEYC[(CQ[i2] + DIRS[d2][0]) + ',' + (CR[i2] + DIRS[d2][1])]; NB[i2 * 6 + d2] = nb == null ? -1 : nb; if (nb == null) CB[i2] |= 1 << d2; else { if (regKey(CPI[nb]) !== regKey(CPI[i2])) RB[i2] |= 1 << d2; if (CPI[nb] !== CPI[i2]) PB[i2] |= 1 << d2; } }
+  for (var i2 = 0; i2 < M; i2++) for (var d2 = 0; d2 < 6; d2++) { var nb = KEYC[(CQ[i2] + DIRS[d2][0]) + ',' + (CR[i2] + DIRS[d2][1])]; NB[i2 * 6 + d2] = nb == null ? -1 : nb; if (nb == null) { if (GK[(CQ[i2] + DIRS[d2][0]) + ',' + (CR[i2] + DIRS[d2][1])]) RB[i2] |= 1 << d2; else CB[i2] |= 1 << d2; } else { if (regKey(CPI[nb]) !== regKey(CPI[i2])) RB[i2] |= 1 << d2; if (CPI[nb] !== CPI[i2]) PB[i2] |= 1 << d2; } }
   // relief: light from the north-west, from the altitude step to the neighbours
   var SH = new Float32Array(M), HCL = [0, 0, 0, 700, 2200, 3600, 200, 300, 0, 0, 0, 0, 0, 1400, 0];   // world: relief from the map style (mountains stand out), not a measured height
   function altOf(p) { return WORLD && FINE ? HCL[PL[p][2]] || 0 : PL[p][3] || 0; }
@@ -157,6 +159,7 @@
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     (main ? [0] : insets).forEach(function (g) { var rg = sk(g) * F; [[3.2, 'rgba(126,196,224,.16)'], [1.7, 'rgba(150,214,236,.26)']].forEach(function (b) { ctx.beginPath(); for (i = 0; i < M; i++) { if (!VIS[i] || !CB[i] || CG[i] !== g) continue; for (var d = 0; d < 6; d++) if (CB[i] & (1 << d)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d); } ctx.lineWidth = Math.max(2, Math.min(40, rg * b[0])); ctx.strokeStyle = b[1]; ctx.stroke(); }); });
     if (main) seaWaves();
+    if (main && GQX.length) { var gr0 = sk(0) * F * 1.02; ctx.fillStyle = layer === 'terrain' ? '#b8b9a3' : '#a3aaa6'; for (var g0 = 0; g0 < GQX.length; g0 += 400) { ctx.beginPath(); for (var g1 = g0; g1 < Math.min(GQX.length, g0 + 400); g1++) { var gx = sx(0, GQX[g1]), gy = sy(0, GYY[g1]); if (gx < -40 || gx > W + 40 || gy < -40 || gy > MAIN[3] + 40) continue; hexPath(ctx, gx, gy, gr0); } ctx.fill(); } }
     var byC = {}; for (i = 0; i < M; i++) { if (!ok(i)) continue; (byC[COL[i]] || (byC[COL[i]] = [])).push(i); }
     var grow = 1.02; Object.keys(byC).forEach(function (c) { ctx.fillStyle = c; var L = byC[c]; for (var q0 = 0; q0 < L.length; q0 += 160) { ctx.beginPath(); for (var q = q0; q < Math.min(L.length, q0 + 160); q++) { var j = L[q]; hexPath(ctx, SXC[j], SYC[j], SRC[j] * grow); } ctx.fill(); } });   /* r31: paths in chunks of 160 cells; one path of 100,000 cells took Chrome 19 s to close */
     if (main && rad0 >= 2.6) bevel(ok, rad0);

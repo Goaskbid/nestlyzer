@@ -3,6 +3,15 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-08: v2.15.30-r33
+
+Repair of a live defect from r31 (owner, 8 December, screenshot of the Insights hub):
+- The chart of the day on /insights/ printed its explanation with every letter "s" missing ("Stati tic Netherland count
+  every bu ine e tabli hment"). The script that shortens the text sat inside a template string, which swallowed the
+  backslash of the whitespace pattern, so it replaced the letter s instead of spaces. Backslashes kept; a regression test
+  checks both the source and the published page. The home page's chart of the day was not affected (built on the server).
+- The "New: how things connect" panel beside it no longer stretches into a tall empty block.
+
 ## 2026-12-08: v2.15.30-r32
 
 Repair of a live defect from r31 (owner, 8 December: "Benelux doesnt work"):

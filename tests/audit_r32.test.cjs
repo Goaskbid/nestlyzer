@@ -40,3 +40,13 @@ test('Atlas: everything on the map at the start, objects on every theme, all roa
 test('Release gate opens every Atlas map from the published files', () => {
   assert.match(src('tests/release_gate.sh'), /step atlas_published node tests\/atlas_published\.cjs _site/);
 });
+test('Chart of the day: the script inside the Insights page keeps its regular expressions (r31 lost every "s" in the explanation)', () => {
+  const s = src('build/insights.mjs'), i = s.indexOf('var cut=function(t,n){'); assert.ok(i > 0);
+  const seg = s.slice(i, i + 900); assert.ok(seg.includes("replace(/\\\\s+/g,' ')"), 'backslashes doubled inside the template literal');
+  if (has('insights/index.html')) { const h = src('insights/index.html'); assert.ok(h.includes("replace(/\\s+/g,' ')") && !h.includes("replace(/s+/g,' ')"), 'the published script matches whitespace, not the letter s'); }
+});
+test('Atlas: neighbouring land, every place drawn, London banner, up-one-level button, group members keep their land', () => {
+  const a = src('build/atlas.mjs'), r = src('src/atlas-explorer/renderer.js'), e = src('src/atlas-explorer/explorer.js');
+  assert.match(a, /const ghost = \(\(\) =>/); assert.match(a, /small places given their own cell/); assert.match(a, /metroBan/); assert.match(a, /G\.members\.map\(\(m\) => ownCountry/);
+  assert.match(r, /D\.fine\.ghost/); assert.match(e, /id="nx-up"/);
+});

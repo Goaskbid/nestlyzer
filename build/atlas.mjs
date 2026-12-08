@@ -279,7 +279,7 @@ export function buildAtlas(H) {
         const per = new Map(); for (const [, c] of cells) per.set(c[0], (per.get(c[0]) || 0) + 1);
         let cut = 0; for (const [k, c] of [...cells]) { if (home.has(k) || per.get(c[0]) <= 1) continue; if (landShare(sf * S3c * (c[2] + c[3] / 2), sf * 1.5 * c[3], sf, (x, y) => [x / B.kx, y]) < 3 / 7) { cells.delete(k); per.set(c[0], per.get(c[0]) - 1); cut++; } }
         if (cut) console.log('  coast: ' + cut + ' sea cells left out'); }
-      { const S3d = Math.sqrt(3), own = ownCountry(recs.filter((r, i) => grpOf[i] >= 0).map((r) => [r.lon, r.lat]).filter(([a, b]) => fin(a) && fin(b)));
+      { const S3d = Math.sqrt(3), ptsOf = (f) => recs.filter((r, i) => grpOf[i] >= 0 && f(r)).map((r) => [r.lon, r.lat]).filter(([a, b]) => fin(a) && fin(b)), own = G ? (() => { const T = G.members.map((m) => ownCountry(ptsOf((r) => String(r.id).slice(0, 2) === m || r.country === m))).filter(Boolean); return T.length ? (lon, lat) => T.some((t) => t(lon, lat)) : null; })() : ownCountry(ptsOf(() => true));   /* r32 (owner: Balkans map, Albania and North Macedonia as scattered dots): in a group each member keeps its own country polygons; a small member no longer falls under the 3% vote */
         if (own) { const home2 = new Set(); recs.forEach((r, i) => { if (grpOf[i] < 0) return; const [x, y] = B.P[i]; home2.add(Math.round((S3d / 3 * x - y / 3) / sf) + ',' + Math.round((2 / 3 * y) / sf)); });
           let out = 0; for (const [k, c] of [...cells]) { if (home2.has(k)) continue; const cx = sf * S3d * (c[2] + c[3] / 2), cy = sf * 1.5 * c[3]; let hit = false;
             for (let a2 = -1; a2 < 6 && !hit; a2++) { const ang = a2 < 0 ? 0 : Math.PI / 6 + a2 * Math.PI / 3, d = a2 < 0 ? 0 : sf * 0.62; if (own((cx + Math.cos(ang) * d) / B.kx, cy + Math.sin(ang) * d)) hit = true; }
@@ -297,6 +297,26 @@ export function buildAtlas(H) {
             const ep = EVP[k]; for (const x of pv.inputs) { for (const y of String(x.period || '').match(/(19|20)\d\d/g) || []) { const n = +y; if (n < ep.y0) ep.y0 = n; if (n > ep.y1) ep.y1 = n; } if (x.sourceName) { const sn = String(x.sourceName).replace(/ \(as above\)$/, ''); ep.src.set(sn, (ep.src.get(sn) || 0) + 1); } } } }
         EVP[k].n[code]++; return code; };
       const entry = (i) => { const r = recs[i], x = r.x || {}, fr = r.factorRaw || {}, sh = fin(fr.geo_sea_km) ? fr.geo_sea_km : fr.geo_coast_km, cat = catOf(r), gr = fr.common_population_growth_5y, pop = r.popNow || r.population || 0; return [String(r.name).slice(0, 40), pop, terrainOf(fin(x.alt) ? x.alt : null, sh, x.kg, fin(x.lake_km) && x.lake_km < 1.5, fin(r.density) ? r.density : (fin(r.area_km2) && r.area_km2 > 0 ? pop / r.area_km2 : null)), fin(x.alt) ? Math.round(x.alt) : null, fin(r.density) ? Math.round(r.density) : (fin(r.area_km2) && r.area_km2 > 0 ? Math.round(pop / r.area_km2) : -1), fin(gr) && Math.abs(gr) < 40 ? Math.round(gr * 10) / 10 : null, String(x.kg || '').slice(0, 1), Math.round(B.P[i][0] / B.s * 100) / 100, Math.round(B.P[i][1] / B.s * 100) / 100, RG.of(r), grpOf[i], PAGES[r.id] ? (PAGES[r.id] === '/places/' + c.cc.toLowerCase() + '/' + encodeURIComponent(String(r.oid)) + '/' ? String(r.oid) : PAGES[r.id]) : 0, ...CATS.map((k) => fin(cat[k]) ? Math.round(cat[k]) : -1), String(r.oid), CATS.map((k) => evc(r, k, cat[k])).join(''), fin(r.lat) ? Math.round(r.lat * 1e4) / 1e4 : null, fin(r.lon) ? Math.round(r.lon * 1e4) / 1e4 : null]; };   // NZ15-01: true latitude and longitude, for distances (drawing coordinates are for drawing only)   // r24: the place's own id, for the shortlist; r25: then one evidence letter per measure
+      /* r32 (owner: neighbouring countries were drawn as sea): land around the country that is not its own (Czechia beside
+         Saxony, Bosnia inside the Balkans group) is sent as plain land cells without data, so the sea only shows where there is sea */
+      /* r32 (owner: "london is not really on the hex map"): where places are small and close together (the London boroughs, many
+         English towns) a larger neighbour could take every cell, so the place was not drawn at all. Each place now keeps at least
+         the cell it stands in, taken from a neighbour that keeps others; failing that, the nearest free or shareable cell around it. */
+      { const S3e = Math.sqrt(3), per = new Map(); for (const [, c] of cells) per.set(c[0], (per.get(c[0]) || 0) + 1);
+        const hexOf = (x, y) => { const fq = (S3e / 3 * x - y / 3) / sf, fr = (2 / 3 * y) / sf, fs = -fq - fr; let rq = Math.round(fq), rr = Math.round(fr); const rs = Math.round(fs), dq = Math.abs(rq - fq), dr = Math.abs(rr - fr), ds = Math.abs(rs - fs); if (dq > dr && dq > ds) rq = -rr - rs; else if (dr > ds) rr = -rq - rs; return [rq, rr]; };
+        const ring = [[0, 0], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1], [2, 0], [2, -1], [2, -2], [1, -2], [0, -2], [-1, -1], [-2, 0], [-2, 1], [-2, 2], [-1, 2], [0, 2], [1, 1]];
+        const order = recs.map((r, i) => i).filter((i) => grpOf[i] >= 0 && !per.get(i)).sort((a, b) => (recs[b].popNow || recs[b].population || 0) - (recs[a].popNow || recs[a].population || 0));
+        let fixed = 0; for (const i of order) { const [hq, hr] = hexOf(B.P[i][0], B.P[i][1]);
+          for (const [a, b] of ring) { const q = hq + a, rr = hr + b, k = q + ',' + rr, e = cells.get(k); if (e && (per.get(e[0]) || 0) <= 1) continue; if (e) per.set(e[0], per.get(e[0]) - 1); cells.set(k, [i, 0, q, rr]); per.set(i, 1); fixed++; break; } }
+        if (fixed) console.log('  small places given their own cell: ' + fixed); }
+      const ghost = (() => { let X0 = Infinity, X1 = -Infinity, r0 = Infinity, r1 = -Infinity; for (const [, c] of cells) { const xq = c[2] + c[3] / 2; X0 = Math.min(X0, xq); X1 = Math.max(X1, xq); r0 = Math.min(r0, c[3]); r1 = Math.max(r1, c[3]); }
+        if (!isFinite(X0)) return []; const mx = Math.max(8, Math.round((X1 - X0) * 0.14)), mr = Math.max(8, Math.round((r1 - r0) * 0.14)), S3g = Math.sqrt(3), out = [];
+        for (let rr = r0 - mr; rr <= r1 + mr; rr++) { const row = [rr]; let run = 0, start = null, last = null;
+          const flush = () => { if (run) { row.push(last == null ? start : start - last, run); last = start + run; } run = 0; start = null; };
+          for (let q = Math.floor(X0 - mx - rr / 2); q <= Math.ceil(X1 + mx - rr / 2); q++) { const land = !cells.has(q + ',' + rr) && (() => { const x = sf * S3g * (q + rr / 2), y = sf * 1.5 * rr, lon = x / B.kx; return inLand(lon, y) && !inLake(lon, y); })();
+            if (land) { if (!run) start = q; run++; } else flush(); }
+          flush(); if (row.length > 1) out.push(row); }
+        return out; })();
       const ROSTER = recs.map((_, i) => entry(i));
       const pal = new Map(), PL = [], FI = [];
       const rows = new Map(); for (const [, [i, , q, rr]] of cells) { if (!pal.has(i)) { pal.set(i, PL.length); PL.push(ROSTER[i]); FI.push(i); }
@@ -325,13 +345,17 @@ export function buildAtlas(H) {
       const PS = poiSources(), q3 = (v) => Math.round(v / B.s * 1000) / 1000, PLB = [], plb = (t) => { let i = PLB.indexOf(t); if (i < 0) { i = PLB.length; PLB.push(t); } return i; };
       const whs = PS.whs.filter((w) => (!PS.wcc[w.id] || !PS.wcc[w.id].length || PS.wcc[w.id].some((x) => inC(x))) && inCells(w.lon, w.lat)).map((w) => [w.id, w.name, w.cat, q3(w.lon * B.kx), q3(w.lat), w.year]);
       const poi = PS.pts.filter((x) => (!x.cc || inC(x.cc)) && inCells(x.lon, x.lat)).map((x) => [x.k, x.name, q3(x.lon * B.kx), q3(x.lat), plb(x.label), x.detail]);
-      return { f: Math.round(sf / B.s * 1e5) / 1e5, n: cells.size, rows: enc, pl: PL, fi: FI, nall: ROSTER.length, rail, whs, poi, fk: FK, plb: PLB, roster: ROSTER, roads, lakes, rivers };
+      return { f: Math.round(sf / B.s * 1e5) / 1e5, n: cells.size, rows: enc, ghost, pl: PL, fi: FI, nall: ROSTER.length, rail, whs, poi, fk: FK, plb: PLB, roster: ROSTER, roads, lakes, rivers };
     })();
     const big = recs.slice().sort((a, b) => (b.popNow || b.population || 0) - (a.popNow || a.population || 0)).slice(0, 18);
     // r21: 60 largest places with their scores, for the city markers (first 18) and the daily games
     const GC = ['family', 'jobs', 'affordability', 'safety', 'health', 'environment'];
     const pool = recs.slice().sort((a, b) => (b.popNow || b.population || 0) - (a.popNow || a.population || 0)).slice(0, 60);
+    /* r32: a metropolitan area that is not itself a place (Greater London is 33 boroughs) gets one banner with its combined residents */
+    const MET = new Map(); for (const r of recs) { const m = r.x && r.x.metro; if (!m || !fin(r.lat) || !fin(r.lon)) continue; const p = r.popNow || r.population || 0, o = MET.get(m) || { n: 0, p: 0, x: 0, y: 0, top: r }; o.n++; o.p += p; o.x += r.lon * p; o.y += r.lat * p; if (p > (o.top.popNow || o.top.population || 0)) o.top = r; MET.set(m, o); }
+    const names = new Set(recs.map((r) => String(r.name).toLowerCase())), metroBan = [...MET].filter(([m, o]) => o.n >= 5 && o.p > 0 && !names.has(m.toLowerCase()) && o.p > 2.5 * (o.top.popNow || o.top.population || 0)).map(([m, o]) => [m, Math.round(o.x / o.p * B.kx * 1e4) / 1e4, Math.round(o.y / o.p * 1e4) / 1e4, o.p, null]);
     const cities = pool.map((r) => { let cat = {}; try { cat = engine.categories(r); } catch (e) {} return [r.name, Math.round(r.lon * B.kx * 1e4) / 1e4, Math.round(r.lat * 1e4) / 1e4, r.popNow || r.population || 0, PAGES[r.id] || null, ...GC.map((k) => fin(cat[k]) ? Math.round(cat[k]) : -1), RG.of(r)]; });
+    for (const m of metroBan) cities.push([...m, ...GC.map(() => -1), -1]); cities.sort((a, b) => b[3] - a[3]);
     const totPop = recs.reduce((a, r) => a + (r.popNow || r.population || 0), 0);
     // wonders: records that stand out on this map (each a real place with its own page)
     const by = (f, ok = () => true) => recs.filter((r) => ok(r) && fin(f(r))).sort((a, b) => f(b) - f(a))[0];

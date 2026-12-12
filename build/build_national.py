@@ -84,7 +84,7 @@ except Exception: CIT = {}
 CATS = {
     'jobs': [('gni_pc_ppp', 2), ('unemployment', 1), ('female_lfp', 0.5)],
     # 2.15.30 owner review: owners and buyers carry rates and inflation (mortgage cost, real value of savings)
-    'affordability': [('price_level', 1), ('inflation', 0.5), ('lending_rate', 0.5)],
+    'affordability': [('price_level', 1), ('inflation', 0.2), ('lending_rate', 0.2)],   # r35: the price level is what a household pays every day; low inflation and cheap credit no longer lift the costliest country to the middle (Switzerland was 50 of 100)
     'safety': [('homicide', 2), ('road_deaths', 1), ('corruption_perception', 1)],
     'health': [('life_expectancy', 2), ('infant_mortality', 1), ('hospital_beds', 0.5)],
     'environment': [('pm25', 2), ('renewable_power', 0.5), ('climate_readiness', 0.5), ('water_stress', 0.5)],

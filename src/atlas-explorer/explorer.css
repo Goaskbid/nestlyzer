@@ -67,3 +67,5 @@
 @media (max-width:700px){.nx-quick{left:10px;top:44px;max-width:calc(100% - 76px)}.nx-world span{display:none}.nx-world{padding:0 11px}}
 
 .nx-legend,.nx-map-note{transition:opacity .45s ease,visibility 0s linear 0s}.nx-hint-off{opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}.nx-map-meta[role=button]{cursor:pointer}@media (prefers-reduced-motion:reduce){.nx-legend,.nx-map-note,.nx-hint-off{transition:none}}
+/* r35: section headings in the Atlas country and place picker */
+.nx-result-list .nx-sec{list-style:none;margin:14px 0 4px;padding:0 4px;font-size:.78rem;font-weight:700;color:var(--ink-3,#6b7785);letter-spacing:.02em}.nx-result-list .nx-sec:first-child{margin-top:4px}

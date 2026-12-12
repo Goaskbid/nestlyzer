@@ -27,6 +27,10 @@ actions let a person or a partner use the result. Every value keeps its source, 
 | Facility | A real-world object that changes a place's value: airport, seaport, inland port, rail line, motorway, internet exchange, data centre, power station, chemical park, finance centre, heritage site, biosphere reserve, geopark, learning city | source id | type, name, position, size or class | near Place (distance, count within radius) | OSM, Natural Earth, WRI, UNESCO, Wikidata and Wikipedia lists | per source | access and cluster measures | Atlas layers, place facts | - |
 | Climate | Normals and measured climate per place | place id | monthly highs, lows, rain, Köppen class, daylight | of Place | WorldClim 2.1, measured stations | static normals | climate profiles, widget | climate widget, place page | tourism partners |
 | Zone and programme | Tax regimes, special economic zones, immigration routes | id | rules, country, status | applies to Country or Place | official sources | release | business and residence decisions | tax-zone and immigration pages | - |
+| Census observation (r35) | EU Census 2021 figures per municipality with one definition across Europe | place id | residents, under 15, 65 and over, in work, born abroad, moved within a year, arrived from abroad | of Place | Eurostat census grid summed per LAU | 2021 snapshot; withheld cells leave the value empty | Evidence Lab, cross-border comparison, facts | place facts, app comparisons | licensable harmonised layer |
+| Settlement type (r35) | EU degree of urbanisation | place id | city, town or suburb, rural | of Place | Eurostat DEGURBA 2021 | static | evidence, filters | place facts | - |
+| Service site (r35) | Hospital or school from national registers | GISCO id | type, levels, position | near Place (nearest distance, count within 25 km) | Eurostat GISCO | per release of the registers | access for families, retirees, clinics | place facts, app comparisons | - |
+| Sale price (r35) | Median price per m² of homes sold | commune code | median, period | of Place | DGFiP DVF (France) | whole period since 2021 | affordability evidence | place facts | - |
 | Widget | An embeddable view of a Place, Ranking, Map or search | kind + parameters | kind, size, theme, heading | shows Place, Ranking or Map | the site's own data | updates with every build | distribution | copy code, preview on a partner page | links, partners |
 
 ## 2. Links that matter for decisions
@@ -45,7 +49,7 @@ actions let a person or a partner use the result. Every value keeps its source, 
    source). Not modelled; needs a small server-side store (pending approval, no metered products).
 3. Housing market object: rents and prices by place (partial in a few countries).
 4. Travel-time links: routed time between places and to facilities (today straight-line distance).
-5. Service objects: schools, hospitals, childcare as entities with capacity and quality, not only counts.
+5. Service objects: hospitals and schools now exist as sites with distances (r35); capacity and quality are still missing.
 6. Commercial objects: partners, partner status, referral destinations, data-sharing permissions.
 7. Hazard objects: flood, heat, wildfire and other climate risks by place.
 8. Confidence per Score: an explicit uncertainty band instead of a single number with a thin flag.
@@ -56,6 +60,13 @@ Every Observation is already one of: own place (measured locally), district, reg
 classes for coverage reporting are: covered and verified (official source, own level), covered at a coarser level, imported
 automatically (OSM and similar, unreviewed), curated (reviewed lists such as emblems and editorial facts), modelled
 (estimate, labelled as such), unknown, not covered. `/data-depth/` publishes the first five per country.
+
+## 4a. Decision rules added in r35
+
+- Cost-first profile: a profile with at least a fifth of its weight on affordability. Its cost judgement is national up to
+  0.85, and places in countries with a national cost score under 30 are knocked out of worldwide and continental top lists
+  (they stay ranked in their country). Implemented in build/build_global_rank.js, tested in tests/audit_r35.test.cjs.
+- Outcome check: profile x observed fact x expected direction, evaluated per country (build/outcome_checks.mjs).
 
 ## 5. Change rules
 

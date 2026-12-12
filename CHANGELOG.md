@@ -3,6 +3,44 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-12: v2.15.30-r35
+
+Owner, 12 December ("finish all open items; harmonise across country and data borders like this [IWP chart]; be a Datenkrake;
+a much bigger Evidence Lab with relevance for all profiles and especially B2B; beauty and harmony; we need to go live"):
+- Harmonised European data for about 98,000 places, folded in from the official files the intake workflow collected:
+  EU Census 2021 per municipality (age mix, new arrivals within a year, arrivals from abroad, people born abroad, people in
+  work), EU degree of urbanisation, distance to the nearest hospital and hospitals within 25 km (GISCO; every covered European country except Germany and Liechtenstein),
+  nearest primary and secondary school (GISCO, 27 countries), median sale prices per m² in 31,000 French communes (DVF).
+  Shown on place pages with their sources and available in the app's comparisons. Never scored.
+- New page /across-borders/: Swiss cantons next to German and Austrian Länder, Italian regions next to Spanish ones, and six
+  more groups, on one scale for output and income in purchasing power, unemployment, life expectancy, degrees, poverty and
+  the Census 2021 mix; national averages in grey.
+- Evidence Lab: "Do the scores match the real world?" checks every household and business profile in every European country
+  against facts no score uses (census, urbanisation, hospitals, schools, prices, data centres, internet exchanges), with
+  the expected direction, rank correlation, countries agreeing, top tenth against the rest, and failures shown.
+- Fixed: the r34 observed-reality table read an empty data-centre list (wrong key), so data-centre checks showed 0.
+- Widgets: optional "grows to fit" height with a small script for sites that allow it; fixed height stays the default.
+- Fair comparison across countries and continents (owner: "Switzerland wins everything ... knock-out criteria for exclusions
+  and discounts"): (1) the national cost-of-living score now rests on the price level (inflation and interest rates only
+  nudge it; Switzerland moves from 50 to 29 of 100); (2) the more a profile weighs cost, the more its cost judgement is
+  national (0.5 up to 0.85); (3) cost-first profiles (low income, budget, first home, single parent, rural value) knock the
+  costliest countries (national cost score under 30) out of the worldwide and continental top lists; (4) thin local data
+  pulls a place's in-country standing towards the middle by at most a fifth (was two fifths). Swiss share of worldwide
+  top-3 places 37% -> 19%, of top-20 places 11% -> 6%; agreement with published rankings 70.4% -> 70.0%.
+- Evidence Lab: plain-language summary with tiles, an example, "how the test works in four sentences", correlation bars,
+  filters, and a fairness monitor (who fills the worldwide top lists against each country's share of places).
+- Data-depth page rewritten in plain words: the problem in one sentence, four fixes, the measured result.
+- Rankings hubs: profile cards with icons and each country's three leading places instead of a list of links.
+- Atlas picker: before typing only the world, country groups and countries; results in labelled sections (no airports
+  such as Quito among the countries).
+- Atlas: a measure is offered as a map layer only when it differs between places inside at least one country of the view
+  and covers at least one place in eight; country-wide figures stay on place pages and in Compare countries.
+- Widgets: a dot map of the country with the place lit up (place and comparison widgets).
+- Regions across borders: every chart also as a map of the regions; Swiss cantons' output estimated from BFS GDP per
+  resident and labelled as an estimate.
+- llms.txt lists the new reference pages and their JSON; Dataset markup on Regions across borders.
+- Tests: tests/audit_r35.test.cjs.
+
 ## 2026-12-12: v2.15.30-r34
 
 Owner requests of 8 to 12 December (country comparison, partner programme, feature audit, layout audit, data fairness,

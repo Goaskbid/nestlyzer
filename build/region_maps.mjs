@@ -32,7 +32,7 @@ export function regionMapper({ ROOT, topojson, meta, loadRecs, esc }) {
   let G0 = null; try { G0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/rank/global.json'), 'utf8')); } catch (e) {}
   const TOPIDS = new Set(), OBS = {}, OBSF = ['n_net_migration_region', 'n_life_expectancy_region', 'n_tourism_nights_region', 'n_tertiary_region', 'n_universities_25km', 'n_doctors_region'];
   if (G0) for (const v of Object.values(G0.scopes.world.profiles)) for (const t of v.top.slice(0, 100)) TOPIDS.add(t[0]);
-  let NODES = { datacentre: [], ixp: [] }; try { const IN = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/source/internet_nodes.json'), 'utf8')); NODES = { datacentre: IN.datacentre || [], ixp: IN.ixp || [] }; } catch (e) {}
+  let NODES = { datacentre: [], ixp: [] }; try { const IN = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/source/internet_nodes.json'), 'utf8')); NODES = { datacentre: IN.dc || IN.datacentre || [], ixp: IN.ixp || [] }; } catch (e) {}
   const km = (a, b, c, d) => { const R = Math.PI / 180, x = (d - b) * R * Math.cos((a + c) / 2 * R), y = (c - a) * R; return 6371 * Math.hypot(x, y); };
   const near = (L, lat, lon, r) => L.reduce((n, o) => n + (Math.abs(o.lat - lat) < r / 100 && km(lat, lon, o.lat, o.lon) <= r ? 1 : 0), 0);
   let SAMPLE = 0;

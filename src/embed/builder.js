@@ -35,6 +35,7 @@
       if (t === 'map') q.id = $('eb-m').value;
       if ($('eb-th').value === 'dark') q.theme = 'dark';
       if ($('eb-sz').value === 'compact') q.size = 'compact';
+      var grow = $('eb-fit') && $('eb-fit').value === 'grow'; if (grow) q.fit = 'grow';
       if ($('eb-t').value.trim()) q.title = $('eb-t').value.trim().slice(0, 80);
       var src = SITE + '/embed/w/?' + new URLSearchParams(q).toString(), h = t === 'best' ? 150 + 41 * (+q.n || 10) : HEIGHT[t] || 480; if (q.size === 'compact') h = Math.round(h * 0.82);
       var cname = (I.countries.filter(function (c) { return c[0] === cc; })[0] || [cc, cc])[1], href, text;
@@ -44,6 +45,7 @@
       else if (t === 'map') { href = SITE + '/maps/#' + q.id; text = 'Europe in maps: ' + $('eb-m').selectedOptions[0].textContent + ', by Nestlyzer'; }
       else { href = SITE + (I.countryPaths[cc] || '/'); text = 'Compare places in ' + cname + ' on Nestlyzer'; }
       var code = '<iframe src="' + src + '" title="' + esc(text) + '" width="100%" height="' + h + '" style="border:1px solid #dde3e8;border-radius:12px;max-width:' + (t === 'map' ? 760 : 560) + 'px" loading="lazy"></iframe>\n<p style="font:13px/1.4 system-ui,sans-serif;margin:6px 0 0"><a href="' + href + '">' + esc(text) + '</a></p>';
+      if (grow) code += '\n<script src="' + SITE + '/embed/resize.js" async></script>';
       $('eb-code').value = code; $('eb-prev').innerHTML = onSite(code.replace(SITE + '/embed/w/', '/embed/w/'), $('eb-who').value, P && P[1]); $('eb-out').hidden = false; $('eb-hint').textContent = '';
     }).catch(function () { $('eb-hint').textContent = 'The data for this country could not be loaded. Please try again.'; });
   }
@@ -68,6 +70,8 @@
       '<aside class="eb-side" aria-hidden="true"><b>' + esc(m[4]) + '</b>' + m[5].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</aside></div></div></div>' +
       '<p class="small eb-note">A sketch of a partner page with your live widget in it. Your site keeps its own design; only the box is ours.</p>';
   }
+  // the preview grows like a partner page with the height script
+  window.addEventListener('message', function (e) { if (!e.data || e.data.nestlyzer !== 'height' || $('eb-fit').value !== 'grow') return; [].forEach.call(document.querySelectorAll('#eb-prev iframe'), function (f) { if (f.contentWindow === e.source) f.style.height = (Math.min(2400, Math.max(120, +e.data.h || 0)) + 2) + 'px'; }); });
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.eb-tabs button'); if (!b) return; var pv = b.closest('.eb-prev'); pv.setAttribute('data-view', b.dataset.v); [].forEach.call(pv.querySelectorAll('.eb-tabs button'), function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
   function who() { var p = PRE[$('eb-who').value]; if (!p) return; $('eb-w').value = p[0]; $('eb-p').value = p[1]; sync(); }
   function finder(qid, hid, idid) { var st = 0; $(qid).addEventListener('input', function () { clearTimeout(st); st = setTimeout(function () { country().then(function (d) {
@@ -83,7 +87,7 @@
     I = j; opts($('eb-cc'), I.countries, F.dataset.cc || 'CH');
     opts($('eb-p'), I.hh.map(function (h) { return [h[0], 'Households: ' + h[1]]; }).concat(I.biz.map(function (b) { return [b[0], 'Companies: ' + b[1]]; })), 'young_family');
     if (F.dataset.who && PRE[F.dataset.who]) { $('eb-who').value = F.dataset.who; $('eb-w').value = PRE[F.dataset.who][0]; $('eb-p').value = PRE[F.dataset.who][1]; }
-    ['eb-w', 'eb-p', 'eb-r', 'eb-n', 'eb-th', 'eb-sz', 'eb-m'].forEach(function (id) { $(id).addEventListener('change', sync); }); $('eb-t').addEventListener('change', sync);
+    ['eb-w', 'eb-p', 'eb-r', 'eb-n', 'eb-th', 'eb-sz', 'eb-m', 'eb-fit'].forEach(function (id) { $(id).addEventListener('change', sync); }); $('eb-t').addEventListener('change', sync);
     $('eb-cc').addEventListener('change', function () { $('eb-id').value = ''; $('eb-q').value = ''; $('eb-id2').value = ''; $('eb-q2').value = ''; $('eb-r').value = ''; sync(); });
     $('eb-who').addEventListener('change', who); finder('eb-q', 'eb-hits', 'eb-id'); finder('eb-q2', 'eb-hits2', 'eb-id2');
     sync();

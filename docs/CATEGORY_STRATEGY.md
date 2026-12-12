@@ -65,10 +65,10 @@ future commercial layer needs server-side services (Cloudflare Worker exists; no
 | Coverage | Places ranked, countries, measures, sources | from data/facts.json |
 | Curation | Share of measures with an embedded official source | 245 of 281 measures carry status "embedded_official" |
 | Data depth | Median own-place measures per place, per country | /data-depth/ |
-| Fairness | Largest one-country share of worldwide top-20 places | 11% (Switzerland), was 21% |
+| Fairness | Swiss share of worldwide top-20 / top-3 places | 6% / 19% (r35), was 21% / 37% |
 | Ontology | Object types documented / with gaps listed | 15 documented, 8 gaps (docs/ONTOLOGY.md) |
-| Decision quality | Published-ranking agreement benchmark | 70.4% (global_mean_pct, r34) |
-| Operations | Phone and tablet workflow checks | 504 of 504 |
+| Decision quality | Published-ranking agreement benchmark; outcome checks | 70.0% (r35); 69 of 79 outcome checks support the scores (Evidence Lab) |
+| Operations | Phone and tablet workflow checks | 504 of 504 (r35) |
 | Distribution | Widget kinds, partner pages | 6 kinds, 5 segment pages; partner installs not yet measured |
 | AI resilience | Share of value reproducible from public pages alone | Not measured; method proposed in task N-S6 |
 | Reliability | Release gate | 70 of 70 steps |

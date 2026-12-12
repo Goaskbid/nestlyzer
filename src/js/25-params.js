@@ -109,6 +109,15 @@ var PARAMS = [
   /* r28: fixed broadband (France: Arcep, June 2026) */
   { k: 'bb100', label: 'Homes and premises that can get 100 Mbit/s', unit: '%p', get: function (r) { return (r.x || {}).bb100_pct; }, dir: 1, src: 'arcep', group: 'access' },
   { k: 'ftth', label: 'Homes and premises that can get fibre', unit: '%p', get: function (r) { return (r.x || {}).ftth_pct; }, dir: 1, src: 'arcep', group: 'access' },
+  /* r35: one definition across Europe: EU Census 2021 per municipality, degree of urbanisation, GISCO hospitals and schools, DVF (France) */
+  { k: 'c21kids', label: 'Children under 15 (Census 2021)', unit: '%', get: function (r) { return (r.x || {}).c21_kids; }, dir: 0, src: 'c21', group: 'people' },
+  { k: 'c21old', label: 'Residents aged 65 and over (Census 2021)', unit: '%', get: function (r) { return (r.x || {}).c21_old; }, dir: 0, src: 'c21', group: 'people' },
+  { k: 'c21moved', label: 'New arrivals within a year (Census 2021)', unit: '%', get: function (r) { return (r.x || {}).c21_moved; }, dir: 0, src: 'c21', group: 'people' },
+  { k: 'c21born', label: 'Residents born abroad (Census 2021)', unit: '%', get: function (r) { return (r.x || {}).c21_foreign; }, dir: 0, src: 'c21', group: 'people' },
+  { k: 'c21work', label: 'In work per 100 aged 15 to 64 (Census 2021)', unit: '', get: function (r) { return (r.x || {}).c21_work; }, dir: 1, src: 'c21', group: 'people' },
+  { k: 'hospkm', label: 'Nearest hospital', unit: 'km', get: function (r) { return (r.x || {}).hosp_km; }, dir: -1, src: 'gisco', group: 'access' },
+  { k: 'school2km', label: 'Nearest secondary school', unit: 'km', get: function (r) { return (r.x || {}).school2_km; }, dir: -1, src: 'gisco', group: 'access' },
+  { k: 'dvfm2', label: 'Homes sold since 2021, median price per m²', unit: 'eur', get: function (r) { return (r.x || {}).dvf_m2; }, dir: -1, src: 'dvf', group: 'people' },
   /* r28: measured climate normals 1970-2000 (WorldClim 2.1, about 18 km grid) */
   { k: 'wchi', label: 'Warmest month, average daily high', unit: '°C', get: function (r) { return (r.x || {}).wc_hi; }, dir: 1, src: 'wc', group: 'sky' },
   { k: 'wclo', label: 'Coldest month, average nightly low', unit: '°C', get: function (r) { return (r.x || {}).wc_lo; }, dir: 1, src: 'wc', group: 'sky' },
@@ -127,6 +136,9 @@ var PARAM_SOURCES = {
   cbswoz: 'CBS, average WOZ value of homes on 1 January, table 85036NED (CC BY 4.0)',
   statfi: 'Statistics Finland, prices of dwellings in housing companies, table 13mx (CC BY 4.0)',
   arcep: 'Arcep, Ma connexion internet, status June 2026 (Licence Ouverte 2.0)',
+  c21: 'Eurostat, EU Census 2021 population grids, summed per municipality',
+  gisco: 'Eurostat GISCO healthcare and education facilities, from national registers',
+  dvf: 'DGFiP, Demandes de valeurs foncières (DVF), sales since 2021 (Licence Ouverte 2.0)',
   wc: 'WorldClim 2.1 climate normals 1970–2000, about 18 km grid (Fick and Hijmans 2017, CC BY 4.0)'
 };
 function capitalOf(cc) { var sh = SHARDS[cc]; return sh && sh.extra && sh.extra.capital; }

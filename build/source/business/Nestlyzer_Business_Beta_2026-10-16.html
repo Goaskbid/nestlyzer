@@ -23,7 +23,7 @@
 'use strict';
 const DATA=JSON.parse(document.getElementById('business-data').textContent);const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-GB',{maximumFractionDigits:d}):'Not available';const countryNames=Object.fromEntries(DATA.countries.map(c=>[c.code,c.name]));const sources=Object.fromEntries(DATA.sources.map(s=>[s.source_id,s]));const indicators=Object.fromEntries(DATA.indicators.map(i=>[i.indicator_id,i]));const industryNames=Object.fromEntries(DATA.industries.map(i=>[i.id,i.label]));const gicsNames=Object.fromEntries(DATA.gics.sectors.map(i=>[i.code,i.name]));
 function safeURL(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:'#';}catch(e){return '#';}}
-function link(url,label){return '<a href="'+esc(safeURL(url))+'" target="_blank" rel="noopener noreferrer">'+esc(label||'Official source')+'</a>';}
+function link(url,label){const h=safeURL(url);if(h==='#')return '<span class="muted">'+esc(label||'Official source')+' (no public link)</span>';return '<a href="'+esc(h)+'" target="_blank" rel="noopener noreferrer">'+esc(label||'Official source')+'</a>';}   /* r35: never a link to # */
 function opt(value,label){return '<option value="'+esc(value)+'">'+esc(label)+'</option>';}
 function options(id,items,empty){$(id).innerHTML=(empty?opt('',empty):'')+items.map(x=>opt(x[0],x[1])).join('');}
 function sourceLine(id){const s=sources[id];return s?'<p class="source">'+esc(s.provider||s.publisher||s.name||id)+' · '+link(s.source_url||s.url,'Source')+'</p>':'';}

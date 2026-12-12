@@ -6,12 +6,12 @@
    some imported information"). One small page that town halls, agencies, estate agents, schools, the press and location
    offices frame on their own site. Six kinds: place, best, search, climate, compare, map. No cookies, no tracking, nothing
    loaded from other hosts; every link opens the matching Nestlyzer page in a new tab. */
-:root{--bg:#fff;--ink:#132238;--ink2:#46505c;--ink3:#6b7785;--line:#e3e8ec;--soft:#f4f6f8;--gold:#e8b53a;--brand:#13325a;--good:#1e7f5c;--accent:#13325a;--warm:#d9534f;--cool:#3f74b8}
-:root[data-theme=dark]{--bg:#0f1b2b;--ink:#eef2f6;--ink2:#c3ccd6;--ink3:#93a0ae;--line:#26384d;--soft:#16263a;--brand:#0b1626;--accent:#f0c14b;--good:#5cc79b}
+:root{--dot:#a3b3c3;--bg:#fff;--ink:#132238;--ink2:#46505c;--ink3:#6b7785;--line:#e3e8ec;--soft:#f4f6f8;--gold:#e8b53a;--brand:#13325a;--good:#1e7f5c;--accent:#13325a;--warm:#d9534f;--cool:#3f74b8}
+:root[data-theme=dark]{--dot:#34495f;--bg:#0f1b2b;--ink:#eef2f6;--ink2:#c3ccd6;--ink3:#93a0ae;--line:#26384d;--soft:#16263a;--brand:#0b1626;--accent:#f0c14b;--good:#5cc79b}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;display:flex;flex-direction:column}.top{height:5px;background:linear-gradient(90deg,var(--brand) 0 70%,var(--gold) 70%)}
 main{padding:14px 16px 10px;flex:1}a{color:var(--accent)}h1{font-size:19px;line-height:1.2;margin:0 0 2px;letter-spacing:-.01em}h2{font-size:13px;margin:14px 0 6px;color:var(--ink3);font-weight:600}
-.sub{color:var(--ink3);font-size:13px;margin:0 0 12px}.compact h1{font-size:17px}.compact main{padding:10px 12px 8px}
+.sub{color:var(--ink3);font-size:13px;margin:0 0 12px}.head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.head>div{min-width:0}.loc{flex:none;width:auto;height:74px;max-width:120px;margin:-2px 0 6px}.compact .loc{height:56px}.cmp .loc{height:52px;max-width:80px}.loc .dots{fill:none;stroke:var(--dot);stroke-width:3.2;stroke-linecap:round}.loc .me{fill:var(--gold);stroke:var(--bg);stroke-width:2}.loc .pulse{fill:var(--gold);opacity:.28;transform-box:fill-box;transform-origin:center;animation:nzp 2.4s ease-out infinite}@keyframes nzp{0%{transform:scale(.6);opacity:.45}100%{transform:scale(2.2);opacity:0}}@media (prefers-reduced-motion:reduce){.loc .pulse{animation:none}}.compact h1{font-size:17px}.compact main{padding:10px 12px 8px}
 .hero{display:flex;gap:14px;align-items:center;padding:12px;border-radius:12px;background:var(--soft);margin:2px 0 10px}
 .ring{--p:50;flex:none;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--good) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
 .ring b{width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:17px;font-variant-numeric:tabular-nums}
@@ -44,7 +44,7 @@ var fi=function(n){return Number(n).toLocaleString('en-GB');},MO='JFMAMJJASOND'.
 var get=function(u){return fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw Error(r.status);return r.headers.get('content-type')&&r.headers.get('content-type').indexOf('json')<0&&/\.html$/.test(u)?r.text():r.json();});};
 var cc=(Q.get('cc')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,2),w=Q.get('w')||'best',title=Q.get('title');
 function fit(){var L=[].slice.call(document.querySelectorAll('main#w ol'));var g=0;while(document.documentElement.scrollHeight>innerHeight+1&&g++<40){var o=null;L.forEach(function(x){if(x.children.length>2&&(!o||x.children.length>o.children.length))o=x;});if(!o)break;o.lastElementChild.remove();}}   /* r34: a box set to a fixed height on the partner's page shows fewer rows instead of cutting off the credit line */
-function size(){fit();try{parent.postMessage({nestlyzer:'height',h:document.documentElement.scrollHeight},'*');}catch(e){}}
+function size(){if(Q.get('fit')!=='grow')fit();try{parent.postMessage({nestlyzer:'height',h:document.documentElement.scrollHeight},'*');}catch(e){}}
 function fail(t){W.innerHTML='<p class="msg">'+esc(t)+' <a href="'+SITE+'/embed/" target="_blank" rel="noopener">Set up the widget again</a>.</p>';size();}
 function home(u){document.getElementById('home').href=u;}
 if(w==='map'){var id=(Q.get('id')||'poverty').replace(/[^a-z]/g,'');fetch('/assets/maps/'+id+'.html',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){W.innerHTML=t+'<a class="cta" href="'+SITE+'/maps/#'+id+'" target="_blank" rel="noopener">All maps on Nestlyzer</a>';home(SITE+'/maps/#'+id);size();}).catch(function(){fail('This map could not be loaded.');});return;}
@@ -55,9 +55,16 @@ Promise.all([get('/data/embed/index.json'),get('/data/embed/'+cc+'.json')]).then
   var regName=function(i){return i>=0&&D.regs[i]?D.regs[i][1]:'';},byId=function(id){return D.pl.filter(function(x){return x[0]===id;})[0];};
   var where=function(p){return esc([regName(p[2]),cname].filter(Boolean).join(', '))+(p[3]?' · '+fi(p[3])+' residents':'');};
   function strengths(p,n){return (p[5]||[]).slice(0,n||5).map(function(s){var h=HH[s[0]],pc=Math.max(1,Math.ceil(100*s[1]/s[2]));return '<li><span class="pl">'+esc(h[1])+'<small>#'+fi(s[1])+' of '+fi(s[2])+' in '+esc(cname)+'</small><span class="bar"><i style="width:'+Math.max(4,100-pc)+'%"></i></span></span><span class="v">top '+pc+'%</span></li>';}).join('');}
+  /* r35: a small dot map of the country with the place lit up */
+  var XY=D.xy||'',BB=D.bb,B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function dec(i){var a=B64.indexOf(XY.charAt(i)),b=B64.indexOf(XY.charAt(i+1));return a<0||b<0?4095:a*64+b;}
+  function locator(p){if(!BB||!XY)return '';var n=D.pl.length,me=D.pl.indexOf(p);if(me<0)return '';var k=Math.cos((BB[1]+BB[3])/2*Math.PI/180),asp=Math.max(.45,Math.min(2.2,(BB[2]-BB[0])*k/((BB[3]-BB[1])||1))),W2=asp>=1?200:Math.round(200*asp),H2=asp>=1?Math.round(200/asp):200,st=Math.max(1,Math.ceil(n/1600)),o='';
+    for(var i=0;i<n;i+=st){var x=dec(4*i),y=dec(4*i+2);if(x>4094||y>4094)continue;o+='M'+(4+x*(W2-8)/4094).toFixed(1)+' '+(H2-4-y*(H2-8)/4094).toFixed(1)+'h.01';}
+    var mx=dec(4*me),my=dec(4*me+2);if(mx>4094||my>4094)return '';var px=(4+mx*(W2-8)/4094).toFixed(1),py=(H2-4-my*(H2-8)/4094).toFixed(1);
+    return '<svg class="loc" viewBox="0 0 '+W2+' '+H2+'" aria-hidden="true"><path class="dots" d="'+o+'"/><circle class="pulse" cx="'+px+'" cy="'+py+'" r="9"/><circle class="me" cx="'+px+'" cy="'+py+'" r="5.5"/></svg>';}
   function hero(p){var s=(p[5]||[])[0];if(!s)return '';var h=HH[s[0]],pc=Math.max(1,Math.ceil(100*s[1]/s[2]));return '<div class="hero"><span class="ring" style="--p:'+(100-pc)+'"><b>'+(100-pc)+'</b></span><p><strong>Top '+pc+'% for '+esc(h[2])+'</strong>Place #'+fi(s[1])+' of '+fi(s[2])+' in '+esc(cname)+' on the Nestlyzer Fit Score</p></div>';}
   function card(p,back){
-    W.innerHTML=(back?'<button class="back" type="button" id="bk">← Search again</button>':'')+'<h1>'+esc(title||p[1])+'</h1><p class="sub">'+where(p)+'</p>'+hero(p)+
+    W.innerHTML=(back?'<button class="back" type="button" id="bk">← Search again</button>':'')+'<div class="head"><div><h1>'+esc(title||p[1])+'</h1><p class="sub">'+where(p)+'</p></div>'+locator(p)+'</div>'+hero(p)+
       ((p[5]||[]).length>1?'<h2>Where it does best</h2><ol class="st">'+strengths(p,document.body.classList.contains('compact')?3:5)+'</ol>':(p[5]||[]).length?'':'<p class="msg">Too few comparable figures to rank this place yet.</p>')+
       '<a class="cta" href="'+link(p)+'" target="_blank" rel="noopener">Full profile, sources and map</a>';
     home(link(p));if(back)document.getElementById('bk').onclick=back; size();}
@@ -68,7 +75,7 @@ Promise.all([get('/data/embed/index.json'),get('/data/embed/'+cc+'.json')]).then
       '<div class="kv"><span>Warmest month: <b>'+hi+' °C</b> by day ('+('January February March April May June July August September October November December'.split(' ')[warm])+')</span><span>Coldest night: <b>'+lo+' °C</b></span><span>Rain a year: <b>'+fi(pr.reduce(function(a,b){return a+b;},0))+' mm</b></span></div><p class="sub" style="margin-top:8px">Bars: daytime highs; blue: rainfall. Climate normals 1970 to 2000, WorldClim 2.1.</p><a class="cta" href="'+link(p2)+'" target="_blank" rel="noopener">More about '+esc(p2[1])+'</a>';
     home(link(p2));return size();}
   if(w==='compare'){var A=byId(Q.get('id')||''),B=byId(Q.get('id2')||'');if(!A||!B)return fail('Pick two places to compare.');
-    W.innerHTML='<h1 style="margin-bottom:10px">'+esc(title||(A[1]+' or '+B[1]+'?'))+'</h1><div class="cmp">'+[A,B].map(function(p){return '<div><h1>'+esc(p[1])+'</h1><p class="sub">'+where(p)+'</p><ol class="st">'+strengths(p,3)+'</ol><a class="cta" href="'+link(p)+'" target="_blank" rel="noopener">Profile</a></div>';}).join('')+'</div>';home(SITE+'/compare/');return size();}
+    W.innerHTML='<h1 style="margin-bottom:10px">'+esc(title||(A[1]+' or '+B[1]+'?'))+'</h1><div class="cmp">'+[A,B].map(function(p){return '<div><div class="head"><div><h1>'+esc(p[1])+'</h1><p class="sub">'+where(p)+'</p></div>'+locator(p)+'</div><ol class="st">'+strengths(p,3)+'</ol><a class="cta" href="'+link(p)+'" target="_blank" rel="noopener">Profile</a></div>';}).join('')+'</div>';home(SITE+'/compare/');return size();}
   if(w==='search'){var ri=Q.get('r')?D.regs.findIndex(function(g){return g[0]===Q.get('r');}):-1,pool=D.pl.filter(function(p){return ri<0||p[2]===ri;});
     var norm=function(t){return String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();};pool.forEach(function(p){p.k=norm(p[1]);});
     var show=function(){W.innerHTML='<h1>'+esc(title||'How does your town compare?')+'</h1><p class="sub">'+fi(pool.length)+' places in '+esc(ri>=0?regName(ri)+', ':'')+esc(cname)+', ranked for '+HH.length+' kinds of household.</p><div class="box"><label for="q" class="sub" style="display:block;margin:0 0 4px">Place name</label><input id="q" type="search" autocomplete="off" placeholder="Start typing a place name"></div><div class="hits" id="h"></div>';

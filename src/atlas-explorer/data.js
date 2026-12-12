@@ -70,7 +70,13 @@ function catalogue(meta,records,x){
  defs.push({id:'derived:nature',label:'Nature access (display index)',group:'Nature',unit:'index 0-100',get:r=>natureAccess(r)?.score,source:()=>({name:'Nestlyzer display index: water distance, green and open land share, relief',period:'Inputs keep their own periods',level:'place',urls:['/method/#nature-access'],method:'Mean of available parts (at least two); straight-line distances'})});
  defs.push(...contextLayers(x.ctx,records));
  for(const d of defs){if(d.range)continue;const values=records.map(d.get);d.range=finiteRange(values);d.count=d.range?.count||0;}
- return defs.filter(d=>d.count>0);
+ /* r35 (owner: "when data is crap or countrywide the same, maybe not show in atlas"): a measure is offered as a map layer only
+    when it actually differs between places inside at least one country of the view (at least three different values) and
+    covers at least one place in eight. A figure that is the same for a whole country colours the country in one tone and says
+    nothing about its towns; it stays on the place pages and in the country comparison. */
+ const minN=Math.max(10,Math.ceil(records.length/8));
+ const varies=d=>{if(/^(base|derived|ctx|context):/.test(d.id))return true;const by={};for(const r of records){const v=d.get(r);if(!fin(v))continue;const k=r.country||'';const s=by[k]||(by[k]=new Set());if(s.size<3)s.add(Math.round(v*1000)/1000);}return Object.values(by).some(s=>s.size>=3);};
+ return defs.filter(d=>d.count>0&&(/^(base|derived):/.test(d.id)||(d.count>=minN&&varies(d))));
 }
 function encodeView(s){const out={v:1,country:s.country||'WORLD',field:s.field||'terrain',mode:s.mode==='score'?'score':'raw',profile:s.profile||'',panel:s.panel||'',selection:s.selection||null,pins:(s.pins||[]).slice(0,4),filters:s.filters||{},map:s.map||'',evidence:s.evidence||'all',category:s.category||''};return 'v='+encodeURIComponent(JSON.stringify(out));}
 function decodeView(h){if(String(h).length>32000)throw Error('View link too long');let q=new URLSearchParams(String(h).replace(/^#/,''));if(!q.has('v'))return null;const s=JSON.parse(q.get('v'));if(s.v!==1||!s||typeof s!=='object')throw Error('Unsupported Atlas view');if(!/^(WORLD|[A-Z]{2}|G-[a-z_]{2,20})$/.test(s.country))throw Error('Invalid country');if(s.pins&&!Array.isArray(s.pins))throw Error('Invalid pins');return s;}

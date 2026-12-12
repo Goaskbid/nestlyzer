@@ -8,7 +8,7 @@ test('Public contact: info@nestlyzer.com only; the private address is gone from 
   assert.match(src('ads.txt'), /pub-2870312071451207/, 'AdSense untouched');
 });
 test('Fair cross-country scores: the same tail for every country and a floor for thin data', () => {
-  const g = src('build/build_global_rank.js'); assert.match(g, /FAIR_N = \+\(process\.env\.NZ_FAIRN \|\| 400\)/); assert.match(g, /DFLOOR = \+\(process\.env\.NZ_DFLOOR \|\| 0\.6\)/);
+  const g = src('build/build_global_rank.js'); assert.match(g, /FAIR_N = \+\(process\.env\.NZ_FAIRN \|\| 400\)/); assert.match(g, /DFLOOR = \+\(process\.env\.NZ_DFLOOR \|\| 0\.8\)/);
   assert.match(src('build/build_site.mjs'), /p: '\/data-depth\/'/);
   if (has('data/rank/global.json')) { const G = JSON.parse(src('data/rank/global.json')); let ch = 0, n = 0; for (const v of Object.values(G.scopes.world.profiles)) for (const t of v.top.slice(0, 20)) { n++; if (t[0].slice(0, 2) === 'CH') ch++; } assert.ok(ch / n < 0.16, 'Switzerland holds ' + ch + ' of ' + n + ' worldwide top-20 places'); }
 });
@@ -38,8 +38,8 @@ test('r34 compare: no figure older than ten years is shown as the latest (German
   assert.match(src('src/css/r31.css'), /\.cmp-tw\{max-width:100%;overflow-x:auto/);
 });
 test('r34 widgets: a fixed-height box drops rows instead of cutting off the credit line', () => {
-  const w = src('src/embed/widget.html'); assert.match(w, /function fit\(\)/); assert.match(w, /function size\(\)\{fit\(\);/);
-  assert.match(src('src/top/top.js'), /compare\|maps\|data-depth\|partners\)/, 'no country place-search band on the new reference pages');
+  const w = src('src/embed/widget.html'); assert.match(w, /function fit\(\)/); assert.match(w, /function size\(\)\{if\(Q\.get\('fit'\)!=='grow'\)fit\(\);/);
+  assert.match(src('src/top/top.js'), /compare\|maps\|across-borders\|data-depth\|partners\|evidence-lab\)/, 'no country place-search band on the new reference pages');
 });
 test('r34 layout: shared rules for the partner grid and the data-depth key live in the site stylesheet', () => {
   assert.match(src('src/css/r31.css'), /\.pt-grid\{display:grid/); assert.match(src('build/build_site.mjs'), /dd-key/);

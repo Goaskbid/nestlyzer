@@ -136,6 +136,10 @@ const RK_CSS2='.nz-take{margin:14px 0;padding:10px 14px;border-left:3px solid va
  +'.chips a[aria-current]{background:var(--blue);border-color:var(--blue);color:var(--surface)}.actions small a{padding:0;border:0}'
  +'.rk-list li{background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 11%,var(--surface)) var(--w,0%),var(--surface) var(--w,0%))}.rk-list .rg{color:var(--muted);font-size:.82rem;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.rk-list li a{min-width:0}'
  +'@media(min-width:760px){.rk-list{columns:2;column-gap:14px}.rk-list li{break-inside:avoid;margin:0 0 6px}}'
+ +'.rk-g2{margin:18px 0 0}.rk-g2 h3{font-size:.95rem;color:var(--muted);margin:0 0 8px;font-weight:600}.rk-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}'
+ +'.rk-card{display:grid;grid-template-columns:38px minmax(0,1fr);gap:2px 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}.rk-card:hover{border-color:var(--blue);transform:translateY(-1px)}'
+ +'.rk-ic{grid-row:span 2;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,var(--surface));color:var(--blue)}.rk-ic svg{width:20px;height:20px}.rk-card b{font-size:.98rem;line-height:1.25;align-self:center}'
+ +'.rk-lead{grid-column:2;margin:4px 0 0;padding-left:18px;font-size:.84rem;color:var(--muted);line-height:1.45}.rk-lead li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-lead .rk-wait{list-style:none;margin-left:-18px}@media (prefers-reduced-motion:reduce){.rk-card{transition:none}}'
  +'.rk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:4px 26px}.rk-grid .sec h2{font-size:1.05rem}';
 const RK_JS='<script defer src="/assets/rk.js"></script>';
 function rkPick(audience,cc,cur){return'<div class="rk-pick" data-aud="'+audience+'" data-cc="'+(cc||'').toLowerCase()+'" data-cur="'+(cur||'')+'"></div>';}

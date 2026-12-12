@@ -4,11 +4,11 @@
   "references": 17,
   "found_ranked": 17,
   "in_top_100": 13,
-  "median_percentile": 2.5,
+  "median_percentile": 2.6,
   "places": [
    {
     "ref": "US:5128581",
-    "rank": 27,
+    "rank": 30,
     "as": "Bayonne",
     "published": true
    },
@@ -20,7 +20,7 @@
    },
    {
     "ref": "FR:75056",
-    "rank": 52,
+    "rank": 49,
     "as": "Pantin",
     "published": true
    },
@@ -32,7 +32,7 @@
    },
    {
     "ref": "KR:1835848",
-    "rank": 26,
+    "rank": 29,
     "as": "Seoul (서울시)",
     "published": true
    },
@@ -44,25 +44,25 @@
    },
    {
     "ref": "SG:*",
-    "rank": 9,
+    "rank": 6,
     "as": "Woodlands",
     "published": true
    },
    {
     "ref": "CH:261",
-    "rank": 10,
+    "rank": 11,
     "as": "Zürich",
     "published": true
    },
    {
     "ref": "CH:6621",
-    "rank": 441,
+    "rank": 469,
     "as": "Genève",
     "published": false
    },
    {
     "ref": "NL:GM0363",
-    "rank": 75,
+    "rank": 88,
     "as": "Gooise Meren",
     "published": true
    },
@@ -80,7 +80,7 @@
    },
    {
     "ref": "DE:06412000",
-    "rank": 50,
+    "rank": 48,
     "as": "Offenbach am Main",
     "published": true
    },
@@ -92,19 +92,19 @@
    },
    {
     "ref": "AU:2147714",
-    "rank": 29,
+    "rank": 27,
     "as": "Sydney",
     "published": true
    },
    {
     "ref": "AE:292223",
-    "rank": 39,
+    "rank": 37,
     "as": "Jebel Ali",
     "published": true
    },
    {
     "ref": "LU:0304",
-    "rank": 351,
+    "rank": 363,
     "as": "Luxembourg",
     "published": false
    }
@@ -115,11 +115,11 @@
    "Yuen Long San Hui (元朗) HK",
    "Köln DE",
    "Shinjuku (新宿) JP",
-   "Suwon (수원시) KR",
-   "Dordrecht NL",
-   "Oakville CA",
    "Woodlands SG",
-   "Zürich CH"
+   "Suwon (수원시) KR",
+   "Oakville CA",
+   "Dordrecht NL",
+   "Bonn DE"
   ]
  },
  "biz_tech": {
@@ -127,23 +127,23 @@
   "references": 18,
   "found_ranked": 18,
   "in_top_100": 16,
-  "median_percentile": 1.6,
+  "median_percentile": 1.5,
   "places": [
    {
     "ref": "US:5391959",
-    "rank": 5,
+    "rank": 7,
     "as": "San Mateo",
     "published": true
    },
    {
     "ref": "US:5392171",
-    "rank": 27,
+    "rank": 26,
     "as": "Santa Clara (California)",
     "published": true
    },
    {
     "ref": "US:5809844",
-    "rank": 26,
+    "rank": 25,
     "as": "Seattle",
     "published": true
    },
@@ -155,19 +155,19 @@
    },
    {
     "ref": "US:5128581",
-    "rank": 10,
+    "rank": 12,
     "as": "Manhattan (New York)",
     "published": true
    },
    {
     "ref": "UK:E09000007",
-    "rank": 3,
+    "rank": 2,
     "as": "Camden",
     "published": true
    },
    {
     "ref": "DE:11000000",
-    "rank": 81,
+    "rank": 77,
     "as": "Berlin",
     "published": true
    },
@@ -179,55 +179,55 @@
    },
    {
     "ref": "SE:0180",
-    "rank": 45,
+    "rank": 44,
     "as": "Stockholm",
     "published": true
    },
    {
     "ref": "IL:293397",
-    "rank": 75,
+    "rank": 62,
     "as": "Givatayim (גיבעתיים)",
     "published": true
    },
    {
     "ref": "IN:1277333",
-    "rank": 662,
+    "rank": 624,
     "as": "Bengaluru",
     "published": false
    },
    {
     "ref": "CA:6167865",
-    "rank": 86,
+    "rank": 88,
     "as": "Willowdale (Ontario, 79,440 residents)",
     "published": true
    },
    {
     "ref": "SG:*",
-    "rank": 8,
+    "rank": 4,
     "as": "Novena",
     "published": true
    },
    {
     "ref": "JP:1850147",
-    "rank": 20,
+    "rank": 16,
     "as": "Nakano (中野, Tokyo)",
     "published": true
    },
    {
     "ref": "KR:1835848",
-    "rank": 16,
+    "rank": 15,
     "as": "Seoul (서울시)",
     "published": true
    },
    {
     "ref": "CH:261",
-    "rank": 1,
+    "rank": 3,
     "as": "Zürich",
     "published": true
    },
    {
     "ref": "NL:GM0363",
-    "rank": 29,
+    "rank": 31,
     "as": "Haarlem",
     "published": true
    },
@@ -239,16 +239,16 @@
    }
   ],
   "top10": [
-   "Zürich CH",
    "Utrecht NL",
    "Camden UK",
-   "Arlington (Virginia) US",
-   "San Mateo US",
-   "Köln DE",
-   "Anaheim US",
+   "Zürich CH",
    "Novena SG",
+   "Arlington (Virginia) US",
+   "Köln DE",
+   "San Mateo US",
    "Bonn DE",
-   "Manhattan (New York) US"
+   "Anaheim US",
+   "Berkeley (California) US"
   ]
  },
  "expat_professional": {
@@ -256,47 +256,47 @@
   "references": 15,
   "found_ranked": 15,
   "in_top_100": 10,
-  "median_percentile": 1.9,
+  "median_percentile": 2.0,
   "places": [
    {
     "ref": "UK:E09000033",
-    "rank": 69,
+    "rank": 70,
     "as": "Richmond upon Thames",
     "published": true
    },
    {
     "ref": "US:5128581",
-    "rank": 424,
+    "rank": 442,
     "as": "Elizabeth (New Jersey)",
     "published": false
    },
    {
     "ref": "SG:*",
-    "rank": 49,
+    "rank": 34,
     "as": "Woodlands",
     "published": true
    },
    {
     "ref": "HK:12747064",
-    "rank": 302,
+    "rank": 277,
     "as": "Tseung Kwan O",
     "published": false
    },
    {
     "ref": "AE:292223",
-    "rank": 194,
+    "rank": 184,
     "as": "Dubai",
     "published": false
    },
    {
     "ref": "CH:261",
-    "rank": 12,
+    "rank": 23,
     "as": "Zürich",
     "published": true
    },
    {
     "ref": "CH:6621",
-    "rank": 217,
+    "rank": 268,
     "as": "Genève",
     "published": false
    },
@@ -314,37 +314,37 @@
    },
    {
     "ref": "LU:0304",
-    "rank": 29,
+    "rank": 46,
     "as": "Luxembourg",
     "published": true
    },
    {
     "ref": "BE:21004",
-    "rank": 68,
+    "rank": 73,
     "as": "Leuven / Louvain",
     "published": true
    },
    {
     "ref": "CA:6167865",
-    "rank": 130,
+    "rank": 124,
     "as": "Vaughan",
     "published": false
    },
    {
     "ref": "AU:2147714",
-    "rank": 91,
+    "rank": 89,
     "as": "Sydney",
     "published": true
    },
    {
     "ref": "JP:1850147",
-    "rank": 16,
+    "rank": 9,
     "as": "Kōtō (江東)",
     "published": true
    },
    {
     "ref": "DE:06412000",
-    "rank": 17,
+    "rank": 21,
     "as": "Frankfurt am Main",
     "published": true
    }
@@ -352,14 +352,14 @@
   "top10": [
    "Amsterdam NL",
    "München DE",
-   "Stavanger NO",
    "Stuttgart DE",
-   "Amersfoort NL",
-   "Tübingen DE",
-   "København DK",
-   "Nacka SE",
+   "Stavanger NO",
    "Kumamoto (熊本市) JP",
-   "Kyoto (京都市) JP"
+   "Kyoto (京都市) JP",
+   "Tübingen DE",
+   "Amersfoort NL",
+   "Kōtō (江東) JP",
+   "St Albans UK"
   ]
  },
  "student": {
@@ -367,101 +367,101 @@
   "references": 16,
   "found_ranked": 16,
   "in_top_100": 5,
-  "median_percentile": 7.7,
+  "median_percentile": 8.2,
   "places": [
    {
     "ref": "UK:E09000007",
-    "rank": 337,
+    "rank": 334,
     "as": "Westminster",
     "published": false
    },
    {
     "ref": "JP:1850147",
-    "rank": 69,
+    "rank": 59,
     "as": "Suginami (杉並)",
     "published": true
    },
    {
     "ref": "KR:1835848",
-    "rank": 136,
+    "rank": 110,
     "as": "Seoul (서울시)",
     "published": false
    },
    {
     "ref": "DE:09162000",
-    "rank": 39,
+    "rank": 37,
     "as": "München",
     "published": true
    },
    {
     "ref": "AU:2158177",
-    "rank": 113,
+    "rank": 111,
     "as": "Melbourne",
     "published": false
    },
    {
     "ref": "FR:75056",
-    "rank": 239,
+    "rank": 250,
     "as": "Paris",
     "published": false
    },
    {
     "ref": "AU:2147714",
-    "rank": 485,
+    "rank": 494,
     "as": "Sydney",
     "published": false
    },
    {
     "ref": "CH:261",
-    "rank": 119,
+    "rank": 167,
     "as": "Zürich",
     "published": false
    },
    {
     "ref": "DE:11000000",
-    "rank": 29,
+    "rank": 28,
     "as": "Berlin",
     "published": true
    },
    {
     "ref": "CA:6077243",
-    "rank": 156,
+    "rank": 146,
     "as": "Le Plateau-Mont-Royal",
     "published": false
    },
    {
     "ref": "US:4930956",
-    "rank": 177,
+    "rank": 188,
     "as": "Cambridge (Massachusetts)",
     "published": false
    },
    {
     "ref": "AT:90001",
-    "rank": 86,
+    "rank": 100,
     "as": "Wien",
     "published": true
    },
    {
     "ref": "UK:S30000008",
-    "rank": 12,
+    "rank": 10,
     "as": "City of Edinburgh",
     "published": true
    },
    {
     "ref": "CA:6167865",
-    "rank": 655,
+    "rank": 672,
     "as": "Willowdale (Ontario, 79,440 residents)",
     "published": false
    },
    {
     "ref": "CA:6173331",
-    "rank": 240,
+    "rank": 229,
     "as": "Vancouver",
     "published": false
    },
    {
     "ref": "UK:E07000008",
-    "rank": 329,
+    "rank": 324,
     "as": "Cambridge",
     "published": false
    }
@@ -470,13 +470,13 @@
    "Milano IT",
    "Madrid ES",
    "Marseille FR",
-   "Leiden NL",
+   "Niigata (新潟市) JP",
    "Leipzig DE",
    "Warszawa PL",
+   "Leiden NL",
+   "Winnipeg CA",
    "Torino IT",
-   "Niigata (新潟市) JP",
-   "Anderlecht BE",
-   "Chemnitz DE"
+   "City of Edinburgh UK"
   ]
  },
  "pensioner": {
@@ -484,247 +484,247 @@
   "references": 17,
   "found_ranked": 17,
   "in_top_100": 1,
-  "median_percentile": 8.1,
+  "median_percentile": 9.2,
   "places": [
    {
     "ref": "PT:080508",
-    "rank": 3015,
+    "rank": 3297,
     "as": "Quelfes",
     "published": false
    },
    {
     "ref": "PT:080808",
-    "rank": 3015,
+    "rank": 3297,
     "as": "Quelfes",
     "published": false
    },
    {
     "ref": "PT:080106",
-    "rank": 3825,
+    "rank": 4144,
     "as": "Albufeira e Olhos de Água",
     "published": false
    },
    {
     "ref": "ES:29069",
-    "rank": 667,
+    "rank": 756,
     "as": "Estepona",
     "published": false
    },
    {
     "ref": "ES:29067",
-    "rank": 285,
+    "rank": 334,
     "as": "Benalmádena",
     "published": false
    },
    {
     "ref": "ES:03133",
-    "rank": 173,
+    "rank": 184,
     "as": "Torrevieja",
     "published": false
    },
    {
     "ref": "ES:03031",
-    "rank": 599,
+    "rank": 645,
     "as": "Benidorm",
     "published": false
    },
    {
     "ref": "ES:03014",
-    "rank": 886,
+    "rank": 936,
     "as": "San Vicente del Raspeig",
     "published": false
    },
    {
     "ref": "FR:06088",
-    "rank": 425,
+    "rank": 519,
     "as": "Vallauris",
     "published": false
    },
    {
     "ref": "FR:06029",
-    "rank": 425,
+    "rank": 519,
     "as": "Vallauris",
     "published": false
    },
    {
     "ref": "FR:06083",
-    "rank": 517,
+    "rank": 636,
     "as": "Menton",
     "published": false
    },
    {
     "ref": "US:4172131",
-    "rank": 2021,
+    "rank": 2313,
     "as": "Bradenton",
     "published": false
    },
    {
     "ref": "US:4165565",
-    "rank": 3259,
+    "rank": 3606,
     "as": "Naples (Florida)",
     "published": false
    },
    {
     "ref": "US:4155995",
-    "rank": 3161,
+    "rank": 3486,
     "as": "North Fort Myers",
     "published": false
    },
    {
     "ref": "US:5313457",
-    "rank": 6054,
+    "rank": 6289,
     "as": "Paradise Valley",
     "published": false
    },
    {
     "ref": "CY:5000",
-    "rank": 30,
+    "rank": 32,
     "as": "Άγιος Αθανάσιος",
     "published": true
    },
    {
     "ref": "MT:*",
-    "rank": 291,
+    "rank": 212,
     "as": "Birkirkara",
     "published": false
    }
   ],
   "top10": [
    "Marín ES",
-   "Wohlen (AG) CH",
-   "Corvera de Asturias ES",
    "Mandurah AU",
-   "Kriens CH",
+   "Corvera de Asturias ES",
    "Unzen (雲仙) JP",
-   "Realejos, Los ES",
+   "Wohlen (AG) CH",
+   "Saikai (西海) JP",
+   "Shukugō (宿郷) JP",
+   "Nagasu (長洲町) JP",
    "Ferrol ES",
-   "Noto IT",
-   "Langreo ES"
+   "Komatsushimachō (小松島町) JP"
   ]
  },
  "remote": {
-  "metros": 10645,
+  "metros": 10643,
   "references": 16,
   "found_ranked": 16,
-  "in_top_100": 3,
-  "median_percentile": 4.4,
+  "in_top_100": 4,
+  "median_percentile": 3.6,
   "places": [
    {
     "ref": "PT:110657",
-    "rank": 524,
+    "rank": 550,
     "as": "Alverca do Ribatejo e Sobralinho",
     "published": false
    },
    {
     "ref": "PT:131217",
-    "rank": 433,
+    "rank": 459,
     "as": "Bougado (São Martinho e Santiago)",
     "published": false
    },
    {
     "ref": "ES:08019",
-    "rank": 633,
+    "rank": 699,
     "as": "Sant Just Desvern",
     "published": false
    },
    {
     "ref": "ES:46250",
-    "rank": 869,
+    "rank": 932,
     "as": "Picassent",
     "published": false
    },
    {
     "ref": "ES:28079",
-    "rank": 4,
+    "rank": 3,
     "as": "Tres Cantos",
     "published": true
    },
    {
     "ref": "ES:35016",
-    "rank": 820,
+    "rank": 880,
     "as": "Teror",
     "published": false
    },
    {
     "ref": "DE:11000000",
-    "rank": 64,
+    "rank": 84,
     "as": "Neuenhagen bei Berlin",
     "published": true
    },
    {
     "ref": "EE:0784",
-    "rank": 1173,
+    "rank": 1012,
     "as": "Viimsi vald",
     "published": false
    },
    {
     "ref": "HR:04090",
-    "rank": 66,
+    "rank": 54,
     "as": "Podstrana",
     "published": true
    },
    {
     "ref": "MX:3530597",
-    "rank": 494,
+    "rank": 413,
     "as": "Xochimilco",
     "published": false
    },
    {
     "ref": "CO:3674962",
-    "rank": 496,
+    "rank": 344,
     "as": "Bello",
     "published": false
    },
    {
     "ref": "AR:3435910",
-    "rank": 263,
+    "rank": 136,
     "as": "Lanús",
     "published": false
    },
    {
     "ref": "TH:1609350",
-    "rank": 152,
+    "rank": 73,
     "as": "Pak Kret",
-    "published": false
+    "published": true
    },
    {
     "ref": "TH:1153671",
-    "rank": 2406,
+    "rank": 2226,
     "as": "Lamphun",
     "published": false
    },
    {
     "ref": "MY:1735161",
-    "rank": 443,
+    "rank": 304,
     "as": "Puchong",
     "published": false
    },
    {
     "ref": "AE:292223",
-    "rank": 419,
+    "rank": 324,
     "as": "Dubai",
     "published": false
    }
   ],
   "top10": [
-   "Liestal CH",
    "Langreo ES",
-   "Grasse FR",
-   "Tres Cantos ES",
    "Braga (São Vítor) PT",
-   "Brugg CH",
+   "Tres Cantos ES",
    "Realejos, Los ES",
+   "Grasse FR",
    "Comiso IT",
    "Corvera de Asturias ES",
-   "Casal di Principe IT"
+   "Liestal CH",
+   "Mandurah AU",
+   "Kitzingen DE"
   ]
  },
  "hnw": {
   "metros": 10657,
   "references": 13,
   "found_ranked": 13,
-  "in_top_100": 4,
-  "median_percentile": 6.7,
+  "in_top_100": 3,
+  "median_percentile": 6.3,
   "places": [
    {
     "ref": "CH:1711",
@@ -734,73 +734,73 @@
    },
    {
     "ref": "CH:6621",
-    "rank": 70,
+    "rank": 85,
     "as": "Bonneville",
     "published": true
    },
    {
     "ref": "CH:5192",
-    "rank": 120,
+    "rank": 160,
     "as": "Lugano",
-    "published": true
+    "published": false
    },
    {
     "ref": "CH:843",
-    "rank": 2040,
+    "rank": 2185,
     "as": "Bulle",
     "published": false
    },
    {
     "ref": "UK:E09000020",
-    "rank": 386,
+    "rank": 382,
     "as": "Bromley",
     "published": false
    },
    {
     "ref": "US:5128581",
-    "rank": 338,
+    "rank": 299,
     "as": "Woodrow",
     "published": false
    },
    {
     "ref": "US:4164138",
-    "rank": 719,
+    "rank": 668,
     "as": "Miami Lakes",
     "published": false
    },
    {
     "ref": "US:4167505",
-    "rank": 924,
+    "rank": 874,
     "as": "Wellington (Florida)",
     "published": false
    },
    {
     "ref": "SG:*",
-    "rank": 3946,
+    "rank": 3945,
     "as": "Woodlands",
     "published": false
    },
    {
     "ref": "HK:12747064",
-    "rank": 4138,
+    "rank": 4126,
     "as": "Discovery Bay (愉景灣)",
     "published": false
    },
    {
     "ref": "AE:292223",
-    "rank": 3992,
+    "rank": 4004,
     "as": "Dubai Investments Park",
     "published": false
    },
    {
     "ref": "FR:06088",
-    "rank": 45,
+    "rank": 49,
     "as": "Roquebrune-Cap-Martin",
     "published": true
    },
    {
     "ref": "LU:0304",
-    "rank": 1543,
+    "rank": 1595,
     "as": "Arlon / Aarlen",
     "published": false
    }
@@ -819,126 +819,126 @@
   ]
  },
  "sun_retiree": {
-  "metros": 10745,
+  "metros": 10743,
   "references": 17,
   "found_ranked": 17,
   "in_top_100": 7,
-  "median_percentile": 1.2,
+  "median_percentile": 1.4,
   "places": [
    {
     "ref": "PT:080508",
-    "rank": 340,
+    "rank": 386,
     "as": "Quarteira",
     "published": false
    },
    {
     "ref": "PT:080808",
-    "rank": 340,
+    "rank": 386,
     "as": "Quarteira",
     "published": false
    },
    {
     "ref": "PT:080106",
-    "rank": 340,
+    "rank": 386,
     "as": "Quarteira",
     "published": false
    },
    {
     "ref": "ES:29069",
-    "rank": 107,
+    "rank": 119,
     "as": "Estepona",
     "published": false
    },
    {
     "ref": "ES:29067",
-    "rank": 129,
+    "rank": 152,
     "as": "Rincón de la Victoria",
     "published": false
    },
    {
     "ref": "ES:03133",
-    "rank": 16,
+    "rank": 14,
     "as": "Torrevieja",
     "published": true
    },
    {
     "ref": "ES:03031",
-    "rank": 45,
+    "rank": 44,
     "as": "Villajoyosa",
     "published": true
    },
    {
     "ref": "ES:03014",
-    "rank": 29,
+    "rank": 27,
     "as": "Santa Pola",
     "published": true
    },
    {
     "ref": "FR:06088",
-    "rank": 24,
+    "rank": 26,
     "as": "Menton",
     "published": true
    },
    {
     "ref": "FR:06029",
-    "rank": 27,
+    "rank": 29,
     "as": "Cagnes-sur-Mer",
     "published": true
    },
    {
     "ref": "FR:06083",
-    "rank": 24,
+    "rank": 26,
     "as": "Menton",
     "published": true
    },
    {
     "ref": "US:4172131",
-    "rank": 145,
+    "rank": 172,
     "as": "Bradenton",
     "published": false
    },
    {
     "ref": "US:4165565",
-    "rank": 341,
+    "rank": 406,
     "as": "Naples (Florida)",
     "published": false
    },
    {
     "ref": "US:4155995",
-    "rank": 305,
+    "rank": 365,
     "as": "North Fort Myers",
     "published": false
    },
    {
     "ref": "US:5313457",
-    "rank": 3160,
+    "rank": 3301,
     "as": "Tempe Junction",
     "published": false
    },
    {
     "ref": "CY:5000",
-    "rank": 30,
+    "rank": 34,
     "as": "Γερμασόγεια",
     "published": true
    },
    {
     "ref": "MT:*",
-    "rank": 414,
+    "rank": 350,
     "as": "Birkirkara",
     "published": false
    }
   ],
   "top10": [
-   "Castel Volturno IT",
    "Lloret de Mar ES",
-   "Mascali IT",
+   "Castel Volturno IT",
    "Cunit ES",
-   "Terrasini IT",
+   "Mascali IT",
    "Marseille FR",
+   "Terrasini IT",
    "Ficarazzi IT",
-   "Scicli IT",
-   "Trani IT",
-   "Saint-Laurent-de-la-Salanque FR"
+   "Mandurah AU",
+   "Βούλας EL",
+   "Scicli IT"
   ]
  }
 }

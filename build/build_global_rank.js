@@ -109,7 +109,7 @@ for (const c of meta.countries) {
       const r = s.r, pop = r.population || r.popNow || 0;
       if (!pr.business && pop < GMIN_HOME) continue;
       if (CITYP[k] && pop < GMIN_CITY) continue;   // 2.14: city profiles compare cities across countries (50,000+ residents)
-      const DFLOOR = +(process.env.NZ_DFLOOR || 0.6); s._L = 50 + (s._L - 50) * (DFLOOR + (1 - DFLOOR) * depth);   // r34: see the fairness note above
+      const DFLOOR = +(process.env.NZ_DFLOOR || 0.8); s._L = 50 + (s._L - 50) * (DFLOOR + (1 - DFLOOR) * depth);   // r34: see the fairness note above
       const cats = s._c;
       list.push({ id: r.id, name: r.name, cc: c.cc, lat: r.lat, lon: r.lon, cont: contOf(c.cc), pop, cats, P: s._pct, L: s._L, thin: s.thin ? 1 : 0, ax: { reach300: r.x && r.x.reach300k, reach: r.x && r.x.reach100k, flatland: r.x && r.x.relief != null ? -r.x.relief : null } });
     }
@@ -137,7 +137,14 @@ for (const [sk, inScope] of Object.entries(SC)) {
     const out = [];
     // national level for this profile (profile weights over the categories with a national figure) and its share alpha
     const ABSCAT = { outdoor: 1, border: 1, finhub: 1, insurhub: 1, fundhub: 1, commodhub: 1, cryptohub: 1, wealthhub: 1, reach300: 1, portaccess: 1, chempark: 1, freight: 1, reach: 1, flatland: 1, climate: 1, services: 1, coast: 1 };   // absolute and comparable everywhere
-    let aW = 0, bW = 0; for (const ck in w) { if (ABSCAT[ck]) bW += w[ck]; else if (ALPHA[ck]) aW += w[ck] * ALPHA[ck]; }
+    /* r35 (owner: "Switzerland wins everything ... work on knock-out criteria for exclusions and discounts"): a profile that
+       puts a fifth or more of its weight on cost (low-income, budget, first home, single parent, rural value) is a cost-first
+       profile. For it, (1) the cost of living is judged mainly between countries (national share 0.8 instead of 0.5: prices are
+       set by the country far more than by the town), and (2) places in the costliest countries (national affordability under
+       30 of 100: Switzerland, Iceland, Denmark, Luxembourg, the United States and similar) are knocked out of the world and
+       continental top lists; they stay ranked inside their own country. */
+    const AFF = (w.affordability || 0) / tot, COSTFIRST = AFF >= 0.2, AL = (ck) => ck === 'affordability' ? Math.min(0.85, 0.5 + 1.5 * AFF) : ALPHA[ck], KO = new Set();
+    let aW = 0, bW = 0; for (const ck in w) { if (ABSCAT[ck]) bW += w[ck]; else if (AL(ck)) aW += w[ck] * AL(ck); }
     const SANC = (meta.config && meta.config.sanctioned) || { RU: 1 };   // 2.15.22: never a world or continental leader while sanctions apply
     for (const p of list) {
       if (SANC[p.cc]) continue;
@@ -146,7 +153,7 @@ for (const [sk, inScope] of Object.entries(SC)) {
       let nN = 0, nD = 0, aEff = 0, gN = 0, gD = 0;
       for (const ck in w) {
         if (ABSCAT[ck]) { let G = absP[ck] ? absP[ck].get(p.id) : p.cats[ck]; if (G != null && isFinite(G)) { gN += w[ck] * G; gD += w[ck]; } continue; }
-        if (ALPHA[ck] && (NC[ck] != null || MED[ck] != null)) { nN += w[ck] * (NC[ck] != null ? NC[ck] : MED[ck]); nD += w[ck]; aEff += w[ck] * ALPHA[ck]; }
+        if (AL(ck) && (NC[ck] != null || MED[ck] != null)) { nN += w[ck] * (NC[ck] != null ? NC[ck] : MED[ck]); nD += w[ck]; aEff += w[ck] * AL(ck); }
       }
       const alpha = aEff / tot, beta = gD / tot, N = nD ? nN / nD : null, A = gD ? gN / gD : null;
       if (p.P == null) continue;
@@ -154,6 +161,7 @@ for (const [sk, inScope] of Object.entries(SC)) {
       const BC = pr.business ? bizClimate(p.cc, k) : null; if (BC != null) score = (1 - BC_SHARE) * score + BC_SHARE * BC;
       // 2.15 (audit 2): shown shares include the business-climate part, so national + local-absolute + local-relative add up to 100
       const sB = BC != null ? BC_SHARE : 0, shN = ((N != null ? alpha : 0) * (1 - sB) + sB) * 100, shA = ((A != null ? beta : 0) * (1 - sB)) * 100;
+      if (COSTFIRST && NC0.affordability != null && NC0.affordability < 30) KO.add(p.id);
       out.push([p.id, p.name, Math.round(BOUND(score) * 10) / 10, score, Math.round(p.P), Math.round(shN * 10) / 10, Math.round(shA * 10) / 10, p.thin || 0]); XY[p.id] = [p.lat, p.lon];
     }
     out.sort((a, b) => a[7] - b[7] || b[3] - a[3] || b[4] - a[4]); out.forEach((o) => o.splice(3, 1));   // exact score only for the order, then dropped   // row: id, name, score, in-country percentile, national share %, absolute-measure share %, thin evidence (2.13.2: same rule everywhere, thin places after the others)
@@ -162,6 +170,7 @@ for (const [sk, inScope] of Object.entries(SC)) {
     // then its latitude and longitude for the world map (columns 8, 9)
     const top = [], cell = {}, perCC = {}, CC_CAP = 20, near = (a, b) => { const p1 = a[0] * Math.PI / 180, p2 = b[0] * Math.PI / 180, dl = (b[1] - a[1]) * Math.PI / 180; return 6371 * Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl))) < 25; };
     for (const o of out) {
+      if (KO.has(o[0])) continue;   // r35 cost knock-out, see above
       const q = XY[o[0]]; if (!q || q[0] == null) { if (top.length < (GROUPS[sk] ? 50 : 100)) top.push(o.concat(0, null, null)); continue; }
       const gx = Math.floor(q[0] / 0.5), gy = Math.floor(q[1] / 0.5); let host = null;
       for (let dx = -1; dx <= 1 && !host; dx++) for (let dy = -1; dy <= 1 && !host; dy++) for (const t of cell[gx + dx + ',' + (gy + dy)] || []) if (near(q, t.q)) { host = t; break; }
@@ -173,8 +182,8 @@ for (const [sk, inScope] of Object.entries(SC)) {
     // 2.15.19: the best place of every country for the world map, so the map shows the whole world, not only the
     // countries that fill the top 100 (row: id, name, score, latitude, longitude)
     const best = [], seenCC = new Set();
-    for (const o of out) { const c0 = o[0].split(':')[0], q = XY[o[0]]; if (seenCC.has(c0) || !q || q[0] == null) continue; seenCC.add(c0); best.push([o[0], o[1], o[2], Math.round(q[0] * 1000) / 1000, Math.round(q[1] * 1000) / 1000]); }
-    res.scopes[sk].profiles[k] = { ranked: out.length, metros: top.length, top, best };
+    for (const o of out) { const c0 = o[0].split(':')[0], q = XY[o[0]]; if (KO.has(o[0])) continue; if (seenCC.has(c0) || !q || q[0] == null) continue; seenCC.add(c0); best.push([o[0], o[1], o[2], Math.round(q[0] * 1000) / 1000, Math.round(q[1] * 1000) / 1000]); }
+    res.scopes[sk].profiles[k] = { ranked: out.length, metros: top.length, top, best, knockout: COSTFIRST ? [...new Set([...KO].map((id) => id.split(':')[0]))].sort() : undefined };
     res.scopes[sk].places = Math.max(res.scopes[sk].places || 0, out.length);
     res.scopes[sk].countries = [...new Set(list.map((p) => p.cc))].length;
     if (process.env.NZ_BENCH) (full[sk] = full[sk] || {})[k] = out.map((o) => [o[0], o[1], o[2]]);

@@ -1,0 +1,64 @@
+# Nestlyzer domain ontology (location intelligence)
+
+Status: first documented version, 12 December 2026 (release 2.15.30-r34). It records the domain model that the code already
+uses (reconstructed from `data/meta.json`, `src/data.js`, `build/*.mjs` and `data/`), marks what is missing, and is the
+reference for every change that adds an object type, a link or a decision rule. Counts are not typed here: they come from
+`data/facts.json` (AGENTS.md, section 3).
+
+Principle: Nestlyzer is an open, source-traceable model of places. Objects are places and what surrounds them; links say how
+they relate in space, administration and time; logic turns observations into decisions for a stated purpose (a profile);
+actions let a person or a partner use the result. Every value keeps its source, period, geographic level and status.
+
+## 1. Object types that exist today
+
+| Object | Definition | Identifier | Key properties | Links | Source | Quality and update | Decision use | Actions today | Commercial value |
+|---|---|---|---|---|---|---|---|---|---|
+| Place | A current municipality, city district or settlement that is ranked | `CC:official id` (e.g. `CH:1059`) | name, latin name, population (year), area, density, lat/lon, terrain height, coast, lake, river, climate type | in Country; in Region (n1, n2, n3); near Facility; has Observation; superseded-by (for former places) | Eurostat GISCO LAU, national registers, OSM | annual; `sourceConfidence`, `availableFactorCount`, `dataReadiness` | the unit every ranking ranks | open profile, compare, shortlist, print report, embed widget | widget, partner pages, future API |
+| Former place | A municipality merged into another; kept for old links only | same scheme, `sup`/`superseded` | successor | superseded-by Place | national registers | never counted or ranked | none | redirect | none |
+| Country | One of the covered countries | ISO-like code (EL for Greece, UK for the United Kingdom) | name, units, national figures, compare series 1990-2025 | contains Region, Place | World Bank, IMF, OECD, national offices | annual | national context, cross-country fairness | compare countries, country page, maps | partner pages |
+| Region | Administrative or statistical level above places: NUTS 1/2/3 or national equivalent | NUTS code or national code | name, level, regional figures | contains Place; part of Country | Eurostat NUTS 2021, national | annual | regional figures where no local one exists | region pages, region maps | maps widget |
+| Metro or mega zone | Functional urban area spanning places | zone id | members, population | contains Place | build/megazones.mjs, Eurostat | release | commuter and city-region view | metro pages | - |
+| City zone | District inside a large city (Paris, Berlin, London, Tokyo, New York and others) | zone id | name, geometry | part of Place | city open data | release | neighbourhood choice (partial) | city-zone pages | - |
+| Measure | A defined indicator ("factor") | factor id (e.g. `n_poverty_region`) | name, category, unit, direction, scope, score role (scored or raw), status, confidence, methodology note, source id, period | observed for Place; used by Profile | meta.json | per source | the vocabulary of every score | explained on method and source pages | licensing basis |
+| Source | A publisher and dataset | source id | publisher, URL, granularity, refresh, period | provides Measure | meta.json `sources` | per source | provenance shown on every page | sources page, place-page citations | trust |
+| Observation | A value of one Measure for one Place | (place, measure, period) | raw value, level (own place, district, region, national), estimate flag | of Place; of Measure; from Source | ingest pipeline | level and estimate are shown; never invented | input to logic | shown with its level and source | API candidate |
+| Profile | A standard decision purpose: a household or business type | profile id (`young_family`, `biz_semis`) | name, weights by measure, hard rules, coverage floor | weights Measure; produces Ranking | config (`config.order`, `config.bizOrder`) | versioned with the engine | the decision model | rank, filter, build my own | partner presets |
+| Score and ranking | A place's fit for a profile, within its country and across countries | (profile, scope, place) | level L, percentile, rank, coverage, thin flag, depth | of Place; for Profile; in scope (country, world, continent, group) | build/build_global_rank.js, engine | every build; fairness cap and depth floor since r34 | answer to "where?" | rankings, CSV downloads, widgets | core value |
+| Facility | A real-world object that changes a place's value: airport, seaport, inland port, rail line, motorway, internet exchange, data centre, power station, chemical park, finance centre, heritage site, biosphere reserve, geopark, learning city | source id | type, name, position, size or class | near Place (distance, count within radius) | OSM, Natural Earth, WRI, UNESCO, Wikidata and Wikipedia lists | per source | access and cluster measures | Atlas layers, place facts | - |
+| Climate | Normals and measured climate per place | place id | monthly highs, lows, rain, Köppen class, daylight | of Place | WorldClim 2.1, measured stations | static normals | climate profiles, widget | climate widget, place page | tourism partners |
+| Zone and programme | Tax regimes, special economic zones, immigration routes | id | rules, country, status | applies to Country or Place | official sources | release | business and residence decisions | tax-zone and immigration pages | - |
+| Widget | An embeddable view of a Place, Ranking, Map or search | kind + parameters | kind, size, theme, heading | shows Place, Ranking or Map | the site's own data | updates with every build | distribution | copy code, preview on a partner page | links, partners |
+
+## 2. Links that matter for decisions
+
+- Place in Region in Country (administrative), Place near Facility (spatial, with distance), Place in Metro (functional).
+- Observation at level: own place, district, region, national, modelled. The level decides how much a figure says about the
+  place; the data-depth page and the fairness rule (r34) use it.
+- Profile weights Measure; Score derives from Observations through Profile; Ranking orders Scores inside a scope.
+- Former place superseded-by Place (time).
+
+## 3. Missing ontology elements (gaps, by user value)
+
+1. Time as a first-class axis: a stored history of each place's figures and scores by release (today: each build replaces
+   the last). A versioned place history becomes impossible to reconstruct later and is the strongest long-term moat.
+2. Outcome and feedback: whether a recommendation fitted the person's real needs ("did this match?", corrections with a
+   source). Not modelled; needs a small server-side store (pending approval, no metered products).
+3. Housing market object: rents and prices by place (partial in a few countries).
+4. Travel-time links: routed time between places and to facilities (today straight-line distance).
+5. Service objects: schools, hospitals, childcare as entities with capacity and quality, not only counts.
+6. Commercial objects: partners, partner status, referral destinations, data-sharing permissions.
+7. Hazard objects: flood, heat, wildfire and other climate risks by place.
+8. Confidence per Score: an explicit uncertainty band instead of a single number with a thin flag.
+
+## 4. Coverage model
+
+Every Observation is already one of: own place (measured locally), district, region, national, modelled. The documented
+classes for coverage reporting are: covered and verified (official source, own level), covered at a coarser level, imported
+automatically (OSM and similar, unreviewed), curated (reviewed lists such as emblems and editorial facts), modelled
+(estimate, labelled as such), unknown, not covered. `/data-depth/` publishes the first five per country.
+
+## 5. Change rules
+
+- A new object type or link is added here first, with its definition, identifier, source and decision use.
+- Estimates are never shown as measured values; missing values are never filled silently.
+- A change to a Profile or to the scoring logic is versioned in the engine and covered by fixture tests.

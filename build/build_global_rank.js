@@ -80,7 +80,14 @@ for (const c of meta.countries) {
     // 2.15.27: scores alongside, so the benchmark ranks tied places at the middle of their tie (tie order is arbitrary)
     if (process.env.NZ_BENCH) ((CTRYS[k] = CTRYS[k] || {})[c.cc] = res.scored.map((s) => Math.round(s.overall * 100) / 100));
     const nS = res.scored.length;
-    res.scored.forEach((s, i) => { s._pct = nS > 1 ? 100 * (1 - i / (nS - 1)) : 100; s._L = LZ(nS ? (nS - i - 0.5) / nS : 0.5); s._c = Object.assign({}, eng.categoriesFor(s.r, k)); });
+    /* r34 (owner 9 Dec: "Switzerland is winning a lot of rankings in any category because it has better data"): two fairness
+       corrections. (1) Granularity: a country cut into many small units (Switzerland 2,110 municipalities) reached far more
+       extreme in-country scores than one with few large units, only because the best of a long list is rarer. Every country's
+       in-country percentile is now capped at the same tail (top 1 in FAIR_N), so the best place of any country reaches the
+       same ceiling. (2) Data depth: thin local data still pulls a place towards the middle, but never by more than DFLOOR,
+       so a well-placed town in a country with regional figures is not buried under places that simply have more figures. */
+    const FAIR_N = +(process.env.NZ_FAIRN || 400), LCAPC = Math.max(LCAP, 0.5 / FAIR_N);
+    res.scored.forEach((s, i) => { s._pct = nS > 1 ? 100 * (1 - i / (nS - 1)) : 100; s._L = 50 + LSD * probit(Math.min(1 - LCAPC, Math.max(LCAPC, nS ? (nS - i - 0.5) / nS : 0.5))); s._c = Object.assign({}, eng.categoriesFor(s.r, k)); });
     /* 2.14 (world-4): a place's standing inside its country says only as much as the country's local data. Depth = the
        share of the profile's locally measured weight (categories that are not already compared absolutely across
        countries) that actually varies between this country's places. Where only size and access are known, the
@@ -102,7 +109,7 @@ for (const c of meta.countries) {
       const r = s.r, pop = r.population || r.popNow || 0;
       if (!pr.business && pop < GMIN_HOME) continue;
       if (CITYP[k] && pop < GMIN_CITY) continue;   // 2.14: city profiles compare cities across countries (50,000+ residents)
-      s._L = 50 + (s._L - 50) * depth;
+      const DFLOOR = +(process.env.NZ_DFLOOR || 0.6); s._L = 50 + (s._L - 50) * (DFLOOR + (1 - DFLOOR) * depth);   // r34: see the fairness note above
       const cats = s._c;
       list.push({ id: r.id, name: r.name, cc: c.cc, lat: r.lat, lon: r.lon, cont: contOf(c.cc), pop, cats, P: s._pct, L: s._L, thin: s.thin ? 1 : 0, ax: { reach300: r.x && r.x.reach300k, reach: r.x && r.x.reach100k, flatland: r.x && r.x.relief != null ? -r.x.relief : null } });
     }

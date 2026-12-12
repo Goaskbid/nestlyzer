@@ -2,71 +2,93 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow">
 <title>Nestlyzer widget</title>
 <style>
-/* r31 partner widget: one small page that town halls, agencies, schools and media can frame. No cookies, no tracking,
-   no fonts or scripts from elsewhere; everything links back to Nestlyzer in a new tab. */
-:root{--bg:#fff;--ink:#132238;--ink2:#46505c;--ink3:#6b7785;--line:#dde3e8;--soft:#f3f5f7;--gold:#e8b53a;--navy:#13325a;--good:#1e7f5c;--accent:#13325a}
-:root[data-theme=dark]{--bg:#0f1b2b;--ink:#eef2f6;--ink2:#c3ccd6;--ink3:#93a0ae;--line:#283a50;--soft:#16263a;--navy:#e8b53a;--accent:#e8b53a;--good:#5cc79b}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{padding:14px 16px 12px;min-height:100vh;display:flex;flex-direction:column}
-a{color:var(--accent)}h1{font-size:19px;line-height:1.2;margin:0 0 2px}h2{font-size:15px;margin:14px 0 6px}
-.sub{color:var(--ink3);font-size:13px;margin:0 0 12px}
-.mark{display:inline-block;width:10px;height:10px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);margin-right:6px;vertical-align:1px}
-ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}li:last-child{border-bottom:0}
-.n{color:var(--ink3);font-variant-numeric:tabular-nums;text-align:right}.v{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:13.5px;white-space:nowrap}
-.pl{min-width:0;overflow-wrap:anywhere}.pl small{display:block;color:var(--ink3);font-size:12.5px}
-.st li{grid-template-columns:minmax(0,1fr) auto}.bar{display:block;height:5px;border-radius:3px;background:var(--soft);margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
-.box{position:relative;margin-bottom:10px}input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+/* r34 partner widgets (owner: "the widgets should look great when integrated on the client side and there should already be
+   some imported information"). One small page that town halls, agencies, estate agents, schools, the press and location
+   offices frame on their own site. Six kinds: place, best, search, climate, compare, map. No cookies, no tracking, nothing
+   loaded from other hosts; every link opens the matching Nestlyzer page in a new tab. */
+:root{--bg:#fff;--ink:#132238;--ink2:#46505c;--ink3:#6b7785;--line:#e3e8ec;--soft:#f4f6f8;--gold:#e8b53a;--brand:#13325a;--good:#1e7f5c;--accent:#13325a;--warm:#d9534f;--cool:#3f74b8}
+:root[data-theme=dark]{--bg:#0f1b2b;--ink:#eef2f6;--ink2:#c3ccd6;--ink3:#93a0ae;--line:#26384d;--soft:#16263a;--brand:#0b1626;--accent:#f0c14b;--good:#5cc79b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column}.top{height:5px;background:linear-gradient(90deg,var(--brand) 0 70%,var(--gold) 70%)}
+main{padding:14px 16px 10px;flex:1}a{color:var(--accent)}h1{font-size:19px;line-height:1.2;margin:0 0 2px;letter-spacing:-.01em}h2{font-size:13px;margin:14px 0 6px;color:var(--ink3);font-weight:600}
+.sub{color:var(--ink3);font-size:13px;margin:0 0 12px}.compact h1{font-size:17px}.compact main{padding:10px 12px 8px}
+.hero{display:flex;gap:14px;align-items:center;padding:12px;border-radius:12px;background:var(--soft);margin:2px 0 10px}
+.ring{--p:50;flex:none;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--good) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:17px;font-variant-numeric:tabular-nums}
+.hero p{margin:0;font-size:14px;color:var(--ink2)}.hero strong{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}li:last-child{border-bottom:0}
+.n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);font-size:12px;font-weight:700;color:var(--ink2)}li:nth-child(1) .n{background:var(--gold);color:#132238}
+.v{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:13px;white-space:nowrap}.pl{min-width:0;overflow-wrap:anywhere}.pl small{display:block;color:var(--ink3);font-size:12.5px}
+.st li{grid-template-columns:minmax(0,1fr) 64px}.bar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+.box{margin-bottom:10px}input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.hits button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:8px 2px;cursor:pointer}.hits button:hover{background:var(--soft)}.hits small{color:var(--ink3)}
+.hits button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:9px 4px;cursor:pointer}.hits button:hover{background:var(--soft)}.hits small{color:var(--ink3)}
 .back{font:inherit;font-size:13px;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;margin:0 0 8px}
-.foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12.5px;color:var(--ink3);flex-wrap:wrap}
-.foot a{font-weight:650;text-decoration:none}.cta{display:inline-block;margin-top:12px;font-weight:650}
-.msg{color:var(--ink2)}
+.cta{display:inline-block;margin-top:12px;font-weight:650;text-decoration:none;border-bottom:2px solid var(--gold)}
+.clim{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;height:120px;margin:6px 0 2px}.clim div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.clim .t{border-radius:3px 3px 0 0;background:linear-gradient(var(--warm),#f2b58f)}.clim .p{position:absolute;bottom:0;left:30%;right:30%;background:var(--cool);opacity:.55;border-radius:2px}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:10.5px;color:var(--ink3);text-align:center}.kv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin-top:8px}.kv b{color:var(--ink)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.cmp>div{padding:10px;border-radius:10px;background:var(--soft);min-width:0}.cmp h1{font-size:16px}
+.foot{padding:8px 16px 10px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;color:var(--ink3);flex-wrap:wrap;border-top:1px solid var(--line)}
+.foot a{font-weight:700;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px}.mark{display:inline-block;width:10px;height:10px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold)}
+.msg{color:var(--ink2)}figure{margin:0}svg{max-width:100%;height:auto}.rmap-b{display:block}.rmap-l{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11.5px;color:var(--ink2);margin-top:6px}.rmap-l i{display:inline-block;width:12px;height:9px;border-radius:2px;margin-right:4px}.rmap-t{display:block;font-size:16px}.rmap-u,.rmap-s{display:block;color:var(--ink3);font-size:12px}.rmap-n,.rmap-w{font-size:13px;margin:6px 0 0}
 </style></head><body>
-<div id="w" aria-live="polite"><p class="msg">Loading…</p></div>
-<div class="foot"><span>© 2026 Nestlyzer · model results from public data, not advice</span><a href="https://nestlyzer.com/" target="_blank" rel="noopener"><span class="mark"></span>Nestlyzer</a></div>
+<div class="top"></div><main id="w" aria-live="polite"><p class="msg">Loading…</p></main>
+<div class="foot"><span>© 2026 Nestlyzer · model results from public data, not advice</span><a id="home" href="https://nestlyzer.com/" target="_blank" rel="noopener"><span class="mark"></span>Data by Nestlyzer</a></div>
 <script>
 (function(){'use strict';
 var Q=new URLSearchParams(location.search),W=document.getElementById('w'),SITE='https://nestlyzer.com';
-if(Q.get('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');
+if(Q.get('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(Q.get('size')==='compact')document.body.classList.add('compact');
 var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-var fi=function(n){return Number(n).toLocaleString('en-GB');};
-var get=function(u){return fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw Error(r.status);return r.json();});};
-var cc=(Q.get('cc')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,2),w=Q.get('w')||'best';
-function size(){try{parent.postMessage({nestlyzer:'height',h:document.documentElement.scrollHeight},'*');}catch(e){}}
+var fi=function(n){return Number(n).toLocaleString('en-GB');},MO='JFMAMJJASOND'.split('');
+var get=function(u){return fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw Error(r.status);return r.headers.get('content-type')&&r.headers.get('content-type').indexOf('json')<0&&/\.html$/.test(u)?r.text():r.json();});};
+var cc=(Q.get('cc')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,2),w=Q.get('w')||'best',title=Q.get('title');
+function fit(){var L=[].slice.call(document.querySelectorAll('main#w ol'));var g=0;while(document.documentElement.scrollHeight>innerHeight+1&&g++<40){var o=null;L.forEach(function(x){if(x.children.length>2&&(!o||x.children.length>o.children.length))o=x;});if(!o)break;o.lastElementChild.remove();}}   /* r34: a box set to a fixed height on the partner's page shows fewer rows instead of cutting off the credit line */
+function size(){fit();try{parent.postMessage({nestlyzer:'height',h:document.documentElement.scrollHeight},'*');}catch(e){}}
 function fail(t){W.innerHTML='<p class="msg">'+esc(t)+' <a href="'+SITE+'/embed/" target="_blank" rel="noopener">Set up the widget again</a>.</p>';size();}
+function home(u){document.getElementById('home').href=u;}
+if(w==='map'){var id=(Q.get('id')||'poverty').replace(/[^a-z]/g,'');fetch('/assets/maps/'+id+'.html',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){W.innerHTML=t+'<a class="cta" href="'+SITE+'/maps/#'+id+'" target="_blank" rel="noopener">All maps on Nestlyzer</a>';home(SITE+'/maps/#'+id);size();}).catch(function(){fail('This map could not be loaded.');});return;}
 if(!cc)return fail('This widget needs a country.');
 Promise.all([get('/data/embed/index.json'),get('/data/embed/'+cc+'.json')]).then(function(a){var I=a[0],D=a[1];
   var HH=I.hh,BZ=I.biz,cname=(I.countries.filter(function(c){return c[0]===cc;})[0]||[cc,cc])[1];
   var link=function(p){return p[4]?SITE+p[4]:SITE+'/#/explore?cc='+cc+'&sel='+encodeURIComponent(p[0]);};
-  var regName=function(i){return i>=0&&D.regs[i]?D.regs[i][1]:'';};
+  var regName=function(i){return i>=0&&D.regs[i]?D.regs[i][1]:'';},byId=function(id){return D.pl.filter(function(x){return x[0]===id;})[0];};
+  var where=function(p){return esc([regName(p[2]),cname].filter(Boolean).join(', '))+(p[3]?' · '+fi(p[3])+' residents':'');};
+  function strengths(p,n){return (p[5]||[]).slice(0,n||5).map(function(s){var h=HH[s[0]],pc=Math.max(1,Math.ceil(100*s[1]/s[2]));return '<li><span class="pl">'+esc(h[1])+'<small>#'+fi(s[1])+' of '+fi(s[2])+' in '+esc(cname)+'</small><span class="bar"><i style="width:'+Math.max(4,100-pc)+'%"></i></span></span><span class="v">top '+pc+'%</span></li>';}).join('');}
+  function hero(p){var s=(p[5]||[])[0];if(!s)return '';var h=HH[s[0]],pc=Math.max(1,Math.ceil(100*s[1]/s[2]));return '<div class="hero"><span class="ring" style="--p:'+(100-pc)+'"><b>'+(100-pc)+'</b></span><p><strong>Top '+pc+'% for '+esc(h[2])+'</strong>Place #'+fi(s[1])+' of '+fi(s[2])+' in '+esc(cname)+' on the Nestlyzer Fit Score</p></div>';}
   function card(p,back){
-    var rows=(p[5]||[]).map(function(s){var h=HH[s[0]],pc=Math.max(1,Math.ceil(100*s[1]/s[2]));return '<li><span class="pl">'+esc(h[1])+'<small>#'+fi(s[1])+' of '+fi(s[2])+' in '+esc(cname)+', top '+pc+'%</small><span class="bar"><i style="width:'+Math.max(4,100-pc)+'%"></i></span></span><span class="v">top '+pc+'%</span></li>';}).join('');
-    W.innerHTML=(back?'<button class="back" type="button" id="bk">← Search again</button>':'')+'<h1>'+esc(p[1])+'</h1><p class="sub">'+esc([regName(p[2]),cname].filter(Boolean).join(', '))+(p[3]?' · '+fi(p[3])+' residents':'')+'</p>'+
-      (rows?'<h2>Where it does best, by household</h2><ol class="st">'+rows+'</ol>':'<p class="msg">Too few comparable figures to rank this place yet.</p>')+
-      '<a class="cta" href="'+link(p)+'" target="_blank" rel="noopener">Full profile, sources and map on Nestlyzer</a>';
-    if(back)document.getElementById('bk').onclick=back; size();
-  }
-  if(w==='place'){var id=Q.get('id')||'',p=D.pl.filter(function(x){return x[0]===id;})[0];return p?card(p):fail('This place is not in the current data.');}
+    W.innerHTML=(back?'<button class="back" type="button" id="bk">← Search again</button>':'')+'<h1>'+esc(title||p[1])+'</h1><p class="sub">'+where(p)+'</p>'+hero(p)+
+      ((p[5]||[]).length>1?'<h2>Where it does best</h2><ol class="st">'+strengths(p,document.body.classList.contains('compact')?3:5)+'</ol>':(p[5]||[]).length?'':'<p class="msg">Too few comparable figures to rank this place yet.</p>')+
+      '<a class="cta" href="'+link(p)+'" target="_blank" rel="noopener">Full profile, sources and map</a>';
+    home(link(p));if(back)document.getElementById('bk').onclick=back; size();}
+  if(w==='place'){var p=byId(Q.get('id')||'');return p?card(p):fail('This place is not in the current data.');}
+  if(w==='climate'){var p2=byId(Q.get('id')||'');if(!p2||!p2[6])return fail('No monthly climate for this place.');var c=p2[6],tmin=c.slice(0,12),tmax=c.slice(12,24),pr=c.slice(24,36),hi=Math.max.apply(null,tmax),lo=Math.min.apply(null,tmin),pm=Math.max.apply(null,pr)||1;
+    var span=Math.max(1,hi-Math.min(0,lo)),warm=tmax.indexOf(hi),cold=tmin.indexOf(lo);
+    W.innerHTML='<h1>'+esc(title||('The year in '+p2[1]))+'</h1><p class="sub">'+where(p2)+'</p><div class="clim" role="img" aria-label="Monthly maximum temperature and rainfall">'+tmax.map(function(t,i){return '<div title="'+MO[i]+': '+tmin[i]+' to '+t+' °C, '+pr[i]+' mm"><span class="t" style="height:'+Math.max(4,100*(t-Math.min(0,lo))/span)+'%"></span><span class="p" style="height:'+(60*pr[i]/pm)+'%"></span></div>';}).join('')+'</div><div class="mo">'+MO.map(function(m){return '<span>'+m+'</span>';}).join('')+'</div>'+
+      '<div class="kv"><span>Warmest month: <b>'+hi+' °C</b> by day ('+('January February March April May June July August September October November December'.split(' ')[warm])+')</span><span>Coldest night: <b>'+lo+' °C</b></span><span>Rain a year: <b>'+fi(pr.reduce(function(a,b){return a+b;},0))+' mm</b></span></div><p class="sub" style="margin-top:8px">Bars: daytime highs; blue: rainfall. Climate normals 1970 to 2000, WorldClim 2.1.</p><a class="cta" href="'+link(p2)+'" target="_blank" rel="noopener">More about '+esc(p2[1])+'</a>';
+    home(link(p2));return size();}
+  if(w==='compare'){var A=byId(Q.get('id')||''),B=byId(Q.get('id2')||'');if(!A||!B)return fail('Pick two places to compare.');
+    W.innerHTML='<h1 style="margin-bottom:10px">'+esc(title||(A[1]+' or '+B[1]+'?'))+'</h1><div class="cmp">'+[A,B].map(function(p){return '<div><h1>'+esc(p[1])+'</h1><p class="sub">'+where(p)+'</p><ol class="st">'+strengths(p,3)+'</ol><a class="cta" href="'+link(p)+'" target="_blank" rel="noopener">Profile</a></div>';}).join('')+'</div>';home(SITE+'/compare/');return size();}
   if(w==='search'){var ri=Q.get('r')?D.regs.findIndex(function(g){return g[0]===Q.get('r');}):-1,pool=D.pl.filter(function(p){return ri<0||p[2]===ri;});
     var norm=function(t){return String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();};pool.forEach(function(p){p.k=norm(p[1]);});
-    var show=function(){W.innerHTML='<h1>How does your town compare?</h1><p class="sub">'+fi(pool.length)+' places in '+esc(ri>=0?regName(ri)+', ':'')+esc(cname)+', ranked for '+HH.length+' kinds of household.</p><div class="box"><label for="q" class="sub" style="display:block;margin:0 0 4px">Place name</label><input id="q" type="search" autocomplete="off" placeholder="Start typing a place name"></div><div class="hits" id="h"></div>';
+    var show=function(){W.innerHTML='<h1>'+esc(title||'How does your town compare?')+'</h1><p class="sub">'+fi(pool.length)+' places in '+esc(ri>=0?regName(ri)+', ':'')+esc(cname)+', ranked for '+HH.length+' kinds of household.</p><div class="box"><label for="q" class="sub" style="display:block;margin:0 0 4px">Place name</label><input id="q" type="search" autocomplete="off" placeholder="Start typing a place name"></div><div class="hits" id="h"></div>';
       var q=document.getElementById('q'),h=document.getElementById('h');
       q.oninput=function(){var t=norm(q.value.trim());if(t.length<2){h.innerHTML='';size();return;}var m=pool.filter(function(p){return p.k.indexOf(t)===0;}).concat(pool.filter(function(p){return p.k.indexOf(t)>0;})).slice(0,8);
-        h.innerHTML=m.length?m.map(function(p,i){return '<button type="button" data-i="'+pool.indexOf(p)+'">'+esc(p[1])+' <small>'+esc(regName(p[2]))+'</small></button>';}).join(''):'<p class="msg">No place of that name here.</p>';
+        h.innerHTML=m.length?m.map(function(p){return '<button type="button" data-i="'+pool.indexOf(p)+'">'+esc(p[1])+' <small>'+esc(regName(p[2]))+'</small></button>';}).join(''):'<p class="msg">No place of that name here.</p>';
         [].forEach.call(h.querySelectorAll('button'),function(b){b.onclick=function(){card(pool[+b.dataset.i],show);};});size();};
-      size();};
+      home(SITE+'/#/explore?cc='+cc);size();};
     return show();}
   /* best places for a profile, in the country or one region */
-  var pk=Q.get('p')||'young_family',n=Math.min(20,Math.max(3,+Q.get('n')||10)),hi=HH.findIndex(function(h){return h[0]===pk;}),bi=BZ.findIndex(function(b){return b[0]===pk;});
-  if(hi<0&&bi<0)return fail('Unknown profile.');
-  var rq=Q.get('r'),ri2=rq?D.regs.findIndex(function(g){return g[0]===rq;}):-1,list,label=hi>=0?HH[hi][2]:BZ[bi][1],where=ri2>=0?regName(ri2):cname;
-  if(hi>=0)list=(ri2>=0?((D.rtop[ri2]||{})[hi]||[]):(D.top[hi]||[])).map(function(i){return D.pl[i];});
+  var pk=Q.get('p')||'young_family',n=Math.min(20,Math.max(3,+Q.get('n')||10)),hi2=HH.findIndex(function(h){return h[0]===pk;}),bi=BZ.findIndex(function(b){return b[0]===pk;});
+  if(hi2<0&&bi<0)return fail('Unknown profile.');
+  var rq=Q.get('r'),ri2=rq?D.regs.findIndex(function(g){return g[0]===rq;}):-1,list,label=hi2>=0?HH[hi2][2]:BZ[bi][1],whr=ri2>=0?regName(ri2):cname;
+  if(hi2>=0)list=(ri2>=0?((D.rtop[ri2]||{})[hi2]||[]):(D.top[hi2]||[])).map(function(i){return D.pl[i];});
   else list=(D.biz[bi]||[]).map(function(i){return D.pl[i];});
   list=list.filter(Boolean).slice(0,n);
-  W.innerHTML='<h1>Best places in '+esc(where)+'</h1><p class="sub">For '+esc(label)+' · Nestlyzer ranking of '+(ri2>=0?'places in '+esc(where):'all places in '+esc(cname))+'</p>'+
+  W.innerHTML='<h1>'+esc(title||('Best places in '+whr))+'</h1><p class="sub">For '+esc(label)+' · Nestlyzer ranking of '+(ri2>=0?'places in '+esc(whr):'all places in '+esc(cname))+'</p>'+
     (list.length?'<ol>'+list.map(function(p,i){return '<li><span class="n">'+(i+1)+'</span><span class="pl"><a href="'+link(p)+'" target="_blank" rel="noopener">'+esc(p[1])+'</a><small>'+esc(ri2>=0?'':regName(p[2]))+'</small></span><span class="v">'+(p[3]?fi(p[3])+' res.':'')+'</span></li>';}).join('')+'</ol>':'<p class="msg">No place is ranked for this profile here yet.</p>')+
-    '<a class="cta" href="'+SITE+'/#/explore?cc='+cc+'&p='+encodeURIComponent(pk)+'" target="_blank" rel="noopener">See the whole ranking on the map</a>';
+    '<a class="cta" href="'+SITE+'/#/explore?cc='+cc+'&p='+encodeURIComponent(pk)+'" target="_blank" rel="noopener">The whole ranking on the map</a>';
+  if(I.rankPaths&&I.rankPaths[cc]&&I.rankPaths[cc][pk])home(SITE+I.rankPaths[cc][pk]);
   size();
 }).catch(function(){fail('The data could not be loaded.');});
 addEventListener('resize',size);

@@ -52,4 +52,7 @@ build as proof of production success. If live verification fails: repair or roll
 ## 6. Every new defect gets a regression test
 Add the check to `tests/site_integrity.py` (built output) or to a `tests/*.test.cjs` suite (source), wherever feasible.
 
+Strategy filter (owner, 12 December 2026): every substantial change is checked against `docs/CATEGORY_STRATEGY.md`, and
+every new object type, link or decision rule is recorded first in `docs/ONTOLOGY.md`.
+
 See also: `docs/SEO-STANDARD.md`, `docs/ANTI-REGRESSION.md`, `CHANGELOG.md`, `docs/DEPLOY.md`.

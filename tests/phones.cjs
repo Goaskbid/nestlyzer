@@ -14,6 +14,14 @@ const PAGES = [
   ['about', '/about/', { long: true, studio: true }],
   ['poster', '/poster/?u=' + encodeURIComponent('/germany/brandenburg/cottbus-chosebuz/'), { posterPage: true }],
   ['atlas', '/atlas/explorer/?country=DE', { atlas: true }],
+  // r34: the new pages (data-depth and facts tables overflowed on phones before the shared .cmp-tw rule)
+  ['compare', '/compare/', { long: true }],
+  ['maps', '/maps/', { long: true }],
+  ['data-depth', '/data-depth/', { long: true }],
+  ['facts', '/facts/', { long: true }],
+  ['partners', '/partners/', { long: true }],
+  ['partners-municipalities', '/partners/municipalities/', { long: true }],
+  ['embed', '/embed/', {}],
 ];
 const ok = [], bad = [];
 const t = (n, c, i) => (c ? ok : bad).push(n + (c ? '' : ' :: ' + JSON.stringify(i).slice(0, 300)));

@@ -378,7 +378,7 @@ function popLabel(r) {
 
 function reportMail(r) {
   var b = 'Place: ' + r.name + ' (' + countryName(r.country) + ', ' + r.id + ')\nSearch: ' + profileName(S.profile) + '\nLink: ' + location.href + '\nVersion: ' + VERSION + '\n\nWhat looks wrong or is missing:\n';
-  return 'mailto:torsten.sauter@icloud.com?subject=' + encodeURIComponent('Nestlyzer report: ' + r.name) + '&body=' + encodeURIComponent(b);
+  return 'mailto:info@nestlyzer.com?subject=' + encodeURIComponent('Nestlyzer report: ' + r.name) + '&body=' + encodeURIComponent(b);
 }
 
 /* r20: a moving checklist, the butler part of a place page. Reminders only, with the official portal for the country;

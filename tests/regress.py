@@ -130,7 +130,7 @@ async def main():
             faq = await q.locator('.faq details').count()
             legal = await q.inner_text('.site-footer')
             consent = await q.is_visible('#consent')
-            ad = await q.locator('a[href^="mailto:torsten.sauter@icloud.com?subject=Nestlyzer%20advertising"]').count()
+            ad = await q.locator('a[href^="mailto:info@nestlyzer.com?subject=Nestlyzer%20advertising"]').count()
             h1 = ' '.join(h1.split()); ok = ('Where to settle best' in h1 or 'Find where you fit' in h1) and tiles >= 26 and ctiles == 63 and faq >= 5 and 'Torsten Sauter' in legal and consent and ad == 1
             rec('R01', 'Landing page: hero, 26 profile tiles (merged profiles not listed, owner decision 8 Nov), 63 countries (35 European + 28 world: 9 new in 2.12, 9 in 2.14), FAQ, legal footer, sponsorship, consent banner', ok, f'h1="{h1}", profiles={tiles}, countries={ctiles}, faq={faq}, consent={consent} after {banner_s}s {dbg}, sponsor_link={ad}')
             await ctx2.close()
@@ -590,7 +590,7 @@ async def main():
             ctx7, q = await new_page(b)
             await q.goto(BASE + '/legal/', wait_until='domcontentloaded')
             t = ' '.join((await q.inner_text('main')).split())
-            need = ['Torsten Sauter', 'Alte Landstrasse 77', '8706 Meilen', 'torsten.sauter@icloud.com', 'Third-party vendors, including Google, use cookies to serve ads based on a user\'s prior visits', "Google's use of advertising cookies enables it and its partners", 'My Ad Center', 'aboutads.info', 'Google Analytics', 'Art. 6(1)(a) GDPR', 'FDPIC', 'GitHub', 'Data Privacy Framework', 'withdraw your consent', 'Only necessary', 'Change privacy settings']
+            need = ['Torsten Sauter', 'Alte Landstrasse 77', '8706 Meilen', 'info@nestlyzer.com', 'Third-party vendors, including Google, use cookies to serve ads based on a user\'s prior visits', "Google's use of advertising cookies enables it and its partners", 'My Ad Center', 'aboutads.info', 'Google Analytics', 'Art. 6(1)(a) GDPR', 'FDPIC', 'GitHub', 'Data Privacy Framework', 'withdraw your consent', 'Only necessary', 'Change privacy settings']
             miss = [n for n in need if n not in t]
             await ctx7.close()
             rec('R40', 'Legal page: imprint, GDPR/FADP privacy policy, AdSense-required disclosures, cookie table, consent withdrawal', not miss, f'missing={miss}, {len(need) - len(miss)}/{len(need)} required items present')

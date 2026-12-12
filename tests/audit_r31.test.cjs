@@ -62,7 +62,7 @@ test('Charts explain themselves: a plain reading on bars, before-and-after and s
 });
 test('Widgets for other websites: place card, best places and place search, with a visible credit link (owner: "we need backlinks")', () => {
   const b = src('build/build_site.mjs'), w = src('src/embed/widget.html'), e = src('src/embed/builder.js');
-  assert.match(b, /write\('data\/embed\/' \+ cc \+ '\.json'/); assert.match(b, /page\(\{ p: '\/embed\/'/); assert.match(b, /href="\/embed\/">Widgets for your website/);
+  assert.match(b, /write\('data\/embed\/' \+ cc \+ '\.json'/); assert.match(b, /page\(\{ p: '\/embed\/'/); assert.match(b, /href="\/partners\/">Partners and widgets/);   // r34: the footer points to the partner hub
   for (const k of ["w==='place'", "w==='search'"]) assert.ok(w.includes(k), k);
   assert.match(w, /noindex/); assert.match(w, /credentials:'omit'/); assert.doesNotMatch(w, /https?:\/\/(?!nestlyzer\.com)[a-z]/i, 'nothing loaded from other hosts');
   assert.match(e, /<p style="font:13px\/1\.4 system-ui,sans-serif;margin:6px 0 0"><a href="/, 'the code carries a plain link back');

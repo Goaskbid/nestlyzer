@@ -3,6 +3,38 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-12: v2.15.30-r34
+
+Owner requests of 8 to 12 December (country comparison, partner programme, feature audit, layout audit, data fairness,
+evidence, debt maps, public e-mail address):
+- Public contact address: every public occurrence of the private address now reads info@nestlyzer.com (legal notice,
+  privacy policy, report link, advertising enquiries, press kit, booklet, printable report, Organization record,
+  NOTICE.md). New integrity check scans every published file for the private address. AdSense, ads.txt, design,
+  routing and data sources unchanged.
+- Fair cross-country scores: every country's in-country percentile is capped at the same tail (top 1 in 400) and thin
+  local data pulls a score to the middle by at most 40%. Swiss share of the worldwide top-20 slots falls from 21% to 11%.
+  New page /data-depth/ and a data-depth line on every country page explain it.
+- New page /compare/: two countries side by side on 21 World Bank measures, a moving bubble chart of 213 countries from
+  1990 to 2025, and a sortable table that works without script.
+- New page /maps/ with eight district maps of Europe and a world map of government debt (IMF); "Map of the day" on the
+  home page; three maps on every European country page; map widget.
+- Partner programme: /partners/ hub and five segment pages, installation steps for WordPress, Wix, Squarespace and
+  HTML. Widgets rebuilt with six kinds (place, climate, compare, best places, search, map), a real place preselected,
+  compact size, custom heading, light and dark, credit link. Footer link "Partners and widgets" replaces "Embed".
+- Key facts and method (/facts/): "Observed reality, profile by profile" for household and business profiles, including
+  independent checks (data centres, internet exchanges).
+- Layout audit fixes: wide tables scroll inside their box on phones (/data-depth/, /facts/); partner hub cards no longer
+  overlap; the home Map of the day carries its map styles; tall countries' maps capped in height; empty map classes
+  removed; the world map no longer draws stripes across the date line; maps are a third to a tenth of their former
+  size; the compare page shows no figure older than ten years (Germany's debt showed 1990); bubble labels no longer
+  overlap; widgets with a fixed height drop rows instead of hiding the credit line; the generic place-search band no
+  longer appears on the new reference pages (/maps/ offers its map instead). Phone matrix extended to the new pages.
+- Partner widgets are previewed inside a sketch of the partner's own page ("On your website" / "Widget only"), with copy
+  written for each kind of partner; the "Add this to your website" band shows a thumbnail that opens the live preview.
+- Strategy: docs/ONTOLOGY.md (documented domain model and its gaps) and docs/CATEGORY_STRATEGY.md (owner's category and
+  AI-resilience mandate translated for Nestlyzer, scorecard and backlog); AGENTS.md points to both.
+- Feature register in docs/FEATURES.md. Regression tests: tests/audit_r34.test.cjs; integrity checks for the address.
+
 ## 2026-12-08: v2.15.30-r33
 
 Repair of a live defect from r31 (owner, 8 December, screenshot of the Insights hub):

@@ -164,6 +164,16 @@ check('A4 no retired product name in published sources', 'MunicipalityRank' not 
 today = datetime.date.today().isoformat()
 cap = json.load(open(os.path.join(SITE, 'data/capabilities.json')))
 check('I no change-history date in the future', all(h['date'] <= today for h in cap.get('history', [])), str([h['date'] for h in cap.get('history', []) if h['date'] > today]))
+# r34 (owner 12 Dec: the private address must not appear anywhere public; info@nestlyzer.com is the public contact)
+priv = []
+for dp, dn, fn in os.walk(SITE):
+    for f in fn:
+        if f.endswith(('.html', '.json', '.txt', '.xml', '.js', '.md')):
+            try: b = open(os.path.join(dp, f), 'rb').read()
+            except Exception: continue
+            if b'icloud.com' in b or b'torsten.sauter@' in b: priv.append(os.path.relpath(os.path.join(dp, f), SITE))
+check('C no private e-mail address on public pages', not priv, str(priv))
+check('C the legal page names info@nestlyzer.com with a working mailto link', 'mailto:info@nestlyzer.com' in rd('legal/index.html'))
 # r31 (owner: copyright everywhere): every kind of page names the rights holder
 cp_miss = [f for f in ['index.html', 'press/index.html', 'embed/index.html', 'atlas/explorer/index.html', 'rankings/households/ch/young-family/index.html', 'switzerland/zurich/meilen/index.html'] if os.path.isfile(os.path.join(SITE, f)) and not re.search(r'name="?copyright"? content="?\u00a9 2026', rd(f))]
 check('IP every kind of page carries a copyright notice', not cp_miss, str(cp_miss))

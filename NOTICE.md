@@ -26,4 +26,4 @@ Nestlyzer (nestlyzer.com) combines public data and open software. Each keeps its
 - Bricolage Grotesque and Public Sans (SIL Open Font License 1.1, licence files in assets/fonts).
 
 ## Corrections and takedown
-Write to torsten.sauter@icloud.com with the page address and what is wrong. See https://nestlyzer.com/legal/#report.
+Write to info@nestlyzer.com with the page address and what is wrong. See https://nestlyzer.com/legal/#report.

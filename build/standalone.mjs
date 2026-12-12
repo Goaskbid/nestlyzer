@@ -30,6 +30,9 @@ html = html.replace(/<script src="\/assets\/today\.js\?v=[\w.-]+" defer><\/scrip
 // 2.15.18: shared page scripts (build/deduplicate_static_assets.mjs) go back inline in the single-file builds
 html = html.replace(/<script src="\/assets\/shared-inline\/([0-9a-f]+)\.js"><\/script>/g, (m, k) => '<script>' + rd('assets/shared-inline/' + k + '.js').toString() + '</script>');
 
+// r34: the single-file copies (offline, live and split alike) have no /assets/maps/ folder, so the home page keeps the map chosen at build time and does not
+// fetch the day's map (the release gate's live simulation caught the failed request)
+html = html.replace(/<script>\(function\(\)\{try\{var e=document\.getElementById\('mapday'\)[\s\S]*?<\/script>/, '');
 if (!LIVE) {
 // 1) no analytics, ads or consent banner in a local preview
 html = html.replace(/<meta name="google-adsense-account"[^>]*>\s*/g, '')

@@ -146,6 +146,21 @@ for (const [sk, inScope] of Object.entries(SC)) {
     const AFF = (w.affordability || 0) / tot, COSTFIRST = AFF >= 0.2, AL = (ck) => ck === 'affordability' ? Math.min(0.85, 0.5 + 1.5 * AFF) : ALPHA[ck], KO = new Set();
     let aW = 0, bW = 0; for (const ck in w) { if (ABSCAT[ck]) bW += w[ck]; else if (AL(ck)) aW += w[ck] * AL(ck); }
     const SANC = (meta.config && meta.config.sanctioned) || { RU: 1 };   // 2.15.22: never a world or continental leader while sanctions apply
+    /* r35 (owner: "nothing can score without at least some evidence it deserves its score"): evidence gate.
+       (1) Evidence share E: the part of the profile's weight that is actually measured for the place (a category known only
+       as a national figure counts half). The cross-country score is pulled towards the middle in proportion to what is
+       missing: score = 50 + (score - 50) x (0.5 + 0.5 x E). A place measured on everything keeps its score; a place measured
+       on half of it keeps three quarters of its distance from the middle.
+       (2) Key criteria: a category carrying a fifth or more of the profile's weight is a key criterion. Where the place's
+       country measures it for at least a quarter of its places, a place without the figure stays ranked but does not enter
+       the worldwide or continental top lists; where the country does not measure it at all, the place competes on the
+       evidence its country can give and carries the discount of (1). */
+    const HAS = (p, ck) => { const G = ABSCAT[ck] ? (absP[ck] ? absP[ck].get(p.id) : p.cats[ck]) : p.cats[ck]; return G != null && isFinite(G); };
+    // key criteria are judged per country: a country that publishes a key figure for most of its places must have it for a
+    // place to lead; a country that does not publish it at all is compared on the evidence it has (and the score discount above)
+    const KEY = Object.keys(w).filter((ck) => w[ck] / tot >= 0.2), KCOV = {};
+    for (const p of list) { const o = KCOV[p.cc] = KCOV[p.cc] || { n: 0 }; o.n++; for (const ck of KEY) if (HAS(p, ck)) o[ck] = (o[ck] || 0) + 1; }
+    const KEYIN = (p, ck) => { const o = KCOV[p.cc]; return o && (o[ck] || 0) / o.n >= +(process.env.NZ_KEYCOV || 0.25); };
     for (const p of list) {
       if (SANC[p.cc]) continue;
       const NC0 = (NAT.countries[p.cc] || {}).cats || {}, NC = Object.assign({}, NC0);
@@ -157,7 +172,14 @@ for (const [sk, inScope] of Object.entries(SC)) {
       }
       const alpha = aEff / tot, beta = gD / tot, N = nD ? nN / nD : null, A = gD ? gN / gD : null;
       if (p.P == null) continue;
-      let score = (N != null ? alpha * N : 0) + (A != null ? beta * A : 0) + (1 - (N != null ? alpha : 0) - (A != null ? beta : 0)) * p.L;
+      /* r35 (owner: "all these things are totally weird"): a place's standing inside its own country is a percentile, and
+         percentiles of different countries are not the same currency. Across countries it now counts at RELW of its former
+         weight; the comparable parts (national figures, absolute place measures) carry the rest. */
+      const RELW = +(process.env.NZ_RELW || 1), aN = N != null ? alpha : 0, bA = A != null ? beta : 0, gL = (1 - aN - bA) * RELW, sumW = aN + bA + gL || 1;
+      let score = ((N != null ? aN * N : 0) + (A != null ? bA * A : 0) + gL * p.L) / sumW;
+      { let ev = 0; for (const ck in w) { if (!w[ck]) continue; if (HAS(p, ck)) ev += w[ck]; else if (AL(ck) && NC[ck] != null) ev += +(process.env.NZ_NATEV || 0.5) * w[ck]; } const E = Math.min(1, ev / tot); score = 50 + (score - 50) * (0.5 + 0.5 * E); p._E = E; }
+      if (process.env.NZ_DBG && sk === 'world' && process.env.NZ_DBG.split(',').includes(k + '|' + p.cc)) { (globalThis.__D = globalThis.__D || []).push([k, p.id, p.name, +score.toFixed(1), N && +N.toFixed(1), A && +A.toFixed(1), +p.L.toFixed(1), +aN.toFixed(2), +bA.toFixed(2), +p._E.toFixed(2), Math.round(p.P)]); }
+      if (KEY.some((ck) => KEYIN(p, ck) && !HAS(p, ck)) || p._E < +(process.env.NZ_EMIN || 0.75)) KO.add(p.id);   // (3) a top-list place must be measured on at least three quarters of what the profile weighs
       const BC = pr.business ? bizClimate(p.cc, k) : null; if (BC != null) score = (1 - BC_SHARE) * score + BC_SHARE * BC;
       // 2.15 (audit 2): shown shares include the business-climate part, so national + local-absolute + local-relative add up to 100
       const sB = BC != null ? BC_SHARE : 0, shN = ((N != null ? alpha : 0) * (1 - sB) + sB) * 100, shA = ((A != null ? beta : 0) * (1 - sB)) * 100;
@@ -179,11 +201,17 @@ for (const [sk, inScope] of Object.entries(SC)) {
       const occ = o[0].split(':')[0]; if ((perCC[occ] = (perCC[occ] || 0) + 1) > (GROUPS[sk] ? 50 : CC_CAP)) continue;   // a world list shows at most 20 places per country; the country ranking shows the rest
       const e = o.concat(0, Math.round(q[0] * 1000) / 1000, Math.round(q[1] * 1000) / 1000); top.push(e); (cell[gx + ',' + gy] = cell[gx + ',' + gy] || []).push({ q, o: e });
     }
+    /* r36 (owner: "there is no north american place in the places to live top 20. all these things are totally weird"): the top
+       of every country reaches the same ceiling, so without a limit a worldwide top 20 is a ranking of a few countries' best
+       towns. The first 20 places of a worldwide or continental list now hold at most NZ_DIV (3) places per country; the
+       other places keep their order from place 21 on, and every country's own ranking is unchanged. Country groups keep
+       their plain order (they are a comparison of a few countries). */
+    { const DIV = +(process.env.NZ_DIV || 3); if (!GROUPS[sk] && DIV > 0) { const head = [], rest = [], c = {}; for (const e of top) { const cc = e[0].split(':')[0]; if (head.length < 20 && (c[cc] || 0) < DIV) { c[cc] = (c[cc] || 0) + 1; head.push(e); } else rest.push(e); } top.splice(0, top.length, ...head, ...rest); } }
     // 2.15.19: the best place of every country for the world map, so the map shows the whole world, not only the
     // countries that fill the top 100 (row: id, name, score, latitude, longitude)
     const best = [], seenCC = new Set();
     for (const o of out) { const c0 = o[0].split(':')[0], q = XY[o[0]]; if (KO.has(o[0])) continue; if (seenCC.has(c0) || !q || q[0] == null) continue; seenCC.add(c0); best.push([o[0], o[1], o[2], Math.round(q[0] * 1000) / 1000, Math.round(q[1] * 1000) / 1000]); }
-    res.scopes[sk].profiles[k] = { ranked: out.length, metros: top.length, top, best, knockout: COSTFIRST ? [...new Set([...KO].map((id) => id.split(':')[0]))].sort() : undefined };
+    res.scopes[sk].profiles[k] = { ranked: out.length, metros: top.length, top, best, knockout: COSTFIRST ? [...new Set([...KO].filter((id) => { const c = id.split(':')[0]; return ((NAT.countries[c] || {}).cats || {}).affordability < 30; }).map((id) => id.split(':')[0]))].sort() : undefined, key: KEY.length ? KEY : undefined, unproven: KO.size };
     res.scopes[sk].places = Math.max(res.scopes[sk].places || 0, out.length);
     res.scopes[sk].countries = [...new Set(list.map((p) => p.cc))].length;
     if (process.env.NZ_BENCH) (full[sk] = full[sk] || {})[k] = out.map((o) => [o[0], o[1], o[2]]);
@@ -193,5 +221,6 @@ fs.mkdirSync(path.join(ROOT, 'data/rank'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'data/rank/global.json'), JSON.stringify({ ...res, scopes: Object.fromEntries(Object.entries(res.scopes).filter(([k]) => !GROUPS[k])) }));   // r27: groups only in their own files
 // one file per scope for the app, so opening Europe does not load the world list as well
 for (const sk of Object.keys(res.scopes)) fs.writeFileSync(path.join(ROOT, 'data/rank', sk + '.json'), JSON.stringify({ version: res.version, model: MODEL, method: res.method, scope: sk, profiles: res.scopes[sk].profiles }));
+if (globalThis.__D) { const D = globalThis.__D.sort((a, b) => b[3] - a[3]); const by = {}; for (const d of D) { const c = d[0] + ' ' + d[1].split(':')[0]; (by[c] = by[c] || []).length < 3 && by[c].push(d); } console.log(JSON.stringify(by, null, 0)); }
 if (process.env.NZ_BENCH) { fs.mkdirSync(path.join(ROOT, 'build/.cache'), { recursive: true }); full.country = CTRY; full.country_scores = CTRYS; fs.writeFileSync(path.join(ROOT, 'build/.cache/global_full.json'), JSON.stringify(full)); }
 console.log('\nglobal rank v2', Object.entries(res.scopes).map(([k, v]) => k + ': young_family ' + (v.profiles.young_family || {}).ranked + ', logistics ' + (v.profiles.biz_logistics || {}).ranked).join('; '), (fs.statSync(path.join(ROOT, 'data/rank/global.json')).size / 1024).toFixed(0) + ' KB');

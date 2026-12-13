@@ -3,6 +3,42 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-12: v2.15.30-r36
+
+Owner, 12 December afternoon ("this place ticks 3 boxes and is the best place for a manufacturing location in the world?";
+"nothing can score without at least some evidence it deserves its score"; "no north american place in the places to live
+top 20"; "i tried clicking balkans in atlas but nothing happened"; "this is philippines plus but not a good portrait of se
+asia"; focus areas; "an annual refresh cycle ... refresh something every day ... find new data sources once old ones dry
+up"; "the site is ready, auto update and fully futureproof"):
+- Evidence before score (all 42 profiles, worldwide and continental lists): the cross-country score keeps
+  0.5 + 0.5 x evidence share of its distance from 50 (a criterion known only nationally counts half); a place measured on
+  under three quarters of what the profile weighs, or missing a key criterion (a fifth or more of the weight) that its
+  country measures for most places, stays ranked in its country but leaves the world top lists. Saint-Henri (Quebec) is no
+  longer the world's best manufacturing site. Place pages show the score basis ("Score basis: figures for 80% of what counts ...; no figure yet for ...").
+- Country diversity: the first 20 places of every worldwide and continental list hold at most three places per country;
+  the others follow from place 21. Profile pages (/best/...) now open with the worldwide top 20 and the best places per
+  continent instead of Switzerland's top 20 ("where the data runs deepest"); Switzerland's list stays on its country page
+  and in the app. Explained on /world/ and /data-depth/ (six fixes).
+- Atlas: a map switch shows at once which map is opening (the Balkans click did work but showed nothing for several
+  seconds); pointing at a country, group or focus area preloads its map file. Multi-country and island maps are framed
+  whole: land masses join the main frame, nearest first, until 95% of residents are inside, so Southeast Asia, Indonesia,
+  the Philippines, Japan and Latin America are drawn as one picture and only remote parts (Alaska, Hawaii, the Canaries)
+  are insets.
+- Atlas focus areas (new): Greater New England, Boston to Washington, Great Lakes, Cascadia, California coast, Greater
+  Mexico City, Rio to Buenos Aires (Uruguay not covered yet), Pearl River Delta, Yangtze River Delta, Tokyo to Osaka,
+  Moscow, St Petersburg and Kazan, Randstad and Flanders, Greater London and the Thames, Upper Rhine, Lake Constance,
+  Lake Geneva, Øresund, Delhi capital region, Dubai and Abu Dhabi. Listed in the atlas picker under "Focus areas".
+- Refresh cycle: build/collect/source_watch.py checks every official file and publisher page once a day (headers only, no
+  downloads, no crawling), reports new, moved, failing and dried-up sources with replacement candidates
+  (build/collect/source_alternatives.json) and opens the annual full-refresh issue each January. The workflow is shipped as
+  build/collect/workflows/nz-source-watch.yml; it runs only once the owner adds it to .github/workflows.
+- GitHub rules and limits (owner: "all crawling must be fully compliant with github rules and limits"): the source watch
+  asks a fixed list of at most 200 addresses for headers only, one request at a time per publisher with a one-second pause,
+  once a day, within a 10-minute job; its state branch is one small commit replaced daily; reports stay under GitHub's
+  65,536-character comment limit. The one-time collector keeps its limits (no schedule, files over 95 MB dropped, old
+  data branches removed monthly by the clean-up workflow).
+- Tests: tests/audit_r36.test.cjs.
+
 ## 2026-12-12: v2.15.30-r35
 
 Owner, 12 December ("finish all open items; harmonise across country and data borders like this [IWP chart]; be a Datenkrake;

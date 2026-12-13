@@ -179,6 +179,31 @@ export function buildAtlas(H) {
      pipeline as a country, from its members' own places, cells and figures (scores stay compared within each country). */
   const GROUPS_A = [['benelux', 'Benelux', 'BE NL LU'], ['dach', 'DACH', 'DE AT CH LI'], ['nordics', 'Nordics', 'DK FI IS NO SE'], ['baltics', 'Baltics', 'EE LV LT'], ['iberia', 'Iberia', 'ES PT'], ['british_isles', 'British Isles', 'UK IE'], ['visegrad', 'Visegrád', 'CZ HU PL SK'], ['balkans', 'Balkans', 'AL BG HR MK RO RS SI'], ['north_america', 'North America', 'US CA'], ['latin_america', 'Latin America', 'AR BR CO MX'], ['east_asia', 'East Asia', 'CN HK JP KR TW'], ['southeast_asia', 'Southeast Asia', 'ID MY PH SG TH VN']];
   const GROUP_OUT = {};
+  /* r36 (owner: "the hex map should also have focus areas with high user interest like greater new england or perlflussdelta or
+     Moscow St Petersburg Kazan or Rio, Montevideo, Buenos Aires and other clusters"): a focus area is a frame (west, south, east,
+     north in degrees) drawn by the same pipeline as a country group, from the places of its member countries inside the frame.
+     The list is recorded in docs/ONTOLOGY.md (object type "focus area"). An area with fewer than 50 places is not published. */
+  const FOCUS_A = [
+    ['new_england', 'Greater New England', 'US CA', [-76.2, 40.4, -59.5, 47.6], 'From New York to Maine, with Montreal and the Maritimes.'],
+    ['bos_wash', 'Boston to Washington', 'US', [-77.7, 38.5, -70.4, 42.9], 'The Northeast Corridor: Boston, New York, Philadelphia, Baltimore and Washington.'],
+    ['great_lakes', 'Great Lakes', 'US CA', [-88.6, 41.0, -78.5, 44.6], 'Chicago, Detroit, Cleveland, Toronto and the Golden Horseshoe.'],
+    ['cascadia', 'Cascadia', 'US CA', [-124.8, 45.2, -121.4, 49.6], 'Portland, Seattle and Vancouver.'],
+    ['california', 'California coast', 'US', [-124.5, 32.4, -114.0, 39.2], 'From San Diego and Los Angeles to the Bay Area and Sacramento.'],
+    ['mexico_city', 'Greater Mexico City', 'MX', [-100.6, 18.6, -97.7, 20.8], 'Mexico City with Puebla, Toluca and Querétaro.'],
+    ['rio_plata', 'Rio to Buenos Aires', 'BR AR', [-61.0, -38.5, -40.0, -21.4], 'Rio de Janeiro, São Paulo, Porto Alegre and Buenos Aires. Uruguay (Montevideo) is not covered yet.'],
+    ['pearl_river', 'Pearl River Delta', 'CN HK', [112.2, 21.5, 114.7, 23.95], 'Guangzhou, Shenzhen, Hong Kong and their neighbours.'],
+    ['yangtze', 'Yangtze River Delta', 'CN', [118.0, 29.4, 122.5, 32.9], 'Shanghai, Suzhou, Hangzhou and Nanjing.'],
+    ['tokyo_osaka', 'Tokyo to Osaka', 'JP', [134.6, 33.7, 140.95, 36.4], 'The Pacific belt: Tokyo, Yokohama, Nagoya, Kyoto, Osaka and Kobe.'],
+    ['russia_core', 'Moscow, St Petersburg and Kazan', 'RU', [28.5, 53.6, 50.5, 61.0], 'The core of European Russia, from St Petersburg via Moscow to Nizhny Novgorod and Kazan.'],
+    ['randstad_flanders', 'Randstad and Flanders', 'NL BE', [3.3, 50.65, 5.5, 52.6], 'Amsterdam, Rotterdam, The Hague, Utrecht, Antwerp, Ghent and Brussels.'],
+    ['london', 'Greater London and the Thames', 'UK', [-1.6, 51.0, 1.5, 52.2], 'London with Oxford, Cambridge, Reading and the Thames estuary.'],
+    ['upper_rhine', 'Upper Rhine', 'DE FR CH', [6.9, 47.25, 8.9, 49.3], 'Basel, Freiburg, Strasbourg, Karlsruhe and Mulhouse across three countries.'],
+    ['lake_constance', 'Lake Constance', 'DE AT CH LI', [8.5, 47.15, 10.1, 47.95], 'Konstanz, St. Gallen, Bregenz, Friedrichshafen and Liechtenstein.'],
+    ['lake_geneva', 'Lake Geneva', 'CH FR', [5.8, 46.0, 7.2, 46.7], 'Geneva, Lausanne, Montreux and French Genevois.'],
+    ['oresund', 'Øresund', 'DK SE', [11.8, 55.25, 14.1, 56.25], 'Copenhagen and Malmö across the bridge.'],
+    ['delhi', 'Delhi capital region', 'IN', [76.5, 27.9, 78.0, 29.2], 'Delhi with Gurugram, Noida, Faridabad and Ghaziabad.'],
+    ['gulf_cities', 'Dubai and Abu Dhabi', 'AE', [54.0, 24.0, 56.0, 25.8], 'Dubai, Abu Dhabi, Sharjah and the northern emirates.'],
+  ];
   const ONE = (c, full, G) => {
     const inC = (x) => G ? G.members.some((m) => ccIs(x, m)) : ccIs(x, c.cc);
     const recs = full.recs.filter((r) => fin(r.lat) && fin(r.lon) && !r.whole);
@@ -220,14 +245,23 @@ export function buildAtlas(H) {
       tiles.push([o.q, o.r, Math.round(pop), rs.length, terrainOf(a, shore, kg, lake > rs.length / 3, area > 0 ? pop / area : null), Math.round(a), area > 0 ? Math.round(pop / area) : -1, gw ? Math.round(g / gw * 10) / 10 : null,
         ...CATS.map((k) => cs[k][1] ? Math.round(cs[k][0] / cs[k][1]) : -1), String(top.name).slice(0, 40), rgi]);
     }
+    const isFocus = !!(G && G.box);   // r36: a focus area is its own frame, without insets
     // r21: tiles far from the main land (Alaska and Hawaii, overseas islands) are drawn as insets, so the main land keeps its size
     { const key = (t) => t[0] + ',' + t[1], at = new Map(tiles.map((t, i) => [key(t), i])), comp = new Array(tiles.length).fill(-1); let nc = 0;
       for (let i = 0; i < tiles.length; i++) { if (comp[i] >= 0) continue; const st = [i]; comp[i] = nc; while (st.length) { const j = st.pop(), [q, r] = tiles[j]; for (let dq = -3; dq <= 3; dq++) for (let dr = Math.max(-3, -dq - 3); dr <= Math.min(3, -dq + 3); dr++) { const n = at.get((q + dq) + ',' + (r + dr)); if (n != null && comp[n] < 0) { comp[n] = nc; st.push(n); } } } nc++; }
       const C = Array.from({ length: nc }, () => ({ n: 0, pop: 0, x: 0, y: 0, x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity }));
       tiles.forEach((t, i) => { const c = C[comp[i]], x = Math.sqrt(3) * (t[0] + t[1] / 2), y = 1.5 * t[1]; c.n++; c.pop += t[2]; c.x += x; c.y += y; c.x0 = Math.min(c.x0, x); c.x1 = Math.max(c.x1, x); c.y0 = Math.min(c.y0, y); c.y1 = Math.max(c.y1, y); });
       C.forEach((c) => { c.x /= c.n; c.y /= c.n; });
-      const main = C.indexOf(C.slice().sort((a, b) => b.pop - a.pop)[0]), M = C[main], pad = Math.max(M.x1 - M.x0, M.y1 - M.y0) * 0.12;
-      const far = C.map((c, i) => i !== main && !(c.x > M.x0 - pad && c.x < M.x1 + pad && c.y > M.y0 - pad && c.y < M.y1 + pad));
+      // r36 (owner: "this is philippines plus but not a good portrait of se asia. redraw better"): the main frame is no longer the
+      // single largest land mass. Starting from it, the nearest land masses join the main frame until it holds 95% of the
+      // residents, so an archipelago or a country group is drawn whole; only remote parts (Alaska, Hawaii, the Canaries,
+      // overseas territories) still become insets.
+      const main = C.indexOf(C.slice().sort((a, b) => b.pop - a.pop)[0]), M0 = C[main], PT = C.reduce((a, c) => a + c.pop, 0) || 1;
+      const M = { x0: M0.x0, x1: M0.x1, y0: M0.y0, y1: M0.y1 }, inMain = new Set([main]); { let cum = M0.pop;
+        for (const i of C.map((c, i) => i).filter((i) => i !== main).sort((a, b) => Math.hypot(C[a].x - M0.x, C[a].y - M0.y) - Math.hypot(C[b].x - M0.x, C[b].y - M0.y))) {
+          if (cum / PT >= 0.95) break; const c = C[i]; inMain.add(i); cum += c.pop; M.x0 = Math.min(M.x0, c.x0); M.x1 = Math.max(M.x1, c.x1); M.y0 = Math.min(M.y0, c.y0); M.y1 = Math.max(M.y1, c.y1); } }
+      const pad = Math.max(M.x1 - M.x0, M.y1 - M.y0) * 0.12;
+      const far = C.map((c, i) => !isFocus && !inMain.has(i) && !(c.x > M.x0 - pad && c.x < M.x1 + pad && c.y > M.y0 - pad && c.y < M.y1 + pad));
       // far parts close to each other form one inset; at most four insets, the largest by residents
       const grp = new Array(nc).fill(0), G = []; C.forEach((c, i) => { if (!far[i]) return; let g = G.find((o) => Math.hypot(o.x - c.x, o.y - c.y) < 40); if (!g) { g = { x: c.x, y: c.y, pop: 0, ids: [] }; G.push(g); } g.ids.push(i); g.pop += c.pop; });
       G.sort((a, b) => b.pop - a.pop).slice(0, 4).forEach((g, k) => g.ids.forEach((i) => { grp[i] = k + 1; }));
@@ -460,6 +494,11 @@ ${dataTag(p.replace(/^\//, ''), data)}<script defer src="/assets/${jsName}"></sc
   for (const c of countries) { let full; try { full = loadCountry(c.cc); } catch (e) { continue; } ONE(c, full, null); }
   for (const [id, name, mem] of GROUPS_A) { const members = mem.split(' ').filter((m) => countries.some((c) => c.cc === m)); const fulls = []; for (const m of members) { try { fulls.push(loadCountry(m)); } catch (e) {} }
     if (fulls.length < 2) continue; ONE({ cc: 'G-' + id, name, n: members.reduce((a, m) => a + (countries.find((c) => c.cc === m).n || 0), 0) }, { recs: fulls.flatMap((f) => f.recs) }, { id, members }); console.log('  group ' + id + ': ' + (GROUP_OUT[id] ? GROUP_OUT[id].n + ' places' : 'skipped')); }
+  for (const [id, name, mem, box, note] of FOCUS_A) { const members = mem.split(' ').filter((m) => countries.some((c) => c.cc === m)); const fulls = []; for (const m of members) { try { fulls.push(loadCountry(m)); } catch (e) {} }
+    const inBox = (r) => fin(r.lat) && fin(r.lon) && r.lon >= box[0] && r.lon <= box[2] && r.lat >= box[1] && r.lat <= box[3];
+    const recs = fulls.flatMap((f) => f.recs.filter(inBox)); if (recs.length < 50) { console.log('  focus ' + id + ': skipped (' + recs.length + ' places)'); continue; }
+    ONE({ cc: 'G-' + id, name, n: recs.length }, { recs }, { id, members, box });
+    if (GROUP_OUT[id]) Object.assign(GROUP_OUT[id], { kind: 'focus', box, note }); console.log('  focus ' + id + ': ' + (GROUP_OUT[id] ? GROUP_OUT[id].n + ' places' : 'skipped')); }
   H.write('atlas/groups/index.json', JSON.stringify(GROUP_OUT));
   // index with a small terrain thumbnail per country (inline SVG, a sample of its tiles)
   const TC = ['#E6D39A', '#8DBF62', '#4F8F55', '#A3A86A', '#8B8A86', '#EEF1F4', '#D9B66D', '#C9B776', '#2F7D49', '#4C7A63', '#B9C5C0', '#93C4A2', '#B8B2A2'];

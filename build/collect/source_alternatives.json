@@ -1,0 +1,28 @@
+{
+ "note": "Replacement candidates per watched source (build/collect/source_watch.py). When a source dries up or moves, the daily report lists these, so the next refresh switches sources instead of losing the measure. Candidates are official or open publishers; none is used until it has been checked, licensed and folded in by a release.",
+ "sources": {
+  "lau2024_csv": [{"name": "Eurostat GISCO LAU 2025 release", "url": "https://gisco-services.ec.europa.eu/distribution/v2/lau/", "note": "next annual LAU vintage, same layout"}],
+  "lau2024_gpkg": [{"name": "Eurostat GISCO LAU 2025 release", "url": "https://gisco-services.ec.europa.eu/distribution/v2/lau/", "note": "next annual LAU vintage"}],
+  "eu_census2021": [{"name": "Eurostat census hub (cens_21 tables)", "url": "https://ec.europa.eu/eurostat/web/population-demography/population-housing-censuses", "note": "same Census 2021 figures as tables"}],
+  "eu_healthcare": [{"name": "OpenStreetMap hospitals (amenity=hospital) via Geofabrik extracts", "url": "https://download.geofabrik.de/", "note": "open, worldwide; less curated"}],
+  "eu_education": [{"name": "OpenStreetMap schools (amenity=school) via Geofabrik extracts", "url": "https://download.geofabrik.de/", "note": "open, worldwide; less curated"}],
+  "eu_degurba": [{"name": "Eurostat GISCO DEGURBA LAU 2024", "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/population-distribution/degree-urbanisation", "note": "newer vintage"}],
+  "fr_dvf": [{"name": "DVF+ open data (Cerema)", "url": "https://datafoncier.cerema.fr/donnees/autres-donnees-foncieres/dvfplus-open-data", "note": "same transactions, cleaned"}],
+  "nl_woz": [{"name": "CBS Kerncijfers wijken en buurten", "url": "https://www.cbs.nl/nl-nl/reeksen/kerncijfers-wijken-en-buurten", "note": "includes WOZ value per municipality"}],
+  "uk_price_paid": [{"name": "ONS House price statistics for small areas (HPSSA)", "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/medianhousepricefornationalandsubnationalgeographiesquarterlyrollingyearhpssadataset09", "note": "medians per local authority"}],
+  "ie_ppr": [{"name": "CSO Residential Property Price Index by Eircode area", "url": "https://data.cso.ie/", "note": "official medians"}],
+  "eu_no2": [{"name": "Copernicus Atmosphere Monitoring Service reanalysis", "url": "https://ads.atmosphere.copernicus.eu/", "note": "gridded NO2, worldwide"}],
+  "eu_pm25": [{"name": "Copernicus Atmosphere Monitoring Service reanalysis", "url": "https://ads.atmosphere.copernicus.eu/", "note": "gridded PM2.5, worldwide"}],
+  "imf_gg_debt": [{"name": "World Bank WDI central government debt (GC.DOD.TOTL.GD.ZS)", "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS", "note": "narrower definition; label it"}],
+  "eu_gdp_pps_nuts3": [{"name": "OECD regional GDP (TL3)", "url": "https://data-explorer.oecd.org/", "note": "covers non-EU OECD regions too"}],
+  "ch_statpop_communes": [{"name": "BFS STAT-TAB permanent resident population", "url": "https://www.bfs.admin.ch/bfs/en/home/statistics/population.html", "note": "same STATPOP figures"}],
+  "world_postcodes": [{"name": "OpenAddresses", "url": "https://openaddresses.io/", "note": "open address points"}],
+  "wc_tavg": [{"name": "CHELSA climatologies", "url": "https://chelsa-climate.org/", "note": "1981-2010 normals, open"}],
+  "wc_tmin": [{"name": "CHELSA climatologies", "url": "https://chelsa-climate.org/", "note": "1981-2010 normals, open"}],
+  "wc_tmax": [{"name": "CHELSA climatologies", "url": "https://chelsa-climate.org/", "note": "1981-2010 normals, open"}],
+  "wc_prec": [{"name": "CHELSA climatologies", "url": "https://chelsa-climate.org/", "note": "1981-2010 normals, open"}],
+  "us_census_acs": [{"name": "US Census Bureau data API (ACS 5-year)", "url": "https://www.census.gov/data/developers/data-sets/acs-5year.html", "note": "same series"}],
+  "estat_japan": [{"name": "e-Stat API", "url": "https://www.e-stat.go.jp/api/en", "note": "same publisher, machine access"}],
+  "swiss_fso_portraits": [{"name": "BFS regional portraits, current year", "url": "https://www.bfs.admin.ch/bfs/en/home/statistics/regional-statistics/regional-portraits-key-figures/communes.html", "note": "successor of the archived file"}]
+ }
+}

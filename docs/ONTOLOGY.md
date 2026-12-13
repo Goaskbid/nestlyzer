@@ -31,6 +31,7 @@ actions let a person or a partner use the result. Every value keeps its source, 
 | Settlement type (r35) | EU degree of urbanisation | place id | city, town or suburb, rural | of Place | Eurostat DEGURBA 2021 | static | evidence, filters | place facts | - |
 | Service site (r35) | Hospital or school from national registers | GISCO id | type, levels, position | near Place (nearest distance, count within 25 km) | Eurostat GISCO | per release of the registers | access for families, retirees, clinics | place facts, app comparisons | - |
 | Sale price (r35) | Median price per m² of homes sold | commune code | median, period | of Place | DGFiP DVF (France) | whole period since 2021 | affordability evidence | place facts | - |
+| Country group (r30) and focus area (r36) | A frame drawn as one hex map: a group of whole countries (Balkans, Southeast Asia) or a focus area, the places of named countries inside a box in degrees (Greater New England, Pearl River Delta, Moscow-St Petersburg-Kazan, Rio to Buenos Aires) | `G-<id>` | name, members, box (focus only), note | contains Place; part of Country (one or more) | the places' own records | every build; a focus area under 50 places is not published | cross-border comparison, high-interest regions | atlas maps | regional partners |
 | Widget | An embeddable view of a Place, Ranking, Map or search | kind + parameters | kind, size, theme, heading | shows Place, Ranking or Map | the site's own data | updates with every build | distribution | copy code, preview on a partner page | links, partners |
 
 ## 2. Links that matter for decisions
@@ -66,6 +67,15 @@ automatically (OSM and similar, unreviewed), curated (reviewed lists such as emb
 - Cost-first profile: a profile with at least a fifth of its weight on affordability. Its cost judgement is national up to
   0.85, and places in countries with a national cost score under 30 are knocked out of worldwide and continental top lists
   (they stay ranked in their country). Implemented in build/build_global_rank.js, tested in tests/audit_r35.test.cjs.
+- Evidence share (r36 build, owner: "nothing can score without at least some evidence it deserves its score"): the part of a
+  profile's weight measured for the place (a national-only figure counts half). The cross-country score keeps
+  0.5 + 0.5 x evidence share of its distance from 50; below 0.75 the place stays ranked but leaves the world top lists.
+- Key criterion: a category with a fifth or more of a profile's weight. If the place's country measures it for at least a
+  quarter of its places, a place without it cannot enter world or continental top lists.
+- Country diversity in top lists: the first 20 places of a worldwide or continental list hold at most three places per
+  country; further places of that country follow from place 21 and in the country's own ranking.
+- Main frame of a map: land masses join the main frame, nearest first, until it holds 95% of residents; only remote parts
+  become insets (build/atlas.mjs).
 - Outcome check: profile x observed fact x expected direction, evaluated per country (build/outcome_checks.mjs).
 
 ## 5. Change rules

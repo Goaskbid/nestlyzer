@@ -13,7 +13,7 @@ export function buildAtlasExplorer(root,out=root){
  for(const [s,d]of [['src/data.js','decoder.js'],['src/engine.js','engine.js'],['src/js/01-gunzip.js','inflate.js'],['src/css/base.css','base.css']])write('assets/atlas-explorer/'+d,read(s));
  const inherited=[...read('atlas/index.html').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n');if(!inherited.includes('.at-'))throw Error('Atlas styles could not be recovered');write('assets/atlas-explorer/legacy.css',inherited);
  const GRP=fs.existsSync(path.join(root,'atlas/groups/index.json'))?JSON.parse(read('atlas/groups/index.json')):{};   // r30: country groups as detailed maps
- const groups=Object.entries(GRP).map(([id,g])=>({id,name:g.name,members:g.members,n:g.n,data:g.data}));
+ const groups=Object.entries(GRP).map(([id,g])=>({id,name:g.name,members:g.members,n:g.n,data:g.data,...(g.kind?{kind:g.kind,box:g.box,note:g.note}:{})}));
  const manifest={schema:'nestlyzer-atlas-explorer-1',version:'1.0.0',build,sourceVersion:JSON.parse(read('package.json')).version,world:{data:dataURL('atlas/index.html'),atlas:'/atlas/'},factorCount:meta.factors.length,countries,groups};const b=JSON.stringify(manifest);write('assets/atlas-explorer/manifest.json',b);write('assets/atlas-explorer/manifest.json.gz',zlib.gzipSync(b,{level:9}));
  let html=fs.readFileSync(path.join(src,'template.html'),'utf8').replace(/__BUILD__/g,build);for(const [k,v]of Object.entries(ICON))html=html.replaceAll('__'+k+'__','<svg viewBox="0 0 24 24" aria-hidden="true">'+v+'</svg>');if(/__[A-Z]+__/.test(html))throw Error('Unresolved template placeholder');
  write('atlas/explorer/index.html',html);

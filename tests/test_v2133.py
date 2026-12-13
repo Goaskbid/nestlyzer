@@ -25,7 +25,9 @@ for sc in ['world', 'europe', 'americas', 'asia_pacific']:
     for k, p in d['profiles'].items():
         over += [r for r in p['top'] if not (0 <= r[2] <= 100)]
         s = [(r[6], -r[2]) for r in p['top']]
-        if s != sorted(s): order.append(sc + ':' + k)
+        # r36 (owner 12 Dec: "no north american place in the places to live top 20"): the first 20 places hold at most three per
+        # country, the others follow in score order, so a list is two sorted runs (at most one step back in score)
+        if sum(1 for a, b in zip(s, s[1:]) if b < a) > 1: order.append(sc + ':' + k)
 check('bounded', not over and not order, f'cross-country scores within 0-100 in all scopes ({len(over)} outside), ranking sorted by score ({len(order)} unsorted)')
 out = tempfile.mktemp(suffix='.json')
 r = subprocess.run(['node', os.path.join(ROOT, 'tests/explain_audit.cjs'), ROOT, out], capture_output=True, text=True, timeout=600)

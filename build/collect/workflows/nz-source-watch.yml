@@ -1,0 +1,57 @@
+# Nestlyzer source watch: once a day, header check only (no downloads, no crawling, never changes the website).
+# Asks each official file and publisher page Nestlyzer uses for its headers, compares with yesterday, and posts to ONE
+# issue only when files are new, moved or have dried up (with replacement candidates). State lives on the branch
+# source-watch, which is not part of the website. Every January it also opens the annual full-refresh issue.
+# To switch it on, add this file as .github/workflows/nz-source-watch.yml (owner's choice; nothing runs until then).
+name: Nestlyzer source watch
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: nz-source-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build/collect
+            data/meta.json
+          sparse-checkout-cone-mode: false
+      - name: Load yesterday's state
+        run: git fetch -q origin source-watch:source-watch 2>/dev/null && git show source-watch:state.json > "$RUNNER_TEMP/state.json" || echo '{}' > "$RUNNER_TEMP/state.json"
+      - name: Check every source's headers
+        id: watch
+        run: |
+          set +e; python3 build/collect/source_watch.py --state "$RUNNER_TEMP/state.json" --report "$RUNNER_TEMP/report.md"; echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the state (branch source-watch, not part of the website)
+        run: |
+          cd "$RUNNER_TEMP" && rm -rf sw && mkdir sw && cd sw && git init -q && git checkout -q -b source-watch
+          cp ../state.json ../report.md . && git add . && git -c user.name=nestlyzer-bot -c user.email=actions@users.noreply.github.com commit -qm "source watch $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" source-watch
+      - name: Report changes to one issue
+        if: steps.watch.outputs.code == '10'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          N=$(gh issue list -R "$REPO" --state open --search "Nestlyzer: source watch in:title" --json number --jq '.[0].number')
+          if [ -z "$N" ]; then gh issue create -R "$REPO" --title "Nestlyzer: source watch" --body-file "$RUNNER_TEMP/report.md"; else gh issue comment "$N" -R "$REPO" --body-file "$RUNNER_TEMP/report.md"; fi
+      - name: Annual full refresh (January)
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ "$(date -u +%m-%d)" = "01-02" ] || exit 0
+          Y=$(date -u +%Y); T="Nestlyzer: annual full data refresh $Y"
+          gh issue list -R "$REPO" --state all --search "$T in:title" --json number --jq 'length' | grep -q '^0$' || exit 0
+          gh issue create -R "$REPO" --title "$T" --body "Once a year every source is collected again and a new year is folded in; last year stays as history for the trends. Send Claude: Start the Nestlyzer annual data refresh $Y. Claude updates the download list from the source-watch report (moved and dried-up sources switched to their replacements) and sends a normal release; publishing it triggers the one-time collection."

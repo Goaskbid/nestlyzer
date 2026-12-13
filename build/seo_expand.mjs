@@ -99,7 +99,10 @@ export function prepare(env) {
    +'.notice,.context{border-color:var(--line);background:var(--surface)}footer:not(.site-footer){color:var(--muted)}'
    +'.seo-h{max-width:none;margin:0;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(16px,calc((100% - 1040px)/2));background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.seo-h .nav{display:flex;gap:2px;margin-left:auto}.seo-h .nav a{color:var(--muted);text-decoration:none;font-weight:500;padding:7px 11px;border-radius:999px}.seo-h .nav a:hover{background:var(--surface);color:var(--ink)}'
    +'.brand.mk::before{content:"";width:34px;height:34px;flex:none;background:url(/assets/mark.svg) center/contain no-repeat}@media (prefers-color-scheme:dark){.brand.mk::before{background-image:url(/assets/mark-dark.svg)}}@media (max-width:640px){.seo-h .nav a{padding:6px 7px;font-size:.92rem}}'
-   +RK_CSS+RK_CSS2;
+   +RK_CSS+RK_CSS2
+   /* r36 (owner: "one logo, all aligned"): generated pages share the site's column, gutter, title size and menu size, so every
+      page starts at the same left edge under the same header */
+   +'body>main{max-width:1240px;box-sizing:border-box;padding:28px max(16px,env(safe-area-inset-left)) 64px}body>main>h1{font-size:clamp(2.3rem,5.4vw,4.2rem);line-height:.98;letter-spacing:-.025em;max-width:22ch;margin:14px 0 18px}.site-header .nav a{font-size:15px}';
   fs.mkdirSync(path.join(env.out,'assets'),{recursive:true});const cssName='seo-'+sha(css2).slice(0,12)+'.css';fs.writeFileSync(path.join(env.out,'assets',cssName),css2);outJSON(path.join(env.cache,'assets.json'),{css:'/assets/'+cssName});
   installRichAssets(env);
   return{active:rows.length,legacyPages:legacyCount,previouslyExcluded:rows.length-legacyCount,countries:countryCounts.length,profiles:env.profiles.length,nativeSitemapUrls:native.length,missingLegacyPagesBeforeExpansion:missingLegacy};

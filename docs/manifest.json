@@ -1,15 +1,15 @@
 {
  "version": "2.15.30",
- "places_ranked": 145532,
- "countries": 63,
- "residents": 3043063477,
+ "places_ranked": 149887,
+ "countries": 89,
+ "residents": 3454578141,
  "official_measures": 212,
  "all_measures": 281,
  "household_profiles": 26,
  "business_profiles": 16,
  "by_depth": {
   "partial": 6,
-  "foundation": 23,
+  "foundation": 49,
   "detailed": 34
  }
 }

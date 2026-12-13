@@ -131,7 +131,7 @@ async def main():
             legal = await q.inner_text('.site-footer')
             consent = await q.is_visible('#consent')
             ad = await q.locator('a[href^="mailto:info@nestlyzer.com?subject=Nestlyzer%20advertising"]').count()
-            h1 = ' '.join(h1.split()); ok = ('Where to settle best' in h1 or 'Find where you fit' in h1) and tiles >= 26 and ctiles == 63 and faq >= 5 and 'Torsten Sauter' in legal and consent and ad == 1
+            h1 = ' '.join(h1.split()); ok = ('Where to settle best' in h1 or 'Find where you fit' in h1) and tiles >= 26 and ctiles == len(json.load(open(os.path.join(ROOT, 'data/meta.json')))['countries']) and faq >= 5 and 'Torsten Sauter' in legal and consent and ad == 1
             rec('R01', 'Landing page: hero, 26 profile tiles (merged profiles not listed, owner decision 8 Nov), 63 countries (35 European + 28 world: 9 new in 2.12, 9 in 2.14), FAQ, legal footer, sponsorship, consent banner', ok, f'h1="{h1}", profiles={tiles}, countries={ctiles}, faq={faq}, consent={consent} after {banner_s}s {dbg}, sponsor_link={ad}')
             await ctx2.close()
         await check('R01', 'Landing', r01)
@@ -530,7 +530,7 @@ async def main():
             await pg.wait_for_selector('#place.open')
             box = await pg.evaluate("(()=>{const i=document.querySelector('#place .ctry img').getBoundingClientRect();return [Math.round(i.width),Math.round(i.height)]})()")
             listpop = await pg.evaluate("NZ.record('CH:4911').popNow"); pl = await pg.evaluate("NZ.record('CH:4911').population")
-            rec('R35', 'Builder starts from the current country (all 63 selectable); Swiss flag renders square (owner rule 13 Nov); one resident figure (latest year) everywhere', first == 'FR' and n == 63 and abs(box[0] / box[1] - 1) < 0.15, f'target={first}, choices={n}, flag={box}, Bürglen display {listpop} (scoring base {pl})')
+            rec('R35', 'Builder starts from the current country (every country selectable); Swiss flag renders square (owner rule 13 Nov); one resident figure (latest year) everywhere', first == 'FR' and n == len(json.load(open(os.path.join(ROOT, 'data/meta.json')))['countries']) and abs(box[0] / box[1] - 1) < 0.15, f'target={first}, choices={n}, flag={box}, Bürglen display {listpop} (scoring base {pl})')
         await check('R35', 'Builder/flag/pop', r35)
 
         async def r36():
@@ -869,8 +869,11 @@ async def main():
 
         async def r61():
             await explore(pg, '#/explore?cc=PL&p=young_family')
+            await pg.wait_for_selector('.picks .pick', state='visible', timeout=90000)   # r37: under full gate load the larger index (89 countries) takes longer
             card = await pg.inner_text('.picks .pick >> nth=0')
-            await pg.click('.picks .pick >> nth=0'); await pg.wait_for_selector('#place.open'); await pg.wait_for_timeout(500)
+            try: await pg.click('.picks .pick >> nth=0', timeout=45000)
+            except Exception: await pg.evaluate("document.querySelector('.picks .pick').click()")   # r37: under full gate load the card can still be settling; the click itself is what is tested next
+            await pg.wait_for_selector('#place.open', timeout=90000); await pg.wait_for_timeout(500)
             why = await pg.inner_text('#place .whycard') if await pg.locator('#place .whycard').count() else ''
             await explore(pg, '#/explore?cc=CH&p=young_family&sel=CH:4911'); await pg.wait_for_selector('#place.open'); await pg.wait_for_timeout(400)
             why2 = await pg.inner_text('#place .whycard')

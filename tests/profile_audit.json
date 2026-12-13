@@ -92,10 +92,16 @@
    "msg": "city (22% of the weight) averages 53 in the top 10"
   },
   {
+   "p": "biz_port_industry",
+   "cc": "CH",
+   "kind": "core-mean",
+   "msg": "cluster (23% of the weight) averages 59 in the top 10"
+  },
+  {
    "p": "biz_pharma_production",
    "cc": "CH",
    "kind": "core-mean",
-   "msg": "cluster (18% of the weight) averages 58 in the top 10"
+   "msg": "cluster (18% of the weight) averages 54 in the top 10"
   },
   {
    "p": "cross_border",
@@ -239,31 +245,31 @@
    "p": "hnw",
    "cc": "IT",
    "kind": "core-mean",
-   "msg": "tax (27% of the weight) averages 21 in the top 10"
+   "msg": "tax (27% of the weight) averages 18 in the top 10"
   },
   {
    "p": "hnw",
    "cc": "IT",
    "kind": "country-lacks",
-   "msg": "tax: no place in the country scores well (90th percentile 21)"
+   "msg": "tax: no place in the country scores well (90th percentile 18)"
   },
   {
    "p": "business_owner",
    "cc": "IT",
    "kind": "core-mean",
-   "msg": "tax (21% of the weight) averages 21 in the top 10"
+   "msg": "tax (21% of the weight) averages 18 in the top 10"
   },
   {
    "p": "business_owner",
    "cc": "IT",
    "kind": "country-lacks",
-   "msg": "tax: no place in the country scores well (90th percentile 21)"
+   "msg": "tax: no place in the country scores well (90th percentile 18)"
   },
   {
    "p": "biz_port_industry",
    "cc": "IT",
    "kind": "core-weak",
-   "msg": "chempark: 1 of the top 10 under 40: Napoli 0"
+   "msg": "chempark: 1 of the top 10 under 40: Gioia Tauro 0"
   },
   {
    "p": "biz_energy_intensive",
@@ -282,6 +288,12 @@
    "cc": "UK",
    "kind": "core-mean",
    "msg": "lifestyle (18% of the weight) averages 52 in the top 10"
+  },
+  {
+   "p": "biz_port_industry",
+   "cc": "UK",
+   "kind": "core-weak",
+   "msg": "chempark: 1 of the top 10 under 40: Sefton 32"
   },
   {
    "p": "cross_border",
@@ -395,25 +407,25 @@
    "p": "hnw",
    "cc": "NL",
    "kind": "core-mean",
-   "msg": "tax (27% of the weight) averages 26 in the top 10"
+   "msg": "tax (27% of the weight) averages 23 in the top 10"
   },
   {
    "p": "hnw",
    "cc": "NL",
    "kind": "country-lacks",
-   "msg": "tax: no place in the country scores well (90th percentile 26)"
+   "msg": "tax: no place in the country scores well (90th percentile 23)"
   },
   {
    "p": "business_owner",
    "cc": "NL",
    "kind": "core-mean",
-   "msg": "tax (21% of the weight) averages 26 in the top 10"
+   "msg": "tax (21% of the weight) averages 23 in the top 10"
   },
   {
    "p": "business_owner",
    "cc": "NL",
    "kind": "country-lacks",
-   "msg": "tax: no place in the country scores well (90th percentile 26)"
+   "msg": "tax: no place in the country scores well (90th percentile 23)"
   },
   {
    "p": "cross_border",
@@ -462,6 +474,18 @@
    "cc": "ES",
    "kind": "core-mean",
    "msg": "jobs (16% of the weight) averages 53 in the top 10"
+  },
+  {
+   "p": "hnw",
+   "cc": "ES",
+   "kind": "core-mean",
+   "msg": "tax (27% of the weight) averages 60 in the top 10"
+  },
+  {
+   "p": "business_owner",
+   "cc": "ES",
+   "kind": "core-mean",
+   "msg": "tax (21% of the weight) averages 60 in the top 10"
   },
   {
    "p": "young_family",

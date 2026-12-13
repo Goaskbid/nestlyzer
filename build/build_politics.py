@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """2.15.30 politics tab: state structure (federal ... centralised), memberships, trade blocs and selected agreements
-for the 63 countries. Public facts, compiled by hand from treaty and organisation member lists as of June 2026 (each
+for every Nestlyzer country. Public facts, compiled by hand from treaty and organisation member lists as of June 2026 (each
 organisation's official member page is named in ORGS). Live parts (who governs, parties, seats) come from Wikidata
 (CC0) in the visitor's browser. Writes data/politics.json. Nothing here is scored.
     python3 build/build_politics.py"""
@@ -133,6 +133,45 @@ LAYERS = {
  'local': {1: 'Councils run local services with little own money; most decisions come from the capital.', 2: 'Municipalities run schools, care, planning permits and local roads, often with their own share of tax.',
            3: 'Municipalities run local services and planning within regional rules.', 4: 'Municipalities run local services; in some federations (Switzerland above all) they also set a large part of the income tax.'},
 }
+
+# r37: the countries added on 13 Dec 2026 (memberships and agreements as of 2026, from each body's official member list)
+QID.update(UY='Q77', CL='Q298', PE='Q419', EC='Q736', CR='Q800', PA='Q804', DO='Q786', QA='Q846', KW='Q817', OM='Q842', BH='Q398', JO='Q810',
+           KZ='Q232', UZ='Q265', GE='Q230', AM='Q399', ET='Q115', KE='Q114', NG='Q1033', GH='Q117', CI='Q1008', IR='Q794', BD='Q902', PK='Q843',
+           ME='Q236', BA='Q225')
+S[4] += ' ET NG PK BA'; S[3] += ' KE'; S[2] += ' PE'
+S[1] += ' UY CL EC CR PA DO QA KW OM BH JO KZ UZ GE AM GH CI IR BD ME'
+NOTE.update({'BA': 'Two entities (the Federation and Republika Srpska) plus Brčko District run most policy; the state level is thin.',
+             'NG': '36 states with own governors and assemblies; oil revenue is shared from the federal level.',
+             'ET': 'Ethnically based regional states with wide powers on paper; the federal government dominates in practice.',
+             'PK': 'Four provinces run health, education and most services since the 18th amendment (2010).',
+             'KE': '47 elected county governments run health, roads and local services since 2013.'})
+ORGS.update({'ECOWAS': ('ECOWAS', 'market', 'ECOWAS citizens can live and work in other member states.', 'West African free trade area with a common external tariff.', 'ecowas.int'),
+             'EAC': ('East African Community', 'market', 'EAC citizens can move and work across member states.', 'Customs union and common market of East Africa.', 'eac.int'),
+             'CAN': ('Andean Community', 'trade', 'Andean citizens travel with an ID card and can work across members.', 'Free trade among Bolivia, Colombia, Ecuador and Peru.', 'comunidadandina.org'),
+             'CAFTA': ('CAFTA-DR', 'trade', '', 'Free trade with the United States and Central America.', 'ustr.gov'),
+             'CEFTA': ('CEFTA', 'trade', '', 'Free trade among the Western Balkan states and Moldova.', 'cefta.int')})
+for o, add_ in {'BRICS': 'ET IR', 'OECD': 'CL CR', 'MERCOSUR': 'UY', 'PA': 'CL PE', 'CPTPP': 'CL PE', 'APEC': 'CL PE', 'GCC': 'BH KW OM QA',
+               'EAEU': 'AM KZ', 'SCO': 'IR KZ PK UZ', 'CW': 'BD GH KE NG PK', 'AFCFTA': 'CI ET GH KE NG', 'EUC': 'BA GE ME', 'NATO': 'ME',
+               'ECOWAS': 'CI GH NG', 'EAC': 'KE', 'CAN': 'CO EC PE', 'CAFTA': 'CR DO US', 'CEFTA': 'AL BA ME MK RS'}.items():
+    M[o] = sorted(set(M.get(o, [])) | set(add_.split()))
+FTA.update({'UY': ['Mercosur', 'Mexico FTA', 'Chile FTA'], 'CL': ['EU Advanced Framework Agreement', 'US FTA', 'China FTA', 'CPTPP', 'Pacific Alliance', 'Japan EPA', 'Korea FTA', 'UK association agreement'],
+            'PE': ['US TPA', 'EU FTA', 'China FTA', 'CPTPP', 'Pacific Alliance', 'Andean Community'], 'EC': ['EU FTA', 'Andean Community', 'China FTA'],
+            'CR': ['CAFTA-DR', 'EU–Central America Association Agreement', 'China FTA'], 'PA': ['US TPA', 'EU–Central America Association Agreement'],
+            'DO': ['CAFTA-DR', 'EU–CARIFORUM EPA'], 'QA': ['GCC customs union'], 'KW': ['GCC customs union'], 'OM': ['GCC customs union', 'US FTA'],
+            'BH': ['GCC customs union', 'US FTA'], 'JO': ['US FTA', 'EU association agreement'], 'KZ': ['Eurasian Economic Union'], 'UZ': ['CIS free trade area'],
+            'GE': ['EU Association Agreement (DCFTA)', 'China FTA', 'EFTA FTA', 'UK strategic partnership agreement'], 'AM': ['Eurasian Economic Union', 'EU CEPA'],
+            'ET': ['AfCFTA'], 'KE': ['East African Community', 'AfCFTA', 'EU–Kenya EPA', 'UK–Kenya EPA'], 'NG': ['ECOWAS', 'AfCFTA'],
+            'GH': ['ECOWAS', 'AfCFTA', 'EU interim EPA', 'UK–Ghana trade partnership'], 'CI': ['ECOWAS', 'WAEMU', 'AfCFTA', 'EU interim EPA'],
+            'IR': ['Eurasian Economic Union FTA'], 'BD': [], 'PK': ['China FTA'], 'ME': ['EU stabilisation agreement', 'CEFTA'], 'BA': ['EU stabilisation agreement', 'CEFTA']})
+CUR.update({'UY': ('UYU', 'Uruguayan peso', 'Floating'), 'CL': ('CLP', 'Chilean peso', 'Floating'), 'PE': ('PEN', 'Peruvian sol', 'Managed float'),
+            'EC': ('USD', 'US dollar', 'Dollarised: uses the US dollar'), 'CR': ('CRC', 'Costa Rican colón', 'Managed float'), 'PA': ('USD', 'US dollar', 'Uses the US dollar (balboa at par)'),
+            'DO': ('DOP', 'Dominican peso', 'Managed float'), 'QA': ('QAR', 'Qatari riyal', 'Pegged to the US dollar'), 'KW': ('KWD', 'Kuwaiti dinar', 'Pegged to a basket of currencies'),
+            'OM': ('OMR', 'Omani rial', 'Pegged to the US dollar'), 'BH': ('BHD', 'Bahraini dinar', 'Pegged to the US dollar'), 'JO': ('JOD', 'Jordanian dinar', 'Pegged to the US dollar'),
+            'KZ': ('KZT', 'Kazakh tenge', 'Floating'), 'UZ': ('UZS', 'Uzbek som', 'Managed float'), 'GE': ('GEL', 'Georgian lari', 'Floating'), 'AM': ('AMD', 'Armenian dram', 'Floating'),
+            'ET': ('ETB', 'Ethiopian birr', 'Floating since 2024'), 'KE': ('KES', 'Kenyan shilling', 'Floating'), 'NG': ('NGN', 'Nigerian naira', 'Floating since 2023'),
+            'GH': ('GHS', 'Ghanaian cedi', 'Floating'), 'CI': ('XOF', 'West African CFA franc', 'Pegged to the euro'), 'IR': ('IRR', 'Iranian rial', 'Several official rates, heavily managed'),
+            'BD': ('BDT', 'Bangladeshi taka', 'Crawling peg'), 'PK': ('PKR', 'Pakistani rupee', 'Managed float'), 'ME': ('EUR', 'Euro', 'Uses the euro without being a euro area member'),
+            'BA': ('BAM', 'Convertible mark', 'Currency board, pegged to the euro')})
 countries = {}
 for cc, q in QID.items():
     lvl = next(k for k, v in S.items() if cc in v.split())

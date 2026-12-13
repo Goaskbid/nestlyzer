@@ -16,6 +16,7 @@ ISO3 = {'RU': 'RUS', 'TR': 'TUR', 'VN': 'VNM', 'TH': 'THA', 'CL': 'CHL', 'SA': '
         'EE': 'EST', 'EL': 'GRC', 'ES': 'ESP', 'FI': 'FIN', 'FR': 'FRA', 'HK': 'HKG', 'HR': 'HRV', 'HU': 'HUN', 'IE': 'IRL', 'IL': 'ISR', 'IS': 'ISL', 'IT': 'ITA',
         'JP': 'JPN', 'KR': 'KOR', 'LI': 'LIE', 'LT': 'LTU', 'LU': 'LUX', 'LV': 'LVA', 'MK': 'MKD', 'MT': 'MLT', 'NL': 'NLD', 'NO': 'NOR', 'NZ': 'NZL', 'PL': 'POL',
         'PT': 'PRT', 'RO': 'ROU', 'RS': 'SRB', 'SE': 'SWE', 'SG': 'SGP', 'SI': 'SVN', 'SK': 'SVK', 'TW': 'TWN', 'UK': 'GBR', 'US': 'USA', 'BR': 'BRA', 'MX': 'MEX', 'MY': 'MYS', 'ID': 'IDN', 'MA': 'MAR', 'ZA': 'ZAF', 'IN': 'IND', 'CN': 'CHN', 'AE': 'ARE'}
+ISO3.update({'UY': 'URY', 'CL': 'CHL', 'PE': 'PER', 'EC': 'ECU', 'CR': 'CRI', 'PA': 'PAN', 'DO': 'DOM', 'QA': 'QAT', 'KW': 'KWT', 'OM': 'OMN', 'BH': 'BHR', 'JO': 'JOR', 'KZ': 'KAZ', 'UZ': 'UZB', 'GE': 'GEO', 'AM': 'ARM', 'ET': 'ETH', 'KE': 'KEN', 'NG': 'NGA', 'GH': 'GHA', 'CI': 'CIV', 'IR': 'IRN', 'BD': 'BGD', 'PK': 'PAK', 'ME': 'MNE', 'BA': 'BIH'})   # r37: countries added 13 Dec 2026
 WDI = {  # file -> (id, label, unit, direction)
     'ny.gnp.pcap.pp.cd': ('gni_pc_ppp', 'Income per person (GNI per capita, PPP)', 'international $', 1),
     'sl.uem.totl.zs': ('unemployment', 'Unemployment rate (ILO)', '%', -1),
@@ -137,6 +138,14 @@ for cc in CC:
             val[cc][mid] = [o['value'], str(o.get('reference_period', ''))[:4]]
 # 2.12: the nine new countries have no CPI 2025 record yet; Transparency International's CPI 2024 (published Feb 2025)
 # fills the gap, marked with its year, so governance is not judged on democracy alone
+# r37: Transparency International CPI 2025 (published Feb 2026) for every country without a CPI 2025 context record (the
+# 2.12 and 2.14 countries and those added on 13 Dec 2026), as listed on Wikipedia's CPI table from TI's release
+CPI2025 = {'UY': 73, 'CL': 63, 'PE': 30, 'EC': 33, 'CR': 56, 'PA': 33, 'DO': 37, 'QA': 58, 'KW': 46, 'OM': 52, 'BH': 50, 'JO': 50, 'KZ': 38, 'UZ': 31,
+           'GE': 50, 'AM': 46, 'ET': 38, 'KE': 30, 'NG': 26, 'GH': 43, 'CI': 43, 'IR': 23, 'BD': 24, 'PK': 28, 'ME': 46, 'BA': 34, 'EG': 30, 'RU': 22,
+           'TR': 31, 'VN': 41, 'TH': 33, 'SA': 57, 'PH': 32, 'AR': 36, 'CO': 37, 'BR': 35, 'MX': 27, 'MY': 52, 'ID': 34, 'MA': 39, 'ZA': 41, 'IN': 39,
+           'CN': 43, 'AE': 69}
+for cc, v in CPI2025.items():
+    if cc in val and 'corruption_perception' not in val[cc]: val[cc]['corruption_perception'] = [v, '2025']
 CPI2024 = {'BR': 34, 'MX': 26, 'MY': 50, 'ID': 37, 'MA': 37, 'ZA': 41, 'IN': 38, 'CN': 43, 'AE': 68}
 for cc, v in CPI2024.items():
     if cc in val and 'corruption_perception' not in val[cc]: val[cc]['corruption_perception'] = [v, '2024']

@@ -4,7 +4,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const D = require('../src/data.js'), H = D.hydrate || D.NestData.hydrate, root = path.join(__dirname, '..');
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'data/meta.json'))), CAT = {};
 meta.factors.forEach((f) => { CAT[f.id] = f.category; });
-const NO_TAX = [], NO_COST = []; // Taiwan joined in 2.15.28 (Penn World Table price level)
+const NO_TAX = ['QA'], NO_COST = [];   // r37: Qatar publishes no tax-to-GDP figure on this basis (World Bank WDI, OECD and IMF tables lack it); left empty, never guessed // Taiwan joined in 2.15.28 (Penn World Table price level)
 test('every place has a scored tax and cost figure (local or flagged estimate)', () => {
   const miss = { tax: {}, affordability: {} }; let est = 0, n = 0;
   for (const c of meta.countries) {

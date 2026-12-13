@@ -63,6 +63,11 @@ EXTRA = {'HK': (14.1, 'OECD, Revenue Statistics in Asia and the Pacific (Hong Ko
          'VN': (13.5, 'OECD, Revenue Statistics in Asia and the Pacific (Viet Nam): 19.0 % of GDP less the 28.7 % share of social contributions', 'https://www.oecd.org/en/publications/revenue-statistics-in-asia-and-the-pacific-2026_22d80021-en/viet-nam_d78ca566-en.html', 'CC BY 4.0', '2022'),
          'LI': (16.0, 'Amt für Statistik Liechtenstein, Liechtenstein in Zahlen 2025: tax revenue 2023 (CHF 1,128m) over GDP 2022 (CHF 7,048m, derived from the published 3.3 % surplus ratio); estimate', 'https://statistikportal.li/statistikportal/publications/102-liechtenstein-in-zahlen/2025/01/1/102.2025.01.1_02_liechtenstein-in-zahlen-2025.pdf', 'CC BY 4.0', '2023'),
          'TW': (14.7, 'Ministry of Finance, Taiwan (tax burden ratio excluding social security contributions)', 'https://www.mof.gov.tw/', 'official statistic (figure only)', '2024')}
+# r37: countries added on 13 Dec 2026 that the WDI table does not cover (Qatar has no published figure on this basis: left empty)
+EXTRA.update({'NG': (7.7, 'OECD, Revenue Statistics in Africa 2025 (Nigeria): 8.2 % of GDP less 0.5 % social security contributions', 'https://www.oecd.org/en/publications/2025/11/revenue-statistics-in-africa-2025_d880cbe4/full-report/tax-levels-and-tax-structures-1990-2023_5a494fbf.html', 'CC BY 4.0', '2023'),
+              'PK': (10.0, 'OECD, Revenue Statistics in Asia and the Pacific 2025 (Pakistan); social contributions negligible', 'https://oecd.org/content/dam/oecd/en/topics/policy-sub-issues/global-tax-revenues/revenue-statistics-asia-and-pacific-pakistan.pdf', 'CC BY 4.0', '2022'),
+              'ME': (24.9, 'Ministry of Finance of Montenegro, tax revenue over GDP (Statistical Office of Montenegro), via CEIC', 'https://www.ceicdata.com/en/indicator/montenegro/tax-revenue--of-gdp', 'official statistic (figure only)', '2024'),
+              'OM': (4.6, 'Ministry of Finance of Oman, tax revenue over GDP (National Centre for Statistics and Information), via CEIC', 'https://www.ceicdata.com/en/indicator/oman/tax-revenue--of-gdp', 'official statistic (figure only)', '2023')})
 for cc, (v, n, u, l, y) in EXTRA.items():
     if cc in countries and cc not in rev: rev[cc] = v; REV_SRC[cc] = (n, u, l, y)
 S_WAGE, S_REV = pct(wage), pct(rev)
@@ -170,7 +175,8 @@ for cc in cost_scored:
     json.dump(sh, open(p, 'w'), separators=(',', ':'))
 PL['methodology_note'] = 'Countries with local housing or cost data: shown, not scored. Countries without: scored against the other Nestlyzer countries (lower = better) and marked as a national estimate (2.15.28).'
 al = meta['config'].setdefault('evidenceCategoryAllow', {})
-if 'n_price_level' not in al.get('affordability', []): al.setdefault('affordability', []).append('n_price_level')
+# r37: not added to the evidence allow-list (it never was in the published configuration since r29; affordability rests on the national cost score of build_national.py)
+# if 'n_price_level' not in al.get('affordability', []): al.setdefault('affordability', []).append('n_price_level')
 json.dump(meta, open(mp, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('national tax estimate added for', len(tax_added), 'countries:', ' '.join(tax_added))
 print('price level scored as national estimate for', len(cost_scored), 'countries:', ' '.join(f'{c}:{S_PL[c]}' for c in cost_scored))

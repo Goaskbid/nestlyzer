@@ -5,12 +5,6 @@
  "unresolved": [
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Abuja",
-   "cc": "NG",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Adrar",
    "cc": "DZ",
    "location": null
@@ -101,12 +95,6 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Amman",
-   "cc": "JO",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Anadia",
    "cc": "PT",
    "location": null
@@ -114,12 +102,6 @@
   {
    "source": "UNESCO_GNLC_20261105",
    "name": "Andahuaylillas",
-   "cc": "PE",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Arequipa",
    "cc": "PE",
    "location": null
   },
@@ -139,12 +121,6 @@
    "source": "UNESCO_GNLC_20261105",
    "name": "Ashgabat",
    "cc": "TM",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Azogues",
-   "cc": "EC",
    "location": null
   },
   {
@@ -175,12 +151,6 @@
    "source": "UNESCO_GNLC_20261105",
    "name": "Barranco",
    "cc": "PE",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Batumi",
-   "cc": "GE",
    "location": null
   },
   {
@@ -227,18 +197,6 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Bouaké",
-   "cc": "CI",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Boundiali",
-   "cc": "CI",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Buffalo City",
    "cc": "ZA",
    "location": null
@@ -275,12 +233,6 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Chachapoyas (San Juan de la Frontera de los)",
-   "cc": "PE",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Chinhoyi",
    "cc": "ZW",
    "location": null
@@ -311,12 +263,6 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Cuenca",
-   "cc": "EC",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Cugir",
    "cc": "RO",
    "location": null
@@ -341,20 +287,8 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Dimbokro",
-   "cc": "CI",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Dobong-gu",
    "cc": "KR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Doha",
-   "cc": "QA",
    "location": null
   },
   {
@@ -379,12 +313,6 @@
    "source": "UNESCO_GNLC_20261105",
    "name": "Elefsina",
    "cc": "EL",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Escazu",
-   "cc": "CR",
    "location": null
   },
   {
@@ -427,12 +355,6 @@
    "source": "UNESCO_GNLC_20261105",
    "name": "Gabala",
    "cc": "AZ",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Gagnoa",
-   "cc": "CI",
    "location": null
   },
   {
@@ -485,19 +407,7 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Gyumri",
-   "cc": "AM",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Hamedan",
-   "cc": "IR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Hashtgerd Newtown",
    "cc": "IR",
    "location": null
   },
@@ -527,26 +437,8 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Ibadan",
-   "cc": "NG",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Ica",
-   "cc": "PE",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Inje-gun",
    "cc": "KR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Isfahan",
-   "cc": "IR",
    "location": null
   },
   {
@@ -587,26 +479,8 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Kashan",
-   "cc": "IR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Kermanshah",
-   "cc": "IR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Kharkiv",
    "cc": "UA",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Kilifi County",
-   "cc": "KE",
    "location": null
   },
   {
@@ -689,12 +563,6 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Loja",
-   "cc": "EC",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Lusaka",
    "cc": "ZM",
    "location": null
@@ -719,12 +587,6 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Maragheh",
-   "cc": "IR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Maroua 1er",
    "cc": "CM",
    "location": null
@@ -745,12 +607,6 @@
    "source": "UNESCO_GNLC_20261105",
    "name": "Masaya",
    "cc": "NI",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Mashhad",
-   "cc": "IR",
    "location": null
   },
   {
@@ -809,20 +665,8 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Muscat",
-   "cc": "OM",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Nabeul",
    "cc": "TN",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Nairobi",
-   "cc": "KE",
    "location": null
   },
   {
@@ -857,20 +701,8 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Nizwa",
-   "cc": "OM",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Novoyavorivsk",
    "cc": "UA",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Nukus",
-   "cc": "UZ",
    "location": null
   },
   {
@@ -935,12 +767,6 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Quito",
-   "cc": "EC",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Reggio Calabria",
    "cc": "IT",
    "location": null
@@ -971,38 +797,8 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Samarkand",
-   "cc": "UZ",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "San José",
-   "cc": "CR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "San Nicolás",
-   "cc": "CL",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Santiago de Surco",
-   "cc": "PE",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Sasang-gu",
    "cc": "KR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Senaki",
-   "cc": "GE",
    "location": null
   },
   {
@@ -1031,12 +827,6 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Sevan",
-   "cc": "AM",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Sharkia",
    "cc": "EG",
    "location": null
@@ -1049,20 +839,8 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Shiraz",
-   "cc": "IR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Siheung",
    "cc": "KR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Sisian",
-   "cc": "AM",
    "location": null
   },
   {
@@ -1085,12 +863,6 @@
   },
   {
    "source": "UNESCO_GNLC_20261105",
-   "name": "Sur",
-   "cc": "OM",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
    "name": "Suseong",
    "cc": "KR",
    "location": null
@@ -1099,18 +871,6 @@
    "source": "UNESCO_GNLC_20261105",
    "name": "São Filipe",
    "cc": "CV",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Tashkent",
-   "cc": "UZ",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Tehran",
-   "cc": "IR",
    "location": null
   },
   {
@@ -1135,12 +895,6 @@
    "source": "UNESCO_GNLC_20261105",
    "name": "Tunis",
    "cc": "TN",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Umm Salal",
-   "cc": "QA",
    "location": null
   },
   {
@@ -1207,12 +961,6 @@
    "source": "UNESCO_GNLC_20261105",
    "name": "Yuseong-gu",
    "cc": "KR",
-   "location": null
-  },
-  {
-   "source": "UNESCO_GNLC_20261105",
-   "name": "Zivinice",
-   "cc": "BA",
    "location": null
   },
   {

@@ -519,3 +519,7 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# r37 (owner: "why is geroldswil THE place globally to place an auto plant?"): large sector plants need land outside dense cores and
+# a workforce; these requirements were added to data/meta.json on 13 Dec 2026 and are listed here so a rerun keeps them:
+#   biz_auto: dens <= 2,500 and catch30 >= 100,000; biz_semis, biz_aero, biz_port_industry: dens <= 2,500; biz_pharma_production: dens <= 4,000

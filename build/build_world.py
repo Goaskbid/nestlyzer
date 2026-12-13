@@ -34,7 +34,7 @@ SRC = os.path.join(ROOT, 'build', 'source')
 OUT = os.path.join(ROOT, 'data')
 R_KM = 6371.0088
 
-WORLD = ['US', 'CA', 'JP', 'KR', 'TW', 'HK', 'SG', 'AU', 'NZ', 'IL', 'BR', 'MX', 'MY', 'ID', 'MA', 'ZA', 'IN', 'CN', 'AE'] + ['RU', 'TR', 'VN', 'TH', 'SA', 'PH', 'AR', 'CO', 'EG']   # 2.12: nine new countries (BRICS); 2.14: nine more (owner request 7 Nov 2026: high human development, large FDI and B2B markets). HELD until district data: CL, QA, KZ, UY, CR, PA, GE (GeoNames lists their capitals as one place, so the capital won most households; config kept below)
+WORLD = ['US', 'CA', 'JP', 'KR', 'TW', 'HK', 'SG', 'AU', 'NZ', 'IL', 'BR', 'MX', 'MY', 'ID', 'MA', 'ZA', 'IN', 'CN', 'AE'] + ['RU', 'TR', 'VN', 'TH', 'SA', 'PH', 'AR', 'CO', 'EG'] + ['UY', 'CL', 'PE', 'EC', 'CR', 'PA', 'DO', 'QA', 'KW', 'OM', 'BH', 'JO', 'KZ', 'UZ', 'GE', 'AM', 'ET', 'KE', 'NG', 'GH', 'CI', 'IR', 'BD', 'PK', 'ME', 'BA']   # r37 (owner 13 Dec 2026: "add uruguay and other countries ... brics, the extended golden billion, countries that attract much fdi, commercially interesting and interesting to map"); the held capital issue is handled by the evidence gate and country diversity of r36   # 2.12: nine new countries (BRICS); 2.14: nine more (owner request 7 Nov 2026: high human development, large FDI and B2B markets). HELD until district data: CL, QA, KZ, UY, CR, PA, GE (GeoNames lists their capitals as one place, so the capital won most households; config kept below)
 A3 = {'RU': 'RUS', 'TR': 'TUR', 'VN': 'VNM', 'TH': 'THA', 'CL': 'CHL', 'SA': 'SAU', 'QA': 'QAT', 'KZ': 'KAZ', 'PH': 'PHL', 'AR': 'ARG', 'CO': 'COL', 'UY': 'URY', 'CR': 'CRI', 'PA': 'PAN', 'GE': 'GEO', 'EG': 'EGY', 'US': 'USA', 'CA': 'CAN', 'JP': 'JPN', 'KR': 'KOR', 'TW': 'TWN', 'HK': 'HKG', 'SG': 'SGP', 'AU': 'AUS', 'NZ': 'NZL', 'IL': 'ISR', 'BR': 'BRA', 'MX': 'MEX', 'MY': 'MYS', 'ID': 'IDN', 'MA': 'MAR', 'ZA': 'ZAF', 'IN': 'IND', 'CN': 'CHN', 'AE': 'ARE'}
 NAMES = {'RU': 'Russia', 'TR': 'Türkiye', 'VN': 'Vietnam', 'TH': 'Thailand', 'CL': 'Chile', 'SA': 'Saudi Arabia', 'QA': 'Qatar', 'KZ': 'Kazakhstan', 'PH': 'Philippines', 'AR': 'Argentina', 'CO': 'Colombia', 'UY': 'Uruguay', 'CR': 'Costa Rica', 'PA': 'Panama', 'GE': 'Georgia', 'EG': 'Egypt', 'US': 'United States', 'CA': 'Canada', 'JP': 'Japan', 'KR': 'South Korea', 'TW': 'Taiwan', 'HK': 'Hong Kong', 'SG': 'Singapore', 'AU': 'Australia', 'NZ': 'New Zealand', 'IL': 'Israel', 'BR': 'Brazil', 'MX': 'Mexico', 'MY': 'Malaysia', 'ID': 'Indonesia', 'MA': 'Morocco', 'ZA': 'South Africa', 'IN': 'India', 'CN': 'China', 'AE': 'United Arab Emirates'}
 NATIVE_COUNTRY = {'JP': '日本', 'KR': '대한민국', 'TW': '臺灣', 'HK': '香港', 'IL': 'ישראל'}
@@ -48,6 +48,34 @@ HK18 = {'Central and Western': '中西區', 'Wan Chai': '灣仔區', 'Eastern': 
         'Kowloon City': '九龍城區', 'Wong Tai Sin': '黃大仙區', 'Kwun Tong': '觀塘區', 'Kwai Tsing': '葵青區', 'Tsuen Wan': '荃灣區', 'Tuen Mun': '屯門區',
         'Yuen Long': '元朗區', 'North': '北區', 'Tai Po': '大埔區', 'Sha Tin': '沙田區', 'Sai Kung': '西貢區', 'Islands': '離島區'}
 MINPOP = {'RU': 5000, 'TR': 5000, 'VN': 10000, 'TH': 5000, 'PH': 15000, 'EG': 15000, 'CO': 5000, 'AR': 2000, 'KZ': 2000, 'SA': 2000, 'CL': 2000, 'CN': 15000, 'IN': 15000, 'ID': 15000, 'MX': 15000, 'BR': 15000, 'MY': 5000, 'ZA': 5000, 'MA': 5000, 'AE': 2000}
+
+# r37: configuration of the countries added on 13 Dec 2026
+A3['UY'] = 'URY'; NAMES['UY'] = 'Uruguay'; ZONES['UY'] = [(-56.0, -33.0)]; MINPOP['UY'] = 2000
+A3['CL'] = 'CHL'; NAMES['CL'] = 'Chile'; ZONES['CL'] = [(-71.0, -35.0)]; MINPOP['CL'] = 2000
+A3['PE'] = 'PER'; NAMES['PE'] = 'Peru'; ZONES['PE'] = [(-75.0, -9.5)]; MINPOP['PE'] = 5000
+A3['EC'] = 'ECU'; NAMES['EC'] = 'Ecuador'; ZONES['EC'] = [(-78.5, -1.5), (-90.5, -0.7)]; MINPOP['EC'] = 2000
+A3['CR'] = 'CRI'; NAMES['CR'] = 'Costa Rica'; ZONES['CR'] = [(-84.0, 10.0)]; MINPOP['CR'] = 2000
+A3['PA'] = 'PAN'; NAMES['PA'] = 'Panama'; ZONES['PA'] = [(-80.0, 8.5)]; MINPOP['PA'] = 2000
+A3['DO'] = 'DOM'; NAMES['DO'] = 'Dominican Republic'; ZONES['DO'] = [(-70.5, 18.8)]; MINPOP['DO'] = 2000
+A3['QA'] = 'QAT'; NAMES['QA'] = 'Qatar'; ZONES['QA'] = [(51.2, 25.3)]; MINPOP['QA'] = 1000
+A3['KW'] = 'KWT'; NAMES['KW'] = 'Kuwait'; ZONES['KW'] = [(47.8, 29.3)]; MINPOP['KW'] = 1000
+A3['OM'] = 'OMN'; NAMES['OM'] = 'Oman'; ZONES['OM'] = [(57.0, 21.0)]; MINPOP['OM'] = 2000
+A3['BH'] = 'BHR'; NAMES['BH'] = 'Bahrain'; ZONES['BH'] = [(50.55, 26.05)]; MINPOP['BH'] = 1000
+A3['JO'] = 'JOR'; NAMES['JO'] = 'Jordan'; ZONES['JO'] = [(36.5, 31.2)]; MINPOP['JO'] = 2000
+A3['KZ'] = 'KAZ'; NAMES['KZ'] = 'Kazakhstan'; ZONES['KZ'] = [(67.0, 48.0)]; MINPOP['KZ'] = 2000
+A3['UZ'] = 'UZB'; NAMES['UZ'] = 'Uzbekistan'; ZONES['UZ'] = [(64.5, 41.0)]; MINPOP['UZ'] = 5000
+A3['GE'] = 'GEO'; NAMES['GE'] = 'Georgia'; ZONES['GE'] = [(43.5, 42.2)]; MINPOP['GE'] = 2000
+A3['AM'] = 'ARM'; NAMES['AM'] = 'Armenia'; ZONES['AM'] = [(44.8, 40.2)]; MINPOP['AM'] = 2000
+A3['ET'] = 'ETH'; NAMES['ET'] = 'Ethiopia'; ZONES['ET'] = [(39.5, 9.0)]; MINPOP['ET'] = 10000
+A3['KE'] = 'KEN'; NAMES['KE'] = 'Kenya'; ZONES['KE'] = [(37.9, 0.2)]; MINPOP['KE'] = 5000
+A3['NG'] = 'NGA'; NAMES['NG'] = 'Nigeria'; ZONES['NG'] = [(8.0, 9.5)]; MINPOP['NG'] = 20000
+A3['GH'] = 'GHA'; NAMES['GH'] = 'Ghana'; ZONES['GH'] = [(-1.0, 7.9)]; MINPOP['GH'] = 5000
+A3['CI'] = 'CIV'; NAMES['CI'] = "Côte d'Ivoire"; ZONES['CI'] = [(-5.5, 7.5)]; MINPOP['CI'] = 15000
+A3['IR'] = 'IRN'; NAMES['IR'] = 'Iran'; ZONES['IR'] = [(53.7, 32.4)]; MINPOP['IR'] = 10000
+A3['BD'] = 'BGD'; NAMES['BD'] = 'Bangladesh'; ZONES['BD'] = [(90.3, 23.7)]; MINPOP['BD'] = 20000
+A3['PK'] = 'PAK'; NAMES['PK'] = 'Pakistan'; ZONES['PK'] = [(69.3, 30.0)]; MINPOP['PK'] = 20000
+A3['ME'] = 'MNE'; NAMES['ME'] = 'Montenegro'; ZONES['ME'] = [(19.3, 42.7)]; MINPOP['ME'] = 500
+A3['BA'] = 'BIH'; NAMES['BA'] = 'Bosnia and Herzegovina'; ZONES['BA'] = [(17.8, 44.2)]; MINPOP['BA'] = 2000
 TERRITORY = {('HK', 'Hong Kong'), ('SG', 'Singapore')}   # the whole territory is the country itself
 UMBRELLA = {('HK', 'New Territories'), ('HK', 'Kowloon'), ('HK', 'Hong Kong Island'), ('HK', 'Victoria')}
 WORLD_ALL = list(WORLD)
@@ -89,6 +117,10 @@ def fold(s):
 # ---------------------------------------------------------------- places
 W = json.load(gzip.open(os.path.join(SRC, 'world_places.json.gz'), 'rt', encoding='utf-8'))
 raw = [dict(zip(['cc', 'gid', 'name', 'lat', 'lon', 'pop', 'a1', 'fc', 'native', 'tz'], r)) for r in W['rows']]
+# r37: current official names where GeoNames cities500 still has an old one
+RENAMED = {('KZ', 'Nur-Sultan'): 'Astana'}
+for r in raw:
+    if (r['cc'], r['name']) in RENAMED: r['name'] = RENAMED[(r['cc'], r['name'])]
 print('GeoNames places', len(raw))
 # roster repair 2.8: GeoNames homonyms that stood in for Tokyo wards (build/source/roster/roster_fixes.csv, decision c)
 _rf = os.path.join(SRC, 'roster', 'roster_fixes.csv')
@@ -526,3 +558,13 @@ for nm, cc in (('Tokyo', 'JP'), ('Shinjuku', 'JP'), ('Seoul', 'KR'), ('Brooklyn'
             break
     else:
         print(nm, 'not kept (whole-city entry replaced by districts, or not listed)')
+
+# r37: Natural Earth and GeoNames still carry Kazakhstan's capital as "Nur-Sultan" (renamed Astana again in 2022)
+for _cc in [c for c in WORLD if c == 'KZ']:
+    for _f in (os.path.join(OUT, 'c', _cc + '.json'), os.path.join(OUT, 'x', _cc + '.json'), os.path.join(OUT, 'geo', 'w', _cc + '.json')):
+        if os.path.exists(_f):
+            _t = open(_f, encoding='utf-8').read()
+            if '"Nur-Sultan"' in _t: open(_f, 'w', encoding='utf-8').write(_t.replace('"Nur-Sultan"', '"Astana"'))
+for _f in (os.path.join(OUT, 'search.json'), os.path.join(OUT, 'meta.json')):
+    _t = open(_f, encoding='utf-8').read()
+    if '"Nur-Sultan"' in _t: open(_f, 'w', encoding='utf-8').write(_t.replace('"Nur-Sultan"', '"Astana"'))

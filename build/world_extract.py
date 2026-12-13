@@ -19,7 +19,7 @@ import csv, gzip, io, json, os, re, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'build', 'source')
-WORLD = ['US', 'CA', 'JP', 'KR', 'TW', 'HK', 'SG', 'AU', 'NZ', 'IL', 'BR', 'MX', 'MY', 'ID', 'MA', 'ZA', 'IN', 'CN', 'AE'] + ['RU', 'TR', 'VN', 'TH', 'SA', 'PH', 'AR', 'CO', 'EG']   # 2.12: nine new countries (BRICS); 2.14: nine more (owner request 7 Nov 2026: high human development, large FDI and B2B markets). HELD until district data: CL, QA, KZ, UY, CR, PA, GE (GeoNames lists their capitals as one place, so the capital won most households; config kept below)
+WORLD = ['US', 'CA', 'JP', 'KR', 'TW', 'HK', 'SG', 'AU', 'NZ', 'IL', 'BR', 'MX', 'MY', 'ID', 'MA', 'ZA', 'IN', 'CN', 'AE'] + ['RU', 'TR', 'VN', 'TH', 'SA', 'PH', 'AR', 'CO', 'EG'] + ['UY', 'CL', 'PE', 'EC', 'CR', 'PA', 'DO', 'QA', 'KW', 'OM', 'BH', 'JO', 'KZ', 'UZ', 'GE', 'AM', 'ET', 'KE', 'NG', 'GH', 'CI', 'IR', 'BD', 'PK', 'ME', 'BA']   # 2.12: nine new countries (BRICS); 2.14: nine more (owner request 7 Nov 2026: high human development, large FDI and B2B markets). HELD until district data: CL, QA, KZ, UY, CR, PA, GE (GeoNames lists their capitals as one place, so the capital won most households; config kept below)
 
 KANA = re.compile(r'[぀-ヿ]')
 CJK = re.compile(r'[一-鿿]')

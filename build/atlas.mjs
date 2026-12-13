@@ -57,7 +57,7 @@ function railIn(x0, y0, x1, y1) { return linesIn('world_rail.json', x0, y0, x1, 
 
 // r24: points of interest shared by the world map and every country atlas: UNESCO World Heritage (cultural, natural, mixed),
 // power and industry, ports and zones, learning cities and airports (OurAirports, public domain)
-const FK = ['nuclear', 'coal', 'chemical', 'seaport', 'terminal', 'zone', 'learning', 'airport', 'ixp', 'datacentre', 'biosphere', 'geopark'];   // r27: UNESCO biosphere reserves and Global Geoparks   // r26: internet exchanges and data centres (when collected)
+const FK = ['nuclear', 'coal', 'chemical', 'seaport', 'terminal', 'zone', 'learning', 'airport', 'ixp', 'datacentre', 'biosphere', 'geopark', 'university'];   // r37: leading research universities (data/universities.json)   // r27: UNESCO biosphere reserves and Global Geoparks   // r26: internet exchanges and data centres (when collected)
 let POIS = null;
 function poiSources() {
   if (POIS) return POIS;
@@ -67,6 +67,9 @@ function poiSources() {
   const unMiller = (y) => (Math.atan(Math.exp(y * Math.PI / 180 / 1.25)) - Math.PI / 4) / 0.4 * 180 / Math.PI;
   const ok = (v) => typeof v === 'number' && Number.isFinite(v);
   const pts = FAC.items.filter((x) => FK.includes(x.kind) && ok(x.lat) && ok(x.lon)).map((x) => ({ cc: x.cc || null, k: FK.indexOf(x.kind), name: String(x.name).slice(0, 60), lat: x.lat, lon: x.lon, label: String(x.label || '').slice(0, 60), detail: String(x.detail || '').slice(0, 60), by: x.by }));
+  /* r37 (owner: "harvard and yale are not in the hex map"): leading research universities (selection rule in data/universities.json) */
+  try { const GN = { AAU: 'AAU member', U15CA: 'U15 Canada member', RUSSELL: 'Russell Group member', GO8: 'Group of Eight member', LERU: 'LERU member', U15DE: 'German U15 member', C9: 'C9 League member', JP7: 'National Seven Universities', FLAG: 'National flagship university' };
+    for (const u of JSON.parse(fs.readFileSync(path.join(ROOTP, 'data/universities.json'), 'utf8')).rows) if (ok(u[2]) && ok(u[3])) pts.push({ cc: u[1], k: FK.indexOf('university'), name: String(u[0]).slice(0, 60), lat: u[2], lon: u[3], label: 'Research university', detail: GN[u[4]] || '', by: 'Association member lists; ROR (CC0) for locations' }); } catch (e) { /* not built */ }
   for (const r of AIR) if (ok(r[4]) && ok(r[5]) && (r[3] === 'large_airport' || r[3] === 'medium_airport')) pts.push({ cc: r[6] || null, k: FK.indexOf('airport'), name: String(r[2]).slice(0, 60), lat: r[4], lon: r[5], label: r[3] === 'large_airport' ? 'Large airport' : 'Airport', detail: (r[1] ? r[1] + ' · ' : '') + String(r[7] || '').slice(0, 40), big: r[3] === 'large_airport', by: 'OurAirports (public domain)' });
   // r26 (owner: "add internet nodes such as DE-CIX and backbones for data centres"): Wikidata exchange points and data centres, CC0
   try { const IN = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/internet_nodes.json'), 'utf8'));
@@ -177,7 +180,7 @@ export function buildAtlas(H) {
   const index = []; const WORLD = { m: new Map(), countries: [], cities: [], info: [] };
   /* r30 (owner: "when i select a country or cluster in hex, show me a granular hex map"): a country group is drawn by the same
      pipeline as a country, from its members' own places, cells and figures (scores stay compared within each country). */
-  const GROUPS_A = [['benelux', 'Benelux', 'BE NL LU'], ['dach', 'DACH', 'DE AT CH LI'], ['nordics', 'Nordics', 'DK FI IS NO SE'], ['baltics', 'Baltics', 'EE LV LT'], ['iberia', 'Iberia', 'ES PT'], ['british_isles', 'British Isles', 'UK IE'], ['visegrad', 'Visegrád', 'CZ HU PL SK'], ['balkans', 'Balkans', 'AL BG HR MK RO RS SI'], ['north_america', 'North America', 'US CA'], ['latin_america', 'Latin America', 'AR BR CO MX'], ['east_asia', 'East Asia', 'CN HK JP KR TW'], ['southeast_asia', 'Southeast Asia', 'ID MY PH SG TH VN']];
+  const GROUPS_A = [['benelux', 'Benelux', 'BE NL LU'], ['dach', 'DACH', 'DE AT CH LI'], ['nordics', 'Nordics', 'DK FI IS NO SE'], ['baltics', 'Baltics', 'EE LV LT'], ['iberia', 'Iberia', 'ES PT'], ['british_isles', 'British Isles', 'UK IE'], ['visegrad', 'Visegrád', 'CZ HU PL SK'], ['balkans', 'Balkans', 'AL BA BG HR ME MK RO RS SI'], ['north_america', 'North America', 'US CA'], ['latin_america', 'Latin America', 'AR BR CL CO CR DO EC MX PA PE UY'], ['east_asia', 'East Asia', 'CN HK JP KR TW'], ['southeast_asia', 'Southeast Asia', 'ID MY PH SG TH VN'], ['gulf', 'Gulf states', 'AE BH KW OM QA SA'], ['caucasus_central_asia', 'Caucasus and Central Asia', 'AM GE KZ UZ'], ['south_asia', 'South Asia', 'BD IN PK'], ['africa', 'Africa', 'CI EG ET GH KE MA NG ZA']];   // r37: Balkans, Latin America and four new groups with the countries added on 13 Dec 2026
   const GROUP_OUT = {};
   /* r36 (owner: "the hex map should also have focus areas with high user interest like greater new england or perlflussdelta or
      Moscow St Petersburg Kazan or Rio, Montevideo, Buenos Aires and other clusters"): a focus area is a frame (west, south, east,
@@ -279,7 +282,7 @@ export function buildAtlas(H) {
       // distance to the nearest other place: where areas are not published (or places are sparse) a place reaches part-way to its neighbours
       const NN = new Float64Array(recs.length).fill(Infinity); { const g = B.s * 2, grid = new Map(); B.P.forEach(([x, y], i) => { const k = Math.floor(x / g) + ',' + Math.floor(y / g); (grid.get(k) || grid.set(k, []).get(k)).push(i); });
         B.P.forEach(([x, y], i) => { const gx = Math.floor(x / g), gy = Math.floor(y / g); for (let ring = 1; ring <= 12 && NN[i] === Infinity; ring++) for (let a = -ring; a <= ring; a++) for (let b = -ring; b <= ring; b++) { const L = grid.get((gx + a) + ',' + (gy + b)); if (L) for (const j of L) if (j !== i) NN[i] = Math.min(NN[i], Math.hypot(B.P[j][0] - x, B.P[j][1] - y)); } }); }
-      const reach = (r, sf) => { const i = IDX.get(r), nn = fin(NN[i]) ? NN[i] : sf * 3, ar = fin(r.area_km2) && r.area_km2 > 0 ? Math.sqrt(r.area_km2 / Math.PI) / 111.2 * 1.3 : 0; return Math.min(150 / 111.2, Math.max(sf * 0.9, ar, nn * (ar ? 0.55 : 0.8))); };
+      const reach = (r, sf) => { const i = IDX.get(r), nn = fin(NN[i]) ? NN[i] : sf * 3, ar = fin(r.area_km2) && r.area_km2 > 0 ? Math.sqrt(r.area_km2 / Math.PI) / 111.2 * 1.3 : 0; return Math.min(60 / 111.2, Math.max(sf * 0.9, ar, nn * (ar ? 0.55 : 0.8))); };   // r37: a place reaches at most 60 km (was 150 km): one town no longer paints a 300 km hexagon
 
       const run = (sf) => { const cells = new Map();
         for (let i = 0; i < recs.length; i++) { const r = recs[i]; if (grpOf[i] < 0) continue; if (cells.size > target * 4) return null; const [x, y] = B.P[i], rad = reach(r, sf), qc = Math.round((S3 / 3 * x - y / 3) / sf), rc = Math.round((2 / 3 * y) / sf), n = Math.ceil(rad / sf / 0.86) + 1;
@@ -304,6 +307,9 @@ export function buildAtlas(H) {
           while (st.length && comp.length <= 600) { const [q, r] = st.pop(); comp.push([q, r]); if (q <= q0 - 1 || q >= q1 + 1 || r <= r0 || r >= r1) { open = true; }
             for (const [a2, b2] of ND) { const k2 = (q + a2) + ',' + (r + b2); if (!cells.has(k2) && !seen.has(k2)) { seen.add(k2); st.push([q + a2, r + b2]); } } }
           if (open || comp.length > 600) continue;
+          /* r37 (owner: "some hex maps have big strangely shaped grey areas and strange data areas"): a larger gap that no place
+             reaches stays plain land without data; filling it from its neighbours drew long streaks of one town's figures */
+          if (comp.length > 12) continue;
           const dry = comp.filter(([q, r]) => !inLake(sf * S3b * (q + r / 2) / B.kx, sf * 1.5 * r) && inLand(sf * S3b * (q + r / 2) / B.kx, sf * 1.5 * r));
           for (let pass = 0; pass < 40 && dry.length; pass++) for (let j = dry.length - 1; j >= 0; j--) { const [q, r] = dry[j], cnt = new Map();
             for (const [a2, b2] of ND) { const e = cells.get((q + a2) + ',' + (r + b2)); if (e) cnt.set(e[0], (cnt.get(e[0]) || 0) + 1); }
@@ -375,7 +381,8 @@ export function buildAtlas(H) {
         const um = (y) => (Math.atan(Math.exp(y * Math.PI / 180 / 1.25)) - Math.PI / 4) / 0.4 * 180 / Math.PI;
         for (const rv of (poiSources().WG.rivers || [])) { let run = []; const flush = () => { if (run.length >= 4) rivers.push([rv[0], ...run]); run = []; };
           for (let j = 1; j + 1 < rv.length; j += 2) { const lo = rv[j], la = um(rv[j + 1]); if (lo < lx0 || lo > lx1 || la < by0 - 0.2 || la > by1 + 0.2) { flush(); continue; } const x = lo * B.kx; if (onLand(x, la)) run.push(q2(x), q2(la)); else flush(); } flush(); } }
-      const inCells = (lon, lat) => { const x = lon * B.kx, y = lat, q = Math.round((S3 / 3 * x - y / 3) / sf), r0 = Math.round((2 / 3 * y) / sf); for (const [a, b] of [[0, 0], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]]) { const e = cells.get((q + a) + ',' + (r0 + b)); if (e && grpOf[e[0]] === 0) return true; } return false; };   // the mainland map (insets are drawn apart), or right beside its coast
+      const GHOSTOK = ghost.length > 0, MB = [Infinity, -Infinity, Infinity, -Infinity]; for (const [, c] of cells) if (grpOf[c[0]] === 0) { const cx = sf * S3 * (c[2] + c[3] / 2), cy = sf * 1.5 * c[3]; if (cx < MB[0]) MB[0] = cx; if (cx > MB[1]) MB[1] = cx; if (cy < MB[2]) MB[2] = cy; if (cy > MB[3]) MB[3] = cy; }
+      const inCells = (lon, lat) => { const x = lon * B.kx, y = lat, q = Math.round((S3 / 3 * x - y / 3) / sf), r0 = Math.round((2 / 3 * y) / sf); for (const [a, b] of [[0, 0], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]]) { const e = cells.get((q + a) + ',' + (r0 + b)); if (e && grpOf[e[0]] === 0) return true; } return GHOSTOK && lon * B.kx >= MB[0] && lon * B.kx <= MB[1] && lat >= MB[2] && lat <= MB[3] && inLand(lon, lat) && !inLake(lon, lat); };   // r37: plain land without places counts too (the Jungfrau, high Alps), on maps that draw such land   // the mainland map (insets are drawn apart), or right beside its coast
       const PS = poiSources(), q3 = (v) => Math.round(v / B.s * 1000) / 1000, PLB = [], plb = (t) => { let i = PLB.indexOf(t); if (i < 0) { i = PLB.length; PLB.push(t); } return i; };
       const whs = PS.whs.filter((w) => (!PS.wcc[w.id] || !PS.wcc[w.id].length || PS.wcc[w.id].some((x) => inC(x))) && inCells(w.lon, w.lat)).map((w) => [w.id, w.name, w.cat, q3(w.lon * B.kx), q3(w.lat), w.year]);
       const poi = PS.pts.filter((x) => (!x.cc || inC(x.cc)) && inCells(x.lon, x.lat)).map((x) => [x.k, x.name, q3(x.lon * B.kx), q3(x.lat), plb(x.label), x.detail]);

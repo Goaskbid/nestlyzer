@@ -1,0 +1,46 @@
+/* r37 Nestlyzer "cells" (owner: "it still looks very much made by claude. add design elements that are ours and very distinct.
+   i cannot see standard pills anymore").
+   The brand's own shape is the cell of the hex map: every place on Nestlyzer is a cell. So the controls are cells too:
+   - choices are cut cells (pointed ends) instead of rounded pills, navy when chosen, with a sun-yellow edge line;
+   - flags and icons sit in hexagons;
+   - section heads carry a small sun-yellow cell;
+   - cards carry a faint corner of honeycomb, the trace of the map they come from.
+   Colours are the logo's: navy #0B2E5C and sun #F5B700. Loaded last, so it replaces the older pill rules everywhere. */
+:root{--nz-sun:#F5B700;--nz-navy:#0B2E5C;--nz-cell:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);--nz-hex:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+
+/* choices: cut cells */
+.chip,.pchip,.wx-chip,.prof-pill,.modechip,.chips a,.chips button,.nx-chip-row>button,.nx-quick button,.pills>a,.pills>button,.rec-chips>*,.fp-chips>*{
+  border-radius:0!important;border:0!important;clip-path:var(--nz-cell);padding-left:16px!important;padding-right:16px!important;
+  background:color-mix(in srgb,var(--nz-navy) 8%,var(--surface,#fff))!important;color:var(--nz-navy);
+  box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--nz-navy) 18%,transparent);transition:background .15s,color .15s}
+.chip:hover,.pchip:hover,.wx-chip:hover,.nx-quick button:hover,.chips a:hover,.chips button:hover,.nx-chip-row>button:hover,.pills>a:hover,.pills>button:hover{background:color-mix(in srgb,var(--nz-navy) 15%,var(--surface,#fff))!important}
+.chip[aria-pressed="true"],.pchip[aria-pressed="true"],.nx-quick button[aria-pressed="true"],.wx-chip[aria-pressed="true"],.nx-chip-row>button[aria-pressed="true"],.chips button[aria-pressed="true"],.chip.on,.chip.active,.prof-pill.on,.modechip[aria-pressed="true"]{
+  background:var(--nz-navy)!important;color:#fff!important;box-shadow:inset 0 -3px 0 var(--nz-sun)}
+.chip:focus-visible,.pchip:focus-visible,.wx-chip:focus-visible,.chips a:focus-visible,.chips button:focus-visible,.nx-chip-row>button:focus-visible{outline:0;background:var(--nz-sun)!important;color:var(--nz-navy)!important}
+.pchip.custom{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nz-navy) 35%,transparent)}
+
+/* icons and flags in hexagons */
+.cc-flag,.rk-ic,.pt-ic,.nz-hexic{clip-path:var(--nz-hex);border-radius:0!important;box-shadow:none!important}
+.cc-flag{width:40px!important;height:36px!important;object-fit:cover}
+.rk-ic{background:color-mix(in srgb,var(--nz-sun) 22%,var(--surface,#fff))!important;color:var(--nz-navy)!important}
+
+/* section heads: a small sun cell */
+.cc-sec h3::before,.page main h2.nz-cellhead::before,.seo-cell h2::before{content:"";display:inline-block;width:.78em;height:.7em;margin-right:.45em;background:var(--nz-sun);clip-path:var(--nz-hex);vertical-align:-.04em}
+.cc-sec h3 span{border-radius:0!important;clip-path:var(--nz-cell);padding:1px 12px!important;background:color-mix(in srgb,var(--nz-navy) 10%,var(--surface,#fff))!important}
+
+/* cards: a corner of honeycomb, left edge in sun when focused */
+.cc-card,.rk-card,.rank-tile{position:relative;overflow:hidden;border-radius:6px 18px 6px 18px!important}
+.cc-card::after,.rk-card::after,.rank-tile::after{content:"";position:absolute;right:-10px;bottom:-14px;width:52px;height:39px;background-size:52px 39px!important;opacity:.09;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' viewBox='0 0 64 48'%3E%3Cg fill='none' stroke='%230B2E5C' stroke-width='2'%3E%3Cpath d='M12 2l10 0 5 9-5 9-10 0-5-9z'/%3E%3Cpath d='M30 12l10 0 5 9-5 9-10 0-5-9z'/%3E%3Cpath d='M48 2l10 0 5 9-5 9-10 0-5-9z'/%3E%3Cpath d='M12 22l10 0 5 9-5 9-10 0-5-9z'/%3E%3Cpath d='M48 22l10 0 5 9-5 9-10 0-5-9z'/%3E%3Cpath d='M30 32l10 0 5 9-5 9-10 0-5-9z'/%3E%3C/g%3E%3C/svg%3E") no-repeat}
+.cc-card:hover,.cc-card:focus-visible,.rk-card:hover,.rk-card:focus-visible{border-color:var(--nz-navy)!important;box-shadow:inset 4px 0 0 var(--nz-sun),0 6px 16px color-mix(in srgb,var(--nz-navy) 12%,transparent)!important}
+.cc-card:hover::after,.rk-card:hover::after{opacity:.2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc-card::after,:root:not([data-theme="light"]) .rk-card::after{filter:invert(1);opacity:.14}}
+:root[data-theme="dark"] .cc-card::after,:root[data-theme="dark"] .rk-card::after{filter:invert(1);opacity:.14}
+:root[data-theme="dark"] .chip,:root[data-theme="dark"] .pchip,:root[data-theme="dark"] .wx-chip,:root[data-theme="dark"] .chips a{color:#E8EEF6;background:color-mix(in srgb,#8FB4E8 14%,var(--surface,#111))!important}
+@media (prefers-reduced-motion:reduce){.chip,.pchip,.wx-chip,.chips a{transition:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .pchip,:root:not([data-theme="light"]) .wx-chip,:root:not([data-theme="light"]) .chips a{color:#E8EEF6;background:color-mix(in srgb,#8FB4E8 14%,var(--surface,#111))!important}}
+/* the paper: a cool tint of the logo navy instead of a warm off-white */
+:root{--paper:#EDF1F6;--surface-2:#F5F8FB}
+/* page titles end in a sun cell, the header sits on a seam of cells */
+main>h1::after,.page>h1::after,body>main>h1::after{content:"";display:block;width:58px;height:9px;margin-top:16px;background:var(--nz-sun);clip-path:var(--nz-cell)}
+.site-header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 6l3.5-6h7L14 6' fill='none' stroke='%230B2E5C' stroke-opacity='.14'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:left bottom;background-size:14px 6px}

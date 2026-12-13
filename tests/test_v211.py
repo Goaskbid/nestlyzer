@@ -15,7 +15,7 @@ def check(fid, ok, msg):
 
 
 N = json.load(open(os.path.join(ROOT, 'data/national.json')))
-check('national', len(N['countries']) == 63 and all(len(v['cats']) >= 3 for v in N['countries'].values()), f'national level for {len(N["countries"])} countries (World Bank WDI, CPI, V-Dem, WBL, ND-GAIN)')
+check('national', len(N['countries']) == len(json.load(open(os.path.join(ROOT, 'data/meta.json')))['countries']) and all(len(v['cats']) >= 3 for v in N['countries'].values()), f'national level for {len(N["countries"])} countries (World Bank WDI, CPI, V-Dem, WBL, ND-GAIN)')
 G = json.load(open(os.path.join(ROOT, 'data/rank/world.json')))
 P = G['profiles']
 biz = [k for k in P if k.startswith('biz_') and P[k]['top']]

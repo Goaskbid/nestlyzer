@@ -3,6 +3,42 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-13: v2.15.30-r37
+
+Owner, 13 December night ("add uruguay and other countries ... brics, the extended golden billion, countries that attract much
+fdi"; "why this dull shit? at least add flags and icons"; "harward and yale are not in the hex map ... deep audit"; "some hex
+maps have big strangely shaped grey areas and strange data areas"; "there is no car plant in switzerland. why is geroldswil THE
+place globally to place an auto plant?"; "it still looks very much made by claude ... i cannot see standard pills anymore";
+"work down all open items"):
+- 26 countries added (89 in all): Uruguay, Chile, Peru, Ecuador, Costa Rica, Panama, Dominican Republic, Qatar, Kuwait, Oman,
+  Bahrain, Jordan, Kazakhstan, Uzbekistan, Georgia, Armenia, Ethiopia, Kenya, Nigeria, Ghana, Côte d'Ivoire, Iran (sanctioned:
+  own ranking only, notice on every page), Bangladesh, Pakistan, Montenegro, Bosnia and Herzegovina. Same pipeline as the 2.12
+  and 2.14 countries (GeoNames places, Natural Earth regions, airports, ports, reach, climate zone, national level, politics,
+  flags). National level: Transparency International CPI 2025 for every country without a CPI record; tax take for Nigeria,
+  Pakistan, Montenegro and Oman from OECD and finance ministries (Qatar has no figure: left empty). WorldClim values for the
+  new places arrive with the next collection after publishing. Kazakhstan's capital is Astana.
+- Groups: Balkans with Montenegro and Bosnia; Latin America with all eleven countries; new Gulf states, Caucasus and Central
+  Asia, South Asia and Africa groups (rankings and atlas maps).
+- Sector evidence for business sites: a country without car assembly at volume (Switzerland, the Netherlands, the Nordics
+  without car plants, Israel, Singapore ...) cannot lead the world automotive list; car production per resident (OICA 2025)
+  and high-technology exports (World Bank) are the national part of the cluster for cars, chips, aircraft and medicines; "all
+  industry jobs nearby" counts half and is no longer taken as evidence of a sector; large plants (cars, chips, aircraft, port
+  industry; medicines up to 4,000 residents per km2) need land outside dense city cores. Geroldswil, Nakano (Tokyo) and Dusit
+  (Bangkok) are out of the automotive list; it now starts with Kanie (Aichi), Ostricourt, Moers, Higashi-Matsuyama and Rudná.
+- Research universities on every map (227, from the AAU, U15, Russell Group, Group of Eight, LERU, C9 and Japan's seven
+  national universities, plus national flagships): Harvard, Yale, MIT, Oxford, Tsinghua, ETH ... (data/universities.json).
+- Maps: a place reaches at most 60 km (was 150 km), so one town no longer paints a 300 km hexagon; larger gaps no place reaches
+  stay plain land instead of being filled with streaks of one town's figures.
+- Directory pages (rankings, places, sources): flag cards grouped by continent, with places and data depth.
+- Brand: Nestlyzer cells. Choices are cut cells (no rounded pills), flags and icons sit in hexagons, page titles end in a sun
+  cell, the header sits on a seam of cells, cards carry a corner of honeycomb, the paper is a cool tint of the logo navy.
+- Titles of country ranking pages for long country names no longer cut the profile off (four pages shared one title).
+- Sun and coast (retiring abroad): in a country with coast, places more than 80 km from the sea are no longer ranked for it
+  (Jordan's top places were Amman suburbs 100 km inland); landlocked countries are unchanged.
+- Maps: landmarks and facilities on land without places (the Jungfrau-Aletsch World Heritage site in the high Alps) stay on the
+  map now that such land is no longer filled with a neighbour's figures.
+- Tests: tests/audit_r37.test.cjs; counts in older tests read from data/meta.json instead of a typed 63.
+
 ## 2026-12-12: v2.15.30-r36
 
 Owner, 12 December afternoon ("this place ticks 3 boxes and is the best place for a manufacturing location in the world?";

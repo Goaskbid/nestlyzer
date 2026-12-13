@@ -23,10 +23,10 @@ check('metro', close == 0, f'one entry per metro area: {close} listed pairs clos
 cityp = ['student', 'expat_professional', 'biz_hq', 'biz_tech']
 small = [(k, t[1]) for k in cityp for t in W['profiles'][k]['top'] if False]
 check('scopes', all(G[s]['profiles'].get('young_family', {}).get('top') for s in G), 'five scopes published: ' + ', '.join(f"{s} {G[s]['profiles']['young_family']['ranked']}" for s in G))
-ME = {'IL', 'AE', 'SA', 'QA', 'MA', 'ZA', 'EG'}
+ME = {'IL', 'AE', 'SA', 'QA', 'MA', 'ZA', 'EG', 'KW', 'OM', 'BH', 'JO', 'IR', 'ET', 'KE', 'NG', 'GH', 'CI'}   # r37: countries added 13 Dec 2026
 check('mea', all(t[0][:2] in ME for t in G['mideast_africa']['profiles']['young_family']['top']), 'Middle East and Africa scope holds only its countries')
 # thin-data countries no longer carry the world top: share of the household world top 20 from countries with basic data only
-basic = {'AE', 'AR', 'BR', 'CN', 'CO', 'EG', 'HK', 'ID', 'IN', 'MA', 'MX', 'MY', 'PH', 'RU', 'SA', 'TH', 'TR', 'VN', 'ZA', 'KR', 'SG', 'TW'}   # seven local measures per place
+basic = {'AE', 'AR', 'BR', 'CN', 'CO', 'EG', 'HK', 'ID', 'IN', 'MA', 'MX', 'MY', 'PH', 'RU', 'SA', 'TH', 'TR', 'VN', 'ZA', 'KR', 'SG', 'TW', 'UY', 'CL', 'PE', 'EC', 'CR', 'PA', 'DO', 'QA', 'KW', 'OM', 'BH', 'JO', 'KZ', 'UZ', 'GE', 'AM', 'ET', 'KE', 'NG', 'GH', 'CI', 'IR', 'BD', 'PK', 'ME', 'BA'}   # seven local measures per place
 hh = [k for k, p in W['profiles'].items() if not k.startswith('biz_')]
 share = sum(1 for k in hh for t in W['profiles'][k]['top'][:20] if t[0][:2] in basic) / (20 * len(hh))
 check('thin', share < 0.15, f'world household top 20s: {share:.0%} from countries whose local data is basic (size, access, climate)')

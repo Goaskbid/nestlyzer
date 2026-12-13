@@ -1,7 +1,7 @@
 {
  "schema": "nz-facts-1",
- "places": 145532,
- "countries": 63,
+ "places": 149887,
+ "countries": 89,
  "household_profiles": 26,
  "business_profiles": 16,
  "profiles": 42,
@@ -25,6 +25,11 @@
    "official_units": 880,
    "former_municipalities": 0
   },
+  "AM": {
+   "name": "Armenia",
+   "official_units": 251,
+   "former_municipalities": 0
+  },
   "AU": {
    "name": "Australia",
    "official_units": 2034,
@@ -35,10 +40,25 @@
    "official_units": 2093,
    "former_municipalities": 0
   },
+  "BH": {
+   "name": "Bahrain",
+   "official_units": 11,
+   "former_municipalities": 0
+  },
+  "BD": {
+   "name": "Bangladesh",
+   "official_units": 125,
+   "former_municipalities": 0
+  },
   "BE": {
    "name": "Belgium",
    "official_units": 581,
    "former_municipalities": 26
+  },
+  "BA": {
+   "name": "Bosnia and Herzegovina",
+   "official_units": 226,
+   "former_municipalities": 0
   },
   "BR": {
    "name": "Brazil",
@@ -55,6 +75,11 @@
    "official_units": 2929,
    "former_municipalities": 0
   },
+  "CL": {
+   "name": "Chile",
+   "official_units": 278,
+   "former_municipalities": 0
+  },
   "CN": {
    "name": "China",
    "official_units": 2056,
@@ -63,6 +88,16 @@
   "CO": {
    "name": "Colombia",
    "official_units": 606,
+   "former_municipalities": 0
+  },
+  "CR": {
+   "name": "Costa Rica",
+   "official_units": 105,
+   "former_municipalities": 0
+  },
+  "CI": {
+   "name": "Côte d'Ivoire",
+   "official_units": 179,
    "former_municipalities": 0
   },
   "HR": {
@@ -85,6 +120,16 @@
    "official_units": 99,
    "former_municipalities": 0
   },
+  "DO": {
+   "name": "Dominican Republic",
+   "official_units": 167,
+   "former_municipalities": 0
+  },
+  "EC": {
+   "name": "Ecuador",
+   "official_units": 123,
+   "former_municipalities": 0
+  },
   "EG": {
    "name": "Egypt",
    "official_units": 229,
@@ -94,6 +139,11 @@
    "name": "Estonia",
    "official_units": 79,
    "former_municipalities": 8
+  },
+  "ET": {
+   "name": "Ethiopia",
+   "official_units": 238,
+   "former_municipalities": 0
   },
   "FI": {
    "name": "Finland",
@@ -105,9 +155,19 @@
    "official_units": 34999,
    "former_municipalities": 360
   },
+  "GE": {
+   "name": "Georgia",
+   "official_units": 112,
+   "former_municipalities": 0
+  },
   "DE": {
    "name": "Germany",
    "official_units": 10978,
+   "former_municipalities": 0
+  },
+  "GH": {
+   "name": "Ghana",
+   "official_units": 108,
    "former_municipalities": 0
   },
   "EL": {
@@ -140,6 +200,11 @@
    "official_units": 445,
    "former_municipalities": 0
   },
+  "IR": {
+   "name": "Iran",
+   "official_units": 528,
+   "former_municipalities": 0
+  },
   "IE": {
    "name": "Ireland",
    "official_units": 166,
@@ -158,6 +223,26 @@
   "JP": {
    "name": "Japan",
    "official_units": 1979,
+   "former_municipalities": 0
+  },
+  "JO": {
+   "name": "Jordan",
+   "official_units": 89,
+   "former_municipalities": 0
+  },
+  "KZ": {
+   "name": "Kazakhstan",
+   "official_units": 268,
+   "former_municipalities": 0
+  },
+  "KE": {
+   "name": "Kenya",
+   "official_units": 225,
+   "former_municipalities": 0
+  },
+  "KW": {
+   "name": "Kuwait",
+   "official_units": 21,
    "former_municipalities": 0
   },
   "LV": {
@@ -195,6 +280,11 @@
    "official_units": 626,
    "former_municipalities": 0
   },
+  "ME": {
+   "name": "Montenegro",
+   "official_units": 65,
+   "former_municipalities": 0
+  },
   "MA": {
    "name": "Morocco",
    "official_units": 302,
@@ -210,6 +300,11 @@
    "official_units": 631,
    "former_municipalities": 0
   },
+  "NG": {
+   "name": "Nigeria",
+   "official_units": 218,
+   "former_municipalities": 0
+  },
   "MK": {
    "name": "North Macedonia",
    "official_units": 80,
@@ -219,6 +314,26 @@
    "name": "Norway",
    "official_units": 359,
    "former_municipalities": 421
+  },
+  "OM": {
+   "name": "Oman",
+   "official_units": 31,
+   "former_municipalities": 0
+  },
+  "PK": {
+   "name": "Pakistan",
+   "official_units": 320,
+   "former_municipalities": 0
+  },
+  "PA": {
+   "name": "Panama",
+   "official_units": 110,
+   "former_municipalities": 0
+  },
+  "PE": {
+   "name": "Peru",
+   "official_units": 290,
+   "former_municipalities": 0
   },
   "PH": {
    "name": "Philippines",
@@ -233,6 +348,11 @@
   "PT": {
    "name": "Portugal",
    "official_units": 3092,
+   "former_municipalities": 0
+  },
+  "QA": {
+   "name": "Qatar",
+   "official_units": 31,
    "former_municipalities": 0
   },
   "RO": {
@@ -323,6 +443,16 @@
   "US": {
    "name": "United States",
    "official_units": 21184,
+   "former_municipalities": 0
+  },
+  "UY": {
+   "name": "Uruguay",
+   "official_units": 96,
+   "former_municipalities": 0
+  },
+  "UZ": {
+   "name": "Uzbekistan",
+   "official_units": 140,
    "former_municipalities": 0
   },
   "VN": {

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SCOPES = [['world', 'World'], ['europe', 'Europe'], ['americas', 'Americas'], ['asia_pacific', 'Asia-Pacific'], ['mideast_africa', 'Middle East and Africa']];
-const CONT = { americas: ['US', 'CA', 'BR', 'MX', 'AR', 'CL', 'CO', 'UY', 'CR', 'PA'], asia_pacific: ['JP', 'KR', 'TW', 'SG', 'HK', 'AU', 'NZ', 'MY', 'ID', 'IN', 'CN', 'VN', 'TH', 'PH', 'KZ'], mideast_africa: ['IL', 'AE', 'SA', 'QA', 'MA', 'ZA', 'EG'] };   // same as build_global_rank.js
+const CONT = { americas: ['US', 'CA', 'BR', 'MX', 'AR', 'CL', 'CO', 'UY', 'CR', 'PA', 'PE', 'EC', 'DO'], asia_pacific: ['JP', 'KR', 'TW', 'SG', 'HK', 'AU', 'NZ', 'MY', 'ID', 'IN', 'CN', 'VN', 'TH', 'PH', 'KZ', 'UZ', 'PK', 'BD'], mideast_africa: ['IL', 'AE', 'SA', 'QA', 'MA', 'ZA', 'EG', 'KW', 'OM', 'BH', 'JO', 'IR', 'ET', 'KE', 'NG', 'GH', 'CI'] };   // same as build_global_rank.js
 const READY = { detailed: ['Detailed local data', 'about 40 official measures for the commune itself'], partial: ['Partial local data', 'about 20 official measures for the commune itself'], foundation: ['Municipal data', '15 to 22 official measures for the municipality'], basic: ['Regional data', 'figures mostly for the county, prefecture or region, not the town itself'] };
 
 // a dot-matrix world (the globe's look, flat): one dot per 2.5 degrees of land, drawn as zero-length round-capped lines

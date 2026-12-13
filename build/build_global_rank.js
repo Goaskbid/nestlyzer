@@ -17,13 +17,32 @@ const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '.
 const D = require(path.join(ROOT, 'src/data.js')), E = require(path.join(ROOT, 'src/engine.js'));
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/meta.json')));
 const NAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/national.json')));
+/* r37 (owner: "there is no car plant in switzerland. why is geroldswil THE place globally to place an auto plant? why did evidence lab
+   and data fail you here?"): Switzerland's "cluster" was all industry jobs within 15 km, not car making, and nothing at national
+   level said that Switzerland builds no cars. Sector evidence now comes first for sector profiles:
+   - OICA world motor vehicle production 2025 (oica.net, published April 2026) per 1,000 residents (World Bank population)
+     gives the national automotive score (log scale, 0-100); a country that builds no cars at volume cannot lead the world
+     automotive list (AUTO_NONE: no assembly plant at volume; the Netherlands is listed by OICA with 0).
+   - World Bank high-technology exports (% of manufactured exports, TX.VAL.TECH.MF.ZS) is the national sector score for
+     semiconductors, aerospace and pharmaceutical production.
+   - a cluster that is only "all industry jobs nearby" is not evidence of this sector (engine clusterProxy), so it neither
+     counts as a measured key criterion nor fills the evidence share. */
+const OICA2025 = { AT: 70900, BE: 253418, FI: 26794, FR: 1463991, DE: 4148836, IT: 474044, NL: 0, PT: 341361, ES: 2274026, SE: 251659, UK: 764715, CZ: 1452776, HU: 411776, PL: 628276, RO: 545510, SK: 1070000, SI: 61431, RS: 51417, RU: 853897, KZ: 170582, UZ: 462343, TR: 1419464, CA: 1237075, MX: 4092448, US: 10243844, AR: 490876, BR: 2644054, CO: 34546, AU: 6127, CN: 34530738, IN: 6490810, ID: 1147600, JP: 8410232, MY: 747780, PK: 190082, KR: 4102200, TH: 1455569, EG: 89570, MA: 501965, ZA: 618077 };
+const AUTO_NONE = new Set(['CH', 'LI', 'NL', 'NO', 'DK', 'IE', 'IS', 'LU', 'MT', 'CY', 'EE', 'LV', 'LT', 'IL', 'SG', 'HK', 'NZ', 'KW', 'QA', 'BH']);
+const POP = {}, HTX = {}; { const rd = (f, o, since) => { const p = path.join(ROOT, 'build/source/wdi', f); if (!fs.existsSync(p)) return; for (const ln of fs.readFileSync(p, 'utf8').split('\n').slice(1)) { const m = ln.match(/,([A-Z]{3}),(\d{4}),([-\d.eE]+)\s*$/); if (m && +m[2] >= since && (!o[m[1]] || +m[2] > o[m[1]][0])) o[m[1]] = [+m[2], +m[3]]; } }; rd('sp.pop.totl.csv', POP, 2015); rd('tx.val.tech.mf.zs.csv', HTX, 2018); }
+const ISO3_OF = (() => { const o = {}; try { const t = fs.readFileSync(path.join(ROOT, 'build/build_national.py'), 'utf8'); for (const m of t.matchAll(/'([A-Z]{2})': '([A-Z]{3})'/g)) o[m[1]] = m[2]; } catch (e) {} return o; })();
+const SECTOR = { auto: {}, hightech: {} }; { const per = {}; for (const cc of Object.keys(NAT.countries)) { const pp = POP[ISO3_OF[cc]]; if (AUTO_NONE.has(cc)) per[cc] = 0; else if (OICA2025[cc] != null && pp) per[cc] = 1000 * OICA2025[cc] / pp[1]; }
+  const mx = Math.max(...Object.values(per)); for (const cc in per) SECTOR.auto[cc] = Math.round(1000 * Math.log10(1 + per[cc]) / Math.log10(1 + mx)) / 10;
+  const hv = {}; for (const cc of Object.keys(NAT.countries)) { const h = HTX[ISO3_OF[cc]]; if (h) hv[cc] = h[1]; } const hm = Math.max(...Object.values(hv)); for (const cc in hv) SECTOR.hightech[cc] = Math.round(1000 * hv[cc] / hm) / 10; }
+const SECTOR_OF = { biz_auto: 'auto', biz_semis: 'hightech', biz_aero: 'hightech', biz_pharma_production: 'hightech' };
+const SECTOR_SPECIFIC = new Set(['biz_auto', 'biz_semis', 'biz_aero', 'biz_pharma_production', 'biz_cleantech', 'biz_energy_intensive', 'biz_port_industry', 'biz_food_processing']);
 const eng = new E(meta, {});
-const CONT = { americas: ['US', 'CA', 'BR', 'MX', 'AR', 'CL', 'CO', 'UY', 'CR', 'PA'], asia_pacific: ['JP', 'KR', 'TW', 'SG', 'HK', 'AU', 'NZ', 'MY', 'ID', 'IN', 'CN', 'VN', 'TH', 'PH', 'KZ'], mideast_africa: ['IL', 'AE', 'SA', 'QA', 'MA', 'ZA', 'EG'] };   // 2.14: the Middle East and Africa get their own scope   // 2.14: Russia, Türkiye and Georgia rank with Europe (transcontinental; most residents live in the European part or at the European border)
+const CONT = { americas: ['US', 'CA', 'BR', 'MX', 'AR', 'CL', 'CO', 'UY', 'CR', 'PA', 'PE', 'EC', 'DO'], asia_pacific: ['JP', 'KR', 'TW', 'SG', 'HK', 'AU', 'NZ', 'MY', 'ID', 'IN', 'CN', 'VN', 'TH', 'PH', 'KZ', 'UZ', 'PK', 'BD'], mideast_africa: ['IL', 'AE', 'SA', 'QA', 'MA', 'ZA', 'EG', 'KW', 'OM', 'BH', 'JO', 'IR', 'ET', 'KE', 'NG', 'GH', 'CI'] };   // 2.14: the Middle East and Africa get their own scope   // 2.14: Russia, Türkiye and Georgia rank with Europe (transcontinental; most residents live in the European part or at the European border)
 // Africa has no scope of its own yet: Morocco and South Africa rank in the world list
 const contOf = (cc) => CONT.americas.includes(cc) ? 'americas' : CONT.asia_pacific.includes(cc) ? 'asia_pacific' : CONT.mideast_africa.includes(cc) ? 'mideast_africa' : 'europe';
 // company sites: the national part of 'site fit' is labour cost for cost-driven sites and talent for skills-driven ones
 const TALENT = { biz_tech: 1, biz_lab: 1, biz_hq: 1, biz_services: 1, biz_pharma_production: 1, biz_finance: 1, biz_semis: 1, biz_aero: 1, biz_media: 1 };
-const ALPHA = { focus: 0.5,  safety: 0.6, health: 0.6, governance: 0.6, jobs: 0.5, affordability: 0.5, environment: 0.4, family: 0.4, foundation: 0.35, mobility: 0.25, freight: 0.25, tax: 0.3 };   // 2.15.30: tax gains a national part (tax take, government debt and budget balance)
+const ALPHA = { focus: 0.5,  safety: 0.6, health: 0.6, governance: 0.6, jobs: 0.5, affordability: 0.5, environment: 0.4, family: 0.4, foundation: 0.35, mobility: 0.25, freight: 0.25, tax: 0.3, cluster: 0.4 };   // r37: cluster gains a national part only for sector profiles (SECTOR_OF), from sector statistics   // 2.15.30: tax gains a national part (tax take, government debt and budget balance)
 // a country without a national figure for a category gets the median country (no gain from a gap, no penalty)
 const MED = {}; for (const ck of Object.keys(ALPHA)) { const v = Object.values(NAT.countries).map((c) => c.cats[ck]).filter((x) => x != null).sort((a, b) => a - b); if (v.length) MED[ck] = v[Math.floor(v.length / 2)]; }
 /* 2.13 business climate: what companies weigh between countries (owner's list, 1 Nov 2026) as national levels from
@@ -123,7 +142,7 @@ function pctMap(list, get) {   // mean-rank percentile across the scope
 }
 const SC = { world: () => true, europe: (p) => p.cont === 'europe', americas: (p) => p.cont === 'americas', asia_pacific: (p) => p.cont === 'asia_pacific', mideast_africa: (p) => p.cont === 'mideast_africa' };
 // r27 (owner 5 Dec: "bundles of countries like Benelux"): country groups as their own scopes, written as separate files only
-const GROUPS = { benelux: ['BE', 'NL', 'LU'], dach: ['DE', 'AT', 'CH', 'LI'], nordics: ['DK', 'FI', 'IS', 'NO', 'SE'], baltics: ['EE', 'LV', 'LT'], iberia: ['ES', 'PT'], british_isles: ['UK', 'IE'], visegrad: ['CZ', 'HU', 'PL', 'SK'], balkans: ['AL', 'BG', 'HR', 'MK', 'RO', 'RS', 'SI'], north_america: ['US', 'CA'], latin_america: ['AR', 'BR', 'CO', 'MX'], east_asia: ['CN', 'HK', 'JP', 'KR', 'TW'], southeast_asia: ['ID', 'MY', 'PH', 'SG', 'TH', 'VN'] };
+const GROUPS = { benelux: ['BE', 'NL', 'LU'], dach: ['DE', 'AT', 'CH', 'LI'], nordics: ['DK', 'FI', 'IS', 'NO', 'SE'], baltics: ['EE', 'LV', 'LT'], iberia: ['ES', 'PT'], british_isles: ['UK', 'IE'], visegrad: ['CZ', 'HU', 'PL', 'SK'], balkans: ['AL', 'BA', 'BG', 'HR', 'ME', 'MK', 'RO', 'RS', 'SI'], north_america: ['US', 'CA'], latin_america: ['AR', 'BR', 'CL', 'CO', 'CR', 'DO', 'EC', 'MX', 'PA', 'PE', 'UY'], east_asia: ['CN', 'HK', 'JP', 'KR', 'TW'], southeast_asia: ['ID', 'MY', 'PH', 'SG', 'TH', 'VN'], gulf: ['AE', 'BH', 'KW', 'OM', 'QA', 'SA'], caucasus_central_asia: ['AM', 'GE', 'KZ', 'UZ'], south_asia: ['BD', 'IN', 'PK'], africa: ['CI', 'EG', 'ET', 'GH', 'KE', 'MA', 'NG', 'ZA'] };
 for (const [g, L] of Object.entries(GROUPS)) SC[g] = (p) => L.includes(p.cc);
 const MODEL = 'world-4 (evidence-weighted place level, one entry per metro area, 2.14)';
 const res = { model: MODEL, bizClimate: { keys: BC_KEYS, mix: BC_MIX, default: BC_DEFAULT, share: BC_SHARE }, version: 4, depth: DEPTH, method: 'Two levels per category: the country\'s standing on comparable national figures (alpha) and the place\'s own score inside its country (1 - alpha); absolute measures (residents within 100 km, terrain) re-scored across the scope. Only places that meet the profile\'s requirements in their own country; at least 60% of the profile weight scored.',
@@ -155,7 +174,7 @@ for (const [sk, inScope] of Object.entries(SC)) {
        country measures it for at least a quarter of its places, a place without the figure stays ranked but does not enter
        the worldwide or continental top lists; where the country does not measure it at all, the place competes on the
        evidence its country can give and carries the discount of (1). */
-    const HAS = (p, ck) => { const G = ABSCAT[ck] ? (absP[ck] ? absP[ck].get(p.id) : p.cats[ck]) : p.cats[ck]; return G != null && isFinite(G); };
+    const HAS = (p, ck) => { if (ck === 'cluster' && SECTOR_SPECIFIC.has(k) && p.cats.clusterProxy) return false; const G = ABSCAT[ck] ? (absP[ck] ? absP[ck].get(p.id) : p.cats[ck]) : p.cats[ck]; return G != null && isFinite(G); };
     // key criteria are judged per country: a country that publishes a key figure for most of its places must have it for a
     // place to lead; a country that does not publish it at all is compared on the evidence it has (and the score discount above)
     const KEY = Object.keys(w).filter((ck) => w[ck] / tot >= 0.2), KCOV = {};
@@ -165,6 +184,8 @@ for (const [sk, inScope] of Object.entries(SC)) {
       if (SANC[p.cc]) continue;
       const NC0 = (NAT.countries[p.cc] || {}).cats || {}, NC = Object.assign({}, NC0);
       if (pr.business) NC.focus = TALENT[k] ? NC0.focus_talent : NC0.focus_cost; else delete NC.focus;
+      if (SECTOR_OF[k] && SECTOR[SECTOR_OF[k]][p.cc] != null) NC.cluster = SECTOR[SECTOR_OF[k]][p.cc];   // r37: national sector evidence
+      if (k === 'biz_auto' && AUTO_NONE.has(p.cc)) KO.add(p.id);   // r37: no car assembly at volume in this country
       let nN = 0, nD = 0, aEff = 0, gN = 0, gD = 0;
       for (const ck in w) {
         if (ABSCAT[ck]) { let G = absP[ck] ? absP[ck].get(p.id) : p.cats[ck]; if (G != null && isFinite(G)) { gN += w[ck] * G; gD += w[ck]; } continue; }

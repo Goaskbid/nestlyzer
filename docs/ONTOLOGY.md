@@ -67,6 +67,17 @@ automatically (OSM and similar, unreviewed), curated (reviewed lists such as emb
 - Cost-first profile: a profile with at least a fifth of its weight on affordability. Its cost judgement is national up to
   0.85, and places in countries with a national cost score under 30 are knocked out of worldwide and continental top lists
   (they stay ranked in their country). Implemented in build/build_global_rank.js, tested in tests/audit_r35.test.cjs.
+- Sector evidence (r37, owner: "there is no car plant in switzerland. why is geroldswil THE place globally to place an auto
+  plant?"): sector profiles (cars, chips, aircraft, medicines, clean tech, heavy and port industry, food) take national sector
+  statistics as the national part of their cluster (OICA vehicle production per resident for cars; high-technology exports for
+  chips, aircraft and medicines). A country without car assembly at volume cannot lead the world automotive list. A cluster
+  that is only "all industry jobs nearby" counts half its distance from the middle and is not evidence of the sector.
+- Research university (r37): a member of a national or regional research-university association (AAU, U15, Russell Group,
+  Group of Eight, LERU, C9, Japan's seven national universities) or a national flagship; a point on every map (layer
+  "Research universities"); data/universities.json; placed at its ROR location or its city, never guessed.
+- Country set (r37): 89 countries; added on 13 Dec 2026 from the owner's rule "brics, the extended golden billion, countries
+  that attract much fdi, commercially interesting and interesting to map": UY CL PE EC CR PA DO, QA KW OM BH JO, KZ UZ GE AM,
+  ET KE NG GH CI, IR (sanctioned: own ranking only), BD PK, ME BA.
 - Evidence share (r36 build, owner: "nothing can score without at least some evidence it deserves its score"): the part of a
   profile's weight measured for the place (a national-only figure counts half). The cross-country score keeps
   0.5 + 0.5 x evidence share of its distance from 50; below 0.75 the place stays ranked but leaves the world top lists.

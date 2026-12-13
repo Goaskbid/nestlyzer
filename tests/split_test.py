@@ -51,7 +51,8 @@ for r in rel:
             meta_cc.append(cc)
             if not (v.get('c') and v['c'].get('rows')):
                 check(False, 'country data without places: ' + cc)
-check(len(meta_cc) == 63 and len(set(meta_cc)) == 63, f'{len(set(meta_cc))} countries in {sum(r.startswith("nzdata-p-") for r in rel)} data files ({ngrp} group packs for the small countries)')
+NMC = len(json.load(open(os.path.join(ROOT if 'ROOT' in globals() else os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data/meta.json')))['countries'])   # r37: count from meta, not typed
+check(len(meta_cc) == NMC and len(set(meta_cc)) == NMC, f'{len(set(meta_cc))} countries in {sum(r.startswith("nzdata-p-") for r in rel)} data files ({ngrp} group packs for the small countries)')
 
 
 class Q(http.server.SimpleHTTPRequestHandler):

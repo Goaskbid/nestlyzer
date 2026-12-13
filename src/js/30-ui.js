@@ -101,7 +101,7 @@ function openCountryPicker() {
   openModal('Which country?', '<div class="cpick">' + countryGroups().map(function (g) { return '<h4>' + esc(g[0]) + '</h4><div class="cpgrid">' + g[1].map(function (c) { return '<button type="button" class="cpi" data-pickcc="' + c.cc + '" aria-pressed="' + (c.cc === S.cc) + '">' + flagImg(c.cc, 18) + '<span>' + esc(c.name) + '</span></button>'; }).join('') + '</div>'; }).join('') + '</div>');
 }
 /* countries by continent; Switzerland first in Europe */
-var CONTINENTS = [['North America', ['CA', 'MX', 'US']], ['Central America', ['CR', 'PA']], ['South America', ['AR', 'BR', 'CL', 'CO', 'UY']], ['Asia', ['CN', 'HK', 'IN', 'ID', 'JP', 'KZ', 'MY', 'PH', 'KR', 'SG', 'TW', 'TH', 'VN']], ['Oceania', ['AU', 'NZ']], ['Middle East', ['IL', 'QA', 'SA', 'AE']], ['Africa', ['EG', 'MA', 'ZA']]];
+var CONTINENTS = [['North America', ['CA', 'MX', 'US']], ['Central America and the Caribbean', ['CR', 'DO', 'PA']], ['South America', ['AR', 'BR', 'CL', 'CO', 'EC', 'PE', 'UY']], ['Asia', ['BD', 'CN', 'HK', 'IN', 'ID', 'JP', 'KZ', 'MY', 'PK', 'PH', 'KR', 'SG', 'TW', 'TH', 'UZ', 'VN']], ['Oceania', ['AU', 'NZ']], ['Middle East', ['BH', 'IR', 'IL', 'JO', 'KW', 'OM', 'QA', 'SA', 'AE']], ['Africa', ['CI', 'EG', 'ET', 'GH', 'KE', 'MA', 'NG', 'ZA']]];
 function countryGroups() {
   var all = META.countries.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }), used = {};   // (2.15: no country pinned first)
   var out = CONTINENTS.map(function (g) { return [g[0], all.filter(function (c) { if (g[1].indexOf(c.cc) < 0) return false; used[c.cc] = 1; return true; })]; }).filter(function (g) { return g[1].length; });

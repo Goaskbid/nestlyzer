@@ -1,7 +1,7 @@
 {
  "site": "https://nestlyzer.com",
  "version": "2.15.30",
- "scope": "Nestlyzer ranks 145,532 places in 63 countries for 42 profiles (26 households and 16 business sites), from public statistics, maps and registers. Every ranking shows the figures behind it.",
+ "scope": "Nestlyzer ranks 149,887 places in 89 countries for 42 profiles (26 households and 16 business sites), from public statistics, maps and registers. Every ranking shows the figures behind it.",
  "categories": [
   {
    "name": "Find where you fit",
@@ -10,7 +10,7 @@
      "name": "Profile rankings",
      "description": "Rank every place in a country for one of 26 household profiles, such as young families, students, retirees or remote workers.",
      "status": "available",
-     "coverage": "63 countries, 145,532 places",
+     "coverage": "89 countries, 149,887 places",
      "since": "2026-11",
      "link": "/#/explore?cc=CH&p=young_family"
     },
@@ -26,7 +26,7 @@
      "name": "Worldwide search",
      "description": "Compare the best places for a profile across all countries in one list.",
      "status": "available",
-     "coverage": "63 countries",
+     "coverage": "89 countries",
      "since": "2026-11",
      "link": "/world/"
     },
@@ -63,7 +63,7 @@
      "name": "Business site profiles",
      "description": "16 profiles for business locations, from logistics hubs and data centres to research sites, scored on labour market reach, transport, power prices and costs.",
      "status": "available",
-     "coverage": "63 countries",
+     "coverage": "89 countries",
      "since": "2026-11",
      "link": "/business/"
     },
@@ -100,7 +100,7 @@
      "name": "Atlas Explorer",
      "description": "A hexagon atlas of every country: switch between 281 measures, apply a profile, filter, compare up to four places and share the exact view.",
      "status": "available",
-     "coverage": "63 countries and a world view",
+     "coverage": "89 countries and a world view",
      "since": "2026-11-30",
      "link": "/atlas/explorer/"
     },
@@ -182,9 +182,9 @@
   }
  ],
  "coverage": {
-  "places": 145532,
-  "countries": 63,
-  "residents": 3043063477,
+  "places": 149887,
+  "countries": 89,
+  "residents": 3454578141,
   "household_profiles": 26,
   "business_profiles": 16,
   "measures": 281,
@@ -764,6 +764,12 @@
    "url": "https://nestlyzer.com/argentina/"
   },
   {
+   "code": "AM",
+   "name": "Armenia",
+   "places": 251,
+   "url": "https://nestlyzer.com/armenia/"
+  },
+  {
    "code": "AU",
    "name": "Australia",
    "places": 2034,
@@ -776,10 +782,28 @@
    "url": "https://nestlyzer.com/austria/"
   },
   {
+   "code": "BH",
+   "name": "Bahrain",
+   "places": 11,
+   "url": "https://nestlyzer.com/bahrain/"
+  },
+  {
+   "code": "BD",
+   "name": "Bangladesh",
+   "places": 125,
+   "url": "https://nestlyzer.com/bangladesh/"
+  },
+  {
    "code": "BE",
    "name": "Belgium",
    "places": 581,
    "url": "https://nestlyzer.com/belgium/"
+  },
+  {
+   "code": "BA",
+   "name": "Bosnia and Herzegovina",
+   "places": 226,
+   "url": "https://nestlyzer.com/bosnia-and-herzegovina/"
   },
   {
    "code": "BR",
@@ -800,6 +824,12 @@
    "url": "https://nestlyzer.com/canada/"
   },
   {
+   "code": "CL",
+   "name": "Chile",
+   "places": 278,
+   "url": "https://nestlyzer.com/chile/"
+  },
+  {
    "code": "CN",
    "name": "China",
    "places": 2056,
@@ -810,6 +840,18 @@
    "name": "Colombia",
    "places": 606,
    "url": "https://nestlyzer.com/colombia/"
+  },
+  {
+   "code": "CR",
+   "name": "Costa Rica",
+   "places": 105,
+   "url": "https://nestlyzer.com/costa-rica/"
+  },
+  {
+   "code": "CI",
+   "name": "Côte d'Ivoire",
+   "places": 179,
+   "url": "https://nestlyzer.com/cote-d-ivoire/"
   },
   {
    "code": "HR",
@@ -836,6 +878,18 @@
    "url": "https://nestlyzer.com/denmark/"
   },
   {
+   "code": "DO",
+   "name": "Dominican Republic",
+   "places": 167,
+   "url": "https://nestlyzer.com/dominican-republic/"
+  },
+  {
+   "code": "EC",
+   "name": "Ecuador",
+   "places": 123,
+   "url": "https://nestlyzer.com/ecuador/"
+  },
+  {
    "code": "EG",
    "name": "Egypt",
    "places": 229,
@@ -846,6 +900,12 @@
    "name": "Estonia",
    "places": 79,
    "url": "https://nestlyzer.com/estonia/"
+  },
+  {
+   "code": "ET",
+   "name": "Ethiopia",
+   "places": 238,
+   "url": "https://nestlyzer.com/ethiopia/"
   },
   {
    "code": "FI",
@@ -860,10 +920,22 @@
    "url": "https://nestlyzer.com/france/"
   },
   {
+   "code": "GE",
+   "name": "Georgia",
+   "places": 112,
+   "url": "https://nestlyzer.com/georgia/"
+  },
+  {
    "code": "DE",
    "name": "Germany",
    "places": 10978,
    "url": "https://nestlyzer.com/germany/"
+  },
+  {
+   "code": "GH",
+   "name": "Ghana",
+   "places": 108,
+   "url": "https://nestlyzer.com/ghana/"
   },
   {
    "code": "EL",
@@ -902,6 +974,12 @@
    "url": "https://nestlyzer.com/indonesia/"
   },
   {
+   "code": "IR",
+   "name": "Iran",
+   "places": 528,
+   "url": "https://nestlyzer.com/iran/"
+  },
+  {
    "code": "IE",
    "name": "Ireland",
    "places": 166,
@@ -924,6 +1002,30 @@
    "name": "Japan",
    "places": 1979,
    "url": "https://nestlyzer.com/japan/"
+  },
+  {
+   "code": "JO",
+   "name": "Jordan",
+   "places": 89,
+   "url": "https://nestlyzer.com/jordan/"
+  },
+  {
+   "code": "KZ",
+   "name": "Kazakhstan",
+   "places": 268,
+   "url": "https://nestlyzer.com/kazakhstan/"
+  },
+  {
+   "code": "KE",
+   "name": "Kenya",
+   "places": 225,
+   "url": "https://nestlyzer.com/kenya/"
+  },
+  {
+   "code": "KW",
+   "name": "Kuwait",
+   "places": 21,
+   "url": "https://nestlyzer.com/kuwait/"
   },
   {
    "code": "LV",
@@ -968,6 +1070,12 @@
    "url": "https://nestlyzer.com/mexico/"
   },
   {
+   "code": "ME",
+   "name": "Montenegro",
+   "places": 65,
+   "url": "https://nestlyzer.com/montenegro/"
+  },
+  {
    "code": "MA",
    "name": "Morocco",
    "places": 302,
@@ -986,6 +1094,12 @@
    "url": "https://nestlyzer.com/new-zealand/"
   },
   {
+   "code": "NG",
+   "name": "Nigeria",
+   "places": 218,
+   "url": "https://nestlyzer.com/nigeria/"
+  },
+  {
    "code": "MK",
    "name": "North Macedonia",
    "places": 80,
@@ -996,6 +1110,30 @@
    "name": "Norway",
    "places": 359,
    "url": "https://nestlyzer.com/norway/"
+  },
+  {
+   "code": "OM",
+   "name": "Oman",
+   "places": 31,
+   "url": "https://nestlyzer.com/oman/"
+  },
+  {
+   "code": "PK",
+   "name": "Pakistan",
+   "places": 320,
+   "url": "https://nestlyzer.com/pakistan/"
+  },
+  {
+   "code": "PA",
+   "name": "Panama",
+   "places": 110,
+   "url": "https://nestlyzer.com/panama/"
+  },
+  {
+   "code": "PE",
+   "name": "Peru",
+   "places": 290,
+   "url": "https://nestlyzer.com/peru/"
   },
   {
    "code": "PH",
@@ -1014,6 +1152,12 @@
    "name": "Portugal",
    "places": 3092,
    "url": "https://nestlyzer.com/portugal/"
+  },
+  {
+   "code": "QA",
+   "name": "Qatar",
+   "places": 31,
+   "url": "https://nestlyzer.com/qatar/"
   },
   {
    "code": "RO",
@@ -1122,6 +1266,18 @@
    "name": "United States",
    "places": 21184,
    "url": "https://nestlyzer.com/united-states/"
+  },
+  {
+   "code": "UY",
+   "name": "Uruguay",
+   "places": 96,
+   "url": "https://nestlyzer.com/uruguay/"
+  },
+  {
+   "code": "UZ",
+   "name": "Uzbekistan",
+   "places": 140,
+   "url": "https://nestlyzer.com/uzbekistan/"
   },
   {
    "code": "VN",

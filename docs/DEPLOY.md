@@ -39,5 +39,47 @@ The cleanup workflow keeps the zips of the newest three releases. To roll back, 
 workflows rebuild and publish it; `VERSION.txt` then names the previous tag.
 
 ## Cloudflare (prepared, not live)
-`cloudflare/` holds the prepared Worker and its tests; the current host stays GitHub Pages until the owner approves a
-switch. Nothing in this guide changes DNS.
+`cloudflare/` holds everything for the move; the host stays GitHub Pages until the owner approves the switch. Nothing in
+this guide changes DNS by itself, and GitHub Pages keeps publishing every release whatever happens on Cloudflare.
+
+**Plan: Cloudflare Free (r38, owner: free where it suffices).** A Worker version on the Free plan holds at most 20,000
+static files; the site has about 33,000. `cloudflare/split.mjs` splits the published site by URL path into three
+assets-only Workers (`cloudflare/split.json`): `nestlyzer-rankings` (/rankings/), `nestlyzer-places` (/places/ and the
+five largest country trees) and `nestlyzer` (everything else), each kept under 18,000 files. No Worker script runs, so
+there is no request quota, no CPU limit and no bill; Cloudflare serves the files directly. Every file keeps its URL and its
+bytes. `cloudflare/test-split.mjs` proves that each file sits in the Worker its route sends it to, and
+`tests/cloudflare_deploy_check.sh` (a step of the release gate) runs all three on Cloudflare's own runtime: identical
+pages, slash redirects, 404s and security headers. If the site outgrows the split, add a prefix to `split.json`; the
+paid single-Worker variant (`pack.mjs`, `worker.js`) stays ready behind the repository variable `NZ_CLOUDFLARE_PLAN = paid`.
+
+**The switch, when approved (in this order):**
+1. Cloudflare: create a free account, "Add a domain" nestlyzer.com, Free plan, keep the imported DNS records.
+2. At the domain registrar: replace the two nameservers with the two Cloudflare shows (the only DNS change).
+3. Cloudflare: create an API token from the template "Edit Cloudflare Workers"; note the account ID.
+4. GitHub (repository settings, Secrets and variables, Actions): secrets `CLOUDFLARE_API_TOKEN` and
+   `CLOUDFLARE_ACCOUNT_ID`; add `cloudflare/nz-cloudflare.yml` as `.github/workflows/nz-cloudflare.yml`.
+   The next release then also deploys to the three workers.dev addresses for checking.
+5. When the workers.dev copies check out: set the nestlyzer.com DNS records to Proxied (orange cloud) and the repository
+   variable `NZ_CLOUDFLARE_DOMAIN = on`. The next release adds the nestlyzer.com routes (the Workers answer in front of the
+   GitHub Pages records); GitHub Pages stays as the fallback until the owner retires it.
+
+**Protection after the switch (Cloudflare dashboard, all free; r38 IP audit, 14 Dec 2026).** Nestlyzer has no origin
+server: the files sit in the Workers, so there is no server address to hide. The only ways around Cloudflare are the
+workers.dev copies and the GitHub Pages copy; the first is closed by the live build, the second by the last step here.
+1. SSL/TLS: Full (strict); Edge Certificates: Always Use HTTPS on; DNS: DNSSEC on (then add the DS record at the registrar).
+2. `www.nestlyzer.com`: a proxied record plus one Redirect Rule `www.nestlyzer.com/*` to `https://nestlyzer.com/${1}` (301).
+3. Security: Block AI training bots (matches the TDM reservation the site already declares); leave Bot Fight Mode off
+   (it can challenge partner embeds and uptime checks). Search engine crawlers stay allowed.
+4. Rate limiting (the Free plan's one rule): path starts with `/data/`, more than 300 requests in 10 seconds from one IP,
+   block for 10 seconds. A visitor's browser needs far fewer; scrapers that pull every data file are slowed down.
+5. Leave off anything that rewrites pages (Email Obfuscation, Rocket Loader, HTML minification): the files are already
+   minified, and rewriting would break the service worker's checks and the embeds.
+6. API token: the "Edit Cloudflare Workers" template, this account only, stored only as the GitHub secret.
+7. After a week without problems on Cloudflare: remove the custom domain under GitHub, Settings, Pages (or make the
+   repository private, which switches Pages off on GitHub Free). Until then GitHub Pages is the fallback, and its copy
+   (on GitHub's shared addresses) shows exactly the same public files.
+
+What stays public by design: every page, the data files the app reads (place measures, rankings, embeds, CSV downloads)
+and the browser scoring engine with its weights (live re-ranking and custom weights run in the visitor's browser; it is
+minified and carries the copyright notice, but browser code can always be read). Build scripts, collection files,
+audit worksheets, tests and docs never reach the published site (`build/public.mjs` copies an allowlist).

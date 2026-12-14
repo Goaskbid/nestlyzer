@@ -41,6 +41,15 @@ for (const f of fs.readdirSync(ROOT)) if (/^sitemap(-[a-z0-9-]+)?\.xml$/.test(f)
     const r=await terser.minify(src,{ecma:2020,compress:false,mangle:true,format:{comments:false}});
     if(r.code&&r.code.length<src.length){fs.writeFileSync(p,r.code);mins++;saved+=src.length-r.code.length;}}
   console.log('Engine protection: minified '+mins+' scripts, '+saved+' bytes of comments and spacing removed'); }
+// r38 (IP audit, owner 14 Dec 2026): the published meta.json drops build-time bookkeeping that no browser code reads
+// (internal audit notes, location-match statistics, dormant-profile lists, prepared-not-live notes, lottery leftovers).
+// Keys are removed only if no shipped script names them; tests/audit_r38.test.cjs checks both conditions.
+export const META_INTERNAL = { top: ['auditSummary', 'locationStats', 'v28', 'nuts1'], config: ['selfFitDefault', 'swissLotteryWeights', 'accessCentres', 'bizDormant', 'hhDormant', 'historicalTaxExcluded', 'semanticIntegrityNote'] };
+{ const mp=path.join(OUT,'data/meta.json'); if(fs.existsSync(mp)){const m=JSON.parse(fs.readFileSync(mp,'utf8'));let k=0;
+    for(const x of META_INTERNAL.top)if(x in m){delete m[x];k++;} for(const x of META_INTERNAL.config)if(m.config&&x in m.config){delete m.config[x];k++;}
+    fs.writeFileSync(mp,JSON.stringify(m));console.log('Internal metadata: '+k+' build-only keys left out of the published meta.json');}
+  // a vendor library's pointer to a source map that is not shipped (avoids a 404 and a devtools hint)
+  for(const f of ['vendor/maplibre-gl.js']){const p=path.join(OUT,f);if(fs.existsSync(p)){const s=fs.readFileSync(p,'utf8'),t=s.replace(/\n?\/\/# sourceMappingURL=\S+\s*$/,'');if(t!==s)fs.writeFileSync(p,t);}} }
 // Lossless footprint pass on the deployment copy. Raw data and authored source are untouched.
 const registryFile=path.join(ROOT,'.cache/seo/pages.json');
 if(!fs.existsSync(registryFile))throw Error('Complete generated-page registry is required');

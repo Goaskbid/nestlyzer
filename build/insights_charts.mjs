@@ -116,7 +116,15 @@ export function charts({ esc, fmt }) {
       const sdx = Math.max(1e-9, quant(P.map((p) => p.x), 0.9) - quant(P.map((p) => p.x), 0.1)), sdy = Math.max(1e-9, quant(P.map((p) => p.y), 0.9) - quant(P.map((p) => p.y), 0.1));
       const sc = (p) => (R ? 1 : -1) * (p.x - mx) / sdx + (T ? 1 : -1) * (p.y - my) / sdy;
       const g = P.filter(inG).sort((a, b) => sc(b) - sc(a)), b = P.filter(inB).sort((a, b2) => sc(a) - sc(b2));
-      return `${g.length} of ${P.length} ${unit} sit in the green corner, better than the middle on both counts` + (g[0] ? `, led by ${nm(g[0])}${g[1] ? ' and ' + nm(g[1]) : ''}` : '') + `; ${b.length} sit in the red corner` + (b[0] ? `, ${nm(b[0])} furthest out` : '') + '.';
+      /* r38 (owner: "less robotic voice here AND ADD EVIDENCE"): name the cases with their own two figures instead of
+         counting corners, so every claim carries the numbers behind it */
+      const lab = (s, l) => { s = plain(s || l || '').replace(/\s*\(.*?\)/g, '').replace(/,\s*%$/, '').trim(); return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
+      const xs = lab(o.xlS, o.xl), ys = lab(o.ylS, o.yl), two = (p) => `${esc(xs)} ${esc(plain(o.xfmt(p.x)))}, ${esc(ys)} ${esc(plain(o.yfmt(p.y)))}`;
+      const out = [];
+      if (g[0]) out.push(`${nm(g[0])} does best on both (${two(g[0])})` + (g[1] ? `, with ${nm(g[1])} close behind.` : '.'));
+      if (b[0]) out.push(`${nm(b[0])} is furthest behind (${two(b[0])}).`);
+      out.push(`Of the ${P.length} ${unit} with both figures, ${g.length} beat the median on both and ${b.length} fall short on both.`);
+      return out.join(' ');
     }
     return '';
   }

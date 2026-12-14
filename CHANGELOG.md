@@ -3,6 +3,76 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-13: v2.15.30-r38
+
+Owner, 13 December ("less robotic voice here AND ADD EVIDENCE"; "not so much empty shit areas"; "explain in the startup screen in
+1-2 easy lines why we are best"; "atlas maps still feel ugly and boring, add more beauty and more tile variety"; "help first time
+users with a guide. it needs to be much easier"; the r37 deploy stopped on 19 missing flag images and went out as r37b):
+
+- Insights, chart of the day: no "Why it matters." / "What the chart shows." labels; the reading names the leading and trailing
+  country with their own two figures, and an evidence line names the sources with a link to the full table and method. Scatter
+  readings on every chart page use the same voice. The family chart caption backs its claim with a named country and its numbers
+  (Italy: childcare law 75 of 100, 41% of women in work) instead of an unsupported sentence. The decade box links are cells, not pills.
+- Hex maps (owner: "never these holes again"): every land cell inside a country is drawn for its nearest place (a Voronoi
+  split; enclosed gaps of any size fill outward from their rim), so sparse areas such as Nevada or central Russia have no holes,
+  no empty slabs and no 300 km hexagons; only the neighbours' land outside the country is hatched ground.
+- Atlas tiles: relief from each place's altitude (light from the north-west) and a faint mosaic on flat land, at most 14 %
+  lighter or darker, so the colour is still the figure.
+- Start screen: one "Why Nestlyzer?" line (places and countries from FACTS), and a three-step guide for first visits that hides
+  after "Got it" or the first search. The start choices (who is moving, mode) are cells instead of pills.
+- Business sites (owner, 13 Dec: "add a profile for a fast food chain restaurant and a shop ..."; "an assessment of crowding and
+  local competition"; "keep only profiles that are well covered by what we do"; "growth matters and safety"; "it must be working
+  globally or we leave it"; "high street location makes sense and you can be very selective ... more like gucci and luxury
+  retail"; "retail park is also interesting but growth weighted ... we have logistics covered"; "focus on businesses and
+  industries with frequent standort decision making challenges ... where the engine fits"; "differentiate labour and capital
+  intensive manufacturing"):
+  - Luxury high-street location (new "Retail" group): only the place holding its market's most expensive retail street
+    qualifies, from one global survey (Cushman & Wakefield, Main Streets Across the World 2025, 50 markets; 49 placed, Ho Chi Minh
+    City's District 1 is not in the place list; Shanghai, Toronto and São Paulo go to the district that holds the street,
+    because their whole-city entries are not ranked). Places without a prime street are excluded, not "unknown". The street's
+    rank counts half and is compared across countries as one survey; then city scale, prosperity, a hub airport, safety and
+    the financial centre. World list: Westminster, Zurich, Hong Kong, Manhattan, Singapore (Orchard), Sydney, Milan, Paris,
+    Seoul, Tokyo (Ginza), Dubai ...
+  - Retail park or big-box store: growth leads (25 %; between countries the country's growth momentum), with local competition
+    and crowding.
+  - Manufacturing split: the former profile is now capital-intensive manufacturing (skills, the industry cluster, freight,
+    flat land; national talent instead of wage cost); labour-intensive manufacturing is new (a large, growing workforce at fair
+    cost, freight, land; living and land cost carries a quarter of the weight, so expensive suburbs no longer lead it).
+  - New measures for every place in 89 countries: local competition (gravity model of retail trade areas plus rival centres;
+    UK outlet counts where published) and crowding (residents per km² within 10 km).
+  - Not offered: fast food, café, business hotel, wholesale (logistics covers it), mass-market shops (growth per place is
+    published in 29 of 89 countries, crime per place in 6, footfall nowhere).
+  - Bespoke site profile (office, production or shop): a visitor weights every need and chooses their own must-haves;
+    shareable by link, never changes a standard profile.
+  - Clinic: the need "an older population" is now "a growing population" (the category measures growth).
+- Cloudflare, ready on the Free plan (owner: "make ready for cloudflare migration"): `cloudflare/split.mjs` splits the published
+  site by URL path into three assets-only Workers, each under the Free plan's 20,000-file limit (rankings 8,651, places and the
+  five largest country trees 12,560, the rest 11,845 files); no script, so no request quota, no CPU limit and no cost. Every
+  file keeps its URL and bytes. Tested in the release gate on Cloudflare's runtime (identical pages, slash redirects, 404s,
+  security headers) and by a unit test; the workflow deploys the three Workers (the paid single-Worker variant stays behind
+  `NZ_CLOUDFLARE_PLAN = paid`); docs/DEPLOY.md lists the switch in five steps. GitHub Pages keeps publishing every release.
+- IP and exposure audit (owner, 14 Dec 2026): no keys, tokens, private addresses or source maps in the published site (checked).
+  The live Cloudflare build now has no workers.dev or preview address, so nothing bypasses nestlyzer.com; the preview copy is
+  noindex. The published `meta.json` leaves out 11 build-only keys no browser code reads (old audit notes, location-match
+  statistics, dormant-profile lists, prepared-not-live notes); the vendor map library no longer points to a missing source map.
+  The scoring engine and its weights stay in the browser on purpose (live re-ranking and custom weights need them there).
+  Pages no longer name internal build-script paths (site integrity now checks for them). The preview copy keeps every security header (checked on all three Workers).
+- Text audit, second part: source references read title first with the table code in brackets; one internal research note
+  in the Evidence Lab rewritten in plain words.
+- Disclaimers at the end (owner): the advice notice now closes every page instead of opening it; in the app it sits under the
+  results list.
+- Text audit (owner: "audit the entire text and content and remove bullshit, repetition, internal messages, errors, ai slop"):
+  one advice notice per page (the footer's separate "minimum disclosure" and the data line's "decision aids" sentence merged into
+  it); place pages name their best profiles once (the second "where it shines" sentence is gone); "In Switzerland terms that is
+  the densest tenth" reads as plain English; country names take "the" after a preposition ("in the United States", "across
+  the Netherlands") on every page; ranking titles say who they are for ("for young families"); internal labels replaced
+  ("Swiss input module", "Regional overview ... modelled indicators", "Model v2; data 2026.10.10", "Loading the stored audit");
+  a slogan sentence removed. Scan of 2,500 random pages plus all hub pages: no AI filler phrases found beyond place names.
+- Insights hub (owner: "add more text in the cards ... varied, human-like ... and more text in the insights section"): each
+  card adds what its own chart found, with names and numbers, and every theme opens with a short written introduction.
+- Packing: the release zip now carries every tracked flag, icon and vendor file, and packing stops if the zip alone cannot build
+  and publish (r37 shipped without 19 flags).
+
 ## 2026-12-13: v2.15.30-r37
 
 Owner, 13 December night ("add uruguay and other countries ... brics, the extended golden billion, countries that attract much

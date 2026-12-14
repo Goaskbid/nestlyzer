@@ -1,8 +1,8 @@
 /* Guided profile builder (part of the lazy module /assets/more.js; the app keeps small stubs in src/js/60-builder.js) (restored legacy questions + target countries, plus v2 extras and weight fine-tuning) */
 var BSTATE = null, BWEIGHTS = null;
 var BNOTE = '';
-function openBuilder() {
-  if (isBizKey(S.profile)) return openBusinessPriority();
+function openBuilder(bespoke) {
+  if (isBizKey(S.profile) || bespoke) return openBusinessPriority(bespoke);
   var B = META.config.builder;
   BSTATE = S.builder ? JSON.parse(JSON.stringify(S.builder)) : JSON.parse(JSON.stringify(B.defaults));
   BSTATE.targets = [S.cc].concat((BSTATE.targets || []).filter(function (c) { return c !== S.cc; }));
@@ -101,14 +101,28 @@ function builderInput(t) {
 }
 
 /* Business editor. No household questionnaire and no mutation of standard weights. */
-var BUSINESS_DRAFT = null;
-function openBusinessPriority() {
+var BUSINESS_DRAFT = null, BUSINESS_MUST = [], BUSINESS_STD = null;
+/* r38 (owner: "allow for bespoke b2b profile generator"): the editor either adjusts a standard profile or builds a bespoke one
+   from scratch for an office, production or shop site: every need of that kind gets a slider and the visitor picks their own
+   must-haves. Standard profiles are never changed. */
+var BESPOKE_KINDS = [['biz_bespoke_office', 'Office or service site'], ['biz_bespoke_industrial', 'Production or logistics site'], ['biz_bespoke_retail', 'Shop or restaurant']];
+function bizDraft(baseId, weights, must) { BUSINESS_DRAFT = window.NZBusinessPriority.create(ENGINE.profiles, baseId, weights || ENGINE.profiles[baseId].weights, ENGINE.profiles[baseId].bespoke ? (must || []) : undefined); BUSINESS_MUST = (BUSINESS_DRAFT.must || []).slice(); }
+function openBusinessPriority(bespoke) {
   var existing = S.profile === 'biz_custom_fit' ? S.businessScenario : null;
   var baseId = existing ? existing.baseProfile : S.profile;
-  BUSINESS_DRAFT = window.NZBusinessPriority.create(ENGINE.profiles, baseId,
-    existing ? existing.weights : ENGINE.profiles[baseId].weights);
+  if (!ENGINE.profiles[baseId] || !ENGINE.profiles[baseId].business) baseId = (META.config.bizOrder || [])[0];
+  if (!ENGINE.profiles[baseId].bespoke) BUSINESS_STD = baseId; else if (!BUSINESS_STD) BUSINESS_STD = (META.config.bizOrder || [])[0];
+  if (bespoke && !ENGINE.profiles[baseId].bespoke) { bizDraft(BESPOKE_KINDS[0][0]); }
+  else bizDraft(baseId, existing ? existing.weights : null, existing && existing.must);
   openModal('Business priorities', '<div id="nz-business-editor"></div>');
   renderBusinessPriority();
+}
+function bespokeHTML(base) {
+  var opts = base.mustOptions || [];
+  return '<h3 class="bpm-h">Must-haves</h3><p class="bpi">Tick what a place must have; places that fail are left out, places without the figure are flagged.</p>' + opts.map(function (o) {
+    var cur = BUSINESS_MUST.filter(function (m) { return m.k === o.k; })[0], on = !!cur, v = cur ? cur.v : o.def;
+    return '<div class="bpm"><label><input type="checkbox" data-bizmust="' + esc(o.k) + '"' + (on ? ' checked' : '') + '> ' + esc(o.label.split('{v}')[0]) + '</label><input type="number" inputmode="numeric" min="' + o.min + '" max="' + o.max + '" step="1" value="' + v + '" data-bizmustv="' + esc(o.k) + '" aria-label="' + esc(o.label.replace('{v}', '…')) + ' value"' + (on ? '' : ' disabled') + '><span>' + esc(o.label.split('{v}')[1] || '') + '</span></div>';
+  }).join('');
 }
 function renderBusinessPriority() {
   var host = $('#nz-business-editor'); if (!host || !BUSINESS_DRAFT) return;
@@ -116,9 +130,11 @@ function renderBusinessPriority() {
   // 2.15.27: a clear, visual editor. Each priority shows its share of the whole as a percentage and a coloured segment
   // in one bar on top, so the effect of a slider is visible at once.
   var keys = Object.keys(base.weights), COL = ['#0f766e', '#d97706', '#2563eb', '#7c3aed', '#be123c', '#4d7c0f', '#0369a1', '#a16207', '#475569', '#c026d3'];
-  host.innerHTML = '<p class="bpi">Based on <b>' + esc(base.name) + '</b>. Move a slider to say how much a need matters to you; the bar shows how your search is now split. Site requirements (permits, utilities) still apply.</p>' +
+  var tabs = '<div class="bpk" role="group" aria-label="Start from"><button type="button" data-bizbase="' + esc(BUSINESS_STD || '') + '" aria-pressed="' + !base.bespoke + '">Adjust ' + esc((ENGINE.profiles[BUSINESS_STD] || {}).name || 'a standard profile') + '</button>' + BESPOKE_KINDS.map(function (b) { return '<button type="button" data-bizbase="' + b[0] + '" aria-pressed="' + (d.baseProfile === b[0]) + '">Bespoke: ' + esc(b[1]) + '</button>'; }).join('') + '</div>';
+  host.innerHTML = tabs + (base.bespoke ? '<p class="bpi">Your own <b>' + esc(base.name.replace(/^Bespoke /, '')) + '</b> profile. Move a slider for each need, then pick your must-haves below.</p>' : '<p class="bpi">Based on <b>' + esc(base.name) + '</b>. Move a slider to say how much a need matters to you; the bar shows how your search is now split. Site requirements (permits, utilities) still apply.</p>') +
     '<div class="bpbar" aria-hidden="true">' + keys.map(function (k, i) { return '<i data-bpseg="' + esc(k) + '" style="background:' + COL[i % COL.length] + ';flex-grow:' + d.weights[k] + '"></i>'; }).join('') + '</div>' +
     keys.map(function (k, i) { var pc = total ? Math.round(d.weights[k] / total * 100) : 0; return '<div class="wsl" style="--c:' + COL[i % COL.length] + '"><label for="bp-' + esc(k) + '"><span class="dot"></span>' + esc(shortCat(k)) + '<small>' + esc(catLabel(k).replace(/^[^(]*\(?/, '').replace(/\)$/, '')) + '</small></label><input id="bp-' + esc(k) + '" type="range" min="0" max="100" step="1" data-bizweight="' + esc(k) + '" value="' + d.weights[k] + '" style="--p:' + d.weights[k] + '%"><output aria-label="Share of the search">' + pc + '%</output></div>'; }).join('') +
+    (base.bespoke ? bespokeHTML(base) : '') +
     '<p id="nz-biz-status" role="status" class="small muted">Your priorities are kept on this device, so they are here when you come back. Missing data stays missing; a higher priority adds no data.</p>' +
     '<div class="actions"><button type="button" class="btn btn-sun" data-bizapply>Use these priorities</button><button type="button" class="btn" data-bizreset>Reset to standard</button><button type="button" class="btn" data-bizshare>Copy scenario link</button></div>';
   if (!document.getElementById('bp-css')) { var st = document.createElement('style'); st.id = 'bp-css'; st.textContent =
@@ -127,10 +143,14 @@ function renderBusinessPriority() {
     '#nz-business-editor output{font:700 15px/1 var(--font-display);text-align:right;color:var(--c)}' +
     '#nz-business-editor input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}#nz-business-editor input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--c) var(--p),var(--line) var(--p))}#nz-business-editor input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--c) var(--p),var(--line) var(--p))}' +
     '#nz-business-editor input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 1px 4px rgba(0,0,0,.25)}#nz-business-editor input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--c)}#nz-business-editor input[type=range]:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:6px}' +
-    '@media(max-width:600px){#nz-business-editor .wsl{grid-template-columns:1fr 3rem}#nz-business-editor .wsl input{grid-column:1/-1;grid-row:2}}';
+    '#nz-business-editor .bpk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}#nz-business-editor .bpk button{font:inherit;font-size:13.5px;font-weight:650;padding:7px 16px;border:0;cursor:pointer;background:color-mix(in srgb,var(--nz-navy,#0b2e5c) 8%,var(--surface,#fff));color:var(--nz-navy,#0b2e5c);clip-path:var(--nz-cell,polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%))}#nz-business-editor .bpk button[aria-pressed=true]{background:var(--nz-navy,#0b2e5c);color:#fff;box-shadow:inset 0 -3px 0 var(--nz-sun,#F5B700)}#nz-business-editor .bpk button:focus-visible{outline:3px solid var(--nz-sun,#F5B700);outline-offset:2px}' +
+    '#nz-business-editor .bpm-h{margin:18px 0 4px;font-size:1rem}#nz-business-editor .bpm{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}#nz-business-editor .bpm label{display:flex;gap:8px;align-items:center;font-weight:600}#nz-business-editor .bpm input[type=number]{font:inherit;padding:5px 8px;border:1px solid var(--line-2,var(--line));border-radius:6px;background:var(--surface);color:var(--ink);width:100%}#nz-business-editor .bpm input:disabled{opacity:.45}#nz-business-editor .bpm span{color:var(--ink-2);font-size:13px}' +
+    '@media(max-width:600px){#nz-business-editor .wsl{grid-template-columns:1fr 3rem}#nz-business-editor .wsl input{grid-column:1/-1;grid-row:2}#nz-business-editor .bpm{grid-template-columns:1fr 6.5rem}#nz-business-editor .bpm span{grid-column:1/-1}}';
     document.head.appendChild(st); }
 }
+function bizMustRead() { BUSINESS_MUST = $$('#nz-business-editor [data-bizmust]').filter(function (c) { return c.checked; }).map(function (c) { var n = $('#nz-business-editor [data-bizmustv="' + c.dataset.bizmust + '"]'); return { k: c.dataset.bizmust, v: Number(n && n.value) }; }); }
 function businessPriorityInput(t) {
+  if (t.matches('[data-bizmustv]')) { bizMustRead(); return true; }
   if (!t.matches('[data-bizweight]')) return false;
   if (!BUSINESS_DRAFT) return true;
   var k=t.dataset.bizweight,v=Number(t.value);
@@ -144,11 +164,14 @@ function businessPriorityInput(t) {
   return true;
 }
 function businessPriorityClick(t) {
+  var mb=t.closest('[data-bizmust]');if(mb){var nv=$('#nz-business-editor [data-bizmustv="'+mb.dataset.bizmust+'"]');if(nv)nv.disabled=!mb.checked;bizMustRead();return true;}
+  var kb=t.closest('[data-bizbase]');if(kb){if(!BUSINESS_DRAFT)return true;var id=kb.dataset.bizbase;if(id&&ENGINE.profiles[id]&&id!==BUSINESS_DRAFT.baseProfile){bizDraft(id);renderBusinessPriority();}return true;}
   var b=t.closest('[data-bizapply],[data-bizreset],[data-bizshare]');if(!b)return false;
   if(!BUSINESS_DRAFT)return true;
-  if(b.hasAttribute('data-bizreset')){BUSINESS_DRAFT=window.NZBusinessPriority.create(ENGINE.profiles,BUSINESS_DRAFT.baseProfile,ENGINE.profiles[BUSINESS_DRAFT.baseProfile].weights);renderBusinessPriority();return true;}
+  var bespoke=!!ENGINE.profiles[BUSINESS_DRAFT.baseProfile].bespoke;
+  if(b.hasAttribute('data-bizreset')){bizDraft(BUSINESS_DRAFT.baseProfile);renderBusinessPriority();return true;}
   var clean;
-  try{clean=window.NZBusinessPriority.create(ENGINE.profiles,BUSINESS_DRAFT.baseProfile,BUSINESS_DRAFT.weights);}catch(e){$('#nz-biz-status').textContent=e.message;return true;}
+  try{clean=window.NZBusinessPriority.create(ENGINE.profiles,BUSINESS_DRAFT.baseProfile,BUSINESS_DRAFT.weights,bespoke?BUSINESS_MUST:undefined);}catch(e){$('#nz-biz-status').textContent=e.message;return true;}
   if(b.hasAttribute('data-bizshare')){
     var params=new URLSearchParams({cc:S.cc,p:'biz_custom_fit',bp:window.NZBusinessPriority.encode(clean)});
     var url=location.origin+location.pathname+'#/explore?'+params.toString();

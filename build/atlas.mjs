@@ -27,6 +27,7 @@ const CATS = LAYERS.map((l) => l[0]).filter((k) => !['terrain', 'people', 'growt
 const CC_ALIAS = { UK: ['UK', 'GB'], EL: ['EL', 'GR'] };
 const ccIs = (src, cc) => (CC_ALIAS[cc] || [cc]).includes(String(src || '').toUpperCase());
 const fin = Number.isFinite;
+const FILL_KM = 1000;   // r38: safety bound only; every land cell inside the frame is drawn for its nearest place (see FINE)
 const NI = 8 + LAYERS.filter((l) => !['terrain', 'people', 'growth'].includes(l[0])).length, GI = NI + 1;   // tile layout: name, then inset group
 
 /* terrain class from altitude, shore distance and climate zone: 0 coast, 1 settled lowland, 2 rural lowland, 3 hills, 4 mountains,
@@ -304,16 +305,34 @@ export function buildAtlas(H) {
         const seen = new Set(), S3b = Math.sqrt(3);
         for (const [, c] of [...cells]) for (const [a, b] of ND) { const sq = c[2] + a, sr = c[3] + b, sk0 = sq + ',' + sr; if (cells.has(sk0) || seen.has(sk0)) continue;
           const comp = [], st = [[sq, sr]]; let open = false; seen.add(sk0);
-          while (st.length && comp.length <= 600) { const [q, r] = st.pop(); comp.push([q, r]); if (q <= q0 - 1 || q >= q1 + 1 || r <= r0 || r >= r1) { open = true; }
-            for (const [a2, b2] of ND) { const k2 = (q + a2) + ',' + (r + b2); if (!cells.has(k2) && !seen.has(k2)) { seen.add(k2); st.push([q + a2, r + b2]); } } }
-          if (open || comp.length > 600) continue;
-          /* r37 (owner: "some hex maps have big strangely shaped grey areas and strange data areas"): a larger gap that no place
-             reaches stays plain land without data; filling it from its neighbours drew long streaks of one town's figures */
-          if (comp.length > 12) continue;
+          while (st.length && comp.length <= 60000) { const [q, r] = st.pop(); comp.push([q, r]); if (q <= q0 - 1 || q >= q1 + 1 || r <= r0 || r >= r1) { open = true; }
+            for (const [a2, b2] of ND) { const qn = q + a2, rn = r + b2; if (qn < q0 - 2 || qn > q1 + 2 || rn < r0 - 1 || rn > r1 + 1) { open = true; continue; } const k2 = qn + ',' + rn; if (!cells.has(k2) && !seen.has(k2)) { seen.add(k2); st.push([qn, rn]); } } }   // r38: never walk outside the frame (the set stays bounded)
+          if (open || comp.length > 60000) continue;
           const dry = comp.filter(([q, r]) => !inLake(sf * S3b * (q + r / 2) / B.kx, sf * 1.5 * r) && inLand(sf * S3b * (q + r / 2) / B.kx, sf * 1.5 * r));
-          for (let pass = 0; pass < 40 && dry.length; pass++) for (let j = dry.length - 1; j >= 0; j--) { const [q, r] = dry[j], cnt = new Map();
-            for (const [a2, b2] of ND) { const e = cells.get((q + a2) + ',' + (r + b2)); if (e) cnt.set(e[0], (cnt.get(e[0]) || 0) + 1); }
-            if (cnt.size) { cells.set(q + ',' + r, [[...cnt].sort((x, y) => y[1] - x[1])[0][0], 3, q, r]); dry.splice(j, 1); } } } }
+          /* r38 (owner: "never these holes again"): an enclosed gap of any size is filled outward from its rim at the same speed
+             from every side (a breadth-first Voronoi), so each cell takes the place nearest along the map and no streaks form */
+          const want = new Set(dry.map(([q, r]) => q + ',' + r)), Q = [];
+          for (const [q, r] of dry) for (const [a2, b2] of ND) { const e = cells.get((q + a2) + ',' + (r + b2)); if (e && !want.has((q + a2) + ',' + (r + b2))) { Q.push([q, r, e[0]]); break; } }
+          for (let h = 0; h < Q.length; h++) { const [q, r, o] = Q[h], k = q + ',' + r; if (!want.has(k)) continue; want.delete(k); cells.set(k, [o, 3, q, r]);
+            for (const [a2, b2] of ND) { const k2 = (q + a2) + ',' + (r + b2); if (want.has(k2)) Q.push([q + a2, r + b2, o]); } } } }
+      /* r38 (owner: "not so much empty shit areas", California and Nevada; "never these holes again", Moscow-St Petersburg-Kazan):
+         every land cell inside the frame that no place reaches yet is given to the NEAREST place by plain distance. That is a
+         Voronoi split, so a lone town gets a natural polygon (no 300 km hexagon, no streak of one town spread along a valley),
+         and the country has no holes. Lakes stay water; the country-border and sea steps below remove anything outside the
+         country, so the neighbours' land stays plain hatched ground. FILL_KM is only a safety bound. */
+      { const FILL = FILL_KM / 111.2, S3e = Math.sqrt(3), g = Math.max(sf * 4, 0.1), grid = new Map();   // places in a grid; rings grow until the nearest is certain
+        for (let i = 0; i < recs.length; i++) { if (grpOf[i] < 0) continue; const [x, y] = B.P[i], k = Math.floor(x / g) + ',' + Math.floor(y / g); (grid.get(k) || grid.set(k, []).get(k)).push(i); }
+        let q0 = Infinity, q1 = -Infinity, r0 = Infinity, r1 = -Infinity; for (const [, c] of cells) { const xq = c[2] + c[3] / 2; q0 = Math.min(q0, xq); q1 = Math.max(q1, xq); r0 = Math.min(r0, c[3]); r1 = Math.max(r1, c[3]); }
+        const pad = 3, add = [], RMAX = Math.ceil(FILL / g);
+        if ((q1 - q0 + 2 * pad) * (r1 - r0 + 2 * pad) < 6e5) for (let rr = r0 - pad; rr <= r1 + pad; rr++) for (let q = Math.floor(q0 - pad - rr / 2); q <= Math.ceil(q1 + pad - rr / 2); q++) { const k = q + ',' + rr; if (cells.has(k)) continue;
+          const cx = sf * S3e * (q + rr / 2), cy = sf * 1.5 * rr, lon = cx / B.kx, lat = cy; if (!inLand(lon, lat) || inLake(lon, lat)) continue;
+          const gx = Math.floor(cx / g), gy = Math.floor(cy / g); let bi = -1, bd = FILL;
+          for (let ring = 0; ring <= RMAX; ring++) { if (bi >= 0 && bd < (ring - 1) * g) break;
+            const look = (a, b) => { const L = grid.get((gx + a) + ',' + (gy + b)); if (L) for (const i of L) { const d = Math.hypot(B.P[i][0] - cx, B.P[i][1] - cy); if (d < bd) { bd = d; bi = i; } } };
+            if (!ring) look(0, 0); else { for (let a = -ring; a <= ring; a++) { look(a, -ring); look(a, ring); } for (let b = 1 - ring; b < ring; b++) { look(-ring, b); look(ring, b); } } }
+          if (bi >= 0) add.push([k, [bi, 4, q, rr]]); }
+        for (const [k, v] of add) cells.set(k, v);
+        if (add.length) console.log('  fill: ' + add.length + ' land cells given to their nearest place'); }
       // r26 (owner: "settlements in the water", Baltic coast): cells whose centre lies in the sea are not drawn, unless a place stands in it
       { const S3c = Math.sqrt(3), home = new Set(); recs.forEach((r, i) => { if (grpOf[i] < 0) return; const [x, y] = B.P[i]; let fq = (S3c / 3 * x - y / 3) / sf, fr = (2 / 3 * y) / sf, fs3 = -fq - fr, rq = Math.round(fq), rr = Math.round(fr), rs = Math.round(fs3); const dq = Math.abs(rq - fq), dr = Math.abs(rr - fr), ds = Math.abs(rs - fs3); if (dq > dr && dq > ds) rq = -rr - rs; else if (dr > ds) rr = -rq - rs; home.add(rq + ',' + rr); });
         const per = new Map(); for (const [, c] of cells) per.set(c[0], (per.get(c[0]) || 0) + 1);

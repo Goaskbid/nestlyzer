@@ -51,7 +51,7 @@ const C = {
   coastal: [['price', 1, 'coasts are sought after'], ['moved', 1, 'people move in']],
   business_owner: [['work', 1, 'an active local economy'], ['moved', 1, 'people move in']],
   digital_native: [['urban', 1, 'cities'], ['ixp', 1, 'an internet exchange close by'], ['moved', 1, 'people move in']],
-  biz_manufacturing: [['work', 1, 'a working labour pool'], ['price', -1, 'land costs less']],
+  biz_manufacturing: [['work', 1, 'a working labour pool'], ['born', 1, 'international engineers']],
   biz_logistics: [['work', 1, 'a working labour pool'], ['moved', 1, 'workers move in']],
   biz_tech: [['ixp', 1, 'an internet exchange close by'], ['born', 1, 'international talent'], ['urban', 1, 'talent lives in cities']],
   biz_services: [['urban', 1, 'clients and staff in cities'], ['work', 1, 'a working labour pool'], ['moved', 1, 'talent moves in']],
@@ -66,7 +66,11 @@ const C = {
   biz_auto: [['work', 1, 'a working labour pool']],
   biz_cleantech: [['work', 1, 'a working labour pool'], ['moved', 1, 'talent moves in']],
   biz_media: [['urban', 1, 'media sit in cities'], ['born', 1, 'international staff'], ['ixp', 1, 'an internet exchange close by']],
-  biz_clinic: [['hosp', -1, 'hospitals close by'], ['old', 1, 'older patients']]
+  biz_clinic: [['hosp', -1, 'hospitals close by'], ['old', 1, 'older patients']],
+  // r38: retail and labour-intensive manufacturing
+  biz_bigbox: [['kids', 1, 'families furnish homes'], ['moved', 1, 'new households furnish homes'], ['urban', -1, 'retail parks sit outside cores']],
+  biz_mfg_labour: [['work', 1, 'a working labour pool'], ['price', -1, 'land and living cost less']],
+  biz_shop: [['price', 1, 'prime streets sit where homes cost most'], ['born', 1, 'an international clientele'], ['urban', 1, 'luxury sits in big cities']],
 };
 const EUROPE = new Set(['AL', 'AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'EL', 'ES', 'FI', 'FR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MK', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'SK']);
 

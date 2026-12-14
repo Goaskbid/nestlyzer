@@ -101,7 +101,7 @@ function onClick(ev) {
     return moreLoad().then(function (X) { if (cbox.dataset.k === ck) cbox.innerHTML = X.catDetailHTML(cr, ck); }, function () { cbox.hidden = true; });
   }
   if ((b = t.closest('[data-pinmode]'))) { S.pinMode = b.dataset.pinmode === 'low' ? 'low' : 'top'; renderLegend(); paintMarkers(); return; }
-  if (t.closest('[data-builder]')) { if ($('#modal').classList.contains('open')) closeModalUI(); return openBuilder(); }
+  if (t.closest('[data-builder]')) { if ($('#modal').classList.contains('open')) closeModalUI(); return openBuilder(!!t.closest('[data-bespoke]')); }
   if (t.closest('[data-quickstart]')) { if ($('#modal').classList.contains('open')) closeModalUI(); return openQuickStart(); }
   if ((b = t.closest('[data-more]'))) { S.shown += 100; renderResults(); return; }
   // a category chip or label: open its measures (logic in the on-demand module, 2.11)
@@ -153,7 +153,7 @@ function setHomeMode(m, user) {
   $$('[data-hmode]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.hmode === HMODE); });
   var h = $('#cine-h'); if (h) h.innerHTML = biz ? h.dataset.hBiz : h.dataset.hHome;
   var q = $('.cine-q'); if (q) q.textContent = biz ? q.dataset.qBiz : q.dataset.qHome;
-  $$('.cine-lede-home').forEach(function (x) { x.hidden = biz; }); $$('.cine-lede-biz').forEach(function (x) { x.hidden = !biz; });
+  $$('.cine-lede-home').forEach(function (x) { x.hidden = biz; }); $$('.cine-lede-biz').forEach(function (x) { x.hidden = !biz; }); $$('.cine-why-home').forEach(function (x) { x.hidden = biz; }); $$('.cine-why-biz').forEach(function (x) { x.hidden = !biz; });
   $$('.who:not(.who-biz):not(.who-more)').forEach(function (x) { x.hidden = biz; });
   var wm = $('#who-more'); if (wm && biz) wm.hidden = true;
   var wb = $('.who-biz'); if (wb) wb.hidden = !biz;
@@ -364,3 +364,12 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 /* read-only hook for the regression suite and for support debugging */
 window.NZ_STORY = function (r) { return storyFor(r); };
 window.NZ = { version: VERSION, get state() { return S; }, get res() { return RES; }, get scope() { return SCOPE; }, get meta() { return META; }, get map() { return MAP; }, record: function (id) { return BYID[id]; } };
+/* r38 (owner: "help first time users with a guide. it needs to be much easier" ... "be helpful, and not annoying. allow skip"):
+   three plain steps on the start screen for a first visit. Each step ticks itself off when the visitor does it; "Skip" or the
+   first search hides the guide for good (nz:guided). It never blocks anything and never comes back once dismissed. */
+(function () { var g = document.getElementById('first-steps'); if (!g || store('guided')) return; g.hidden = false;
+  var done = function () { g.hidden = true; store('guided', 1); }, tick = function (n) { var li = g.querySelector('[data-fs="' + n + '"]'); if (li) li.classList.add('fs-done'); };
+  g.addEventListener('click', function (e) { if (e.target.closest('[data-fs-close]')) done(); });
+  var hero = document.getElementById('cine'); if (!hero) return;
+  hero.addEventListener('click', function (e) { var b = e.target.closest('button,a'); if (!b || g.hidden) return; if (b.closest('.who')) tick(1); if (/Show my places|search all countries/i.test(b.textContent || '')) done(); }, true);
+  hero.addEventListener('change', function (e) { if (e.target && e.target.id === 'start-country') tick(2); }, true); })();

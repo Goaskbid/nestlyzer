@@ -28,7 +28,7 @@
  "coverage": {
   "AE": {
    "places_traced": 1,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 0.0,
     "low_income": 0.0,
@@ -95,12 +95,17 @@
     "biz_cleantech": 0.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 0.0
+    "sun_retiree": 0.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   },
   "AL": {
    "places_traced": 12,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 5.0,
@@ -167,12 +172,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.0
+    "sun_retiree": 3.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "AT": {
    "places_traced": 35,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -239,12 +249,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 6.0
+    "sun_retiree": 6.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "AU": {
    "places_traced": 4,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 3.0,
@@ -311,12 +326,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.0
+    "sun_retiree": 3.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "BE": {
    "places_traced": 141,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 7.3,
@@ -383,12 +403,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "BG": {
    "places_traced": 28,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -455,12 +480,17 @@
     "biz_cleantech": 5.0,
     "biz_media": 4.0,
     "biz_clinic": 4.0,
-    "sun_retiree": 5.0
+    "sun_retiree": 5.0,
+    "biz_bigbox": 4.0,
+    "biz_mfg_labour": 4.0,
+    "biz_bespoke_office": 4.0,
+    "biz_bespoke_industrial": 4.0,
+    "biz_bespoke_retail": 4.0
    }
   },
   "BR": {
    "places_traced": 97,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 0.0,
     "low_income": 0.0,
@@ -527,12 +557,17 @@
     "biz_cleantech": 0.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 0.0
+    "sun_retiree": 0.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   },
   "CA": {
    "places_traced": 3,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 5.0,
@@ -599,12 +634,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 5.0
+    "sun_retiree": 5.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "CH": {
    "places_traced": 28,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.1,
     "low_income": 5.3,
@@ -671,12 +711,17 @@
     "biz_cleantech": 2.2,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.2
+    "sun_retiree": 3.2,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "CN": {
    "places_traced": 7,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 0.0,
     "low_income": 0.0,
@@ -743,12 +788,17 @@
     "biz_cleantech": 0.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 0.0
+    "sun_retiree": 0.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   },
   "CY": {
    "places_traced": 1,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -815,12 +865,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "CZ": {
    "places_traced": 14,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 6.1,
@@ -887,12 +942,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "DE": {
    "places_traced": 401,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -959,12 +1019,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "DK": {
    "places_traced": 12,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -1031,12 +1096,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "EE": {
    "places_traced": 79,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -1103,12 +1173,17 @@
     "biz_cleantech": 7.3,
     "biz_media": 6.3,
     "biz_clinic": 6.3,
-    "sun_retiree": 7.3
+    "sun_retiree": 7.3,
+    "biz_bigbox": 6.3,
+    "biz_mfg_labour": 6.3,
+    "biz_bespoke_office": 6.3,
+    "biz_bespoke_industrial": 6.3,
+    "biz_bespoke_retail": 6.3
    }
   },
   "EL": {
    "places_traced": 52,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -1175,12 +1250,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "ES": {
    "places_traced": 341,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 6.0,
@@ -1247,12 +1327,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "FI": {
    "places_traced": 307,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 5.1,
@@ -1319,12 +1404,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "FR": {
    "places_traced": 1095,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 7.0,
@@ -1391,12 +1481,17 @@
     "biz_cleantech": 5.0,
     "biz_media": 4.0,
     "biz_clinic": 4.0,
-    "sun_retiree": 5.0
+    "sun_retiree": 5.0,
+    "biz_bigbox": 4.0,
+    "biz_mfg_labour": 4.0,
+    "biz_bespoke_office": 4.0,
+    "biz_bespoke_industrial": 4.0,
+    "biz_bespoke_retail": 4.0
    }
   },
   "HK": {
    "places_traced": 154,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 4.0,
@@ -1463,12 +1558,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 2.0
+    "sun_retiree": 2.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "HR": {
    "places_traced": 25,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -1535,12 +1635,17 @@
     "biz_cleantech": 5.0,
     "biz_media": 4.0,
     "biz_clinic": 4.0,
-    "sun_retiree": 5.0
+    "sun_retiree": 5.0,
+    "biz_bigbox": 4.0,
+    "biz_mfg_labour": 4.0,
+    "biz_bespoke_office": 4.0,
+    "biz_bespoke_industrial": 4.0,
+    "biz_bespoke_retail": 4.0
    }
   },
   "HU": {
    "places_traced": 21,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 7.1,
@@ -1607,12 +1712,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "ID": {
    "places_traced": 211,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 2.7,
     "low_income": 2.3,
@@ -1679,12 +1789,17 @@
     "biz_cleantech": 0.6,
     "biz_media": 0.6,
     "biz_clinic": 0.6,
-    "sun_retiree": 0.6
+    "sun_retiree": 0.6,
+    "biz_bigbox": 0.6,
+    "biz_mfg_labour": 0.6,
+    "biz_bespoke_office": 0.6,
+    "biz_bespoke_industrial": 0.6,
+    "biz_bespoke_retail": 0.6
    }
   },
   "IE": {
    "places_traced": 9,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -1751,12 +1866,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "IL": {
    "places_traced": 1,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 3.0,
@@ -1823,12 +1943,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.0
+    "sun_retiree": 3.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "IN": {
    "places_traced": 2,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 2.0,
     "low_income": 1.0,
@@ -1895,12 +2020,17 @@
     "biz_cleantech": 1.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 1.0
+    "sun_retiree": 1.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "IS": {
    "places_traced": 3,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 6.3,
@@ -1967,12 +2097,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "IT": {
    "places_traced": 111,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 6.1,
@@ -2039,12 +2174,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "JP": {
    "places_traced": 4,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 3.0,
@@ -2111,12 +2251,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.0
+    "sun_retiree": 3.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "KR": {
    "places_traced": 2,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 3.0,
@@ -2183,12 +2328,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.0
+    "sun_retiree": 3.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "LI": {
    "places_traced": 11,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 5.0,
     "low_income": 2.0,
@@ -2255,12 +2405,17 @@
     "biz_cleantech": 1.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 1.0
+    "sun_retiree": 1.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   },
   "LT": {
    "places_traced": 60,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -2327,12 +2482,17 @@
     "biz_cleantech": 5.0,
     "biz_media": 4.0,
     "biz_clinic": 4.0,
-    "sun_retiree": 5.0
+    "sun_retiree": 5.0,
+    "biz_bigbox": 4.0,
+    "biz_mfg_labour": 4.0,
+    "biz_bespoke_office": 4.0,
+    "biz_bespoke_industrial": 4.0,
+    "biz_bespoke_retail": 4.0
    }
   },
   "LU": {
    "places_traced": 2,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 7.5,
@@ -2399,12 +2559,17 @@
     "biz_cleantech": 5.0,
     "biz_media": 4.0,
     "biz_clinic": 4.0,
-    "sun_retiree": 5.0
+    "sun_retiree": 5.0,
+    "biz_bigbox": 4.0,
+    "biz_mfg_labour": 4.0,
+    "biz_bespoke_office": 4.0,
+    "biz_bespoke_industrial": 4.0,
+    "biz_bespoke_retail": 4.0
    }
   },
   "LV": {
    "places_traced": 42,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 5.4,
@@ -2471,12 +2636,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "MA": {
    "places_traced": 1,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 0.0,
     "low_income": 0.0,
@@ -2543,12 +2713,17 @@
     "biz_cleantech": 0.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 0.0
+    "sun_retiree": 0.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   },
   "MK": {
    "places_traced": 8,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 5.0,
@@ -2615,12 +2790,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.0
+    "sun_retiree": 3.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "MT": {
    "places_traced": 2,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -2687,12 +2867,17 @@
     "biz_cleantech": 5.0,
     "biz_media": 4.0,
     "biz_clinic": 4.0,
-    "sun_retiree": 5.0
+    "sun_retiree": 5.0,
+    "biz_bigbox": 4.0,
+    "biz_mfg_labour": 4.0,
+    "biz_bespoke_office": 4.0,
+    "biz_bespoke_industrial": 4.0,
+    "biz_bespoke_retail": 4.0
    }
   },
   "MX": {
    "places_traced": 8,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 0.0,
     "low_income": 0.0,
@@ -2759,12 +2944,17 @@
     "biz_cleantech": 0.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 0.0
+    "sun_retiree": 0.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   },
   "MY": {
    "places_traced": 476,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 1.0,
     "low_income": 1.0,
@@ -2831,12 +3021,17 @@
     "biz_cleantech": 0.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 0.0
+    "sun_retiree": 0.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   },
   "NL": {
    "places_traced": 360,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 7.6,
@@ -2903,12 +3098,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 5.0
+    "sun_retiree": 5.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "NO": {
    "places_traced": 33,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -2975,12 +3175,17 @@
     "biz_cleantech": 7.0,
     "biz_media": 4.0,
     "biz_clinic": 4.0,
-    "sun_retiree": 8.0
+    "sun_retiree": 8.0,
+    "biz_bigbox": 4.0,
+    "biz_mfg_labour": 4.0,
+    "biz_bespoke_office": 4.0,
+    "biz_bespoke_industrial": 4.0,
+    "biz_bespoke_retail": 4.0
    }
   },
   "NZ": {
    "places_traced": 2,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 3.0,
@@ -3047,12 +3252,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.0
+    "sun_retiree": 3.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "PL": {
    "places_traced": 74,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 6.0,
@@ -3119,12 +3329,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "PT": {
    "places_traced": 1020,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 7.1,
@@ -3191,12 +3406,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "RO": {
    "places_traced": 42,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -3263,12 +3483,17 @@
     "biz_cleantech": 8.0,
     "biz_media": 8.0,
     "biz_clinic": 8.0,
-    "sun_retiree": 8.0
+    "sun_retiree": 8.0,
+    "biz_bigbox": 8.0,
+    "biz_mfg_labour": 8.0,
+    "biz_bespoke_office": 8.0,
+    "biz_bespoke_industrial": 8.0,
+    "biz_bespoke_retail": 8.0
    }
   },
   "RS": {
    "places_traced": 169,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -3335,12 +3560,17 @@
     "biz_cleantech": 8.0,
     "biz_media": 7.0,
     "biz_clinic": 7.0,
-    "sun_retiree": 8.0
+    "sun_retiree": 8.0,
+    "biz_bigbox": 7.0,
+    "biz_mfg_labour": 7.0,
+    "biz_bespoke_office": 7.0,
+    "biz_bespoke_industrial": 7.0,
+    "biz_bespoke_retail": 7.0
    }
   },
   "SE": {
    "places_traced": 290,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -3407,12 +3637,17 @@
     "biz_cleantech": 7.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 8.0
+    "sun_retiree": 8.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "SG": {
    "places_traced": 1,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 3.0,
@@ -3479,12 +3714,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.0
+    "sun_retiree": 3.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "SI": {
    "places_traced": 41,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 7.0,
@@ -3551,12 +3791,17 @@
     "biz_cleantech": 5.1,
     "biz_media": 4.2,
     "biz_clinic": 4.2,
-    "sun_retiree": 5.1
+    "sun_retiree": 5.1,
+    "biz_bigbox": 4.2,
+    "biz_mfg_labour": 4.2,
+    "biz_bespoke_office": 4.2,
+    "biz_bespoke_industrial": 4.2,
+    "biz_bespoke_retail": 4.2
    }
   },
   "SK": {
    "places_traced": 8,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 6.0,
@@ -3623,12 +3868,17 @@
     "biz_cleantech": 4.0,
     "biz_media": 3.0,
     "biz_clinic": 3.0,
-    "sun_retiree": 4.0
+    "sun_retiree": 4.0,
+    "biz_bigbox": 3.0,
+    "biz_mfg_labour": 3.0,
+    "biz_bespoke_office": 3.0,
+    "biz_bespoke_industrial": 3.0,
+    "biz_bespoke_retail": 3.0
    }
   },
   "TR": {
    "places_traced": 4,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 2.0,
     "low_income": 1.0,
@@ -3695,12 +3945,17 @@
     "biz_cleantech": 0.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 0.0
+    "sun_retiree": 0.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   },
   "TW": {
    "places_traced": 1,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 3.0,
     "low_income": 0.0,
@@ -3767,12 +4022,17 @@
     "biz_cleantech": 0.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 0.0
+    "sun_retiree": 0.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   },
   "UK": {
    "places_traced": 375,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 3.0,
@@ -3839,12 +4099,17 @@
     "biz_cleantech": 2.0,
     "biz_media": 1.0,
     "biz_clinic": 1.0,
-    "sun_retiree": 3.0
+    "sun_retiree": 3.0,
+    "biz_bigbox": 1.0,
+    "biz_mfg_labour": 1.0,
+    "biz_bespoke_office": 1.0,
+    "biz_bespoke_industrial": 1.0,
+    "biz_bespoke_retail": 1.0
    }
   },
   "US": {
    "places_traced": 161,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 8.0,
     "low_income": 8.0,
@@ -3911,12 +4176,17 @@
     "biz_cleantech": 8.0,
     "biz_media": 8.0,
     "biz_clinic": 8.0,
-    "sun_retiree": 8.0
+    "sun_retiree": 8.0,
+    "biz_bigbox": 8.0,
+    "biz_mfg_labour": 8.0,
+    "biz_bespoke_office": 8.0,
+    "biz_bespoke_industrial": 8.0,
+    "biz_bespoke_retail": 8.0
    }
   },
   "ZA": {
    "places_traced": 1,
-   "profiles": 66,
+   "profiles": 71,
    "summary_figures_per_page": {
     "young_family": 0.0,
     "low_income": 0.0,
@@ -3983,7 +4253,12 @@
     "biz_cleantech": 0.0,
     "biz_media": 0.0,
     "biz_clinic": 0.0,
-    "sun_retiree": 0.0
+    "sun_retiree": 0.0,
+    "biz_bigbox": 0.0,
+    "biz_mfg_labour": 0.0,
+    "biz_bespoke_office": 0.0,
+    "biz_bespoke_industrial": 0.0,
+    "biz_bespoke_retail": 0.0
    }
   }
  }

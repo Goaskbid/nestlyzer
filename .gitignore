@@ -91,3 +91,7 @@ tests/results/
 .nestlyzer-audit-backups/
 /assets/shared-inline/
 /assets/badge.svg
+
+# Cloudflare deployment folders (made from _site by cloudflare/pack.mjs and cloudflare/split.mjs)
+cf_site/
+cf_split/

@@ -3,7 +3,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function render(L){
  if(L.schema!=='nz-evidence-lab-2')throw Error('Unsupported Evidence Lab snapshot');
  const profiles=Object.values(L.profiles),active=profiles.filter(p=>p.active),countries=Object.entries(L.countryNames).sort((a,b)=>a[1].localeCompare(b[1]));
- const rows=countries.map(([cc,name])=>{const a=L.countries[cc],pairs=Object.entries(a.profiles),hh=pairs.filter(([p,v])=>!L.profiles[p].business&&v.status==='descriptive').length,biz=pairs.filter(([p,v])=>L.profiles[p].business&&v.status==='descriptive').length;
+ const rows=countries.map(([cc,name])=>{const a=L.countries[cc],pairs=Object.entries(a.profiles),hh=pairs.filter(([p,v])=>L.profiles[p]&&!L.profiles[p].business&&v.status==='descriptive').length,biz=pairs.filter(([p,v])=>L.profiles[p]&&L.profiles[p].business&&v.status==='descriptive').length;
  return `<tr><th scope="row"><a href="?cc=${esc(cc)}&amp;p=pensioner">${esc(name)}</a></th><td>${a.activePlaces.toLocaleString('en-GB')}</td><td>${hh} / ${active.filter(p=>!p.business).length}</td><td>${biz} / ${active.filter(p=>p.business).length}</td><td>Not tested</td></tr>`;}).join('');
  return `<link rel="stylesheet" href="/assets/evidence-lab.css?v=${L.input_sha256.slice(0,12)}">
 <section id="evidence-lab" class="elab" data-input-sha="${L.input_sha256}" aria-labelledby="lab-title">
@@ -13,7 +13,7 @@ function render(L){
 <label>Profile<select id="elab-profile" name="p">${[false,true].map(b=>`<optgroup label="${b?'Business':'Households'}">${active.filter(p=>p.business===b).map(p=>`<option value="${p.id}"${p.id==='pensioner'?' selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
 <button class="btn" id="elab-export" type="button" disabled>Export check</button></form>
 <div id="elab-live" class="visually-hidden" role="status" aria-live="polite"></div>
-<section id="elab-check" aria-label="Selected evidence check"><p>Loading the stored audit. No model is trained in your browser.</p></section>
+<section id="elab-check" aria-label="Selected evidence check"><p>Loading the results. Nothing is computed or trained in your browser.</p></section>
 <div class="elab-overview" aria-label="Audit scope"><div><b>${L.summary.countries}</b><span>countries, including gaps</span></div><div><b>${L.summary.publicProfiles}</b><span>public profiles</span></div><div><b>0</b><span>independently validated profiles</span></div></div>
 <section class="elab-section" aria-labelledby="elab-world-title"><div class="elab-section-head"><h2 id="elab-world-title">Coverage for this profile</h2><label class="elab-search">Find a country<input id="elab-search" type="search" placeholder="Country name or code" autocomplete="off"></label></div><p id="elab-coverage-note" class="small muted">All countries remain visible, including those without an outcome.</p><div id="elab-coverage" class="elab-country-grid"></div><button id="elab-more" class="btn" type="button" hidden>Show all countries</button></section>
 <details class="elab-section"><summary>Definitions, sources and promotion rules</summary>

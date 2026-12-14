@@ -41,7 +41,11 @@ const CONT = { americas: ['US', 'CA', 'BR', 'MX', 'AR', 'CL', 'CO', 'UY', 'CR', 
 // Africa has no scope of its own yet: Morocco and South Africa rank in the world list
 const contOf = (cc) => CONT.americas.includes(cc) ? 'americas' : CONT.asia_pacific.includes(cc) ? 'asia_pacific' : CONT.mideast_africa.includes(cc) ? 'mideast_africa' : 'europe';
 // company sites: the national part of 'site fit' is labour cost for cost-driven sites and talent for skills-driven ones
-const TALENT = { biz_tech: 1, biz_lab: 1, biz_hq: 1, biz_services: 1, biz_pharma_production: 1, biz_finance: 1, biz_semis: 1, biz_aero: 1, biz_media: 1 };
+/* r38 (owner: "we must assume western markets are saturated with online erosion. growth matters and safety"): for trade
+   counters, growth between countries is the country's growth momentum (data/national.json: real GDP growth over five
+   years, its change and FDI inflows); inside a country it stays population growth. */
+const RETAIL_GROWTH = new Set(['biz_bigbox', 'biz_mfg_labour']);
+const TALENT = { biz_shop: 1, biz_manufacturing: 1, biz_tech: 1, biz_lab: 1, biz_hq: 1, biz_services: 1, biz_pharma_production: 1, biz_finance: 1, biz_semis: 1, biz_aero: 1, biz_media: 1 };
 const ALPHA = { focus: 0.5,  safety: 0.6, health: 0.6, governance: 0.6, jobs: 0.5, affordability: 0.5, environment: 0.4, family: 0.4, foundation: 0.35, mobility: 0.25, freight: 0.25, tax: 0.3, cluster: 0.4 };   // r37: cluster gains a national part only for sector profiles (SECTOR_OF), from sector statistics   // 2.15.30: tax gains a national part (tax take, government debt and budget balance)
 // a country without a national figure for a category gets the median country (no gain from a gap, no penalty)
 const MED = {}; for (const ck of Object.keys(ALPHA)) { const v = Object.values(NAT.countries).map((c) => c.cats[ck]).filter((x) => x != null).sort((a, b) => a - b); if (v.length) MED[ck] = v[Math.floor(v.length / 2)]; }
@@ -82,7 +86,7 @@ const BOUND = (x) => 50 + 50 * Math.tanh((x - 50) / 50);
 const dormant = new Set([...(meta.config.bizDormant || []), ...(meta.config.hhDormant || [])]);
 const profiles = Object.entries(meta.config.profiles).filter(([k, p]) => p.weights && k !== 'self_fit' && k !== 'swiss_lottery' && !dormant.has(k));
 const rows = {}, CTRYS = {}, CTRY = {}, DEPTH = {}, XY = {};
-const ABSCAT0 = { outdoor: 1, border: 1, finhub: 1, insurhub: 1, fundhub: 1, commodhub: 1, cryptohub: 1, wealthhub: 1, reach300: 1, portaccess: 1, chempark: 1, freight: 1, reach: 1, flatland: 1, climate: 1, services: 1, coast: 1 };   // profile -> [{id, name, cc, cont, pop, cats}]
+const ABSCAT0 = { outdoor: 1, border: 1, finhub: 1, insurhub: 1, fundhub: 1, commodhub: 1, cryptohub: 1, wealthhub: 1, reach300: 1, portaccess: 1, chempark: 1, freight: 1, reach: 1, flatland: 1, climate: 1, services: 1, coast: 1, prime: 1 };   // r38: prime street rank is one global survey, comparable everywhere. profile -> [{id, name, cc, cont, pop, cats}]
 for (const c of meta.countries) {
   const all = D.hydrate(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/c', c.cc + '.json'))));
   const xp = path.join(ROOT, 'data/x', c.cc + '.json'), xs = fs.existsSync(xp) ? JSON.parse(fs.readFileSync(xp)) : null;
@@ -155,14 +159,14 @@ for (const [sk, inScope] of Object.entries(SC)) {
     const absP = {}; for (const ck in ABS) if (w[ck]) absP[ck] = pctMap(list, (p) => p.ax[ck]);
     const out = [];
     // national level for this profile (profile weights over the categories with a national figure) and its share alpha
-    const ABSCAT = { outdoor: 1, border: 1, finhub: 1, insurhub: 1, fundhub: 1, commodhub: 1, cryptohub: 1, wealthhub: 1, reach300: 1, portaccess: 1, chempark: 1, freight: 1, reach: 1, flatland: 1, climate: 1, services: 1, coast: 1 };   // absolute and comparable everywhere
+    const ABSCAT = { outdoor: 1, border: 1, finhub: 1, insurhub: 1, fundhub: 1, commodhub: 1, cryptohub: 1, wealthhub: 1, reach300: 1, portaccess: 1, chempark: 1, freight: 1, reach: 1, flatland: 1, climate: 1, services: 1, coast: 1, prime: 1 };   // absolute and comparable everywhere (r38: prime, the Cushman & Wakefield street rank)
     /* r35 (owner: "Switzerland wins everything ... work on knock-out criteria for exclusions and discounts"): a profile that
        puts a fifth or more of its weight on cost (low-income, budget, first home, single parent, rural value) is a cost-first
        profile. For it, (1) the cost of living is judged mainly between countries (national share 0.8 instead of 0.5: prices are
        set by the country far more than by the town), and (2) places in the costliest countries (national affordability under
        30 of 100: Switzerland, Iceland, Denmark, Luxembourg, the United States and similar) are knocked out of the world and
        continental top lists; they stay ranked inside their own country. */
-    const AFF = (w.affordability || 0) / tot, COSTFIRST = AFF >= 0.2, AL = (ck) => ck === 'affordability' ? Math.min(0.85, 0.5 + 1.5 * AFF) : ALPHA[ck], KO = new Set();
+    const AFF = (w.affordability || 0) / tot, COSTFIRST = AFF >= 0.2, AL = (ck) => ck === 'affordability' ? Math.min(0.85, 0.5 + 1.5 * AFF) : ck === 'demographics' && RETAIL_GROWTH.has(k) ? 0.5 : ALPHA[ck], KO = new Set();
     let aW = 0, bW = 0; for (const ck in w) { if (ABSCAT[ck]) bW += w[ck]; else if (AL(ck)) aW += w[ck] * AL(ck); }
     const SANC = (meta.config && meta.config.sanctioned) || { RU: 1 };   // 2.15.22: never a world or continental leader while sanctions apply
     /* r35 (owner: "nothing can score without at least some evidence it deserves its score"): evidence gate.
@@ -185,7 +189,8 @@ for (const [sk, inScope] of Object.entries(SC)) {
       const NC0 = (NAT.countries[p.cc] || {}).cats || {}, NC = Object.assign({}, NC0);
       if (pr.business) NC.focus = TALENT[k] ? NC0.focus_talent : NC0.focus_cost; else delete NC.focus;
       if (SECTOR_OF[k] && SECTOR[SECTOR_OF[k]][p.cc] != null) NC.cluster = SECTOR[SECTOR_OF[k]][p.cc];   // r37: national sector evidence
-      if (k === 'biz_auto' && AUTO_NONE.has(p.cc)) KO.add(p.id);   // r37: no car assembly at volume in this country
+      if (k === 'biz_auto' && AUTO_NONE.has(p.cc)) KO.add(p.id);
+      if (RETAIL_GROWTH.has(k) && NC0.momentum != null) NC.demographics = NC0.momentum;   // r38: between countries, growth is the country's growth momentum   // r37: no car assembly at volume in this country
       let nN = 0, nD = 0, aEff = 0, gN = 0, gD = 0;
       for (const ck in w) {
         if (ABSCAT[ck]) { let G = absP[ck] ? absP[ck].get(p.id) : p.cats[ck]; if (G != null && isFinite(G)) { gN += w[ck] * G; gD += w[ck]; } continue; }

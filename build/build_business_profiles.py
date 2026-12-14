@@ -515,6 +515,7 @@ def main():
     json.dump(meta, open(p, 'w'), separators=(',', ':'), ensure_ascii=False)
     swiss_campus_km(meta)
     print('business profiles', len(PROFILES), list(PROFILES))
+    import build_r38_profiles; build_r38_profiles.main()   # r38: retail, hospitality and trade profiles, bespoke bases
 
 
 if __name__ == '__main__':

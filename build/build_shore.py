@@ -108,7 +108,7 @@ def main():
         if f['id'] == 'geo_coast_km':
             f['name'] = 'Distance to the sea or a large lake'
             f['description'] = ('Straight-line distance to the sea coastline (Natural Earth 1:50m) or to the shore of a large lake (natural lakes of 25 km² or more, '
-                                'reservoirs of 100 km² or more; Natural Earth 1:10m), whichever is nearer. Set by build/build_shore.py. Scored 100 at 2 km or less, '
+                                'reservoirs of 100 km² or more; Natural Earth 1:10m), whichever is nearer. Scored 100 at 2 km or less, '
                                 'falling to 0 at 60 km. Only used by the Coastal living profile.')
     meta['categoryLabels']['coast'] = 'Sea or lake shore'
     if 'coast' in meta['config'].get('terms', {}): meta['config']['terms']['coast'] = 'Sea or lake shore. Straight-line distance to the sea coast or to the shore of a lake of 25 km² or more (reservoirs 100 km²). Only the Coastal living profile uses it.'

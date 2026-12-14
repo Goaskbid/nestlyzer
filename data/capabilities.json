@@ -1,7 +1,7 @@
 {
  "site": "https://nestlyzer.com",
  "version": "2.15.30",
- "scope": "Nestlyzer ranks 149,887 places in 89 countries for 42 profiles (26 households and 16 business sites), from public statistics, maps and registers. Every ranking shows the figures behind it.",
+ "scope": "Nestlyzer ranks 149,887 places in 89 countries for 45 profiles (26 households and 19 business sites), from public statistics, maps and registers. Every ranking shows the figures behind it.",
  "categories": [
   {
    "name": "Find where you fit",
@@ -61,7 +61,7 @@
    "capabilities": [
     {
      "name": "Business site profiles",
-     "description": "16 profiles for business locations, from logistics hubs and data centres to research sites, scored on labour market reach, transport, power prices and costs.",
+     "description": "19 profiles for business locations, from logistics hubs and data centres to research sites, scored on labour market reach, transport, power prices and costs.",
      "status": "available",
      "coverage": "89 countries",
      "since": "2026-11",
@@ -186,7 +186,7 @@
   "countries": 89,
   "residents": 3454578141,
   "household_profiles": 26,
-  "business_profiles": 16,
+  "business_profiles": 19,
   "measures": 281,
   "measure_groups": 17,
   "source_families": 35,
@@ -354,8 +354,13 @@
  "business_profiles": [
   {
    "key": "biz_manufacturing",
-   "name": "Manufacturing plant",
-   "url": "https://nestlyzer.com/business/manufacturing-plant/"
+   "name": "Capital-intensive manufacturing",
+   "url": "https://nestlyzer.com/business/capital-intensive-manufacturing/"
+  },
+  {
+   "key": "biz_mfg_labour",
+   "name": "Labour-intensive manufacturing",
+   "url": "https://nestlyzer.com/business/labour-intensive-manufacturing/"
   },
   {
    "key": "biz_logistics",
@@ -431,6 +436,16 @@
    "key": "biz_clinic",
    "name": "Private clinic or hospital",
    "url": "https://nestlyzer.com/business/private-clinic-or-hospital/"
+  },
+  {
+   "key": "biz_shop",
+   "name": "Luxury high-street location",
+   "url": "https://nestlyzer.com/business/luxury-high-street-location/"
+  },
+  {
+   "key": "biz_bigbox",
+   "name": "Retail park or big-box store",
+   "url": "https://nestlyzer.com/business/retail-park-or-big-box-store/"
   }
  ],
  "measures_by_theme": {

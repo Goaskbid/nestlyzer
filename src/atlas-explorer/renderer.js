@@ -55,6 +55,16 @@
   var CEN = new Int32Array(NP).fill(-1), CEND = new Float32Array(NP).fill(Infinity);
   for (var i1 = 0; i1 < M; i1++) { var p1 = CPI[i1], pr = PL[p1], dd = (CX[i1] - pr[7]) * (CX[i1] - pr[7]) + (CY[i1] - pr[8]) * (CY[i1] - pr[8]); if (dd < CEND[p1]) { CEND[p1] = dd; CEN[p1] = i1; } }
   var ISC = new Uint8Array(M); if (!WORLD) for (var p2 = 0; p2 < NP; p2++) if (CEN[p2] >= 0) ISC[CEN[p2]] = 1;
+  /* r38 (owner: "atlas maps still feel ugly and boring, add more beauty and more tile variety"): a relief and mosaic level per cell.
+     Light falls from the north-west: where the ground rises towards the south-east the cell catches light, where it falls it is
+     in shade (altitude of each place, so steps show at the edges between places of different height). Flat land gets a faint
+     ceramic mosaic from the cell's own hash. The level only lightens or darkens by a few percent; the colour stays the figure. */
+  var RL = new Int8Array(M); for (var i6 = 0; i6 < M; i6++) { var pa = PL[CPI[i6]], a0 = +pa[3] || 0, nw = KEYC[(CQ[i6] - 1) + ',' + (CR[i6] + 1)], se = KEYC[(CQ[i6] + 1) + ',' + (CR[i6] - 1)], an = nw != null ? (+PL[CPI[nw]][3] || 0) : a0, as = se != null ? (+PL[CPI[se]][3] || 0) : a0, dz = (as - an) / 2, tt = pa[2], hz = hsh(i6);
+    var lv = dz > 260 ? 2 : dz > 70 ? 1 : dz < -260 ? -2 : dz < -70 ? -1 : 0;
+    if (!lv) { if (tt === 4 || tt === 5) lv = hz < .34 ? 1 : hz > .66 ? -1 : 0; else if (tt === 3) lv = hz < .2 ? 1 : hz > .8 ? -1 : 0; else lv = hz < .07 ? 1 : hz > .93 ? -1 : 0; }
+    RL[i6] = lv; }
+  /* the land no place reaches: a hatched, sun-tinted ground instead of a flat grey slab */
+  var GPAT = null; function ghostPattern() { if (GPAT) return GPAT; try { var pc = document.createElement('canvas'); pc.width = pc.height = 12; var px = pc.getContext('2d'); px.fillStyle = layer === 'terrain' ? '#c3c2a8' : '#b4b8ac'; px.fillRect(0, 0, 12, 12); px.strokeStyle = 'rgba(120,108,72,.28)'; px.lineWidth = 1; px.beginPath(); px.moveTo(-2, 14); px.lineTo(14, -2); px.moveTo(-2, 2); px.lineTo(2, -2); px.moveTo(10, 14); px.lineTo(14, 10); px.stroke(); px.fillStyle = 'rgba(232,181,58,.22)'; px.fillRect(9, 2, 1.4, 1.4); GPAT = ctx.createPattern(pc, 'repeat'); } catch (e) { GPAT = '#a3aaa6'; } return GPAT; }
   if (WORLD && FINE) { var gx0 = Infinity, gx1 = -Infinity, gy0 = Infinity, gy1 = -Infinity; for (var g0 = 0; g0 < M; g0++) { gx0 = Math.min(gx0, CX[g0]); gx1 = Math.max(gx1, CX[g0]); gy0 = Math.min(gy0, CY[g0]); gy1 = Math.max(gy1, CY[g0]); } groups[0] = { x0: gx0 - 1, x1: gx1 + 1, y0: gy0 - 1, y1: gy1 + 1 }; }
   function regKey(p) { return WORLD && FINE ? PL[p][12] : PL[p][9]; }   // world: borders between all countries, covered or not
   // edges, once: bit d set = no land neighbour (coast); RB = a different region; PB = a different place
@@ -159,9 +169,10 @@
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     (main ? [0] : insets).forEach(function (g) { var rg = sk(g) * F; [[3.2, 'rgba(126,196,224,.16)'], [1.7, 'rgba(150,214,236,.26)']].forEach(function (b) { ctx.beginPath(); for (i = 0; i < M; i++) { if (!VIS[i] || !CB[i] || CG[i] !== g) continue; for (var d = 0; d < 6; d++) if (CB[i] & (1 << d)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d); } ctx.lineWidth = Math.max(2, Math.min(40, rg * b[0])); ctx.strokeStyle = b[1]; ctx.stroke(); }); });
     if (main) seaWaves();
-    if (main && GQX.length) { var gr0 = sk(0) * F * 1.02; ctx.fillStyle = layer === 'terrain' ? '#b8b9a3' : '#a3aaa6'; for (var g0 = 0; g0 < GQX.length; g0 += 400) { ctx.beginPath(); for (var g1 = g0; g1 < Math.min(GQX.length, g0 + 400); g1++) { var gx = sx(0, GQX[g1]), gy = sy(0, GYY[g1]); if (gx < -40 || gx > W + 40 || gy < -40 || gy > MAIN[3] + 40) continue; hexPath(ctx, gx, gy, gr0); } ctx.fill(); } }
+    if (main && GQX.length) { var gr0 = sk(0) * F * 1.02; GPAT = null; ctx.fillStyle = ghostPattern(); for (var g0 = 0; g0 < GQX.length; g0 += 400) { ctx.beginPath(); for (var g1 = g0; g1 < Math.min(GQX.length, g0 + 400); g1++) { var gx = sx(0, GQX[g1]), gy = sy(0, GYY[g1]); if (gx < -40 || gx > W + 40 || gy < -40 || gy > MAIN[3] + 40) continue; hexPath(ctx, gx, gy, gr0); } ctx.fill(); } }
     var byC = {}; for (i = 0; i < M; i++) { if (!ok(i)) continue; (byC[COL[i]] || (byC[COL[i]] = [])).push(i); }
     var grow = 1.02; Object.keys(byC).forEach(function (c) { ctx.fillStyle = c; var L = byC[c]; for (var q0 = 0; q0 < L.length; q0 += 160) { ctx.beginPath(); for (var q = q0; q < Math.min(L.length, q0 + 160); q++) { var j = L[q]; hexPath(ctx, SXC[j], SYC[j], SRC[j] * grow); } ctx.fill(); } });   /* r31: paths in chunks of 160 cells; one path of 100,000 cells took Chrome 19 s to close */
+    if (main && rad0 >= 1.4) { [[2, 'rgba(255,250,232,.13)'], [1, 'rgba(255,250,232,.07)'], [-1, 'rgba(12,30,26,.07)'], [-2, 'rgba(12,30,26,.14)']].forEach(function (L) { ctx.fillStyle = L[1]; var n = 0; ctx.beginPath(); for (var q = 0; q < M; q++) { if (RL[q] !== L[0] || !ok(q)) continue; hexPath(ctx, SXC[q], SYC[q], SRC[q] * grow); if (++n % 160 === 0) { ctx.fill(); ctx.beginPath(); } } ctx.fill(); }); }   /* r38: relief and mosaic */
     if (main && rad0 >= 2.6) bevel(ok, rad0);
     if (main) beach(ok, rad0);   /* r32: coast, lakes and rivers on every view */
     if (main && !WORLD) drawLakes(); if (main) drawRivers(rad0); if (main && SHOWR) drawRoads(rad0); if (main) drawRail(rad0);

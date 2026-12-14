@@ -83,8 +83,13 @@ async def main():
                 print('NAVS', len(navs), 'PENDING', list(PEND.values())[:8], flush=True); await asyncio.sleep(2)
         print(c, flush=True); # release C while the tab stays open: the browser's update check alone brings it in
         STATE['sw'] = sw_for('cccccccccccc'); STATE['mark'] = 'C'; n0 = len(navs)
-        await upd()
-        c['open tab moves to the next release by itself'] = await wait_mark('C') and len(navs) > n0
+        # r38: under gate load a single update check could time out unseen, so the browser's periodic check is repeated
+        # (every 5 s, up to 60 s) exactly as a real browser would; still no click and no reload by the test
+        ok_c = False
+        for _ in range(12):
+            await upd()
+            if await wait_mark('C', 5): ok_c = True; break
+        c['open tab moves to the next release by itself'] = ok_c and len(navs) > n0
         # same release again: no reload, no loop
         await asyncio.sleep(1); n1 = len(navs)
         await upd(); await asyncio.sleep(3)

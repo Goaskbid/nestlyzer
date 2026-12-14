@@ -379,7 +379,7 @@ length_base[28] = 258;
 return tinf_uncompress;
 })();
 /* r19 (audit NZ9-12): the published site stores the big country files gzipped (about 95 MB less on GitHub Pages).
-   The flag below is switched on only in the published copy (build/public.mjs); the source tree and the single-file
+   The flag below is switched on only in the published copy (publish step); the source tree and the single-file
    builds keep plain JSON. Decompression: the browser's DecompressionStream, or the bundled inflater above. */
 var NZ_DATA_GZ = JSON.parse('"__NZ_DATA_GZ__"') === '1';
 function nzGunzipText(buf) {

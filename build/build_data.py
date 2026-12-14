@@ -449,7 +449,7 @@ NEW_FACTORS = [
      'description': 'Everyone living in municipalities whose population-weighted centre lies within 30 km, across borders. A labour-market and services catchment proxy, not a job count. Log-scaled: 20,000 scores 0, 3 million scores 100.'},
     {'id': 'geo_coast_km', 'name': 'Distance to the sea or a large lake', 'category': 'coast', 'direction': 'lower', 'unit': 'km',
      'score_role': 'scored', 'source_id': 'natural_earth',
-     'description': 'Straight-line distance to the sea coastline (Natural Earth 1:50m) or to the shore of a large lake (natural lakes of 25 km² or more, reservoirs of 100 km² or more; Natural Earth 1:10m), whichever is nearer. Set by build/build_shore.py. Scored 100 at 2 km or less, falling to 0 at 60 km. Only used by the Coastal living profile.'},
+     'description': 'Straight-line distance to the sea coastline (Natural Earth 1:50m) or to the shore of a large lake (natural lakes of 25 km² or more, reservoirs of 100 km² or more; Natural Earth 1:10m), whichever is nearer. Scored 100 at 2 km or less, falling to 0 at 60 km. Only used by the Coastal living profile.'},
 ]
 FACTORS += NEW_FACTORS
 SCORED_IDS = [f['id'] for f in FACTORS]

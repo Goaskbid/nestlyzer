@@ -1,6 +1,6 @@
 {
   "version": "2.15.30",
-  "profiles": 65,
+  "profiles": 70,
   "errors": 0,
   "statistical_validation_claim": false,
   "description": "Checks evidence contracts, not whether people or firms actually move to model winners. Matched, licensed outcome panels and held-out testing are required for calibration.",
@@ -69,7 +69,7 @@
       "id": "pensioner",
       "business": false,
       "contract_present": true,
-      "cohort_requirement": "Age-specific domestic migration and retention, plus pension-budget affordability, accessible healthcare and independent-living outcomes. Separate age proxy from confirmed retirement.",
+      "cohort_requirement": "Age-specific domestic migration and retention, plus pension-budget affordability, accessible healthcare and independent-living outcomes. Tell actual retirees apart from people who are simply older.",
       "critical_gates": [
         "pension_budget_feasible",
         "essential_care_access_known"
@@ -401,7 +401,7 @@
         "industrial_plot",
         "environmental_permit"
       ],
-      "weight_sum": 130,
+      "weight_sum": 120,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -504,10 +504,11 @@
       "id": "biz_shop",
       "business": true,
       "contract_present": true,
-      "cohort_requirement": "Retail establishment survival, expenditure and pedestrian catchment; compare like store types.",
+      "cohort_requirement": "Luxury store openings and closures by city, prime-street rents and international visitor spending, not city size alone.",
       "critical_gates": [
-        "retail_use_permission",
-        "street_access"
+        "prime_unit",
+        "brand_adjacency",
+        "lease_terms"
       ],
       "weight_sum": 100,
       "cohort_validation": "Not empirically validated",
@@ -969,6 +970,80 @@
         "health_cover_known"
       ],
       "weight_sum": 108,
+      "cohort_validation": "Not empirically validated",
+      "general_population_growth_is_validation": false,
+      "condition_scoring": "legacy; software contract audit, not empirical validation",
+      "numeric_outcome_calibration": false
+    },
+    {
+      "id": "biz_bigbox",
+      "business": true,
+      "contract_present": true,
+      "cohort_requirement": "Retail-park openings, sales density and catchment overlap with existing parks, not motorway distance alone.",
+      "critical_gates": [
+        "retail_zoning",
+        "plot_size",
+        "catchment_overlap"
+      ],
+      "weight_sum": 100,
+      "cohort_validation": "Not empirically validated",
+      "general_population_growth_is_validation": false,
+      "condition_scoring": "legacy; software contract audit, not empirical validation",
+      "numeric_outcome_calibration": false
+    },
+    {
+      "id": "biz_mfg_labour",
+      "business": true,
+      "contract_present": true,
+      "cohort_requirement": "Plant openings in assembly, apparel and food by place, local wage levels and labour turnover, not population size alone.",
+      "critical_gates": [
+        "labour_availability",
+        "industrial_zoning",
+        "power_and_water"
+      ],
+      "weight_sum": 100,
+      "cohort_validation": "Not empirically validated",
+      "general_population_growth_is_validation": false,
+      "condition_scoring": "legacy; software contract audit, not empirical validation",
+      "numeric_outcome_calibration": false
+    },
+    {
+      "id": "biz_bespoke_office",
+      "business": true,
+      "contract_present": true,
+      "cohort_requirement": "Chosen by the visitor: the evidence that matters depends on the needs they weight.",
+      "critical_gates": [
+        "visitor_defined"
+      ],
+      "weight_sum": 100,
+      "cohort_validation": "Not empirically validated",
+      "general_population_growth_is_validation": false,
+      "condition_scoring": "legacy; software contract audit, not empirical validation",
+      "numeric_outcome_calibration": false
+    },
+    {
+      "id": "biz_bespoke_industrial",
+      "business": true,
+      "contract_present": true,
+      "cohort_requirement": "Chosen by the visitor: the evidence that matters depends on the needs they weight.",
+      "critical_gates": [
+        "visitor_defined"
+      ],
+      "weight_sum": 105,
+      "cohort_validation": "Not empirically validated",
+      "general_population_growth_is_validation": false,
+      "condition_scoring": "legacy; software contract audit, not empirical validation",
+      "numeric_outcome_calibration": false
+    },
+    {
+      "id": "biz_bespoke_retail",
+      "business": true,
+      "contract_present": true,
+      "cohort_requirement": "Chosen by the visitor: the evidence that matters depends on the needs they weight.",
+      "critical_gates": [
+        "visitor_defined"
+      ],
+      "weight_sum": 100,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",

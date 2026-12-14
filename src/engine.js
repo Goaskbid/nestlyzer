@@ -62,6 +62,7 @@
     airport_km: function (r) { return (r.factorRaw || {}).geo_hub_airport_km; }, city_km: function (r) { return (r.factorRaw || {}).geo_major_city_km; },
     catch30: function (r) { return (r.factorRaw || {}).geo_catchment_30km; }, campus_km: function (r) { return (r.factorRaw || {}).student_anchor_km; },
     coast_km: function (r) { return (r.factorRaw || {}).geo_coast_km; }, pop: function (r) { return r.population; },
+    pop10: function (r) { return (r.x || {}).pop10; }, comp_s: function (r) { return (r.x || {}).comp_s; }, core: function (r) { return (r.x || {}).core; }, prime_s: function (r) { return (r.x || {}).prime_s; },   // r38: luxury high-street must-haves (wlth_s exists above)
     // 2.12: role scores of the nearest financial centres and the cross-border measure (0-100, build_reach.py)
     fin_s: function (r) { return (r.x || {}).fin_s; }, ins_s: function (r) { return (r.x || {}).ins_s; }, fund_s: function (r) { return (r.x || {}).fund_s; },
     com_s: function (r) { return (r.x || {}).com_s; }, cry_s: function (r) { return (r.x || {}).cry_s; }, wlth_s: function (r) { return (r.x || {}).wlth_s; }, xb_s: function (r) { return (r.x || {}).xb_s; }, finany: function (r) { var x = r.x || {}; return fin(x.fin_s) ? Math.max(x.fin_s || 0, x.ins_s || 0, x.fund_s || 0, x.com_s || 0, x.cry_s || 0, x.wlth_s || 0) : null; },
@@ -241,6 +242,9 @@
     if (fin(xx.dom150_pct)) out.domreach = xx.dom150_pct;   // home market: same-country residents within 150 km (2.11.2)   // one-day truck radius: residents within 300 km (2.11)
     var pkm = seaOrWaterKm(r); if (fin(pkm)) out.portaccess = lin(pkm, 2, 40);   // right at a major sea or inland port
     if (fin(xx.flat_pct)) out.flatland = xx.flat_pct;
+    // r38: local competition (gravity model of retail trade areas, rival centres within 10 km, UK outlet counts) and crowding (residents per km² within 10 km), 0-100 within the country (build_competition.py)
+    if (fin(xx.comp_s)) out.compete = xx.comp_s; if (fin(xx.crowd_s)) out.crowd = xx.crowd_s;
+    if (fin(xx.prime_s)) out.prime = xx.prime_s;   // r38: the market's most expensive retail street lies here (Cushman & Wakefield 2025, build_prime_streets.py)
     if (fin(xx.chem_km)) out.chempark = lin(xx.chem_km, 3, 40);
     // financial centres by role, 0-100 within commuting distance (2.12, build_reach.py): banking, insurance, funds,
     // commodity trading and gold, crypto, private wealth
@@ -493,7 +497,7 @@
     var num = 0, unresolved = 0, total = 0, observed = 0, measured = 0, detail = [];
     var px = r._proxy || {}, self = this;
     // These are preferences or proxies, never observations of actual service access.
-    var modelled = {services:1,city:1,climate:1,climaterisk:1,quiet:1,foundation:1};
+    var modelled = {services:1,city:1,climate:1,climaterisk:1,quiet:1,foundation:1,compete:1,crowd:1};
     Object.keys(w).forEach(function(c) {
       var wc = Number(w[c]); if (!fin(wc) || wc <= 0) return; total += wc;
       var value = fin(cats[c]) ? clamp(cats[c],0,100) : null, fraction = value === null ? 0 : 1;
@@ -554,8 +558,8 @@
         support:fl[id]===0?'local':[1,2,3].indexOf(fl[id])>=0?'regional':fl[id]===9?'national':'unresolved',
         source:src.url,sourceName:src.name,period:src.period,unit:f.unit||null};
     });
-    var modelCategories={observed:1,quiet:1,services:1,climate:1,climaterisk:1,outdoor:1,focus:1,freight:1,city:1,environment:1,cluster:1};
-    var notes={quiet:'Distance-based nuisance screen, not measured noise exposure.',services:'Population and catchment proxy, not verified service capacity.',climate:'Climate-class and daylight model, not a measured municipal climate panel.',environment:'Composite environment model, including settlement and land shares; not measured access to green space.',cluster:'Derived cluster screen. Inspect the sector, statistical unit, area and year before using it as site evidence.',observed:'Contextual population or economic input; not independently validated preference or business success.'};
+    var modelCategories={observed:1,quiet:1,services:1,climate:1,climaterisk:1,outdoor:1,focus:1,freight:1,city:1,environment:1,cluster:1,compete:1,crowd:1};
+    var notes={compete:'Estimated from where people live (pull of bigger centres nearby and rival centres within 10 km); competing outlets are counted only where published (United Kingdom).',crowd:'Residents per km² within 10 km, not measured traffic or footfall.',quiet:'Distance-based nuisance screen, not measured noise exposure.',services:'Population and catchment proxy, not verified service capacity.',climate:'Climate-class and daylight model, not a measured municipal climate panel.',environment:'Composite environment model, including settlement and land shares; not measured access to green space.',cluster:'Derived cluster screen. Inspect the sector, statistical unit, area and year before using it as site evidence.',observed:'Contextual population or economic input; not independently validated preference or business success.'};
     var note=notes[category]||'Category scores are model transformations. Geographic support and measurement status are separate.';
     if(category==='quiet'){var q=this.nuisances(r,(this.profiles[key]||{}).avoid||[]);if(q)note+=' '+q.known+' of '+q.requested+' selected distance/risk checks known. Missing-check penalties are heuristic, not decibel estimates.';}
     return {kind:modelCategories[category]?'derived-model':rows.some(function(x){return x.estimated;})?'contains-estimates':r._proxy&&r._proxy[category]?'proxy':rows.length?'sourced-inputs-not-independently-verified':'derived-or-unresolved',inputs:rows,

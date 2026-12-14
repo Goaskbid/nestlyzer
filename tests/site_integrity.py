@@ -83,7 +83,7 @@ EMPTY = [(re.compile(r'\b(?:at|in|of|on|from|by|with|to|for|and|is|was|are)\s+[.
          (re.compile(r'(?<![\w-])null(?![\w-])'), 'null in text'),
          (re.compile(r'\(\s*\)|\s,\s*,|:\s*\.(?:\s|$)'), 'empty brackets or list slot')]
 PLACEHOLDER = re.compile(r'\b(lorem ipsum|TODO|TBD|FIXME|placeholder text)\b', re.I)
-DEV = re.compile(r'internal:|source-code|debug panel|test lab|relay setup|data-debug', re.I)
+DEV = re.compile(r'internal:|source-code|debug panel|test lab|relay setup|data-debug|\bbuild/[a-z_0-9]+\.(?:py|mjs|js)\b', re.I)   # r38 IP audit: no build-script paths on pages
 NUM = lambda x: int(x.replace(',', ''))
 CN = {x['name']: x['official_units'] for x in facts['countries_detail'].values()}
 CNRX = re.compile(r'(?<!mapped )\b([\d,]{2,}) (places|municipalities)(?: and city districts)? (?:in|of) (' + '|'.join(sorted(map(re.escape, CN), key=len, reverse=True)) + r')\b(?! (?:pass|qualify|that qualify|are eligible|meet|ranked for the|ranked for this))')   # subsets that pass a profile's minimums are a different scope

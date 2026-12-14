@@ -1,5 +1,5 @@
 {
- "checked": 360,
+ "checked": 384,
  "issues": [
   {
    "p": "young_family",
@@ -98,6 +98,12 @@
    "msg": "cluster (23% of the weight) averages 59 in the top 10"
   },
   {
+   "p": "biz_shop",
+   "cc": "CH",
+   "kind": "thin",
+   "msg": "only 1 places pass"
+  },
+  {
    "p": "biz_pharma_production",
    "cc": "CH",
    "kind": "core-mean",
@@ -164,6 +170,12 @@
    "msg": "safety: 1 of the top 10 under 40: Taucha 39"
   },
   {
+   "p": "biz_shop",
+   "cc": "DE",
+   "kind": "thin",
+   "msg": "only 1 places pass"
+  },
+  {
    "p": "sun_retiree",
    "cc": "DE",
    "kind": "core-mean",
@@ -194,10 +206,22 @@
    "msg": "jobs (16% of the weight) averages 55 in the top 10"
   },
   {
+   "p": "biz_shop",
+   "cc": "FR",
+   "kind": "thin",
+   "msg": "only 1 places pass"
+  },
+  {
    "p": "biz_clinic",
    "cc": "FR",
    "kind": "core-mean",
    "msg": "demographics (18% of the weight) averages 48 in the top 10"
+  },
+  {
+   "p": "biz_mfg_labour",
+   "cc": "FR",
+   "kind": "core-mean",
+   "msg": "focus (30% of the weight) averages 57 in the top 10"
   },
   {
    "p": "young_family",
@@ -272,6 +296,12 @@
    "msg": "chempark: 1 of the top 10 under 40: Gioia Tauro 0"
   },
   {
+   "p": "biz_shop",
+   "cc": "IT",
+   "kind": "thin",
+   "msg": "only 1 places pass"
+  },
+  {
    "p": "biz_energy_intensive",
    "cc": "IT",
    "kind": "core-mean",
@@ -294,6 +324,12 @@
    "cc": "UK",
    "kind": "core-weak",
    "msg": "chempark: 1 of the top 10 under 40: Sefton 32"
+  },
+  {
+   "p": "biz_shop",
+   "cc": "UK",
+   "kind": "thin",
+   "msg": "only 1 places pass"
   },
   {
    "p": "cross_border",
@@ -428,6 +464,12 @@
    "msg": "tax: no place in the country scores well (90th percentile 23)"
   },
   {
+   "p": "biz_shop",
+   "cc": "NL",
+   "kind": "thin",
+   "msg": "only 1 places pass"
+  },
+  {
    "p": "cross_border",
    "cc": "NL",
    "kind": "thin",
@@ -488,6 +530,18 @@
    "msg": "tax (21% of the weight) averages 60 in the top 10"
   },
   {
+   "p": "biz_shop",
+   "cc": "ES",
+   "kind": "thin",
+   "msg": "only 1 places pass"
+  },
+  {
+   "p": "biz_mfg_labour",
+   "cc": "ES",
+   "kind": "core-mean",
+   "msg": "focus (30% of the weight) averages 59 in the top 10"
+  },
+  {
    "p": "young_family",
    "cc": "US",
    "kind": "core-mean",
@@ -506,11 +560,17 @@
    "msg": "affordability (27% of the weight) averages 58 in the top 10"
   },
   {
+   "p": "biz_shop",
+   "cc": "US",
+   "kind": "thin",
+   "msg": "only 1 places pass"
+  },
+  {
    "p": "cross_border",
    "cc": "US",
    "kind": "thin",
    "msg": "only 0 places pass"
   }
  ],
- "blind": 520
+ "blind": 540
 }

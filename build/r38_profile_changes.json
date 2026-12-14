@@ -1,0 +1,30 @@
+{
+ "note": "r38, owner 13 Dec 2026: \"also differentiate labour and capital intensive manufacturing\" (biz_manufacturing becomes capital-intensive); \"high street location ... more like gucci and luxury retail\" (biz_shop becomes the luxury high-street location).",
+ "profiles": {
+  "biz_manufacturing": {
+   "focus": 20,
+   "freight": 20,
+   "flatland": 15,
+   "campus": 10,
+   "student_access": 10,
+   "safety": 10,
+   "climaterisk": 5,
+   "cluster": 30
+  },
+  "biz_shop": {
+   "prime": 50,
+   "city": 10,
+   "focus": 10,
+   "mobility": 10,
+   "safety": 10,
+   "finhub": 10
+  }
+ },
+ "added_contracts": [
+  "biz_bespoke_industrial",
+  "biz_bespoke_office",
+  "biz_bespoke_retail",
+  "biz_bigbox",
+  "biz_mfg_labour"
+ ]
+}

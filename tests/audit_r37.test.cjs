@@ -61,7 +61,7 @@ test('groups: Balkans with Montenegro and Bosnia, Latin America complete, Gulf, 
 });
 
 test('maps keep landmarks on land without places (Jungfrau), and sun-and-coast stays near the sea where a country has coast', () => {
-  const a = src('build/atlas.mjs'); assert.match(a, /return GHOSTOK && lon \* B\.kx >= MB\[0\]/); assert.match(a, /if \(comp\.length > 12\) continue;/); assert.match(a, /Math\.min\(60 \/ 111\.2,/);
+  const a = src('build/atlas.mjs'); assert.match(a, /return GHOSTOK && lon \* B\.kx >= MB\[0\]/); assert.match(a, /breadth-first Voronoi/);   // r38 (owner: "never these holes again") supersedes the r37 size cap assert.match(a, /Math\.min\(60 \/ 111\.2,/);
   const e = src('src/engine.js'); assert.match(e, /this\._seaCut = nsea >= 10;/); assert.match(e, /if \(fin\(skm\) && skm > 80\) return 'coast floor';/);
   const f = path.join(R, 'switzerland/atlas/data.json.gz');
   if (fs.existsSync(f)) { const d = JSON.parse(require('zlib').gunzipSync(fs.readFileSync(f))); assert.ok(d.fine.whs.some((w) => /Jungfrau/.test(w[1])), 'Jungfrau-Aletsch on the Swiss map'); }

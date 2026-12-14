@@ -54,7 +54,10 @@ with sync_playwright() as pw:
         cc = pg.evaluate("[...document.querySelectorAll('#wx-list .wx-row[data-id]')].map(r=>r.dataset.id.slice(0,2))")
         check(tag + '-country', cc and set(cc) == {pick}, f'{tag}: country filter {pick}: {len(cc)} places, all in {pick}')
         href = pg.get_attribute('#wx-list .wx-row[data-id] a', 'href')
-        check(tag + '-open', href.startswith('/#/explore?') and 'sel=' in href and 'cc=' + pick in href, f'{tag}: each place opens in the app at its own page ({href[:60]}…)')
+        # a place with its own page links there; one without opens in the app with the place selected (r38: the leading place
+        # of the business list now has its own page, which is the better link)
+        own = href.startswith('/') and not href.startswith('/#') and os.path.exists(os.path.join(ROOT, href.strip('/'), 'index.html'))
+        check(tag + '-open', own or (href.startswith('/#/explore?') and 'sel=' in href and 'cc=' + pick in href), f'{tag}: each place opens at its own page or in the app with it selected ({href[:60]}…)')
         check(tag + '-errors', not errs, f'{tag}: no script errors {errs[:2]}')
         ctx.close()
     # 2.15: infrastructure and industry nearby (data/facilities.json) on a place's 'Around' tab

@@ -2,7 +2,10 @@
 # It does nothing until the two repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID exist.
 # Without the variable NZ_CLOUDFLARE_DOMAIN the copy is only reachable at nestlyzer.<account>.workers.dev (for checking);
 # with NZ_CLOUDFLARE_DOMAIN = on it also answers on nestlyzer.com. No build happens here: it reuses the exact files
-# GitHub Pages published, packs the place pages (pack.mjs), tests the Worker against them and deploys.
+# GitHub Pages published.
+# r38: the default is Cloudflare's FREE plan. The site is split by URL path into three assets-only Workers (split.mjs,
+# each under the 20,000-file limit; no script, so no request quota, no CPU limit, no cost). Only with the repository
+# variable NZ_CLOUDFLARE_PLAN = paid does it use the single Worker with packed place pages (pack.mjs, Workers Paid).
 name: Copy nestlyzer.com to Cloudflare
 
 on:
@@ -58,29 +61,42 @@ jobs:
           gh run download "${{ steps.find.outputs.run }}" -R "$GITHUB_REPOSITORY" -n github-pages -D "$RUNNER_TEMP/a"
           mkdir -p _site && tar -xf "$RUNNER_TEMP"/a/artifact.tar -C _site
           test -f _site/index.html && test -f _site/sw.js
-      - name: Pack the place pages and test the Worker
+      - name: Prepare and test the Cloudflare copy
         if: steps.find.outputs.go == 'true'
         run: |
-          node cloudflare/pack.mjs _site cf_site
-          node cloudflare/test-worker.mjs _site cf_site
-          node cloudflare/test-worker-faults.mjs
+          if [ "${{ vars.NZ_CLOUDFLARE_PLAN }}" = "paid" ]; then
+            node cloudflare/pack.mjs _site cf_site
+            node cloudflare/test-worker.mjs _site cf_site
+            node cloudflare/test-worker-faults.mjs
+          else
+            L=""; [ "${{ vars.NZ_CLOUDFLARE_DOMAIN }}" = "on" ] && L=live
+            node cloudflare/split.mjs _site cf_split $L
+            node cloudflare/test-split.mjs _site cf_split
+          fi
       - name: Deploy to Cloudflare
         if: steps.find.outputs.go == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          C=cloudflare/wrangler.jsonc
-          if [ "${{ vars.NZ_CLOUDFLARE_DOMAIN }}" = "on" ]; then C=cloudflare/wrangler.live.jsonc; fi
-          npx --yes wrangler@4.151.3 deploy --config "$C" 2>&1 | tee "$RUNNER_TEMP/deploy.log"
-          test "${PIPESTATUS[0]}" = 0
-          echo "Deployed to Cloudflare with $C (domain: ${{ vars.NZ_CLOUDFLARE_DOMAIN || 'workers.dev only' }})." >> "$GITHUB_STEP_SUMMARY"
+          : > "$RUNNER_TEMP/deploy.log"
+          if [ "${{ vars.NZ_CLOUDFLARE_PLAN }}" = "paid" ]; then
+            C=cloudflare/wrangler.jsonc; [ "${{ vars.NZ_CLOUDFLARE_DOMAIN }}" = "on" ] && C=cloudflare/wrangler.live.jsonc
+            npx --yes wrangler@4.151.3 deploy --config "$C" 2>&1 | tee -a "$RUNNER_TEMP/deploy.log"; test "${PIPESTATUS[0]}" = 0
+          else
+            # the path Workers first, the catch-all last, so no URL is ever answered by the wrong one during the switch
+            for w in nestlyzer-rankings nestlyzer-places nestlyzer; do
+              npx --yes wrangler@4.151.3 deploy --config "cf_split/$w.jsonc" 2>&1 | tee -a "$RUNNER_TEMP/deploy.log"; test "${PIPESTATUS[0]}" = 0
+            done
+          fi
+          echo "Deployed to Cloudflare (plan: ${{ vars.NZ_CLOUDFLARE_PLAN || 'free' }}, domain: ${{ vars.NZ_CLOUDFLARE_DOMAIN || 'workers.dev only' }})." >> "$GITHUB_STEP_SUMMARY"
       - name: Check the Cloudflare copy answers like GitHub Pages
         if: steps.find.outputs.go == 'true'
         run: |
-          U=$(grep -o 'https://[a-z0-9.-]*workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
+          U=$(grep -o 'https://nestlyzer\.[a-z0-9.-]*workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
+          [ -n "$U" ] || U=$(grep -o 'https://[a-z0-9.-]*workers\.dev' "$RUNNER_TEMP/deploy.log" | tail -1)
           B=("$U"); [ "${{ vars.NZ_CLOUDFLARE_DOMAIN }}" = "on" ] && B+=("https://nestlyzer.com")
-          P=$(cd _site && find places -mindepth 2 -maxdepth 2 -type d | sort | awk 'NR % 20000 == 1' | head -5 | sed 's|$|/|')
+          if [ "${{ vars.NZ_CLOUDFLARE_PLAN }}" = "paid" ]; then P=$(cd _site && find places -mindepth 2 -maxdepth 2 -type d | sort | awk 'NR % 20000 == 1' | head -5 | sed 's|$|/|'); else P="about/ insights/ method/"; fi
           sleep 20; bad=0
           for b in "${B[@]}"; do [ -n "$b" ] || continue
             for p in / /VERSION.txt /sitemap.xml /robots.txt /.well-known/tdmrep.json $(for x in $P; do echo "/$x"; done); do

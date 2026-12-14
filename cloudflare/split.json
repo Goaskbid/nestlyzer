@@ -1,0 +1,10 @@
+{
+  "note": "Cloudflare Free plan: one Worker version holds at most 20,000 static files. The site is split by URL path into assets-only Workers (no script, so requests are free and unlimited, no CPU limit). The longest matching prefix wins; everything else goes to the main Worker. Each Worker is kept under max_files to leave room to grow.",
+  "zone": "nestlyzer.com",
+  "max_files": 18000,
+  "workers": [
+    { "name": "nestlyzer-rankings", "prefixes": ["rankings/"] },
+    { "name": "nestlyzer-places", "prefixes": ["places/", "switzerland/", "india/", "united-states/", "china/", "brazil/"] },
+    { "name": "nestlyzer", "prefixes": [] }
+  ]
+}

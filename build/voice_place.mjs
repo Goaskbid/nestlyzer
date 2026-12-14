@@ -66,7 +66,7 @@ function sizePara(s, v) {
     if (fin(v.densPct)) out.push(pick(s, 'dn', [
       'About {dens} people share each square kilometre, denser than {densPct}% of places in {cname}.',
       'At {dens} residents per km², it is more crowded than {densPct}% of {cname}’s places and roomier than the rest.',
-      'Density runs at {dens} per km². In {cname} terms that is the {densBand}.',
+      'Density runs at {dens} per km², which puts it in the {densBand} of places in {cname}.',
       'Spread over its area, that is {dens} people per km², which puts it in the {densBand} of the country.',
     ]));
     else out.push(pick(s, 'dn0', ['About {dens} people share each square kilometre.', 'Density: {dens} residents per km².']));
@@ -157,10 +157,12 @@ function changePara(s, v) {
 
 function fitPara(s, v) {
   const b = v.best || [], w = v.worst || [];
-  if (!b.length) return [pick(s, 'rk0', ['It does not yet pass the minimums of any household profile in {cname}, usually because of its size or missing local data. A ranking that is honest about gaps beats one that guesses.', 'No household profile ranks it yet in {cname}: the data or the size does not reach our minimums, and we would rather say so than guess.'])];
+  if (!b.length) return [pick(s, 'rk0', ['It does not yet pass the minimums of any household profile in {cname}, usually because of its size or missing local data.', 'No household profile ranks it yet in {cname}: the data or the size does not reach our minimums, and we would rather say so than guess.'])];
   const strong = b.map((x) => x.aud + ' (top ' + x.pct + '%)');
   const sList = strong.length > 1 ? strong.slice(0, -1).join(', ') + ' and ' + strong[strong.length - 1] : strong[0];
-  const out = [fill(pick(s, 'rk1', ['Where it shines: {list}.', 'On the numbers it suits {list} best.', 'Its best results go to {list}.', 'The rankings like it most for {list}.', 'If you are among {list}, this is a place to look at closely.']), { list: sList })];
+  /* r38 audit (owner: "remove bullshit, repetition"): the opening sentence already names the best profiles, so this paragraph
+     only adds the other side of the trade-off */
+  const out = [];
   const W = w.find((x) => x.pct >= 70 && !b.some((y) => y.aud === x.aud));
   if (W) out.push(fill(pick(s, 'rk2', ['It struggles for {aud}, landing in the bottom {bot}%.', 'For {aud} it is a harder sell: bottom {bot}% in {cname}.', 'Less so for {aud}, where it sits in the bottom {bot}%.']), { aud: W.aud, bot: Math.max(1, 100 - W.pct + 1), cname: v.cname }));
   out.push(pick(s, 'rk3', ['No place wins everything; this one picks its battles.', 'Every place is a trade-off. The table below shows exactly which one.', 'The full table below has the rest, profile by profile.', 'Which of these matters to you is the whole question.', 'The scores weigh what each kind of household needs; open the table to see the parts.']));

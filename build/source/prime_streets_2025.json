@@ -1,0 +1,466 @@
+{
+"source": "Cushman & Wakefield, Main Streets Across the World 2025 (November 2025), \"Rankings by Market\" table: the most expensive retail street of each market by prime rent. Street coordinates are Nestlyzer's (street midpoint, about 1 km precision).",
+"url": "https://digital.cushmanwakefield.com/mainstreets-11-2025-global-central-en-content-retail/",
+"cols": [
+"rank",
+"city",
+"cc",
+"street",
+"lat",
+"lon",
+"place"
+],
+"rows": [
+[
+1,
+"London",
+"UK",
+"New Bond Street",
+51.5126,
+-0.1453,
+""
+],
+[
+2,
+"Milan",
+"IT",
+"Via Montenapoleone",
+45.4685,
+9.1955,
+""
+],
+[
+3,
+"New York City",
+"US",
+"Upper 5th Avenue (49th to 60th Streets)",
+40.7616,
+-73.9747,
+""
+],
+[
+4,
+"Hong Kong",
+"HK",
+"Tsim Sha Tsui (main street shops)",
+22.2988,
+114.1722,
+""
+],
+[
+5,
+"Paris",
+"FR",
+"Avenue des Champs Elysées",
+48.8698,
+2.3078,
+""
+],
+[
+6,
+"Tokyo",
+"JP",
+"Ginza",
+35.6717,
+139.765,
+""
+],
+[
+7,
+"Zurich",
+"CH",
+"Bahnhofstrasse",
+47.3717,
+8.539,
+""
+],
+[
+8,
+"Sydney",
+"AU",
+"Pitt Street Mall",
+-33.87,
+151.2085,
+""
+],
+[
+9,
+"Seoul",
+"KR",
+"Myeongdong",
+37.5636,
+126.985,
+""
+],
+[
+10,
+"Vienna",
+"AT",
+"Kohlmarkt",
+48.2093,
+16.3672,
+""
+],
+[
+11,
+"Dubai",
+"AE",
+"Dubai Mall (Fashion Avenue)",
+25.1972,
+55.2796,
+"Downtown Dubai"
+],
+[
+12,
+"Shanghai",
+"CN",
+"West Nanjing Road",
+31.2304,
+121.458,
+""
+],
+[
+13,
+"Singapore",
+"SG",
+"Orchard Road",
+1.3048,
+103.8318,
+"Orchard"
+],
+[
+14,
+"Munich",
+"DE",
+"Kaufinger/Neuhauser",
+48.1381,
+11.57,
+""
+],
+[
+15,
+"Athens",
+"EL",
+"Ermou",
+37.9764,
+23.729,
+""
+],
+[
+16,
+"Barcelona",
+"ES",
+"Passeig de Gracia",
+41.3926,
+2.165,
+""
+],
+[
+17,
+"Ho Chi Minh City",
+"VN",
+"Dong Khoi (main street shops)",
+10.7769,
+106.703,
+"-"
+],
+[
+18,
+"Dublin",
+"IE",
+"Grafton Street",
+53.3419,
+-6.26,
+"South East Inner City"
+],
+[
+19,
+"Prague",
+"CZ",
+"Parizska Street",
+50.0897,
+14.419,
+""
+],
+[
+20,
+"Amsterdam",
+"NL",
+"P.C. Hooftstraat",
+52.36,
+4.88,
+""
+],
+[
+21,
+"Kuala Lumpur",
+"MY",
+"Suria KLCC",
+3.1579,
+101.7123,
+""
+],
+[
+22,
+"Istanbul",
+"TR",
+"Centre - Istiklal Street",
+41.034,
+28.977,
+""
+],
+[
+23,
+"Oslo",
+"NO",
+"Nedre Slottsgate",
+59.911,
+10.742,
+""
+],
+[
+24,
+"New Delhi",
+"IN",
+"Khan Market",
+28.6003,
+77.227,
+""
+],
+[
+25,
+"Toronto",
+"CA",
+"Bloor Street",
+43.67,
+-79.39,
+"Annex"
+],
+[
+26,
+"Budapest",
+"HU",
+"Fashion Street",
+47.496,
+19.052,
+""
+],
+[
+27,
+"Stockholm",
+"SE",
+"Biblioteksgatan",
+59.334,
+18.073,
+""
+],
+[
+28,
+"Copenhagen",
+"DK",
+"Strøget (including Vimmelskaftet)",
+55.678,
+12.576,
+""
+],
+[
+29,
+"Antwerp",
+"BE",
+"Meir",
+51.218,
+4.408,
+""
+],
+[
+30,
+"Lisbon",
+"PT",
+"Chiado",
+38.7106,
+-9.142,
+"Misericórdia"
+],
+[
+31,
+"Luxembourg City",
+"LU",
+"Grande Rue",
+49.611,
+6.13,
+""
+],
+[
+32,
+"Helsinki",
+"FI",
+"City Centre",
+60.169,
+24.941,
+""
+],
+[
+33,
+"Bangkok",
+"TH",
+"Central Retail District (CRD)",
+13.7466,
+100.5393,
+""
+],
+[
+34,
+"São Paulo",
+"BR",
+"Oscar Freire Jardins",
+-23.563,
+-46.67,
+"Pinheiros (São Paulo)"
+],
+[
+35,
+"Warsaw",
+"PL",
+"Nowy Swiat",
+52.233,
+21.018,
+""
+],
+[
+36,
+"Belgrade",
+"RS",
+"Kneza Mihaila",
+44.817,
+20.457,
+"Belgrade - Stari grad"
+],
+[
+37,
+"Mexico City",
+"MX",
+"Masaryk",
+19.432,
+-99.194,
+""
+],
+[
+38,
+"Zagreb",
+"HR",
+"Ilica Street",
+45.813,
+15.97,
+""
+],
+[
+39,
+"Bucharest",
+"RO",
+"Calea Victoriei",
+44.44,
+26.097,
+""
+],
+[
+40,
+"Jakarta",
+"ID",
+"Prime",
+-6.225,
+106.81,
+""
+],
+[
+41,
+"Sofia",
+"BG",
+"Vitosha Blvd",
+42.692,
+23.32,
+""
+],
+[
+42,
+"Ljubljana",
+"SI",
+"Čopova",
+46.052,
+14.503,
+""
+],
+[
+43,
+"Bratislava",
+"SK",
+"Obchodná ulica",
+48.147,
+17.11,
+"Bratislava - mestská časť Staré Mesto"
+],
+[
+44,
+"Limassol",
+"CY",
+"Anexartisisas Ave",
+34.678,
+33.043,
+""
+],
+[
+45,
+"Vilnius",
+"LT",
+"Gedimino Ave./Pilies St./Didzioji St.",
+54.687,
+25.28,
+""
+],
+[
+46,
+"Manila",
+"PH",
+"Makati CBD/BGC (Bonifacio Global City)",
+14.554,
+121.024,
+""
+],
+[
+47,
+"Rīga",
+"LV",
+"Kaļķu St./Vaļņu St./Audēju St./Tērbatas St./Kr.Barona St.",
+56.949,
+24.111,
+""
+],
+[
+48,
+"Tallinn",
+"EE",
+"Viru Street",
+59.436,
+24.749,
+""
+],
+[
+49,
+"Skopje",
+"MK",
+"Makedonija Street",
+41.996,
+21.431,
+"Центар"
+],
+[
+50,
+"Buenos Aires",
+"AR",
+"Calle Florida (Av. Cordoba to Av. Corrientes)",
+-34.603,
+-58.376,
+""
+]
+],
+"note": "place: the municipality or district that holds the street where the nearest-centre rule picks a neighbour (\"-\": no matching district in the place list, so the street is not placed)."
+}

@@ -3,6 +3,28 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-14: v2.15.30-r40
+
+Owner phone review, 14 December ("some links crash when you want to go from Atlas to a specific municipality", "remove the header
+honeycombs", "texts that exceed the pills", "boxes like public debt dont lead to a chart", widgets "too intrusive ... tell you WHY
+... add our logo", "the evidence lab may deserve a special site"):
+
+- Atlas group maps (New England, Pearl River Delta, ...): "Open in the ranking" opened "Country not found" and an empty map. The link
+  now names the place's own country, and older links that still name the group open the place in its country too.
+- Header: the honeycomb seam under the header is gone.
+- Home: profile buttons wrap their label inside the button instead of cutting it ("Expat professional", "Not sure? Five questions"),
+  and the card behind them is opaque, so the map lights no longer show through as blobs over the buttons.
+- Insights: every card (A decade of change, Public debt, ...) and the daily chart card open the page at its chart.
+- Widgets: the widget carries the Nestlyzer logo in a branded header; the place-page offer is a quiet line with our badge that
+  opens into why to use it (free, links to the evidence, updates itself, no cookies) and a preview; the widget page says why.
+- Evidence Lab: the existing Lab page gains the "On the ground" section (what is recorded, where it comes from, how it enters the
+  rankings).
+- Evidence Lab: linked from the footer of every page and from each place's On the ground section (kept out of the main menu so the header never wraps).
+- Widget offer ("Add this to your website") on ranking, country and world pages: moved from above the content to the end of the
+  page, with the Nestlyzer logo; on the world page it no longer runs past the right edge.
+- Atlas group maps: the map key folds to its title and opens on hover, focus or tap, so it never covers places (Washington on the Boston to Washington map); land beyond the member areas is plain ground, not a hatched band.
+- Nothing removed: the existing Evidence Lab page, its checks and every widget stay as they were.
+
 ## 2026-12-14: v2.15.30-r39
 
 Owner, 14 December ("nothing in LA? Nothing in Rio? come on!"; "the buchs car plant is borderline ok, but european lead? no

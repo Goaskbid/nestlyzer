@@ -48,3 +48,24 @@ test('the collection survives busy, hanging, cut-off, empty and error answers (s
   const out = require('node:child_process').execFileSync('python3', ['-I', path.join(R, 'tests/test_intake_r39.py')], { timeout: 300000 }).toString();
   assert.match(out, /INTAKE BREAK-PROOF TEST: PASS/);
 });
+
+// r39b (owner phone review, 14 Dec 2026): Atlas group links, insight cards, pills, header, widgets, Evidence Lab page
+test('a place opened from an Atlas group map (New England, ...) opens in its own country, never "Country not found"', () => {
+  assert.match(src('src/atlas-explorer/renderer.js'), /cc: \/\^G-\/\.test\(D\.cc\) \? String\(pid\)\.split\(':'\)\[0\] : D\.cc, sel: pid/);
+  assert.match(src('src/js/00-core.js'), /if \(\/\^G-\/\.test\(S\.cc\) && \/\^\[A-Z\]\{2\}:\/\.test\(p\.get\('sel'\) \|\| ''\)\) S\.cc = p\.get\('sel'\)\.split\(':'\)\[0\];/);
+});
+test('insight cards open their chart; pills wrap; no header seam; widgets carry the logo and say why; Evidence Lab page exists', () => {
+  const ins = src('build/insights.mjs'); assert.match(ins, /<figure id="chart" class="ins-fig"/); assert.strictEqual((ins.match(/href="\$\{o\.p\}#chart"/g) || []).length, 2);
+  assert.match(src('src/today/today.js'), /esc\(c\[0\]\) \+ '#chart"/);
+  const b = src('src/css/brand.css'); assert.match(b, /\.who button\{white-space:normal!important/); assert.doesNotMatch(b, /\.site-header\{background-image/); assert.match(b, /\.cine-card\{background:#132238!important/);
+  assert.match(src('src/embed/widget.html'), /class="wbrand"[^>]*><img src="\/assets\/icon-192\.png"/);
+  const s = src('build/build_site.mjs'); assert.match(s, /render\(LAB\).replace\('<\/header>', \(\) => '<\/header>' \+ OCX\.html\) \+ GROUND_LAB/); assert.match(s, /Methodology<\/a> · <a href="\/evidence-lab\/">Evidence Lab<\/a>/); assert.doesNotMatch(s, /Method<\/a><a href="\/evidence-lab\/">/); assert.match(s, /It is free, links visitors to the full evidence on this page/);
+});
+test('Atlas group maps: plain ground beyond the members, a folded map key that never covers places', () => {
+  assert.match(src('src/atlas-explorer/renderer.js'), /if \(\/\^G-\/\.test\(D\.cc\)\) return \(GPAT = /);
+  assert.match(src('src/atlas-explorer/explorer.css'), /\.nx-legend:not\(:hover\):not\(:focus-within\)>:not\(b\)\{display:none!important\}/);
+  assert.match(src('src/atlas-explorer/template.html'), /id="at-legend"[^>]*tabindex="0"/);
+});
+test('the "add this to your website" offer sits after the content with our logo, never above it', () => {
+  const t = src('src/top/top.js'); assert.match(t, /main\.appendChild\(em\);\}catch\(e\)\{\}\}\)\(\);/); assert.doesNotMatch(t, /after\.insertAdjacentElement\('afterend',em\)/); assert.match(t, /<img src="\/assets\/icon-192\.png"/);
+});

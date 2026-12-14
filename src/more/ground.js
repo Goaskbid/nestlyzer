@@ -33,7 +33,7 @@ function groundHTML(r) {
   var x = r.x || {}, any = ['ev_sch', 'ev_hosp', 'ev_cow', 'ev_lux', 'ev_emb', 'ev_plant'].some(function (k) { return x[k] > 0; });
   if (!any) return '';
   setTimeout(function () { groundFill(r); }, 0);
-  return '<section class="sec ground" data-ground="' + esc(r.id) + '"><h3>On the ground</h3><p class="sub">Real places near ' + esc(stripParen(r.name)) + ' from open records, nearest first. Each links to its source.</p><div class="gr-body"><div class="skeleton"><i></i><i></i></div></div></section>';
+  return '<section class="sec ground" data-ground="' + esc(r.id) + '"><h3>On the ground</h3><p class="sub">Real places near ' + esc(stripParen(r.name)) + ' from open records, nearest first. Each links to its source. <a href="/evidence-lab/#on-the-ground">How the Evidence Lab works</a></p><div class="gr-body"><div class="skeleton"><i></i><i></i></div></div></section>';
 }
 function groundFill(r) {
   groundLoad(r).then(function (E) {

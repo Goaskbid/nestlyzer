@@ -494,7 +494,7 @@ function fromHash() {
   var h = location.hash || '';
   if (h.indexOf('#/explore') !== 0) return false;
   var p = new URLSearchParams(h.split('?')[1] || '');
-  var sc0 = document.getElementById('start-country'); S.cc = (p.get('cc') || store('homecc') || (sc0 && sc0.value) || 'CH').toUpperCase();   // 2.15.6: no cc in the link means the visitor's country
+  var sc0 = document.getElementById('start-country'); S.cc = (p.get('cc') || store('homecc') || (sc0 && sc0.value) || 'CH').toUpperCase(); if (/^G-/.test(S.cc) && /^[A-Z]{2}:/.test(p.get('sel') || '')) S.cc = p.get('sel').split(':')[0];   // r39b: atlas group links (G-NEW_ENGLAND) open the place in its own country   // 2.15.6: no cc in the link means the visitor's country
   S.profile = p.get('p') || 'young_family';
   if (S.profile === 'biz_custom_fit') {
     try {

@@ -1,6 +1,6 @@
 {
  "mode": "download_and_reduce",
- "version": "2026-12-12-r35",
+ "version": "2026-12-14-r39",
  "scope": "Nestlyzer r20 data intake: area and urbanisation per municipality (fixes missing densities), Census 2021 age, birthplace and moves per municipality, healthcare and education sites, NO2 and PM2.5, home prices (FR, England and Wales, NL, BE, AT, FI, IE), Swiss municipal mutations, French broadband and recorded crime. Also: postcode lookups (GeoNames, TERCET listing) and monthly climate normals (WorldClim 2.1) for every place.",
  "production_writes": false,
  "missing_values_must_not_be_imputed": true,
@@ -14,6 +14,379 @@
   "JRC flood depth, Natura 2000, ESA WorldCover": "multi-gigabyte rasters or tiles; a later, separate intake"
  },
  "tasks": [
+  {
+   "id": "wd_plants",
+   "source": "wikidata_factories_Q83405",
+   "order": -100,
+   "urls": [
+    "https://qlever.dev/api/wikidata?action=sparql_json_export&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20%3Fitem%20%3Flabel%20%3Fcoord%20%3Fcc%20%3Fop%20%3FopLabel%20%3Finc%20%3Fdis%20%3Femp%20%3Fstate%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ83405%20.%20%3Fitem%20wdt%3AP625%20%3Fcoord%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP137%20%3Fop%20.%20OPTIONAL%20%7B%20%3Fop%20rdfs%3Alabel%20%3FopLabel%20.%20FILTER%28LANG%28%3FopLabel%29%20%3D%20%22en%22%29%20%7D%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP571%20%3Finc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP576%20%3Fdis%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP1128%20%3Femp%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP5817%20%3Fstate%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%22en%22%29%20%7D%20%7D"
+   ],
+   "mirrors": [
+    "https://query.wikidata.org/sparql?format=json&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20%3Fitem%20%3Flabel%20%3Fcoord%20%3Fcc%20%3Fop%20%3FopLabel%20%3Finc%20%3Fdis%20%3Femp%20%3Fstate%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ83405%20.%20%3Fitem%20wdt%3AP625%20%3Fcoord%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP137%20%3Fop%20.%20OPTIONAL%20%7B%20%3Fop%20rdfs%3Alabel%20%3FopLabel%20.%20FILTER%28LANG%28%3FopLabel%29%20%3D%20%22en%22%29%20%7D%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP571%20%3Finc%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP576%20%3Fdis%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP1128%20%3Femp%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP5817%20%3Fstate%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%22en%22%29%20%7D%20%7D"
+   ],
+   "reduce": "compact",
+   "ext": ".json",
+   "max_bytes": 150000000,
+   "timeout": 240,
+   "max_seconds": 540,
+   "min_rows": 2000,
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "r39 Evidence Lab (owner 14 Dec 2026: 'check where the industries are really building and where they are downsizing ... no manual inputs ... it must be global'). Every factory, plant and works recorded in Wikidata (instances of Q83405 and subclasses) with position, country, operator, opening date, closure date, staff and state of use."
+   }
+  },
+  {
+   "id": "wd_plant_products",
+   "source": "wikidata_factory_products",
+   "order": -99,
+   "urls": [
+    "https://qlever.dev/api/wikidata?action=sparql_json_export&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20%3Fitem%20%3Fprod%20%3FprodLabel%20%3Find%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ83405%20.%20%3Fitem%20wdt%3AP625%20%3Fcoord%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP1056%20%3Fprod%20.%20OPTIONAL%20%7B%20%3Fprod%20rdfs%3Alabel%20%3FprodLabel%20.%20FILTER%28LANG%28%3FprodLabel%29%20%3D%20%22en%22%29%20%7D%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP137%20%3Fop%20.%20%3Fop%20wdt%3AP452%20%3Find%20%7D%20FILTER%28BOUND%28%3Fprod%29%20%7C%7C%20BOUND%28%3Find%29%29%20%7D"
+   ],
+   "mirrors": [
+    "https://query.wikidata.org/sparql?format=json&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20%3Fitem%20%3Fprod%20%3FprodLabel%20%3Find%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ83405%20.%20%3Fitem%20wdt%3AP625%20%3Fcoord%20.%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP1056%20%3Fprod%20.%20OPTIONAL%20%7B%20%3Fprod%20rdfs%3Alabel%20%3FprodLabel%20.%20FILTER%28LANG%28%3FprodLabel%29%20%3D%20%22en%22%29%20%7D%20%7D%20OPTIONAL%20%7B%20%3Fitem%20wdt%3AP137%20%3Fop%20.%20%3Fop%20wdt%3AP452%20%3Find%20%7D%20FILTER%28BOUND%28%3Fprod%29%20%7C%7C%20BOUND%28%3Find%29%29%20%7D"
+   ],
+   "reduce": "compact",
+   "ext": ".json",
+   "max_bytes": 100000000,
+   "timeout": 240,
+   "max_seconds": 540,
+   "min_rows": 500,
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "r39 Evidence Lab (owner 14 Dec 2026: 'check where the industries are really building and where they are downsizing ... no manual inputs ... it must be global'). What each plant makes (P1056) and its operator's industry (P452): which industry a plant belongs to."
+   }
+  },
+  {
+   "id": "wd_companies",
+   "source": "wikidata_companies_200_staff",
+   "order": -98,
+   "urls": [
+    "https://qlever.dev/api/wikidata?action=sparql_json_export&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20%3Fco%20%3Flabel%20%3Femp%20%3Fhqcoord%20%3Fcc%20%3Find%20%3Finc%20%3Fdis%20WHERE%20%7B%20%3Fco%20wdt%3AP1128%20%3Femp%20.%20FILTER%28%3Femp%20%3E%3D%20200%29%20%3Fco%20wdt%3AP159%20%3Fhq%20.%20%3Fhq%20wdt%3AP625%20%3Fhqcoord%20.%20OPTIONAL%20%7B%20%3Fco%20wdt%3AP452%20%3Find%20%7D%20OPTIONAL%20%7B%20%3Fco%20wdt%3AP17%20%3Fk%20.%20%3Fk%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fco%20wdt%3AP571%20%3Finc%20%7D%20OPTIONAL%20%7B%20%3Fco%20wdt%3AP576%20%3Fdis%20%7D%20OPTIONAL%20%7B%20%3Fco%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%22en%22%29%20%7D%20%7D"
+   ],
+   "mirrors": [
+    "https://query.wikidata.org/sparql?format=json&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20%3Fco%20%3Flabel%20%3Femp%20%3Fhqcoord%20%3Fcc%20%3Find%20%3Finc%20%3Fdis%20WHERE%20%7B%20%3Fco%20wdt%3AP1128%20%3Femp%20.%20FILTER%28%3Femp%20%3E%3D%20200%29%20%3Fco%20wdt%3AP159%20%3Fhq%20.%20%3Fhq%20wdt%3AP625%20%3Fhqcoord%20.%20OPTIONAL%20%7B%20%3Fco%20wdt%3AP452%20%3Find%20%7D%20OPTIONAL%20%7B%20%3Fco%20wdt%3AP17%20%3Fk%20.%20%3Fk%20wdt%3AP297%20%3Fcc%20%7D%20OPTIONAL%20%7B%20%3Fco%20wdt%3AP571%20%3Finc%20%7D%20OPTIONAL%20%7B%20%3Fco%20wdt%3AP576%20%3Fdis%20%7D%20OPTIONAL%20%7B%20%3Fco%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%22en%22%29%20%7D%20%7D"
+   ],
+   "reduce": "compact",
+   "ext": ".json",
+   "max_bytes": 150000000,
+   "timeout": 240,
+   "max_seconds": 540,
+   "min_rows": 2000,
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "r39 Evidence Lab (owner 14 Dec 2026: 'check where the industries are really building and where they are downsizing ... no manual inputs ... it must be global'). Companies with 200 or more staff: head-office position, staff, industry, founding and dissolution dates."
+   }
+  },
+  {
+   "id": "wd_industry_labels",
+   "source": "wikidata_industry_labels",
+   "order": -97,
+   "urls": [
+    "https://qlever.dev/api/wikidata?action=sparql_json_export&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20DISTINCT%20%3Find%20%3Fl%20%3Fnace%20%3Fnaics%20%3Fparent%20WHERE%20%7B%20%3Fco%20wdt%3AP452%20%3Find%20.%20%3Fco%20wdt%3AP1128%20%3Fe%20.%20FILTER%28%3Fe%20%3E%3D%20200%29%20OPTIONAL%20%7B%20%3Find%20rdfs%3Alabel%20%3Fl%20.%20FILTER%28LANG%28%3Fl%29%20%3D%20%22en%22%29%20%7D%20OPTIONAL%20%7B%20%3Find%20wdt%3AP4496%20%3Fnace%20%7D%20OPTIONAL%20%7B%20%3Find%20wdt%3AP3365%20%3Fnaics%20%7D%20OPTIONAL%20%7B%20%3Find%20wdt%3AP279%20%3Fparent%20%7D%20%7D"
+   ],
+   "mirrors": [
+    "https://query.wikidata.org/sparql?format=json&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20DISTINCT%20%3Find%20%3Fl%20%3Fnace%20%3Fnaics%20%3Fparent%20WHERE%20%7B%20%3Fco%20wdt%3AP452%20%3Find%20.%20%3Fco%20wdt%3AP1128%20%3Fe%20.%20FILTER%28%3Fe%20%3E%3D%20200%29%20OPTIONAL%20%7B%20%3Find%20rdfs%3Alabel%20%3Fl%20.%20FILTER%28LANG%28%3Fl%29%20%3D%20%22en%22%29%20%7D%20OPTIONAL%20%7B%20%3Find%20wdt%3AP4496%20%3Fnace%20%7D%20OPTIONAL%20%7B%20%3Find%20wdt%3AP3365%20%3Fnaics%20%7D%20OPTIONAL%20%7B%20%3Find%20wdt%3AP279%20%3Fparent%20%7D%20%7D"
+   ],
+   "reduce": "compact",
+   "ext": ".json",
+   "max_bytes": 20000000,
+   "timeout": 180,
+   "max_seconds": 420,
+   "min_rows": 200,
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "r39 Evidence Lab (owner 14 Dec 2026: 'check where the industries are really building and where they are downsizing ... no manual inputs ... it must be global'). Names, parent industries and official industry codes of those industries, so every site maps to a profile by code, not by name."
+   }
+  },
+  {
+   "id": "fr_urssaf_commune_ape",
+   "source": "urssaf_etablissements_effectifs_commune_ape",
+   "order": -89,
+   "urls": [
+    "https://open.urssaf.fr/api/explore/v2.1/catalog/datasets/etablissements-et-effectifs-salaries-au-niveau-commune-x-ape-last/exports/csv?use_labels=true"
+   ],
+   "mirrors": [
+    "https://open.urssaf.fr/api/explore/v2.1/catalog/datasets/etablissements-et-effectifs-salaries-au-niveau-commune-x-ape-last/exports/json"
+   ],
+   "reduce": "keep",
+   "ext": ".csv",
+   "max_bytes": 400000000,
+   "timeout": 240,
+   "max_seconds": 420,
+   "licence": {
+    "name": "Licence Ouverte / Etalab 2.0",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "commercial_use_confirmed": true,
+    "notes": "r39: official private-sector employer establishments and salaried staff per French commune by APE activity code (Urssaf), the measured industry cluster for France. Link found by an outside research assistant and listed on data.gouv.fr; checked by this run."
+   }
+  },
+  {
+   "id": "de_employees_kreis_wz",
+   "source": "regionalstatistik_13111_07_05_4",
+   "order": -88,
+   "urls": [
+    "https://www.regionalstatistik.de/genesisws/downloader/00/tables/13111-07-05-4-B_00.csv"
+   ],
+   "reduce": "keep",
+   "ext": ".csv",
+   "max_bytes": 60000000,
+   "timeout": 120,
+   "max_seconds": 260,
+   "licence": {
+    "name": "Datenlizenz Deutschland - Namensnennung 2.0",
+    "url": "https://www.govdata.de/dl-de/by-2-0",
+    "commercial_use_confirmed": true,
+    "notes": "r39: employees subject to social insurance at the workplace per German district by economic sector (table 13111-07-05-4). Link found by an outside research assistant; checked by this run."
+   }
+  },
+  {
+   "id": "osm_luxury_stores",
+   "source": "openstreetmap_luxury_brand_stores",
+   "order": -96,
+   "urls": [
+    "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A240%5D%3Bnwr%5B%22shop%22%5D%5B%22brand%22~%22%5E%28Louis%20Vuitton%7CChanel%7CHerm%C3%A8s%7CGucci%7CDior%7CChristian%20Dior%7CPrada%7CCartier%7CRolex%7CBulgari%7CBvlgari%7CTiffany%20%26%20Co%5C%5C.%7CBurberry%7CSaint%20Laurent%7CBottega%20Veneta%7CFendi%7CBalenciaga%7CValentino%7CLoewe%7CCeline%7CC%C3%A9line%7CVan%20Cleef%20%26%20Arpels%7COmega%7CPatek%20Philippe%7CAudemars%20Piguet%7CChopard%7CGraff%7CMoncler%7CBrunello%20Cucinelli%7CLoro%20Piana%7CMiu%20Miu%7CGivenchy%7CErmenegildo%20Zegna%7CZegna%7CTom%20Ford%7CDolce%20%26%20Gabbana%7CVersace%7CMontblanc%7CJaeger-LeCoultre%7CIWC%20Schaffhausen%7CBreguet%7CBoucheron%7CHarry%20Winston%29%24%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "mirrors": [
+    "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A240%5D%3Bnwr%5B%22shop%22%5D%5B%22brand%22~%22%5E%28Louis%20Vuitton%7CChanel%7CHerm%C3%A8s%7CGucci%7CDior%7CChristian%20Dior%7CPrada%7CCartier%7CRolex%7CBulgari%7CBvlgari%7CTiffany%20%26%20Co%5C%5C.%7CBurberry%7CSaint%20Laurent%7CBottega%20Veneta%7CFendi%7CBalenciaga%7CValentino%7CLoewe%7CCeline%7CC%C3%A9line%7CVan%20Cleef%20%26%20Arpels%7COmega%7CPatek%20Philippe%7CAudemars%20Piguet%7CChopard%7CGraff%7CMoncler%7CBrunello%20Cucinelli%7CLoro%20Piana%7CMiu%20Miu%7CGivenchy%7CErmenegildo%20Zegna%7CZegna%7CTom%20Ford%7CDolce%20%26%20Gabbana%7CVersace%7CMontblanc%7CJaeger-LeCoultre%7CIWC%20Schaffhausen%7CBreguet%7CBoucheron%7CHarry%20Winston%29%24%22%5D%3Bout%20center%20tags%3B",
+    "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A240%5D%3Bnwr%5B%22shop%22%5D%5B%22brand%22~%22%5E%28Louis%20Vuitton%7CChanel%7CHerm%C3%A8s%7CGucci%7CDior%7CChristian%20Dior%7CPrada%7CCartier%7CRolex%7CBulgari%7CBvlgari%7CTiffany%20%26%20Co%5C%5C.%7CBurberry%7CSaint%20Laurent%7CBottega%20Veneta%7CFendi%7CBalenciaga%7CValentino%7CLoewe%7CCeline%7CC%C3%A9line%7CVan%20Cleef%20%26%20Arpels%7COmega%7CPatek%20Philippe%7CAudemars%20Piguet%7CChopard%7CGraff%7CMoncler%7CBrunello%20Cucinelli%7CLoro%20Piana%7CMiu%20Miu%7CGivenchy%7CErmenegildo%20Zegna%7CZegna%7CTom%20Ford%7CDolce%20%26%20Gabbana%7CVersace%7CMontblanc%7CJaeger-LeCoultre%7CIWC%20Schaffhausen%7CBreguet%7CBoucheron%7CHarry%20Winston%29%24%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "reduce": "compact",
+   "fields": [
+    "name",
+    "brand",
+    "brand:wikidata",
+    "shop",
+    "addr:street",
+    "addr:city",
+    "opening_date",
+    "start_date"
+   ],
+   "ext": ".json",
+   "max_bytes": 60000000,
+   "timeout": 270,
+   "max_seconds": 330,
+   "min_rows": 200,
+   "licence": {
+    "name": "OpenStreetMap, ODbL 1.0 (attribution: © OpenStreetMap contributors)",
+    "url": "https://www.openstreetmap.org/copyright",
+    "commercial_use_confirmed": true,
+    "notes": "r39 Evidence Lab (owner 14 Dec 2026: 'check where the industries are really building and where they are downsizing ... no manual inputs ... it must be global'). Stores of the leading luxury houses mapped in OpenStreetMap (brand tag): where luxury retail actually trades, worldwide."
+   }
+  },
+  {
+   "id": "osm_intl_schools",
+   "source": "openstreetmap_international_schools",
+   "order": -95,
+   "urls": [
+    "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A360%5D%3Bnwr%5B%22amenity%22~%22%5E%28school%7Ckindergarten%7Ccollege%29%24%22%5D%5B%22name%22~%22International%7CInternacional%7CInternationale%7CInternazionale%7CInternationaal%7CBritish%20School%7CAmerican%20School%7CEuropean%20School%7CEurop%C3%A4ische%20Schule%7CLyc%C3%A9e%20fran%C3%A7ais%7CLycee%20francais%7CDeutsche%20Schule%7CSwiss%20School%7CJapanese%20School%7CIB%20World%7CMontessori%22%2Ci%5D%3Bout%20center%20tags%3B"
+   ],
+   "mirrors": [
+    "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A360%5D%3Bnwr%5B%22amenity%22~%22%5E%28school%7Ckindergarten%7Ccollege%29%24%22%5D%5B%22name%22~%22International%7CInternacional%7CInternationale%7CInternazionale%7CInternationaal%7CBritish%20School%7CAmerican%20School%7CEuropean%20School%7CEurop%C3%A4ische%20Schule%7CLyc%C3%A9e%20fran%C3%A7ais%7CLycee%20francais%7CDeutsche%20Schule%7CSwiss%20School%7CJapanese%20School%7CIB%20World%7CMontessori%22%2Ci%5D%3Bout%20center%20tags%3B",
+    "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A360%5D%3Bnwr%5B%22amenity%22~%22%5E%28school%7Ckindergarten%7Ccollege%29%24%22%5D%5B%22name%22~%22International%7CInternacional%7CInternationale%7CInternazionale%7CInternationaal%7CBritish%20School%7CAmerican%20School%7CEuropean%20School%7CEurop%C3%A4ische%20Schule%7CLyc%C3%A9e%20fran%C3%A7ais%7CLycee%20francais%7CDeutsche%20Schule%7CSwiss%20School%7CJapanese%20School%7CIB%20World%7CMontessori%22%2Ci%5D%3Bout%20center%20tags%3B"
+   ],
+   "reduce": "compact",
+   "fields": [
+    "name",
+    "amenity",
+    "isced:level",
+    "school",
+    "operator",
+    "language",
+    "fee",
+    "religion",
+    "start_date",
+    "website"
+   ],
+   "ext": ".json",
+   "max_bytes": 120000000,
+   "timeout": 390,
+   "max_seconds": 450,
+   "min_rows": 500,
+   "licence": {
+    "name": "OpenStreetMap, ODbL 1.0 (attribution: © OpenStreetMap contributors)",
+    "url": "https://www.openstreetmap.org/copyright",
+    "commercial_use_confirmed": true,
+    "notes": "r39 (owner 14 Dec 2026: 'know where international schools and kindergartens are close for expats and rich kid profiles'): international, foreign-curriculum and Montessori schools and kindergartens mapped in OpenStreetMap."
+   }
+  },
+  {
+   "id": "osm_coworking",
+   "source": "openstreetmap_coworking",
+   "order": -94,
+   "urls": [
+    "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3Bnwr%5B%22amenity%22%3D%22coworking_space%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "mirrors": [
+    "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3Bnwr%5B%22amenity%22%3D%22coworking_space%22%5D%3Bout%20center%20tags%3B",
+    "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3Bnwr%5B%22amenity%22%3D%22coworking_space%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "reduce": "compact",
+   "fields": [
+    "name",
+    "operator",
+    "brand",
+    "opening_hours",
+    "website"
+   ],
+   "ext": ".json",
+   "max_bytes": 40000000,
+   "timeout": 210,
+   "max_seconds": 270,
+   "min_rows": 200,
+   "licence": {
+    "name": "OpenStreetMap, ODbL 1.0 (attribution: © OpenStreetMap contributors)",
+    "url": "https://www.openstreetmap.org/copyright",
+    "commercial_use_confirmed": true,
+    "notes": "r39: coworking spaces worldwide (remote workers, digital nomads, start-up offices)."
+   }
+  },
+  {
+   "id": "osm_hospitals",
+   "source": "openstreetmap_hospitals",
+   "order": -93,
+   "urls": [
+    "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A300%5D%3Bnwr%5B%22amenity%22%3D%22hospital%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "mirrors": [
+    "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A300%5D%3Bnwr%5B%22amenity%22%3D%22hospital%22%5D%3Bout%20center%20tags%3B",
+    "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A300%5D%3Bnwr%5B%22amenity%22%3D%22hospital%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "reduce": "compact",
+   "fields": [
+    "name",
+    "operator",
+    "operator:type",
+    "healthcare:speciality",
+    "beds",
+    "emergency"
+   ],
+   "ext": ".json",
+   "max_bytes": 120000000,
+   "timeout": 330,
+   "max_seconds": 390,
+   "min_rows": 1000,
+   "licence": {
+    "name": "OpenStreetMap, ODbL 1.0 (attribution: © OpenStreetMap contributors)",
+    "url": "https://www.openstreetmap.org/copyright",
+    "commercial_use_confirmed": true,
+    "notes": "r39: hospitals worldwide with operator, beds and emergency department where mapped (families, retirees, private clinics)."
+   }
+  },
+  {
+   "id": "osm_diplomatic",
+   "source": "openstreetmap_embassies_consulates",
+   "order": -92,
+   "urls": [
+    "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3Bnwr%5B%22office%22%3D%22diplomatic%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "mirrors": [
+    "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3Bnwr%5B%22office%22%3D%22diplomatic%22%5D%3Bout%20center%20tags%3B",
+    "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3Bnwr%5B%22office%22%3D%22diplomatic%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "reduce": "compact",
+   "fields": [
+    "name",
+    "diplomatic",
+    "country",
+    "target"
+   ],
+   "ext": ".json",
+   "max_bytes": 30000000,
+   "timeout": 210,
+   "max_seconds": 270,
+   "min_rows": 200,
+   "licence": {
+    "name": "OpenStreetMap, ODbL 1.0 (attribution: © OpenStreetMap contributors)",
+    "url": "https://www.openstreetmap.org/copyright",
+    "commercial_use_confirmed": true,
+    "notes": "r39: embassies and consulates worldwide (expat and international-business profiles)."
+   }
+  },
+  {
+   "id": "osm_works",
+   "source": "openstreetmap_works",
+   "order": -91,
+   "urls": [
+    "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A480%5D%3Bnwr%5B%22man_made%22%3D%22works%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "mirrors": [
+    "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A480%5D%3Bnwr%5B%22man_made%22%3D%22works%22%5D%3Bout%20center%20tags%3B",
+    "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A480%5D%3Bnwr%5B%22man_made%22%3D%22works%22%5D%3Bout%20center%20tags%3B"
+   ],
+   "reduce": "compact",
+   "fields": [
+    "name",
+    "operator",
+    "product",
+    "industrial",
+    "brand",
+    "start_date",
+    "end_date",
+    "disused",
+    "website"
+   ],
+   "ext": ".json",
+   "max_bytes": 400000000,
+   "timeout": 510,
+   "max_seconds": 570,
+   "min_rows": 5000,
+   "licence": {
+    "name": "OpenStreetMap, ODbL 1.0 (attribution: © OpenStreetMap contributors)",
+    "url": "https://www.openstreetmap.org/copyright",
+    "commercial_use_confirmed": true,
+    "notes": "r39 Evidence Lab (owner 14 Dec 2026: 'check where the industries are really building and where they are downsizing ... no manual inputs ... it must be global'). Every works and factory mapped in OpenStreetMap (man_made=works) with its name, operator and product tags."
+   }
+  },
+  {
+   "id": "wd_intl_schools",
+   "source": "wikidata_international_schools",
+   "order": -90,
+   "urls": [
+    "https://qlever.dev/api/wikidata?action=sparql_json_export&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20%3Fs%20%3Flabel%20%3Fcoord%20%3Fcc%20WHERE%20%7B%20%3Fs%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ3914%20.%20%3Fs%20wdt%3AP625%20%3Fcoord%20.%20%3Fs%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%22en%22%29%20FILTER%28REGEX%28%3Flabel%2C%20%22International%20School%7CBritish%20School%7CAmerican%20School%7CEuropean%20School%7CLyc%C3%A9e%20Fran%C3%A7ais%7CDeutsche%20Schule%7CSwiss%20School%7CJapanese%20School%22%2C%20%22i%22%29%29%20OPTIONAL%20%7B%20%3Fs%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20%7D"
+   ],
+   "mirrors": [
+    "https://query.wikidata.org/sparql?format=json&query=PREFIX%20wd%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2F%3E%20PREFIX%20wdt%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20SELECT%20%3Fs%20%3Flabel%20%3Fcoord%20%3Fcc%20WHERE%20%7B%20%3Fs%20wdt%3AP31%2Fwdt%3AP279%2A%20wd%3AQ3914%20.%20%3Fs%20wdt%3AP625%20%3Fcoord%20.%20%3Fs%20rdfs%3Alabel%20%3Flabel%20.%20FILTER%28LANG%28%3Flabel%29%20%3D%20%22en%22%29%20FILTER%28REGEX%28%3Flabel%2C%20%22International%20School%7CBritish%20School%7CAmerican%20School%7CEuropean%20School%7CLyc%C3%A9e%20Fran%C3%A7ais%7CDeutsche%20Schule%7CSwiss%20School%7CJapanese%20School%22%2C%20%22i%22%29%29%20OPTIONAL%20%7B%20%3Fs%20wdt%3AP17%20%3Fc%20.%20%3Fc%20wdt%3AP297%20%3Fcc%20%7D%20%7D"
+   ],
+   "reduce": "compact",
+   "ext": ".json",
+   "max_bytes": 40000000,
+   "timeout": 180,
+   "max_seconds": 420,
+   "min_rows": 100,
+   "licence": {
+    "name": "Wikidata, CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "commercial_use_confirmed": true,
+    "notes": "r39: the same schools as recorded in Wikidata, to cross-check the OpenStreetMap list."
+   }
+  },
+  {
+   "id": "erm_discovery",
+   "source": "eurofound_restructuring_monitor",
+   "order": -89,
+   "urls": [
+    "https://apps.eurofound.europa.eu/restructuring-events/search?page=1",
+    "https://www.eurofound.europa.eu/en/resources/european-restructuring-monitor"
+   ],
+   "reduce": "index",
+   "ext": ".html",
+   "max_bytes": 20000000,
+   "max_seconds": 180,
+   "licence": {
+    "name": "Eurofound, European Restructuring Monitor (reuse with attribution)",
+    "url": "https://www.eurofound.europa.eu/en/about-eurofound/legal-notice",
+    "commercial_use_confirmed": false,
+    "notes": "r39 Evidence Lab (owner 14 Dec 2026: 'check where the industries are really building and where they are downsizing ... no manual inputs ... it must be global'). Openings, expansions, closures and job cuts by company (33,925 events). This run only fetches the search and landing pages to find the publisher's own export file; the events follow in the next plan, never by paging through the search."
+   }
+  },
   {
    "id": "lau2024_csv",
    "source": "eu_lau_boundaries_2024",
@@ -602,8 +975,9 @@
    }
   }
  ],
- "execution_budget_seconds": 1320,
+ "execution_budget_seconds": 1500,
  "peak_disk_gb_estimate": 8,
  "runner": "GitHub-hosted ubuntu-latest, job timeout 30 minutes (nz-collect-once.yml)",
- "worldclim_note": "WorldClim 2.1 monthly normals 1970-2000 at 10 arc-minutes: background climate for charts, not daily E-OBS counts of hot days, tropical nights or frost days."
+ "worldclim_note": "WorldClim 2.1 monthly normals 1970-2000 at 10 arc-minutes: background climate for charts, not daily E-OBS counts of hot days, tropical nights or frost days.",
+ "snapshot_year": 2026
 }

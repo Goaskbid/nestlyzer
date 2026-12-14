@@ -294,7 +294,12 @@ function coordOf(r) {
 function paintMarkers() {
   clearMarkers();
   if (!MAP || !RES) return;
-  var leaders = leaderSet();
+  // r39 (owner, 14 Dec: "european lead? no way"): in a Europe, World or group view the numbered pins are that list's ranks,
+  // never the home country's, so a Swiss #1 no longer looks like the leader of Europe
+  var leaders = S.gscope ? [] : leaderSet();
+  if (S.gscope && window.NZ_GTOP && window.NZ_GTOP.sc === S.gscope && window.NZ_GTOP.key === S.profile) window.NZ_GTOP.pts.filter(function (t) { return t[t.length - 1] <= 10; }).forEach(function (t) {
+    var k = t[t.length - 1]; addMarker([t[9], t[8]], 'gs', String(k), '#' + k + ' in this list: ' + t[1], function () { var b = document.querySelector('[data-gopen="' + t[0] + '"]'); if (b) b.click(); });
+  });
   leaders.forEach(function (x) {
     var c = coordOf(x.r); if (!c) return;
     // a language-area leader carries its rank inside that language area and says so; the overall rank is in the tooltip (NZ-GLOBAL-004)
@@ -310,7 +315,7 @@ function paintMarkers() {
       addMarker(c, 'hub', '🎓', 'University hub: ' + r.name, function () { selectPlace(r.id, { from: 'map' }); });
     });
   }
-  if (S.selected && BYID[S.selected]) { var ar = BYID[S.selected], tok = MAPSTATE.ancTok = (MAPSTATE.ancTok || 0) + 1; moreLoad().then(function (X) { if (tok === MAPSTATE.ancTok) X.anchorPins(ar, tok); }, function () {}); }
+  if (S.selected && BYID[S.selected]) { var ar = BYID[S.selected], tok = MAPSTATE.ancTok = (MAPSTATE.ancTok || 0) + 1; moreLoad().then(function (X) { if (tok === MAPSTATE.ancTok) X.anchorPins(ar, tok); if (X.groundPins) X.groundPins(ar, tok); }, function () {}); }
   crossBorderForScope().forEach(function (x) {
     addMarker([x.lon, x.lat], 'xb', '⇄', x.label + ': ' + x.note + ' (about ' + Math.round(x.distance) + ' km)', function () { openCrossBorder(x); });
   });

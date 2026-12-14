@@ -3,6 +3,39 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-14: v2.15.30-r39
+
+Owner, 14 December ("nothing in LA? Nothing in Rio? come on!"; "the buchs car plant is borderline ok, but european lead? no
+way"; "check where the industries are really building. and where they are downsizing"; "no manual inputs"; "c&w is great";
+"know where international schools and kindergartens are close for expats"):
+
+- Luxury high-street location: every street of the Cushman & Wakefield survey counts (141 streets in 103 cities and 50
+  markets), not only the most expensive street of each market. Rodeo Drive (Beverly Hills), Ipanema (Rio de Janeiro), Miami,
+  Melbourne, Montreal, Düsseldorf, Geneva and the others now qualify. Scored by the street's prime rent on a log scale
+  (100 = New Bond Street, US$2,231 per sq ft a year); the score detail names the street(s), rent and survey rank.
+- Map: in a Europe, World or country-group view the numbered pins are that list's ranks. They used to show the home
+  country's ranks, so Switzerland's #1 for car plants (Buchs AG) looked like the leader of Europe.
+- Industry evidence intake: the one-off collection after this release downloads, from open sources only, every factory and
+  plant in Wikidata (operator, products, opening and closure dates, staff, state of use), companies with 200+ staff, industry
+  codes, OpenStreetMap works, stores of the leading luxury houses, international and foreign-curriculum schools and
+  kindergartens, coworking spaces, hospitals, embassies and consulates, French staff per commune and activity (Urssaf), German
+  employees per district and sector (Regionalstatistik), and the Eurofound restructuring monitor's pages to locate
+  its export. Break-proof: two tries per address, then mirrors (QLever and the Wikidata service; three Overpass servers), a cut-off
+  or empty answer is refused, each task has its own time cap, and one failure never stops the others (tested against stand-in
+  services that are busy, hang, cut off or answer with errors). The plan records its snapshot year for yearly trends. Nothing is typed by hand; the next release builds the evidence and scoring from it.
+  GitHub-compliant by construction: one run, no schedule, no crawling, a separate orphan branch that is not part of the website
+  (the clean-up step removes it later), query answers stored as small gzipped CSVs and every file below GitHub's 50 MB warning
+  size. Nothing of it reaches the Cloudflare or GitHub Pages copy of the site.
+- Evidence Lab, built in this release and filled by the yearly intake: an "On the ground" section on every place (plants and
+  large companies with opening and closing years, international schools and kindergartens, hospitals, coworking spaces,
+  luxury-house stores, embassies; nearest first, each with its source link) and the nearest records as map pins. New
+  criteria at modest weights where records exist: international schools (expat, high-net-worth, young families), coworking
+  (remote, digital native, young professional), hospitals (retirees, healthcare-first, private clinics), luxury-house stores
+  (luxury high street, high-net-worth). An industry cluster for every country from real plants and companies within 25 km
+  (France from official Urssaf staff counts). Until the intake has run, these stay absent and nothing changes for visitors.
+- Known gap, stated plainly: outside the US the "firms already there" part of the company-site profiles has no data yet, so
+  in Switzerland the car-plant profile ranks on motorway, rail and land alone. The intake above is what closes it.
+
 ## 2026-12-13: v2.15.30-r38
 
 Owner, 13 December ("less robotic voice here AND ADD EVIDENCE"; "not so much empty shit areas"; "explain in the startup screen in

@@ -1,0 +1,45 @@
+{
+ "note": "r40 Evidence Lab (owner, 14 Dec 2026: \"strengthen evidence for all our profiles\"; international schools for expat and rich-kid profiles). Measured on-the-ground criteria added at modest weights.",
+ "additions": {
+  "expat_professional": {
+   "intlschool": 10
+  },
+  "hnw": {
+   "intlschool": 8,
+   "luxstores": 4
+  },
+  "young_family": {
+   "intlschool": 3
+  },
+  "remote": {
+   "cowork": 8
+  },
+  "digital_native": {
+   "cowork": 8
+  },
+  "young_professional": {
+   "cowork": 4
+  },
+  "pensioner": {
+   "hospitals": 6
+  },
+  "healthcare_first": {
+   "hospitals": 10
+  },
+  "sun_retiree": {
+   "hospitals": 6
+  },
+  "early_retiree": {
+   "hospitals": 4
+  },
+  "biz_shop": {
+   "luxstores": 15
+  },
+  "biz_clinic": {
+   "hospitals": 5
+  },
+  "biz_tech": {
+   "cowork": 4
+  }
+ }
+}

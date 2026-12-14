@@ -76,10 +76,10 @@ test('business profiles where firms decide often and the engine fits: luxury hig
   assert.ok(wtop.length >= 45 && wtop.slice(0, 6).includes('Westminster') && wtop.slice(0, 6).includes('Manhattan (New York)'), 'the street rank leads the world list: ' + wtop.slice(0, 6));
   assert.ok(wtop.includes('Puxi') && wtop.includes('Annex') && wtop.includes('Pinheiros (São Paulo)'), 'districts, not whole-city entries');
   assert.match(src('build/build_global_rank.js'), /coast: 1, prime: 1 \};   \/\/ absolute and comparable everywhere/);
-  const ps = JSON.parse(src('build/source/prime_streets_2025.json')); assert.strictEqual(ps.rows.length, 50); assert.match(ps.source, /Cushman & Wakefield, Main Streets Across the World 2025/);
+  const ps = JSON.parse(src('build/source/prime_streets_2025.json')); assert.ok(ps.rows.length >= 140, 'r39: every surveyed street'); assert.match(ps.source, /Cushman & Wakefield, Main Streets Across the World 2025/);
   let placed = 0; for (const c of JSON.parse(src('data/meta.json')).countries) placed += (JSON.parse(src('data/x/' + c.cc + '.json')).cols.prime_s || []).filter((v) => v != null).length;
-  assert.ok(placed >= 45 && placed <= 50, 'prime streets placed ' + placed);
-  const x = JSON.parse(src('data/c/CH.json')), zi = x.rows.findIndex((r) => r[x.cols.indexOf('name')] === 'Zürich'); assert.strictEqual(JSON.parse(src('data/x/CH.json')).cols.prime_s[zi], 88, 'Bahnhofstrasse, rank 7');
+  assert.ok(placed >= 90 && placed <= 141, 'prime streets placed ' + placed);   // r39: several streets can share a place
+  const x = JSON.parse(src('data/c/CH.json')), zi = x.rows.findIndex((r) => r[x.cols.indexOf('name')] === 'Zürich'); assert.strictEqual(JSON.parse(src('data/x/CH.json')).cols.prime_s[zi], 86, 'Bahnhofstrasse, US$1,051 (r39 rent scale)');
   // retail park: growth weighted, with competition and crowding
   assert.ok(P.biz_bigbox.weights.demographics >= 25 && P.biz_bigbox.weights.compete >= 10 && P.biz_bigbox.weights.crowd >= 5);
   // labour- vs capital-intensive manufacturing

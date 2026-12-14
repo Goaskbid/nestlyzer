@@ -758,7 +758,7 @@ function keyFactsHTML(r) {
       var st = [c.f.description || c.f.name, [yr, tag ? tag + ' value' : '', c.src ? 'Source: ' + c.src : ''].filter(Boolean).join(' · ')].join(' ');
       return '<div class="kf ' + tn + '" data-k="' + esc(c.f.id) + '" data-src="' + esc(st) + '" title="' + esc(st) + '"><b>' + esc(c.val) + (isEst ? '<i class="kfest" title="Estimate: ' + esc(tag) + '">est.</i>' : '') + '</b><span>' + esc(c.f.name) + '</span>' + (vd || tag ? '<em>' + esc([vd, tag && !isEst ? tag + ' figure' : isEst ? tag : ''].filter(Boolean).join(' · ')) + '</em>' : '') + '</div>';
     }).join('') + '</div></section>';
-  return fitHTML(r) + (bizk ? bizClimHTML(r) : '') + econHTML(r) + needsHTML(r) + (bizk ? housingWorkHTML(r) + kfHTML.replace(/^<section class="sec keyfacts"><h3>Key facts for /, '<section class="sec keyfacts"><h3>Site facts for ') : kfHTML + housingWorkHTML(r)) + histHTML(r);
+  return fitHTML(r) + groundHTML(r) + (bizk ? bizClimHTML(r) : '') + econHTML(r) + needsHTML(r) + (bizk ? housingWorkHTML(r) + kfHTML.replace(/^<section class="sec keyfacts"><h3>Key facts for /, '<section class="sec keyfacts"><h3>Site facts for ') : kfHTML + housingWorkHTML(r)) + histHTML(r);
 }
 (function () { var st = document.createElement('style'); st.textContent = ".keyfacts .kfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.keyfacts .kf{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}.keyfacts .kf b{display:block;font:700 1.15rem/1.2 var(--font-display);color:var(--ink)}.keyfacts .kf span{display:block;font-size:13px;line-height:1.3;margin-top:2px}.keyfacts .kf small{display:block;color:var(--ink-3);font-size:11px;margin-top:4px;line-height:1.3}"; document.head.appendChild(st); })();
 
@@ -1270,6 +1270,10 @@ function catDetailHTML(r, k) {
   } else if (k === 'portaccess') {
     var pkm2 = fin(x.mport_km) ? (fin(x.iport_km) ? Math.min(x.mport_km, x.iport_km) : x.mport_km) : x.iport_km, pnm = fin(x.iport_km) && (!fin(x.mport_km) || x.iport_km < x.mport_km) ? x.iport : x.mport;
     if (fin(pkm2)) { add('Nearest major sea or inland port' + (pnm ? ' (' + pnm + ')' : ''), trim0(fmt(pkm2, 1)) + ' km', v, 'this place', 'straight line; 100 within 2 km, 0 from 40 km; Nestlyzer port list (Method page)'); portSizeRows(pnm, add); }
+  } else if (k === 'prime') {
+    // r39: the surveyed prime street(s) in this place with their rents (Cushman & Wakefield, Main Streets Across the World 2025)
+    String(x.prime_n || '').split('; ').filter(Boolean).forEach(function (t) { var m = t.match(/^(.*) \((US\$[\d,]+) per sq ft a year, (#\d+ of \d+)\)$/); if (m) add(m[1], m[2] + ' per sq ft a year', v, 'this place', m[3] + ' surveyed streets by prime rent'); });
+    note = 'Prime rents of every surveyed shopping street (Cushman & Wakefield, Main Streets Across the World 2025): 100 for the world\'s most expensive street, about 70 at US$500, 40 at US$100 per sq ft a year.';
   } else if (k === 'chempark') {
     if (fin(x.chem_km)) add('Nearest chemical park with pipeline links' + (x.chem ? ' (' + x.chem + ')' : ''), trim0(fmt(x.chem_km, 1)) + ' km', v, 'this place', 'straight line; 100 within 3 km, 0 from 40 km; Nestlyzer list of 89 chemical parks and refinery complexes (Method page)');
     note = 'Where chemical and process industry already operates: shared pipelines, utilities, permits and suppliers.';
@@ -1687,7 +1691,7 @@ function facilitiesHTML(r) {
 function gscopePins(top) {
   var M = MAP; if (!M || !M.addSource) return;
   if (!M._nzGs) { M._nzGs = 1; var off = function () { setTimeout(function () { if (S.gscope || !M.getLayer('gscope-c')) return; M.setLayoutProperty('gscope-c', 'visibility', 'none'); if (M.getLayer('gscope-l')) M.setLayoutProperty('gscope-l', 'visibility', 'none'); if (M._nzMinZ) M.setMinZoom(M._nzMinZ); }, 0); }; document.addEventListener('click', off, true); window.addEventListener('hashchange', off); }
-  var pts = top.filter(function (t) { return t[8] != null; }), fc = { type: 'FeatureCollection', features: pts.map(function (t, i) { return { type: 'Feature', properties: { id: t[0], rk: i + 1, name: t[1] }, geometry: { type: 'Point', coordinates: [t[9], t[8]] } }; }) };
+  var pts = top.filter(function (t) { return t[8] != null; }); window.NZ_GTOP = { sc: S.gscope, key: S.profile, pts: pts.map(function (t) { return t.concat([top.indexOf(t) + 1]); }) }; if (typeof paintMarkers === 'function') paintMarkers(); var fc = { type: 'FeatureCollection', features: pts.map(function (t, i) { return { type: 'Feature', properties: { id: t[0], rk: i + 1, name: t[1] }, geometry: { type: 'Point', coordinates: [t[9], t[8]] } }; }) };
   var go = function () {
     if (M.getSource('gscope')) M.getSource('gscope').setData(fc);
     else { M.addSource('gscope', { type: 'geojson', data: fc }); M.addLayer({ id: 'gscope-c', type: 'circle', source: 'gscope', paint: { 'circle-radius': ['case', ['<=', ['get', 'rk'], 10], 8, 5], 'circle-color': ['case', ['<=', ['get', 'rk'], 10], '#f5c542', '#ffffff'], 'circle-stroke-color': '#0b1f3a', 'circle-stroke-width': 1.5 } });

@@ -14,7 +14,7 @@
         "family_housing_available",
         "childcare_access_known"
       ],
-      "weight_sum": 106,
+      "weight_sum": 109,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -74,7 +74,7 @@
         "pension_budget_feasible",
         "essential_care_access_known"
       ],
-      "weight_sum": 110,
+      "weight_sum": 116,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -104,7 +104,7 @@
         "pre_pension_health_cover_known",
         "fixed_drawdown_budget_feasible"
       ],
-      "weight_sum": 103,
+      "weight_sum": 107,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -130,7 +130,7 @@
       "critical_gates": [
         "job_opportunity_measured"
       ],
-      "weight_sum": 100,
+      "weight_sum": 104,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -159,7 +159,7 @@
         "reliable_home_internet_known",
         "residency_and_work_rules_known"
       ],
-      "weight_sum": 108,
+      "weight_sum": 116,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -258,7 +258,7 @@
         "published_origin_and_permit_case",
         "credential_requirements_known"
       ],
-      "weight_sum": 100,
+      "weight_sum": 110,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -273,7 +273,7 @@
         "health_entitlement_known",
         "required_care_access_known"
       ],
-      "weight_sum": 100,
+      "weight_sum": 110,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -315,7 +315,7 @@
         "published_wealth_and_income_case",
         "residency_rights_known"
       ],
-      "weight_sum": 103,
+      "weight_sum": 115,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -384,7 +384,7 @@
       "critical_gates": [
         "cohort_definition_published"
       ],
-      "weight_sum": 100,
+      "weight_sum": 108,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -431,7 +431,7 @@
       "critical_gates": [
         "reliable_enterprise_connectivity"
       ],
-      "weight_sum": 135,
+      "weight_sum": 139,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -510,7 +510,7 @@
         "brand_adjacency",
         "lease_terms"
       ],
-      "weight_sum": 100,
+      "weight_sum": 115,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -954,7 +954,7 @@
         "specialty_staffing",
         "reimbursement_case"
       ],
-      "weight_sum": 110,
+      "weight_sum": 115,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",
@@ -969,7 +969,7 @@
         "published_origin_and_permit_case",
         "health_cover_known"
       ],
-      "weight_sum": 108,
+      "weight_sum": 114,
       "cohort_validation": "Not empirically validated",
       "general_population_growth_is_validation": false,
       "condition_scoring": "legacy; software contract audit, not empirical validation",

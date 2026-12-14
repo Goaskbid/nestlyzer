@@ -55,9 +55,9 @@ CAPITAL = {'name': 'Capital-intensive manufacturing', 'icon': '⚙️',
 # The key stays biz_shop so saved links keep working.
 LUX_FOCUS = {'n_gdp_pps_region': 3, 'geo_catchment_30km': 2, 'tertiary_jobs_share': 1, 'workplaces_per_1000_residents': 1}
 REVIVE = {'biz_shop': {'name': 'Luxury high-street location', 'must_add': [UNKNOWN_UNIT],
-                        'desc': 'A luxury flagship or boutique on one of the world\'s prime shopping streets: the most expensive retail street of its market in the Cushman & Wakefield survey, in a big, prosperous city with international visitors and safe streets.',
-                        'intro': 'Only places with their market\'s prime shopping street qualify (50 markets worldwide). Then the street\'s rank, the city, prosperity, visitors and safety.',
-                        'must': [M('prime_s', '>=', 1, "the market's most expensive retail street (Cushman & Wakefield, Main Streets Across the World 2025)", 'of 100'), UNKNOWN_UNIT], 'minPop': 0, 'unknownMust': 'exclude',   # a place without a prime street is out, not 'unknown'
+                        'desc': 'A luxury flagship or boutique on one of the world\'s prime shopping streets: one of the 141 streets in the Cushman & Wakefield survey, scored by its prime rent, in a big, prosperous city with international visitors and safe streets.',
+                        'intro': 'Only places with a surveyed prime shopping street qualify (141 streets in 103 cities and 50 markets). Then the street\'s rent, the city, prosperity, visitors and safety.',
+                        'must': [M('prime_s', '>=', 1, "a prime shopping street in the Cushman & Wakefield survey (Main Streets Across the World 2025)", 'of 100'), UNKNOWN_UNIT], 'minPop': 0, 'unknownMust': 'exclude',   # a place without a prime street is out, not 'unknown'
                         'weights': {'prime': 50, 'city': 10, 'focus': 10, 'mobility': 10, 'safety': 10, 'finhub': 10}, 'focus': LUX_FOCUS,
                         'needs': [["One of the world's prime shopping streets", ['prime']], ['A big city centre', ['city']], ['A prosperous city and country', ['focus']], ['International visitors through a hub airport', ['mobility']], ['Safe streets', ['safety']], ['A business and financial centre', ['finhub']]]}}
 
@@ -129,7 +129,7 @@ def main():
     if cl:
         cl['needs'] = [[('A growing population' if n[0] == 'An older population' else n[0])] + n[1:] for n in cl.get('needs', [])]
     meta['categoryLabels']['compete'] = 'Local competition (estimate: pull of bigger centres and rival centres nearby; outlet counts where published; 100 = little)'
-    meta['categoryLabels']['prime'] = "Prime shopping street (the market's most expensive retail street; Cushman & Wakefield 2025 rank, 100 = the world's most expensive)"
+    meta['categoryLabels']['prime'] = "Prime shopping street (Cushman & Wakefield 2025 prime rent on a log scale, 100 = the world's most expensive street)"
     meta['categoryLabels']['crowd'] = 'Crowding (residents per km² within 10 km; 100 = least crowded)'
     json.dump(meta, open(p, 'w'), separators=(',', ':'), ensure_ascii=False)
     # Evidence Lab contracts (data/evidence/profiles.json): what would validate each new profile, stated before any test

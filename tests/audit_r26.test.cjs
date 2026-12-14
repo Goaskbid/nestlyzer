@@ -3,7 +3,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const R = path.join(__dirname, '..'), src = (f) => fs.readFileSync(path.join(R, f), 'utf8');
 test('NZX-01/02: Explorer uses the app decoder schema and stores catchments in residents', () => {
-  const core = src('src/js/00-core.js').match(/names = \{([^}]*)\}/)[1].match(/[a-z]+(?=:)/g).sort();
+  const core = src('src/js/00-core.js').match(/names = \{([^}]*)\}/)[1].match(/[a-z_]+(?=:)/g).sort();
   const D = require(path.join(R, 'src/atlas-explorer/data.js'));
   assert.deepStrictEqual([...D.XTEXT].sort(), core, 'one typed schema for text columns');
   assert.strictEqual(D.XSCALE.reach100k, 1000); assert.strictEqual(D.XSCALE.reach300k, 1000);

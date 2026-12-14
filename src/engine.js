@@ -244,7 +244,12 @@
     if (fin(xx.flat_pct)) out.flatland = xx.flat_pct;
     // r38: local competition (gravity model of retail trade areas, rival centres within 10 km, UK outlet counts) and crowding (residents per km² within 10 km), 0-100 within the country (build_competition.py)
     if (fin(xx.comp_s)) out.compete = xx.comp_s; if (fin(xx.crowd_s)) out.crowd = xx.crowd_s;
-    if (fin(xx.prime_s)) out.prime = xx.prime_s;   // r38: the market's most expensive retail street lies here (Cushman & Wakefield 2025, build_prime_streets.py)
+    if (fin(xx.prime_s)) out.prime = xx.prime_s;
+    // r40 Evidence Lab (build_evidence.py, yearly intake): real records within reach, on a saturating log scale so the first
+    // few count most (a second international school matters more than a twentieth). Absent where the intake has no record.
+    var lg = function (n, full) { return fin(n) ? Math.min(100, Math.round(100 * Math.log(1 + n) / Math.log(1 + full))) : null; };
+    if (fin(xx.ev_sch)) out.intlschool = lg(xx.ev_sch, 6); if (fin(xx.ev_cow)) out.cowork = lg(xx.ev_cow, 8);
+    if (fin(xx.ev_hosp)) out.hospitals = lg(xx.ev_hosp, 5); if (fin(xx.ev_lux)) out.luxstores = lg(xx.ev_lux, 12);   // r39: a surveyed prime shopping street lies here, scored by its prime rent (Cushman & Wakefield 2025, build_prime_streets.py)
     if (fin(xx.chem_km)) out.chempark = lin(xx.chem_km, 3, 40);
     // financial centres by role, 0-100 within commuting distance (2.12, build_reach.py): banking, insurance, funds,
     // commodity trading and gold, crypto, private wealth

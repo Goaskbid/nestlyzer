@@ -163,7 +163,7 @@ function attachExtra(all, xs) {
   Object.keys(xs.cols).forEach(function (key) {
     if (!Array.isArray(xs.cols[key]) || xs.cols[key].length !== all.length) throw new Error('Supplemental data length mismatch: ' + key);
   });
-  var C = xs.cols, T = xs.strs, names = { kg: 1, lake: 1, river: 1, port: 1, iport: 1, mport: 1, chem: 1, fin: 1, econ: 1, border: 1, metro: 1, land: 1, sea: 1, tz: 1, shore: 1 };
+  var C = xs.cols, T = xs.strs, names = { kg: 1, lake: 1, river: 1, port: 1, iport: 1, mport: 1, chem: 1, fin: 1, econ: 1, border: 1, metro: 1, land: 1, sea: 1, tz: 1, shore: 1, prime_n: 1 };
   for (var i = 0; i < all.length; i++) {
     var o = {};
     for (var k in C) { var v = C[k][i]; if (v == null) continue; o[k] = names[k] ? T[v] : v; }

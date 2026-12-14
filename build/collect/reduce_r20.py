@@ -19,7 +19,7 @@ import csv, datetime as dt, glob, gzip, hashlib, io, json, os, statistics, subpr
 from pathlib import Path
 
 UA = 'Nestlyzer-Official-Data-Intake/2.0 (one-off, user-initiated; bounded requests)'
-LIMIT = 94 * 1024 * 1024
+LIMIT = 49 * 1024 * 1024   # r39: below GitHub's 50 MB warning size (owner: "must remain github compliant")
 T0 = time.time()
 BUDGET = float(os.environ.get('NZ_INTAKE_BUDGET_S', 20 * 60))   # the job has 30 minutes; checkout and the push need the rest (r22: every task is hard-stopped inside it)
 LOG = []
@@ -51,6 +51,43 @@ def fetch(url: str, dest: Path, timeout: float = 60, max_bytes: int | None = Non
     if head.startswith(b'{') and (b'"error"' in head or b'"success":false' in head.replace(b' ', b'')): raise ValueError('error response, not data')
     if not html_ok and (head.startswith(b'<!doctype html') or head.startswith(b'<html')): raise ValueError('HTML page instead of a data file')
     return {'url': url, 'bytes': n, 'content_type': ct, 'seconds': round(time.time() - t, 1), 'sha256': sha(dest)}
+
+TRANSIENT = ('429', '500', '502', '503', '504', 'timed out', 'timeout', 'Connection reset', 'Remote end closed', 'temporarily', 'truncated', 'URLError')
+
+
+def check_query_answer(d: Path, t: dict) -> int:
+    """r39: a query service can answer 200 with a cut-off or empty result (Wikidata on its 60-second limit, Overpass with a
+    runtime-error remark). Such an answer is refused, so the next mirror is tried instead of storing a hole."""
+    data = json.loads(d.read_text(encoding='utf8'))
+    if 'results' in data: n = len(data['results'].get('bindings', []))
+    elif 'elements' in data:
+        rm = str(data.get('remark', '')).lower()
+        if 'error' in rm or 'timed out' in rm or 'out of memory' in rm: raise ValueError('query service stopped early: ' + rm[:160])
+        n = len(data['elements'])
+    else: raise ValueError('not a query result')
+    if n < int(t.get('min_rows', 1)): raise ValueError(f'only {n} rows (expected at least {t.get("min_rows", 1)})')
+    return n
+
+
+def fetch_robust(t: dict, i: int, u: str, d: Path, red: str) -> dict:
+    """r39 (owner: "make this crawl break proof"): each source URL gets up to two tries (a short pause after a busy or
+    failed answer), then each listed mirror the same way; a query answer must parse and hold rows. Every try is logged.
+    One task never waits longer than its own limit, and a failed task never stops the others."""
+    tries, cands = [], [u] + (list(t.get('mirrors', [])) if i == 0 else [])
+    for c in cands:
+        for k in (1, 2):
+            if left() < 90: tries.append({'url': c[:120], 'error': 'time budget'}); raise ValueError('time budget reached; tries: ' + json.dumps(tries)[:600])
+            try:
+                info = fetch(c, d, timeout=float(t.get('timeout', 60)), max_bytes=t.get('max_bytes'), html_ok=red == 'index')
+                if red == 'compact': info['rows'] = check_query_answer(d, t)
+                info['via'] = c[:120]; info['tries'] = tries + [{'url': c[:120], 'ok': True}]; return info
+            except Exception as e:
+                msg = f'{type(e).__name__}: {e}'[:200]; tries.append({'url': c[:120], 'try': k, 'error': msg})
+                if d.exists(): d.unlink()
+                if k == 1 and any(x in msg for x in TRANSIENT): time.sleep(min(20, max(1, left() / 60))); continue
+                break
+    raise ValueError('every source and mirror failed; tries: ' + json.dumps(tries)[:600])
+
 
 def pip(*pk: str) -> bool:
     """r24: wheels only, so a runner whose Python has no wheel for a pinned version fails in seconds instead of compiling for
@@ -346,7 +383,7 @@ def _task(t: dict, raw: Path, out: Path, pts) -> dict:
         got = []
         for i, u in enumerate(t['urls']):
             d = raw / f"{tid}_{i}{t.get('ext', '')}"
-            try: rec['files'].append(fetch(u, d, max_bytes=t.get('max_bytes'), html_ok=red == 'index')); got.append(d)
+            try: rec['files'].append(fetch_robust(t, i, u, d, red)); got.append(d)   # r39: retries, mirrors and a content check (fetch_robust)
             except Exception as e: rec['files'].append({'url': u, 'error': str(e)[:300]})
         if not got: rec['status'] = 'failed: nothing downloaded'; return rec
         if red == 'keep':
@@ -355,8 +392,10 @@ def _task(t: dict, raw: Path, out: Path, pts) -> dict:
                 else:
                     g = out / (d.name + '.gz')
                     with d.open('rb') as a, gzip.open(g, 'wb', compresslevel=9) as b: b.write(a.read())
-                    if g.stat().st_size > LIMIT: g.unlink(); rec.setdefault('dropped', []).append(d.name + ' (over 94 MB even gzipped)')
+                    if g.stat().st_size > LIMIT: g.unlink(); rec.setdefault('dropped', []).append(d.name + ' (over 49 MB even gzipped)')
             rec['status'] = 'kept'
+        elif red == 'compact':
+            rec['result'] = [compact(d, out, f'{tid}_{i}', t.get('fields')) for i, d in enumerate(got)]; rec['status'] = 'reduced'
         elif red == 'raw_only':
             rec['status'] = 'downloaded for a later task (not kept)'; return rec
         elif red == 'zip_tables':
@@ -385,7 +424,7 @@ def _task(t: dict, raw: Path, out: Path, pts) -> dict:
         # NZ12-04: the size limit is applied here, then every surviving output is checked: no web pages, no empty files, tables with observations
         for n in list(made):
             q = out / n
-            if q.stat().st_size > LIMIT: q.unlink(); made.remove(n); rec.setdefault('dropped', []).append(n + ' (over the 94 MB limit)')
+            if q.stat().st_size > LIMIT: q.unlink(); made.remove(n); rec.setdefault('dropped', []).append(n + ' (over the 49 MB limit)')
         rec['output_files'] = made; empty = []
         for n in made:
             v = check_output(out / n, html_ok=red == 'index'); rec.setdefault('rows', {})[n] = v
@@ -426,6 +465,33 @@ def _isolated(t: dict, raw: Path, out: Path, pts, wall: float) -> dict:
 def _checkpoint(status: dict, out: Path) -> None:
     (out / 'RUN_STATUS.json').write_text(json.dumps(status, indent=1), encoding='utf-8')
 
+COMPACT_LIMIT = 45 * 1024 * 1024   # r39 (owner: "the crawl and commit must remain github compliant"): every intake file stays
+                                   # below GitHub's 50 MB warning size, as a gzipped CSV of the fields actually used
+
+
+def compact(src: Path, out: Path, name: str, fields=None) -> dict:
+    """A query-service answer (Wikidata SPARQL JSON or Overpass JSON) as a small gzipped CSV: Wikidata entity links become
+    their Q identifiers, Overpass elements keep their position and only the listed tags. No values are changed or added."""
+    data = json.loads(src.read_text(encoding='utf8')); dest = out / (name + '.csv.gz')
+    with gzip.open(dest, 'wt', encoding='utf8', newline='', compresslevel=9) as f:
+        w = csv.writer(f); n = 0
+        if 'results' in data:
+            cols = data['head']['vars']; w.writerow(cols)
+            for b in data['results']['bindings']:
+                w.writerow([(b[c]['value'].rsplit('/', 1)[-1] if b[c].get('type') == 'uri' and 'wikidata.org/entity/' in b[c]['value'] else b[c]['value']) if c in b else '' for c in cols]); n += 1
+        else:
+            tags = list(fields or ['name', 'operator', 'product', 'industrial', 'brand'])
+            w.writerow(['osm_type', 'osm_id', 'lat', 'lon'] + tags)
+            for e in data.get('elements', []):
+                c = e.get('center') or e; tg = e.get('tags') or {}
+                if c.get('lat') is None: continue
+                w.writerow([e.get('type'), e.get('id'), c.get('lat'), c.get('lon')] + [tg.get(k, '') for k in tags]); n += 1
+    del data
+    if dest.stat().st_size > COMPACT_LIMIT:
+        dest.unlink(); return {'file': dest.name, 'rows': n, 'dropped': 'over 45 MB even as a gzipped CSV'}
+    return {'file': dest.name, 'rows': n, 'bytes': dest.stat().st_size}
+
+
 def run(plan: dict, root: Path, out: Path) -> int:
     out.mkdir(parents=True, exist_ok=True); raw = out.parent / 'raw'; raw.mkdir(exist_ok=True)
     status = {'started_at': now(), 'plan_version': plan.get('version'), 'tasks': {}}
@@ -437,7 +503,7 @@ def run(plan: dict, root: Path, out: Path) -> int:
         tid = t['id']
         if left() < 60: status['tasks'][tid] = {'source': t.get('source'), 'licence': t.get('licence'), 'files': [], 'status': 'skipped: time budget'}; continue
         if t.get('reduce') in ('raster_pts', 'raster_multi') and pts is None: pts = places(root)
-        status['tasks'][tid] = rec = _isolated(t, raw, out, pts, max(MIN_WALL, left() - MARGIN))
+        status['tasks'][tid] = rec = _isolated(t, raw, out, pts, min(float(t.get('max_seconds', 1e9)), max(MIN_WALL, left() - MARGIN)))   # r39: one task never eats the whole budget
         print(tid, rec.get('status'), round(time.time() - T0), 's', flush=True); _checkpoint(status, out)
     for p in out.iterdir():
         if p.is_file() and p.stat().st_size > LIMIT: p.unlink(); status.setdefault('dropped_over_limit', []).append(p.name)

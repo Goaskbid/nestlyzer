@@ -85,10 +85,10 @@ test('NZ9-04: the release gate fails a suite that prints a failed assertion but 
 test('r20 intake plan: one-off, bounded, every task has an official URL and a known reducer', () => {
   const plan = JSON.parse(fs.readFileSync(path.join(R, 'build/collect/acquisition_plan.json'), 'utf8'));
   assert.strictEqual(plan.mode, 'download_and_reduce');
-  const ok = new Set(['keep', 'raw_only', 'zip_tables', 'census_grid', 'raster_pts', 'raster_multi', 'index', 'hmlr']);
+  const ok = new Set(['keep', 'raw_only', 'zip_tables', 'census_grid', 'raster_pts', 'raster_multi', 'index', 'hmlr', 'compact']);
   for (const t of plan.tasks) { assert.ok(ok.has(t.reduce), t.id); assert.ok(t.urls.length && t.urls.every((u) => /^https:\/\//.test(u)), t.id); }
   const src = fs.readFileSync(path.join(R, 'build/collect/reduce_r20.py'), 'utf8');
-  assert.ok(/LIMIT = 94 \* 1024 \* 1024/.test(src) && /BUDGET = /.test(src), 'file size limit and time budget');
+  assert.ok(/LIMIT = 49 \* 1024 \* 1024/.test(src) && /BUDGET = /.test(src), 'file size limit and time budget');
   assert.ok(!/schedule|cron/i.test(JSON.stringify(plan)), 'no schedule');
 });
 

@@ -92,7 +92,7 @@ function onClick(ev) {
   if ((b = t.closest('[data-mode]'))) { if (b.getAttribute('aria-pressed') === 'true') return; if ($('#modal').classList.contains('open')) closeModal(); var mk = b.dataset.mode === 'biz' ? store('lastbiz') || 'biz_manufacturing' : store('lasthome') || 'young_family'; if (!ENGINE.profiles[mk]) mk = b.dataset.mode === 'biz' ? 'biz_manufacturing' : 'young_family'; return setProfile(mk); }
   if ((b = t.closest('[data-unknownmust]'))) { S.unknownExclude = b.dataset.unknownmust === 'exclude'; return update({}); }
   if ((b = t.closest('[data-profile]'))) { if ($('#modal').classList.contains('open')) closeModal(); return setProfile(b.dataset.profile); }
-  if ((b = t.closest('[data-gscope]'))) { S.gscope = b.dataset.gscope || ''; S.listTab = 'ranking'; renderResultsHead(); renderResults(); pushHash(false); return; }
+  if ((b = t.closest('[data-gscope]'))) { S.gscope = b.dataset.gscope || ''; S.listTab = 'ranking'; renderResultsHead(); renderResults(); if (MAP) paintMarkers(); pushHash(false); return; }
   if ((b = t.closest('[data-gopen]'))) { var gid = b.dataset.gopen, gcc = gid.split(':')[0]; S.gscope = ''; S.region = 'ALL'; S.area = 'ALL'; (gcc === S.cc ? Promise.resolve() : switchCountry(gcc, { keepSelection: true })).then(function () { selectPlace(gid, { from: 'list' }); }); return; }
   if ((b = t.closest('[data-catopen]'))) { var cbox = $('#place [data-catdetail]'), ck = b.dataset.catopen, cr = BYID[S.selected]; if (!cbox || !cr) return;
     $$('#place [data-catopen]').forEach(function (e) { e.setAttribute('aria-expanded', e === b && cbox.dataset.k !== ck ? 'true' : 'false'); });
@@ -217,7 +217,7 @@ function startFromLanding(kind) {
 function onChange(ev) {
   var t = ev.target;
   if (t.id === 'start-country') { store('homecc', t.value); return syncStartHref(); }
-  if (t.hasAttribute && t.hasAttribute('data-ggroup')) { S.gscope = t.value || ''; S.listTab = 'ranking'; renderResultsHead(); renderResults(); pushHash(false); return; }   // r27: country groups
+  if (t.hasAttribute && t.hasAttribute('data-ggroup')) { S.gscope = t.value || ''; S.listTab = 'ranking'; renderResultsHead(); renderResults(); if (MAP) paintMarkers(); pushHash(false); return; }   // r27: country groups
   if (/^f-(country|region|area|sort)$/.test(t.id) && window.innerWidth < 900) { var rl = $('.rail'); if (rl) { rl.classList.remove('scope-open'); var tg = $('[data-scopetoggle]'); if (tg) tg.setAttribute('aria-expanded', 'false'); } }
   if (t.id === 'f-country') { S.region = 'ALL'; S.area = 'ALL'; return switchCountry(t.value); }
   if (t.id === 'f-region') { S.region = t.value; S.area = 'ALL'; S.selected = null; return update({ fit: true, autoSelect: true, push: true }); }

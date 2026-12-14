@@ -5,13 +5,7 @@
    "p": "young_family",
    "cc": "CH",
    "kind": "core-mean",
-   "msg": "affordability (15% of the weight) averages 58 in the top 10"
-  },
-  {
-   "p": "young_family",
-   "cc": "CH",
-   "kind": "core-weak",
-   "msg": "affordability: 2 of the top 10 under 40: Ebikon 39, Hochdorf 36"
+   "msg": "family (22% of the weight) averages 60 in the top 10"
   },
   {
    "p": "low_income_family",
@@ -47,7 +41,7 @@
    "p": "young_professional",
    "cc": "CH",
    "kind": "core-mean",
-   "msg": "city (18% of the weight) averages 52 in the top 10"
+   "msg": "city (17% of the weight) averages 52 in the top 10"
   },
   {
    "p": "young_professional",
@@ -83,13 +77,13 @@
    "p": "healthcare_first",
    "cc": "CH",
    "kind": "core-mean",
-   "msg": "safety (18% of the weight) averages 57 in the top 10"
+   "msg": "safety (16% of the weight) averages 57 in the top 10"
   },
   {
    "p": "digital_native",
    "cc": "CH",
    "kind": "core-mean",
-   "msg": "city (22% of the weight) averages 53 in the top 10"
+   "msg": "city (20% of the weight) averages 53 in the top 10"
   },
   {
    "p": "biz_port_industry",
@@ -101,7 +95,7 @@
    "p": "biz_shop",
    "cc": "CH",
    "kind": "thin",
-   "msg": "only 1 places pass"
+   "msg": "only 2 places pass"
   },
   {
    "p": "biz_pharma_production",
@@ -125,7 +119,7 @@
    "p": "sun_retiree",
    "cc": "CH",
    "kind": "core-mean",
-   "msg": "climate (26% of the weight) averages 35 in the top 10"
+   "msg": "climate (25% of the weight) averages 35 in the top 10"
   },
   {
    "p": "sun_retiree",
@@ -137,7 +131,7 @@
    "p": "sun_retiree",
    "cc": "CH",
    "kind": "core-mean",
-   "msg": "coast (17% of the weight) averages 0 in the top 10"
+   "msg": "coast (16% of the weight) averages 0 in the top 10"
   },
   {
    "p": "sun_retiree",
@@ -170,16 +164,10 @@
    "msg": "safety: 1 of the top 10 under 40: Taucha 39"
   },
   {
-   "p": "biz_shop",
-   "cc": "DE",
-   "kind": "thin",
-   "msg": "only 1 places pass"
-  },
-  {
    "p": "sun_retiree",
    "cc": "DE",
    "kind": "core-mean",
-   "msg": "climate (26% of the weight) averages 35 in the top 10"
+   "msg": "climate (25% of the weight) averages 35 in the top 10"
   },
   {
    "p": "sun_retiree",
@@ -209,37 +197,19 @@
    "p": "biz_shop",
    "cc": "FR",
    "kind": "thin",
-   "msg": "only 1 places pass"
+   "msg": "only 2 places pass"
   },
   {
    "p": "biz_clinic",
    "cc": "FR",
    "kind": "core-mean",
-   "msg": "demographics (18% of the weight) averages 48 in the top 10"
+   "msg": "demographics (17% of the weight) averages 48 in the top 10"
   },
   {
    "p": "biz_mfg_labour",
    "cc": "FR",
    "kind": "core-mean",
    "msg": "focus (30% of the weight) averages 57 in the top 10"
-  },
-  {
-   "p": "young_family",
-   "cc": "IT",
-   "kind": "core-mean",
-   "msg": "safety (15% of the weight) averages 50 in the top 10"
-  },
-  {
-   "p": "young_family",
-   "cc": "IT",
-   "kind": "core-weak",
-   "msg": "safety: 1 of the top 10 under 40: Salsomaggiore Terme 36"
-  },
-  {
-   "p": "young_family",
-   "cc": "IT",
-   "kind": "core-weak",
-   "msg": "affordability: 1 of the top 10 under 40: Reggio nell'Emilia 17"
   },
   {
    "p": "low_income_family",
@@ -269,7 +239,7 @@
    "p": "hnw",
    "cc": "IT",
    "kind": "core-mean",
-   "msg": "tax (27% of the weight) averages 18 in the top 10"
+   "msg": "tax (24% of the weight) averages 18 in the top 10"
   },
   {
    "p": "hnw",
@@ -299,19 +269,13 @@
    "p": "biz_shop",
    "cc": "IT",
    "kind": "thin",
-   "msg": "only 1 places pass"
+   "msg": "only 3 places pass"
   },
   {
    "p": "biz_energy_intensive",
    "cc": "IT",
    "kind": "core-mean",
    "msg": "focus (23% of the weight) averages 59 in the top 10"
-  },
-  {
-   "p": "young_family",
-   "cc": "UK",
-   "kind": "core-mean",
-   "msg": "affordability (15% of the weight) averages 59 in the top 10"
   },
   {
    "p": "biz_hq",
@@ -329,7 +293,7 @@
    "p": "biz_shop",
    "cc": "UK",
    "kind": "thin",
-   "msg": "only 1 places pass"
+   "msg": "only 2 places pass"
   },
   {
    "p": "cross_border",
@@ -359,31 +323,13 @@
    "p": "sun_retiree",
    "cc": "UK",
    "kind": "core-mean",
-   "msg": "climate (26% of the weight) averages 35 in the top 10"
+   "msg": "climate (25% of the weight) averages 35 in the top 10"
   },
   {
    "p": "sun_retiree",
    "cc": "UK",
    "kind": "country-lacks",
    "msg": "climate: no place in the country scores well (90th percentile 35)"
-  },
-  {
-   "p": "young_family",
-   "cc": "NL",
-   "kind": "core-mean",
-   "msg": "safety (15% of the weight) averages 57 in the top 10"
-  },
-  {
-   "p": "young_family",
-   "cc": "NL",
-   "kind": "core-weak",
-   "msg": "safety: 1 of the top 10 under 40: Purmerend 30"
-  },
-  {
-   "p": "young_family",
-   "cc": "NL",
-   "kind": "core-weak",
-   "msg": "affordability: 1 of the top 10 under 40: Heerhugowaard 40"
   },
   {
    "p": "low_income_family",
@@ -431,7 +377,7 @@
    "p": "healthcare_first",
    "cc": "NL",
    "kind": "core-mean",
-   "msg": "safety (18% of the weight) averages 57 in the top 10"
+   "msg": "safety (16% of the weight) averages 57 in the top 10"
   },
   {
    "p": "nature",
@@ -443,7 +389,7 @@
    "p": "hnw",
    "cc": "NL",
    "kind": "core-mean",
-   "msg": "tax (27% of the weight) averages 23 in the top 10"
+   "msg": "tax (24% of the weight) averages 23 in the top 10"
   },
   {
    "p": "hnw",
@@ -479,25 +425,13 @@
    "p": "sun_retiree",
    "cc": "NL",
    "kind": "core-mean",
-   "msg": "climate (26% of the weight) averages 35 in the top 10"
+   "msg": "climate (25% of the weight) averages 35 in the top 10"
   },
   {
    "p": "sun_retiree",
    "cc": "NL",
    "kind": "country-lacks",
    "msg": "climate: no place in the country scores well (90th percentile 35)"
-  },
-  {
-   "p": "young_family",
-   "cc": "ES",
-   "kind": "core-mean",
-   "msg": "affordability (15% of the weight) averages 49 in the top 10"
-  },
-  {
-   "p": "young_family",
-   "cc": "ES",
-   "kind": "core-weak",
-   "msg": "affordability: 2 of the top 10 under 40: Tres Cantos 18, Pozuelo de Alarcón 14"
   },
   {
    "p": "single_pensioner",
@@ -521,7 +455,7 @@
    "p": "hnw",
    "cc": "ES",
    "kind": "core-mean",
-   "msg": "tax (27% of the weight) averages 60 in the top 10"
+   "msg": "tax (24% of the weight) averages 60 in the top 10"
   },
   {
    "p": "business_owner",
@@ -533,19 +467,13 @@
    "p": "biz_shop",
    "cc": "ES",
    "kind": "thin",
-   "msg": "only 1 places pass"
+   "msg": "only 2 places pass"
   },
   {
    "p": "biz_mfg_labour",
    "cc": "ES",
    "kind": "core-mean",
    "msg": "focus (30% of the weight) averages 59 in the top 10"
-  },
-  {
-   "p": "young_family",
-   "cc": "US",
-   "kind": "core-mean",
-   "msg": "affordability (15% of the weight) averages 47 in the top 10"
   },
   {
    "p": "single_parent",
@@ -558,12 +486,6 @@
    "cc": "US",
    "kind": "core-mean",
    "msg": "affordability (27% of the weight) averages 58 in the top 10"
-  },
-  {
-   "p": "biz_shop",
-   "cc": "US",
-   "kind": "thin",
-   "msg": "only 1 places pass"
   },
   {
    "p": "cross_border",

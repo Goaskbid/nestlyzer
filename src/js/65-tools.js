@@ -131,7 +131,9 @@ function maybeTour() {
     if (S.view !== 'explore' || $('#tour-invite')) return;
     var d = document.createElement('div'); d.id = 'tour-invite'; d.className = 'tour-invite'; d.setAttribute('role', 'status');
     d.innerHTML = '<span>New here? A 30-second tour shows the map, the ranking and your shortlist.</span><button class="btn btn-sm btn-primary" type="button" data-tour>Show me</button><button class="icon-btn sm" type="button" data-tourend aria-label="No thanks">' + ICON.close + '</button>';
-    document.body.appendChild(d); setTimeout(function () { if (d.parentNode) d.remove(); }, 12000);
+    var host = document.querySelector('aside.rail .scroll');   // r41 (owner rule: a guide never covers anything): the invite sits in the ranking column, above the list, not over the map or the place panel
+    if (host) { d.classList.add('in-flow'); host.insertBefore(d, host.firstChild); } else document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.remove(); }, 12000);
   }, 1200);
 }
 

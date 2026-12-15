@@ -48,7 +48,7 @@ def rd(path):
 
 
 def pt(s):
-    m = re.match(r'Point\(([-0-9.eE]+) ([-0-9.eE]+)\)', s or '')
+    m = re.match(r'Point\(([-0-9.eE]+) ([-0-9.eE]+)\)', s or '', re.I)
     return (float(m.group(2)), float(m.group(1))) if m else None
 
 
@@ -69,7 +69,9 @@ def main():
     lab = {r['ind']: r for r in rd(f('wd_industry_labels'))}
     ind_nace = {q: nace_of([(r.get('nace') or '').replace('.', '')[:2] if r.get('nace') else '', r.get('l', '')]) for q, r in lab.items()}
     prod = defaultdict(set)
+    raw_prod = defaultdict(list)
     for r in rd(f('wd_plant_products')):
+        raw_prod[r['item']].append(r.get('prodLabel') or '')
         prod[r['item']] |= nace_of([r.get('prodLabel', '')]) | ind_nace.get(r.get('ind', ''), set())
     # records by country: (lat, lon, kind, name, source id, divisions, opened, closed, staff)
     recs = defaultdict(list); seen = set(); missing = []
@@ -78,12 +80,15 @@ def main():
     for r in plants:
         p = pt(r['coord']); cc = ISO.get(r.get('cc'), r.get('cc'))
         if not p or cc not in places or r['item'] in seen: continue
+        if not working_plant(r, raw_prod.get(r['item'], [])): continue   # r41: heritage buildings, old mints and closed works are not industry
         seen.add(r['item']); st = (r.get('state') or '')
-        recs[cc].append((p[0], p[1], 'plant', r.get('label') or r.get('opLabel') or '', 'wd:' + r['item'], prod.get(r['item'], set()) | nace_of([r.get('label', '')]), year(r.get('inc')), year(r.get('dis')), r.get('emp'), r.get('opLabel', '')))
+        recs[cc].append((p[0], p[1], 'plant', r.get('label') or r.get('opLabel') or '', 'wd:' + r['item'], prod.get(r['item'], set()) | nace_of([r.get('label', '')]), year(r.get('inc')), year(r.get('dis')), r.get('emp'), r.get('opLabel') or ''))
+        FIRST_PROD['wd:' + r['item']] = next((x for x in raw_prod.get(r['item'], []) if x and x != 'coin'), '')
     comp = defaultdict(lambda: [None, set(), None, None, None, None])
     for r in rd(f('wd_companies')):
         c = comp[r['co']]; c[0] = c[0] or (pt(r['hqcoord']), ISO.get(r.get('cc'), r.get('cc'))); c[1] |= ind_nace.get(r.get('ind', ''), set()); c[2] = r.get('label'); c[3] = year(r.get('inc')); c[4] = year(r.get('dis')); c[5] = r.get('emp')
     for q, c in comp.items():
+        if not (c[2] or '').strip() or c[4]: continue   # r41: no unnamed or dissolved companies
         if c[0] and c[0][0] and c[0][1] in places: recs[c[0][1]].append((c[0][0][0], c[0][0][1], 'company', c[2] or '', 'wd:' + q, c[1], c[3], c[4], c[5], ''))
     for kind, name in (('lux', 'osm_luxury_stores'), ('sch', 'osm_intl_schools'), ('cow', 'osm_coworking'), ('hosp', 'osm_hospitals'), ('emb', 'osm_diplomatic')):
         rows = rd(f(name))
@@ -93,6 +98,10 @@ def main():
             except (TypeError, ValueError): continue
             nm = (r.get('brand') or r.get('name') or '') if kind == 'lux' else (r.get('name') or '')
             recs[('?', la, lo)].append((la, lo, kind, nm, 'osm:' + r['osm_type'][0] + r['osm_id'], set(), year(r.get('start_date') or r.get('opening_date')), None, None, r.get('amenity', '')))
+    if not rd(f('osm_intl_schools')):   # Wikidata's international schools stand in when the OpenStreetMap list is missing
+        for r in rd(f('wd_intl_schools')):
+            p = pt(r.get('coord')); cc = ISO.get(r.get('cc'), r.get('cc'))
+            if p and cc in places: recs[cc].append((p[0], p[1], 'sch', r.get('label') or '', 'wd:' + r['s'], set(), None, None, None, 'school'))
     # OpenStreetMap rows carry no country: each goes to the country of its nearest place (within 40 km)
     grid = {}
     for cc, ps in places.items():
@@ -144,7 +153,7 @@ def main():
         if chunks:
             os.makedirs(d, exist_ok=True)
             for k, v in chunks.items(): json.dump(v, open(os.path.join(d, '%d.json' % k), 'w'), separators=(',', ':'), ensure_ascii=False)
-        pts = [[round(r[1], 4), round(r[0], 4), r[2] if r[2] != 'company' else 'plant', r[3][:50], r[4]] for r in R if r[3] and r[2] in ('plant', 'sch', 'lux', 'hosp', 'cow', 'emb') and not r[7]]
+        pts = [[round(r[1], 4), round(r[0], 4), r[2], r[3][:50], r[4], detail(r)] for r in R if r[3] and r[2] in ('plant', 'company', 'sch', 'lux', 'hosp', 'cow', 'emb') and not r[7]]   # r41: companies are their own kind (head offices), with a detail line for the Atlas
         if pts: json.dump(pts[:20000], open(os.path.join(ROOT, 'data', 'ev', 'pts', cc + '.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
         for r in R: tot[r[2]] += 1
         cluster_direct(cc, places[cc], R)
@@ -166,12 +175,17 @@ def cluster_direct(cc, ps, R):
     if cc in OFFICIAL: return
     sys.path.insert(0, os.path.join(ROOT, 'build')); from build_clusters import CLUSTER
     act = [r for r in R if r[2] in ('plant', 'company') and not r[7] and r[5]]
+    # r41 (gate: Neu-Isenburg and Meerbusch in Germany's port-industry top 6 from Frankfurt and Duesseldorf head offices):
+    # a head office is where an industry is run, not where it produces. Production profiles count working sites only.
+    OFFICE = {'biz_tech', 'biz_finance', 'biz_media', 'biz_services', 'biz_hq', 'biz_contact_center', 'biz_lab', 'biz_clinic'}
     if not act: return
     pth = os.path.join(ROOT, 'data', 'c', cc + '.json'); sh = json.load(open(pth))
     sec = lambda d: 'C' if '10' <= d <= '33' else None
+    for p in CLUSTER:   # r41: a rerun starts clean, so a cluster that no longer has five records disappears instead of keeping its old value
+        for part in ('fr', 'fs', 'fl'): sh.get(part, {}).pop('cluster_' + p, None)
     for p, codes in CLUSTER.items():
         want = set(codes.get('NACE2', []))
-        mine = [r for r in act if any(d in want or sec(d) in want for d in r[5])]
+        mine = [r for r in act if (r[2] == 'plant' or p in OFFICE) and any(d in want or sec(d) in want for d in r[5])]
         if len(mine) < 5: continue
         idx = defaultdict(list)
         for r in mine: idx[(int(r[0] * 4), int(r[1] * 4))].append(r)
@@ -179,10 +193,11 @@ def cluster_direct(cc, ps, R):
         for o, nm, la, lo, sup in ps:
             if la is None or sup: col.append(None); continue
             col.append(sum(1 for dx in range(-2, 3) for dy in range(-3, 4) for r in idx.get((int(la * 4) + dx, int(lo * 4) + dy), []) if km(la, lo, r[0], r[1]) <= 25))
-        vals = sorted(v for v in col if v is not None); first, last = {}, {}
-        for i, v in enumerate(vals): first.setdefault(v, i); last[v] = i
-        rank = {v: (first[v] + last[v]) / 2 / max(1, len(vals) - 1) * 100 for v in first}
-        fid = 'cluster_' + p; sh['fr'][fid] = col; sh['fs'][fid] = [None if v is None else round(rank[v], 1) for v in col]
+        # r41 (gate: Saint-Henri, Quebec, back in the world manufacturing top 5): a percentile of sparse counts lifts any place
+        # near a single record into the top tenth. The score grows with the logarithm of the count instead, against the
+        # country's 99th-percentile count, so only places near a real concentration score high.
+        vals = sorted(v for v in col if v is not None); ref = max(1, vals[min(len(vals) - 1, int(len(vals) * 0.99))]) if vals else 1
+        fid = 'cluster_' + p; sh['fr'][fid] = col; sh['fs'][fid] = [None if v is None else round(min(100.0, 100 * math.log1p(v) / math.log1p(ref)), 1) for v in col]
         sh.setdefault('fl', {})[fid] = [None] * len(col); CL_DONE.add(p)
     json.dump(sh, open(pth, 'w'), separators=(',', ':'), ensure_ascii=False)
 
@@ -223,6 +238,28 @@ def urssaf(path):
 def flush_clusters():
     with open(os.path.join(ROOT, 'build', 'source', 'industry', 'EV_establishments.csv'), 'w', newline='', encoding='utf-8') as g:
         w = csv.writer(g); w.writerow(['cc', 'level', 'code', 'classification', 'sector', 'measure', 'value', 'period', 'source_id']); w.writerows(CL)
+
+
+# r41 (owner: "the buchs car plant is borderline", Swiss plant lists full of old cheese dairies and mints): Wikidata's
+# "factory" class also holds listed heritage buildings. A record counts as a working industrial site only if it is not
+# dissolved, its name is not a heritage description, and it names an operator, a workforce or a real product.
+HERITAGE = re.compile(r"\b(former|old|ehemalig\w*|ancien\w*|alte[rs]?|historic\w*|ruin\w*|mint|mints|apartment|building|museum|"
+                      r"century|early.modern|medieval|roman)\b|\((?:\d{4}|around|\d)", re.I)
+FIRST_PROD = {}
+
+
+def detail(r):
+    if r[2] == 'company':
+        try: return 'Large employer, about %s staff' % format(int(float(r[8])), ',')
+        except (TypeError, ValueError): return 'Large employer'
+    if r[2] == 'plant': return ('Operator: ' + r[9] if r[9] and r[9] != r[3] else 'Makes ' + FIRST_PROD[r[4]] if FIRST_PROD.get(r[4]) else 'Industrial site')[:60]
+    return ''
+
+
+def working_plant(r, prods):
+    if r.get('dis') or not (r.get('label') or '').strip() or HERITAGE.search(r.get('label') or ''): return False
+    if 'coin' in prods and not r.get('op'): return False
+    return bool(r.get('op') or r.get('emp') or [x for x in prods if x and x != 'coin'])
 
 
 def km(a, b, c, d): return math.hypot((a - c) * 111.2, (b - d) * 111.2 * math.cos(math.radians(a)))

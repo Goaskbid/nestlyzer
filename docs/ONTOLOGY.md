@@ -93,6 +93,14 @@ automatically (OSM and similar, unreviewed), curated (reviewed lists such as emb
 - Main frame of a map: land masses join the main frame, nearest first, until it holds 95% of residents; only remote parts
   become insets (build/atlas.mjs).
 - Outcome check: profile x observed fact x expected direction, evaluated per country (build/outcome_checks.mjs).
+- Working industrial site (r41): a Wikidata industrial record that is not dissolved, whose name is not a heritage
+  description (former, old, mint, building, a year in brackets) and that names an operator, a workforce or a real product.
+  Only these count as plants in the Evidence Lab, its clusters and the Atlas.
+- Large employer (r41): a named, not dissolved Wikidata organisation with 200 or more staff, placed at its head office.
+  Shown as its own kind; it counts toward industry clusters through its industry, never as a plant.
+- Evidence layer (r41): each Evidence Lab kind (industrial sites, large employers, international schools, coworking,
+  and hospitals, luxury stores and embassies once collected) is a switchable Atlas layer on country and group maps, with
+  its source per record; the world map leaves them out.
 
 ## 5. Change rules
 

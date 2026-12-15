@@ -58,7 +58,7 @@ function railIn(x0, y0, x1, y1) { return linesIn('world_rail.json', x0, y0, x1, 
 
 // r24: points of interest shared by the world map and every country atlas: UNESCO World Heritage (cultural, natural, mixed),
 // power and industry, ports and zones, learning cities and airports (OurAirports, public domain)
-const FK = ['nuclear', 'coal', 'chemical', 'seaport', 'terminal', 'zone', 'learning', 'airport', 'ixp', 'datacentre', 'biosphere', 'geopark', 'university'];   // r37: leading research universities (data/universities.json)   // r27: UNESCO biosphere reserves and Global Geoparks   // r26: internet exchanges and data centres (when collected)
+const FK = ['nuclear', 'coal', 'chemical', 'seaport', 'terminal', 'zone', 'learning', 'airport', 'ixp', 'datacentre', 'biosphere', 'geopark', 'university', 'evplant', 'evcompany', 'evschool', 'evcowork', 'evhospital', 'evluxury', 'evembassy'];   // r41: Evidence Lab records (data/ev/pts)   // r37: leading research universities (data/universities.json)   // r27: UNESCO biosphere reserves and Global Geoparks   // r26: internet exchanges and data centres (when collected)
 let POIS = null;
 function poiSources() {
   if (POIS) return POIS;
@@ -80,6 +80,13 @@ function poiSources() {
   try { const US = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/unesco_sites.json'), 'utf8'));
     for (const [list, kind, lab] of [[US.biosphere, 'biosphere', 'UNESCO biosphere reserve'], [US.geopark, 'geopark', 'UNESCO Global Geopark']])
       for (const o of list || []) if (ok(o.lat) && ok(o.lon)) pts.push({ cc: o.cc || null, k: FK.indexOf(kind), name: String(o.name).slice(0, 60), lat: o.lat, lon: o.lon, label: lab, detail: '', by: 'UNESCO' }); } catch (e) { /* not collected */ }
+  /* r41 (owner 14 Dec: "import all the new crawled info"): the Evidence Lab's records of the yearly intake (build/build_evidence.py)
+     as map layers on every country and group map: working industrial sites, large employers' head offices, international
+     schools, coworking spaces (and hospitals, luxury stores and embassies once collected). The world map leaves them out. */
+  try { const EK = { plant: 'evplant', company: 'evcompany', sch: 'evschool', cow: 'evcowork', hosp: 'evhospital', lux: 'evluxury', emb: 'evembassy' }, ELB = { evplant: 'Industrial site', evcompany: 'Large employer', evschool: 'International school', evcowork: 'Coworking space', evhospital: 'Hospital', evluxury: 'Luxury store', evembassy: 'Embassy or consulate' }, ED = path.join(ROOTP, 'data/ev/pts');
+    for (const f of fs.readdirSync(ED)) { if (!f.endsWith('.json')) continue; const cc = f.slice(0, -5);
+      for (const r of JSON.parse(fs.readFileSync(path.join(ED, f), 'utf8'))) { const kind = EK[r[2]]; if (!kind || !ok(r[0]) || !ok(r[1]) || !r[3]) continue;
+        pts.push({ cc, k: FK.indexOf(kind), name: String(r[3]).slice(0, 60), lat: r[1], lon: r[0], label: ELB[kind], detail: String(r[5] || '').slice(0, 60), by: String(r[4]).startsWith('osm:') ? 'OpenStreetMap contributors (ODbL)' : 'Wikidata (CC0)', ev: true }); } } } catch (e) { /* no intake yet */ }
   /* NZ15-03: Nestlyzer's own country codes are UK and EL; the heritage and airport sources use ISO GB and GR. Source codes stay as
      published (provenance); they are compared through this one mapping. */
   let wcc = {}; try { wcc = JSON.parse(fs.readFileSync(path.join(ROOTP, 'build/source/whs_countries.json'), 'utf8')).sites; } catch (e) {}
@@ -551,7 +558,7 @@ ${dataTag(p.replace(/^\//, ''), data)}<script defer src="/assets/${jsName}"></sc
   // r23: motorways and major highways on the world map (finer roads belong to the country atlases); points closer than 0.04 degrees are merged
   const wroads = roadsIn(-180, -56, 180, 84).filter((l) => l[0] <= 1).map((l) => { const o = [l[0]]; let px = 1e9, py = 1e9; for (let j = 1; j + 1 < l.length; j += 2) { const x = l[j], y = l[j + 1]; if (j + 2 < l.length - 1 && Math.abs(x - px) + Math.abs(y - py) < 0.04) continue; o.push(Math.round(x * 100) / 100, Math.round(MILLER(y) * 100) / 100); px = x; py = y; } return o; }).filter((o) => o.length >= 5);
   const PLB = [], plb = (t) => { t = String(t || '').slice(0, 60); let i = PLB.indexOf(t); if (i < 0) { i = PLB.length; PLB.push(t); } return i; };
-  const poi = PS.pts.filter((x) => x.lat > -56 && (x.k !== FK.indexOf('airport') || x.big)).map((x) => [x.k, x.name, Math.round(x.lon * 100) / 100, Math.round(MILLER(x.lat) * 100) / 100, plb(x.label), x.detail]);
+  const poi = PS.pts.filter((x) => x.lat > -56 && !x.ev && (x.k !== FK.indexOf('airport') || x.big)).map((x) => [x.k, x.name, Math.round(x.lon * 100) / 100, Math.round(MILLER(x.lat) * 100) / 100, plb(x.label), x.detail]);
   // r24: main railway lines on the world map, merged like the roads
   const wrail = railIn(-180, -56, 180, 84).filter((l) => l[0] === 0).map((l) => { const o = [l[0]]; let px = 1e9, py = 1e9; for (let j = 1; j + 1 < l.length; j += 2) { const x = l[j], y = l[j + 1]; if (j + 2 < l.length - 1 && Math.abs(x - px) + Math.abs(y - py) < 0.04) continue; o.push(Math.round(x * 100) / 100, Math.round(MILLER(y) * 100) / 100); px = x; py = y; } return o; }).filter((o) => o.length >= 5);
   const pbys = {}; PS.pts.forEach((x) => { (pbys[FK[x.k]] = pbys[FK[x.k]] || new Set()).add(x.by); });

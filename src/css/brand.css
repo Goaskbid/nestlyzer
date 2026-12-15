@@ -84,3 +84,15 @@ details.embed summary span{min-width:0;overflow-wrap:anywhere}
 details.embed .embed-why{padding:0 14px 14px;font-size:14px}
 details.embed .embed-prev{padding:12px;margin:8px 0;border-radius:10px;background:var(--surface-2,#f3f6f9)}
 details.embed textarea{width:100%;font:12px ui-monospace,monospace;border-radius:8px;border:1px solid var(--line,#dde3e8);padding:8px}
+/* r41 (owner, phone: "black icons" in the mobile view): the bottom tab icons carry the brand teal instead of near-black slate,
+   the open tab is navy with a sun underline, and the Atlas tab lines up with the others (same icon size, same label baseline) */
+.mobile-tabs button svg,.mt-atlas svg{width:20px!important;height:20px!important;color:#21868f;stroke:currentColor}
+.mobile-tabs button[aria-selected="true"] svg{color:var(--navy,#0f2f57)}
+.mobile-tabs button[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--sun,#f4b400)}
+.mobile-tabs button:disabled svg{color:#8fa3b0}
+.mt-atlas{min-height:54px;gap:2px;font-size:12px!important;line-height:1.2}
+:root[data-theme="dark"] .mobile-tabs button svg,:root[data-theme="dark"] .mt-atlas svg{color:#5cc6bf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mobile-tabs button svg,:root:not([data-theme="light"]) .mt-atlas svg{color:#5cc6bf}}
+:root[data-theme="dark"] .mobile-tabs button[aria-selected="true"] svg{color:#fff}
+/* r41: the first-visit tour invite sits in the ranking column above the list; it never floats over the map or the place panel */
+.tour-invite.in-flow{position:static!important;transform:none!important;left:auto!important;right:auto!important;bottom:auto!important;margin:8px 10px 6px;box-shadow:none}

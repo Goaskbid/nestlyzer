@@ -73,7 +73,7 @@ test('Germany: real municipal outlines from BKG VG250, matched by the official m
 });
 test('Atlas: UNESCO biosphere reserves and Global Geoparks are layers, on by default, credited to UNESCO', () => {
   const u = JSON.parse(src('build/source/unesco_sites.json')); assert.ok(u.biosphere.length > 700 && u.geopark.length > 200);
-  assert.match(src('build/atlas.mjs'), /'biosphere', 'geopark'(, 'university')?\]/);   // r37: research universities follow
+  assert.match(src('build/atlas.mjs'), /'biosphere', 'geopark'(, 'university')?(, 'ev[a-z]+')*\]/);   // r37: research universities follow
   for (const f of ['src/atlas-explorer/renderer.js', 'src/atlas/atlas.js']) { const r = src(f); assert.match(r, /\['Nature', \[\['biosphere'/); assert.match(r, /biosphere: (true|!WORLD), geopark: (true|!WORLD)/);   /* r30: on the world map they appear only on country and group maps */ }
 });
 test('Region pages: an honest heading over the place list, and the long list folds away on the page', () => {

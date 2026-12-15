@@ -373,3 +373,15 @@ window.NZ = { version: VERSION, get state() { return S; }, get res() { return RE
   var hero = document.getElementById('cine'); if (!hero) return;
   hero.addEventListener('click', function (e) { var b = e.target.closest('button,a'); if (!b || g.hidden) return; if (b.closest('.who')) tick(1); if (/Show my places|search all countries/i.test(b.textContent || '')) done(); }, true);
   hero.addEventListener('change', function (e) { if (e.target && e.target.id === 'start-country') tick(2); }, true); })();
+/* r41 (owner: "the site is slow"): while a visitor reads the home page, the data of their country downloads quietly in the
+   background (once the page is idle, never on Save-Data), so "Show my places" opens the map at once instead of waiting
+   for the country file. Same loader and cache as the map itself, so nothing is fetched twice and nothing else changes. */
+(function () {
+  try {
+    if (navigator.connection && navigator.connection.saveData) return;
+    setTimeout(function () {
+      if (S.view !== 'landing' || typeof loadCountry !== 'function' || typeof META === 'undefined' || !META) return;
+      (window.requestIdleCallback || function (f) { return setTimeout(f, 50); })(function () { if (S.view === 'landing') loadCountry(S.cc).catch(function () { }); }, { timeout: 5000 });
+    }, 2500);
+  } catch (e) { }
+})();

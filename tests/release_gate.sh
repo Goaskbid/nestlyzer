@@ -42,6 +42,7 @@ step seovis python3 tests/test_seo_visibility.py _site
 step integrity python3 tests/site_integrity.py _site   # owner master mandate 7 Dec 2026: docs/ANTI-REGRESSION.md
 step release_label python3 tests/test_release_label.py "${NZ_PREVIOUS_LIVE:-}"
 step atlas_published node tests/atlas_published.cjs _site   # r32: every Atlas map opens from the published files (r31 broke Benelux live)
+step atlas_clicks node tests/atlas_clicks.cjs _site   # r41 (owner: "caucasus hex map cant be clicked"): every Atlas map, desktop and phone, opens a filled card on tap
 step swupgrade python3 tests/test_sw_upgrade.py _site tests/fixtures/sw_2.15.30_r5.js
 step profiles node tests/profile_audit.js
 step sanity node tests/profile_sanity.js

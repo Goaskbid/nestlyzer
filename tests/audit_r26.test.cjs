@@ -23,7 +23,7 @@ test('NZX-07/08: pointer rebase and country selections exist in the renderer', (
 });
 test('Atlas: coast clipping, varied cached textures, no ferry lines over the sea', () => {
   assert.match(src('build/atlas.mjs'), /function inLand\(lon, lat\)/);
-  const A = require(path.join(R, 'src/atlas-explorer/atlas-art.js')); assert.strictEqual(A.version, '1.1.0'); assert.strictEqual(typeof A.motif, 'function');
+  const A = require(path.join(R, 'src/atlas-explorer/atlas-art.js')); assert.strictEqual(A.version, '1.2.0');   // r41: eight tile variants per class assert.strictEqual(typeof A.motif, 'function');
   assert.match(src('src/atlas-explorer/renderer.js'), /var JUMP = WORLD \? 1e9 : 0\.5 \/ \(D\.s \|\| 0\.03\);/);
 });
 test('Internet nodes: collected from Wikidata (CC0), drawn when present', () => {

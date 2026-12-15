@@ -57,7 +57,8 @@ const files = [];
 const walk = (d) => { for (const f of fs.readdirSync(path.join(ROOT, d))) { const p = d + '/' + f; fs.statSync(path.join(ROOT, p)).isDirectory() ? walk(p) : files.push(p); } };
 walk('data'); walk('vendor'); walk('assets/flags');
 // build-time only (2.11): the app reads one rank file per region and never the national table or the combined list
-for (let i = files.length - 1; i >= 0; i--) if (files[i].startsWith('data/place-detail/')) files.splice(i, 1);   // 2.15.16: rich place details are served by the website only
+for (let i = files.length - 1; i >= 0; i--) if (files[i].startsWith('data/place-detail/')) files.splice(i, 1);
+for (let i = files.length - 1; i >= 0; i--) if (files[i].startsWith('data/ev/')) files.splice(i, 1);   // r41: the Evidence Lab's nearest records are served by the website only (they pushed the upload copy past 20 MiB)   // 2.15.16: rich place details are served by the website only
 const BUILD_ONLY = new Set(['data/routes.json', 'data/rank/global.json', 'data/national.json']);
 for (let i = files.length - 1; i >= 0; i--) if (BUILD_ONLY.has(files[i])) files.splice(i, 1);
 files.push('assets/icon-192.png', 'assets/mark.svg', 'assets/more.js', 'assets/globe.js', 'assets/bizglobe.js', 'assets/fx.js', 'assets/nzx.js', 'assets/home.js', 'assets/today.js');

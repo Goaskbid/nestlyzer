@@ -43,7 +43,7 @@ test('research universities on every map: Harvard, Yale, MIT, Oxford, Tsinghua; 
   for (const n of ['Harvard University', 'Yale University', 'Massachusetts Institute of Technology', 'University of Oxford', 'Tsinghua University', 'ETH Zurich', 'University of Tokyo']) assert.ok(names.has(n), n);
   assert.ok(U.rows.length >= 200 && U.rows.every((r) => Number.isFinite(r[2]) && Number.isFinite(r[3])));
   assert.match(U.about, /Selection rule/);
-  assert.match(src('build/atlas.mjs'), /'geopark', 'university'\]/);
+  assert.match(src('build/atlas.mjs'), /'geopark', 'university'(, 'ev[a-z]+')*\]/);
   for (const f of ['src/atlas-explorer/renderer.js', 'src/atlas/atlas.js']) { assert.match(src(f), /university: \['Research university'/); assert.match(src(f), /\['university', 'Research universities', 'university'\]/); }
 });
 

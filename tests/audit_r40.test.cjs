@@ -18,7 +18,7 @@ test('evidence criteria: measured counts only, saturating, absent without record
 
 test('the place view shows the records with sources, and the map pins them', () => {
   const g = src('src/more/ground.js');
-  assert.match(g, /https:\/\/www\.wikidata\.org\/wiki\//); assert.match(g, /https:\/\/www\.openstreetmap\.org\//); assert.match(g, /A missing record means none is mapped, not that none exists/);
+  assert.match(g, /https:\/\/www\.wikidata\.org\/wiki\//); assert.match(g, /https:\/\/www\.openstreetmap\.org\//); assert.match(g, /The lists show what is on record; a site can exist before it is mapped\./);
   assert.match(src('src/more/more.js'), /return fitHTML\(r\) \+ groundHTML\(r\)/); assert.match(src('src/js/20-map.js'), /if \(X\.groundPins\) X\.groundPins\(ar, tok\);/);
   assert.match(src('build/build_site.mjs'), /read\('src\/more\/ground\.js'\)/); assert.match(src('build/build_site.mjs'), /groundPins:groundPins,groundHTML:groundHTML,/);
   for (const d of fs.existsSync(path.join(R, 'data/ev')) ? fs.readdirSync(path.join(R, 'data/ev')) : []) {

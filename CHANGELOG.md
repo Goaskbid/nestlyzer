@@ -3,6 +3,44 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-14: v2.15.30-r41
+
+Owner, 14 December ("finish this before we go to cloudflare"):
+
+- Evidence Lab filled from the first yearly intake (collected on GitHub after r40, open records only): 1,151 working
+  industrial sites and 10,114 large employers' head offices (Wikidata), 1,850 international schools (Wikidata) and 2,048
+  coworking spaces (OpenStreetMap). A plant counts only if it is not dissolved, its name is not a heritage description and it
+  names an operator, a workforce or a product: Wikidata's factory class also holds listed buildings (old cheese dairies,
+  historic mints), which are left out. Every place shows the records in "On the ground" with source links and line icons
+  (no emoji), and the nearest as map pins; the international-school and coworking criteria now count where records exist,
+  and industry clusters from real sites and employers count for every country with at least five records of that
+  industry, scored on the logarithm of the count against the country's own concentrations (a percentile of sparse counts
+  had lifted any place near one record into the top tenth; Saint-Henri in Quebec reappeared in the world manufacturing top 5
+  and the release check stopped it). Production profiles (manufacturing, port
+  industry, energy-intensive and the like) count working sites only; head offices count for office profiles (the release
+  check caught Neu-Isenburg and Meerbusch in Germany's port-industry top 6 from Frankfurt and Duesseldorf head offices).
+  The Evidence Lab's nearest-record files are served by the website only, not packed into the upload copy, and the upload copy no
+  longer asks for them. Profile audit
+  passes: weak core needs in a top 10 18 (limit 20), unknown core needs fell from 540 to 341.
+- Atlas (owner: "caucasus hex map cant be clicked", "the hex maps are boring", "import all the new crawled info"): the
+  Caucasus and Central Asia map silently opened the world map instead (its id is longer than the link pattern allowed);
+  and a tap on any country-group or focus-area map opened an empty card, because the place id carried the group code. Both
+  fixed at the source. New gate step atlas_clicks opens every group and focus area, the world and a spread of countries,
+  checks the map that opened is the one asked for, taps it on desktop and phone, and fails on an empty card. Each place's
+  cells now carry one of a few tints of their landscape (wheat, fresh green, ochre fields; different greens of forest), so
+  the map reads as a patchwork at every zoom. Tiles have eight variants per landscape class instead of four (mirrored, with hay bales, orchards, hedgerows, boulders,
+  flocks, reeds or meadow flowers), still decorative only. The Evidence Lab records are switchable map layers on every
+  country and group map (industrial sites, large employers, international schools, coworking), with their own icons, a new
+  "On the ground" theme, and a card per record naming its operator, product or staff and its source.
+- Not yet in: hospitals, luxury-house stores, embassies and OpenStreetMap works (the OpenStreetMap servers did not answer in
+  this run), French staff counts (the Urssaf file exceeds the safe size) and German district counts (the service was down).
+  Those criteria stay absent, never guessed; the next yearly run retries them.
+- Mobile: the bottom tab icons are brand teal instead of near-black, the open tab is navy with a sun underline, and the
+  Atlas tab lines up with the others.
+- First-visit tour invite: sits in the ranking column above the list; it never covers the map or the place panel.
+- Speed: while a visitor reads the home page, their country's data downloads quietly in the background (idle only, never on
+  Save-Data), so "Show my places" opens the map without the wait.
+
 ## 2026-12-14: v2.15.30-r40
 
 Owner phone review, 14 December ("some links crash when you want to go from Atlas to a specific municipality", "remove the header

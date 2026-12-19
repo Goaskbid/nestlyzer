@@ -86,7 +86,7 @@
     if (side && !WORLD) H = Math.max(H, Math.round(Math.min(window.innerHeight * 0.8, 860)));
     if (asideEl) asideEl.style.maxHeight = side ? H + 'px' : '';
     H = Math.max(120,cv.parentNode.clientHeight); dpr = Math.min(window.NZExplorerExportDPR||dpr,Math.sqrt(16000000/(W*H))); if(asideEl)asideEl.style.maxHeight='';
-    VER++; var hm = H - strip; MAIN = [0, 0, W, hm];   // r22: the frame follows the map's shape, so the land is never adrift in empty sea
+    VER++; var hm = H - strip - (strip ? 46 : 0); MAIN = [0, 0, W, hm];   // r42 (owner: "check the lower China hex map ... weird shape"): the inset strip sits above the map-style button and the grid note, never under them   // r22: the frame follows the map's shape, so the land is never adrift in empty sea
     var place = function (g, rx, ry, rw, rh) { var o = groups[g], k = Math.min(rw / (o.x1 - o.x0), rh / (o.y1 - o.y0), g ? groups[0].k * 1.4 : Infinity); o.k = k; o.ox = rx + (rw - (o.x1 - o.x0) * k) / 2; o.oy = ry + (rh - (o.y1 - o.y0) * k) / 2; };
     place(0, 10, 10, W - 20, hm - 20);
     var bw = insets.length ? (W - 16) / insets.length : 0; FR = [];
@@ -173,7 +173,7 @@
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     (main ? [0] : insets).forEach(function (g) { var rg = sk(g) * F; [[3.2, 'rgba(126,196,224,.16)'], [1.7, 'rgba(150,214,236,.26)']].forEach(function (b) { ctx.beginPath(); for (i = 0; i < M; i++) { if (!VIS[i] || !CB[i] || CG[i] !== g) continue; for (var d = 0; d < 6; d++) if (CB[i] & (1 << d)) hexStroke(ctx, SXC[i], SYC[i], SRC[i], d); } ctx.lineWidth = Math.max(2, Math.min(40, rg * b[0])); ctx.strokeStyle = b[1]; ctx.stroke(); }); });
     if (main) seaWaves();
-    if (main && GQX.length) { var gr0 = sk(0) * F * 1.02; GPAT = null; ctx.fillStyle = ghostPattern(); for (var g0 = 0; g0 < GQX.length; g0 += 400) { ctx.beginPath(); for (var g1 = g0; g1 < Math.min(GQX.length, g0 + 400); g1++) { var gx = sx(0, GQX[g1]), gy = sy(0, GYY[g1]); if (gx < -40 || gx > W + 40 || gy < -40 || gy > MAIN[3] + 40) continue; hexPath(ctx, gx, gy, gr0); } ctx.fill(); } }
+    if (false && main && GQX.length) {   /* r42 (owner: "ugliness trigger ... remove in all hex maps the grey parts"): land beyond the mapped area is no longer drawn */ var gr0 = sk(0) * F * 1.02; GPAT = null; ctx.fillStyle = ghostPattern(); for (var g0 = 0; g0 < GQX.length; g0 += 400) { ctx.beginPath(); for (var g1 = g0; g1 < Math.min(GQX.length, g0 + 400); g1++) { var gx = sx(0, GQX[g1]), gy = sy(0, GYY[g1]); if (gx < -40 || gx > W + 40 || gy < -40 || gy > MAIN[3] + 40) continue; hexPath(ctx, gx, gy, gr0); } ctx.fill(); } }
     var byC = {}; for (i = 0; i < M; i++) { if (!ok(i)) continue; (byC[COL[i]] || (byC[COL[i]] = [])).push(i); }
     var grow = 1.02; Object.keys(byC).forEach(function (c) { ctx.fillStyle = c; var L = byC[c]; for (var q0 = 0; q0 < L.length; q0 += 160) { ctx.beginPath(); for (var q = q0; q < Math.min(L.length, q0 + 160); q++) { var j = L[q]; hexPath(ctx, SXC[j], SYC[j], SRC[j] * grow); } ctx.fill(); } });   /* r31: paths in chunks of 160 cells; one path of 100,000 cells took Chrome 19 s to close */
     if (main && rad0 >= 1.4) { [[2, 'rgba(255,250,232,.13)'], [1, 'rgba(255,250,232,.07)'], [-1, 'rgba(12,30,26,.07)'], [-2, 'rgba(12,30,26,.14)']].forEach(function (L) { ctx.fillStyle = L[1]; var n = 0; ctx.beginPath(); for (var q = 0; q < M; q++) { if (RL[q] !== L[0] || !ok(q)) continue; hexPath(ctx, SXC[q], SYC[q], SRC[q] * grow); if (++n % 160 === 0) { ctx.fill(); ctx.beginPath(); } } ctx.fill(); }); }   /* r38: relief and mosaic */

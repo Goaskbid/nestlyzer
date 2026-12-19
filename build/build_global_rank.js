@@ -86,7 +86,7 @@ const BOUND = (x) => 50 + 50 * Math.tanh((x - 50) / 50);
 const dormant = new Set([...(meta.config.bizDormant || []), ...(meta.config.hhDormant || [])]);
 const profiles = Object.entries(meta.config.profiles).filter(([k, p]) => p.weights && k !== 'self_fit' && k !== 'swiss_lottery' && !dormant.has(k));
 const rows = {}, CTRYS = {}, CTRY = {}, DEPTH = {}, XY = {};
-const ABSCAT0 = { outdoor: 1, border: 1, finhub: 1, insurhub: 1, fundhub: 1, commodhub: 1, cryptohub: 1, wealthhub: 1, reach300: 1, portaccess: 1, chempark: 1, freight: 1, reach: 1, flatland: 1, climate: 1, services: 1, coast: 1, prime: 1 };   // r38: prime street rank is one global survey, comparable everywhere. profile -> [{id, name, cc, cont, pop, cats}]
+const ABSCAT0 = { outdoor: 1, border: 1, finhub: 1, insurhub: 1, fundhub: 1, commodhub: 1, cryptohub: 1, wealthhub: 1, reach300: 1, portaccess: 1, chempark: 1, freight: 1, reach: 1, flatland: 1, climate: 1, services: 1, coast: 1 };   // profile -> [{id, name, cc, cont, pop, cats}]
 for (const c of meta.countries) {
   const all = D.hydrate(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/c', c.cc + '.json'))));
   const xp = path.join(ROOT, 'data/x', c.cc + '.json'), xs = fs.existsSync(xp) ? JSON.parse(fs.readFileSync(xp)) : null;
@@ -159,7 +159,7 @@ for (const [sk, inScope] of Object.entries(SC)) {
     const absP = {}; for (const ck in ABS) if (w[ck]) absP[ck] = pctMap(list, (p) => p.ax[ck]);
     const out = [];
     // national level for this profile (profile weights over the categories with a national figure) and its share alpha
-    const ABSCAT = { outdoor: 1, border: 1, finhub: 1, insurhub: 1, fundhub: 1, commodhub: 1, cryptohub: 1, wealthhub: 1, reach300: 1, portaccess: 1, chempark: 1, freight: 1, reach: 1, flatland: 1, climate: 1, services: 1, coast: 1, prime: 1 };   // absolute and comparable everywhere (r38: prime, the Cushman & Wakefield street rank)
+    const ABSCAT = { outdoor: 1, border: 1, finhub: 1, insurhub: 1, fundhub: 1, commodhub: 1, cryptohub: 1, wealthhub: 1, reach300: 1, portaccess: 1, chempark: 1, freight: 1, reach: 1, flatland: 1, climate: 1, services: 1, coast: 1 };   // absolute and comparable everywhere
     /* r35 (owner: "Switzerland wins everything ... work on knock-out criteria for exclusions and discounts"): a profile that
        puts a fifth or more of its weight on cost (low-income, budget, first home, single parent, rural value) is a cost-first
        profile. For it, (1) the cost of living is judged mainly between countries (national share 0.8 instead of 0.5: prices are

@@ -81,3 +81,26 @@ All are national figures. They enter only the country part of the world and cont
 | Politics tab: memberships, agreements, state structure (data/politics.json, build/build_politics.py) | context on the place panel, never scored | public facts from official member and treaty lists; own compilation | Green |
 | Wikidata live: heads of government (P6), parties (P102), alignment (P1387) and ideology (P1142), parliament seats (P1410/P1268) | Politics tab, from the visitor's browser | CC0 | Green |
 | Coats of arms on static place pages (assets/arms.js) | same rules as in the app: Wikidata P94, Commons file with open licence only, credited | per-file open licence checked at runtime | Green |
+
+## Review in r42 (19 December 2026, owner: "check IP rights again ... shield me from potential lawsuits")
+
+Every third-party source was checked again against its own licence terms. Changes:
+
+| Source | Finding | Action | Status |
+|---|---|---|---|
+| Cushman & Wakefield, *Main Streets Across the World 2025* (prime street rents) | a proprietary survey; its terms allow reading, not republishing a derived table; an EU database right may also apply | removed entirely: the file, the columns in data/x, the score and every mention on the site. The luxury high-street profile now rests on open data only | Removed |
+| IMF World Economic Outlook (general government debt) | IMF terms require permission for commercial reuse of data | removed; the debt map now uses World Bank WDI GC.DOD.TOTL.GD.ZS (CC BY 4.0), and, for the 27 EU members, Eurostat (free reuse with credit): 56 countries (was 63; Japan, China and a few others have no open figure) | Removed |
+| OpenStreetMap (coworking spaces, luxury-house stores, ports and similar) | ODbL 1.0: a derivative database must stay available under the ODbL and the source must be credited | credit "© OpenStreetMap contributors" on every page footer, Evidence Lab and NOTICE.md; the records taken from it, in /data/ev/, are stated to stay available under the ODbL | Green |
+| Wikidata (plants, employers, international schools, coats-of-arms file names) | CC0 | credited as a courtesy | Green |
+| Wikimedia Commons coats of arms | per-file licences; some are non-free | only files whose licence is open are shown, with the credit; the rest fall back to Nestlyzer's own outline drawing | Green |
+| Wikipedia lists (internet exchange points) | facts only are used; text is CC BY-SA 4.0 | only facts are taken, no text; credited | Green |
+| OMI (Agenzia delle Entrate) Italian property values | Italian public-sector data, "open by default" under CAD art. 52(2); no explicit licence on the download page | kept, credited; the safest step is to remove it if the owner prefers zero doubt | Yellow, owner decision |
+| Z/Yen Global Financial Centres Index | rankings are copyrighted | used only as background when the financial-centre list was drawn up; no index values are shipped or shown | Green |
+| Eurofound ERM (restructuring events) | public reports; facts only | facts only, linked | Green |
+| GISCO healthcare services | Eurostat reuse policy, commercial reuse allowed with credit | only derived distances and counts, credited | Green |
+| Press coverage (/press/coverage/) | articles are the publishers' copyright | only headline (short, a fact), publication, date, link and Nestlyzer's own English summary; no images, logos or text copied | Green |
+| Overpass API public instance (live amenity lookups from visitors' browsers) | not a copyright matter (the data is ODbL, credited); its usage guideline asks apps not to rely on the public instance, about 10,000 requests a day | kept for now so no feature narrows; plan: move the counts into the yearly open-data intake so visitors' browsers no longer call it | Yellow, operational |
+| Google AdSense | Google requires a certified consent tool before personalised ads are shown in the EEA, UK and Switzerland | the site's banner (assets/consent.js, tested in tests/audit_r16) blocks ads and analytics until consent and steps aside automatically when Google's own certified consent message (AdSense Privacy & messaging, TCF v2.2) is active | Green |
+
+The remaining Yellow item (OMI) is listed in the release report for the owner. Nothing else on the site uses data that
+needs permission for commercial use.

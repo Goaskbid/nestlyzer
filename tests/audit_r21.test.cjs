@@ -125,7 +125,9 @@ test('Rail and debt context: punctuality and IMF levels for all countries', () =
   for (const cc of ['CH', 'AT', 'SE', 'UK', 'FR', 'NL', 'BE', 'DE']) assert.ok(P.rows.some((r) => r.cc === cc && r.pct > 0 && /^https:\/\//.test(r.url) && r.rule), 'punctuality row with source for ' + cc);
   const M = new Set(JSON.parse(src('data/meta.json')).countries.map((c) => c.cc)); for (const r of P.rows) assert.ok(r.cc === 'EU' || M.has(r.cc), 'punctuality country code is a site country: ' + r.cc);
   assert.ok(!/above 80%/.test(src('build/insights_change.mjs')), 'no unsupported German history claim');
-  const D = JSON.parse(src('build/source/imf_weo_2026apr_gg_debt_2025.json')); for (const cc of ['JP', 'US', 'FR', 'IT', 'DE', 'CN']) assert.ok(Number.isFinite(D.values[cc]), cc);
+  // r42: IMF table removed (commercial reuse needs IMF permission); World Bank WDI, CC BY 4.0, instead
+  const D = JSON.parse(src('build/source/gov_debt_wdi.json')); assert.match(D.licence, /CC BY 4\.0/); for (const cc of ['US', 'FR', 'IT', 'DE', 'CH']) assert.ok(Number.isFinite(D.values[cc]), cc); assert.match(D.licence, /Eurostat/);
+  assert.ok(!fs.existsSync(path.join(R, 'build/source/imf_weo_2026apr_gg_debt_2025.json')));
   assert.match(src('build/insights_change.mjs'), /id: 'rail_km'/);
 });
 test('Atlas v2: strategy-map frame, world map, regions, camera, no overlap of minimap and map', () => {

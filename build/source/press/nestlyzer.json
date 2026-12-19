@@ -1,0 +1,36 @@
+{
+  "product": "nestlyzer",
+  "about": "Independent editorial coverage of Nestlyzer, verified by hand: each article was opened at its original address and checked to mention Nestlyzer before it was listed. Monitoring keywords and verification rules: docs/PRESS_MONITORING.md. Sentiment is kept for internal review only and never shown.",
+  "articles": [
+    {
+      "id": "nz-2026-12-12-bisceglieviva",
+      "publication": "BisceglieViva",
+      "domain": "bisceglieviva.it",
+      "country": "IT", "language": "it",
+      "headline": "Qualità della vita, Bisceglie città migliore della Puglia per coppie di pensionati",
+      "headline_en": "Quality of life: Bisceglie the best town in Apulia for retired couples",
+      "url": "https://www.bisceglieviva.it/notizie/qualita-vita-bisceglie-citta-migliore-puglia-coppie-pensionati",
+      "date": "2026-12-12", "discovered": "2026-12-19", "last_checked": "2026-12-19",
+      "tier": 3, "category": "Local news", "type": "Data usage",
+      "subject": "Household rankings in Apulia",
+      "sentiment": "positive", "status": "verified", "published": true,
+      "synopsis": "The Bisceglie news site reports Nestlyzer's rankings for the town: first in Apulia for retired couples, level with Trani, second for young families and on the podium for remote workers. It sets these results beside a separate national quality-of-life index and walks readers through the strengths and weaknesses Nestlyzer lists for Bisceglie.",
+      "access": "free"
+    },
+    {
+      "id": "nz-2026-12-10-bisceglie24",
+      "publication": "Bisceglie24",
+      "domain": "bisceglie24.it",
+      "country": "IT", "language": "it",
+      "headline": "Qualità della vita a Bisceglie: i parametri contano, come leggere correttamente le classifiche",
+      "headline_en": "Quality of life in Bisceglie: the parameters matter, how to read the rankings correctly",
+      "url": "https://www.bisceglie24.it/attualita/qualita-della-vita-a-bisceglie-i-parametri-contano-come-leggere-correttamente-le-classifiche/",
+      "date": "2026-12-10", "discovered": "2026-12-19", "last_checked": "2026-12-19",
+      "tier": 3, "category": "Local news", "type": "Methodology reference",
+      "subject": "How rankings weigh their parameters",
+      "sentiment": "neutral", "status": "verified", "published": true,
+      "synopsis": "After a regional liveability ranking placed Bisceglie low and stirred political debate, the local paper explains how the choice and weighting of parameters shape any ranking. It uses Nestlyzer, described as a Swiss platform built on public statistics, as the comparison that shows how a different method reaches a different picture of the same town.",
+      "access": "free"
+    }
+  ]
+}

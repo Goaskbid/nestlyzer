@@ -240,7 +240,7 @@ function renderPlace0() {
   var acts = saveBtnL(r.id) + cmpBtn(r.id) + '<button class="icon-btn" type="button" data-sethome="' + esc(r.id) + '" aria-pressed="' + isHome + '" aria-label="' + (isHome ? 'This is your home' : 'Set as my home') + '" title="' + (isHome ? 'Your home' : 'Set as my home') + '">🏠</button><button class="icon-btn" type="button" data-share aria-label="Share link" title="Share">' + ICON.share + '</button>';
   var panels = {
     score: '<div data-scslot="' + esc(r.id) + '"><div class="skeleton"><i></i><i></i></div></div>',
-    overview: storyHTML(r, x) + '<div data-glance="' + esc(r.id) + '"></div>' +
+    overview: '<div data-glance="' + esc(r.id) + '"></div>' + storyHTML(r, x) +   // r42 (owner: "move the spider chart up ... a great illustration of what we do in the scorings")
       '<section class="sec"><h3>Decision facts</h3><div class="why">' + catBars(x) + '<div><p style="margin:0 0 6px">' + (ranked ? '<b>#' + ranked.rank + '.</b> ' : '') + esc(cardCopy(x)) + '</p><div class="small muted">Profile: ' + esc(p.name) + '. ' + esc(p.intro || '') + '</div>' + (languageSensitive() ? '<div class="small" style="margin-top:4px">Language reality: ' + esc(languageText(r)) + '</div>' : '') + '</div></div>' + trendChipsInline(r) + '</section>' +
       lotteryHTML(r) + movingHTML(r),
     photos: '<section class="sec"><h3>Photos in and around ' + esc(r.name) + '</h3><p class="sub">Taken within a few kilometres, from Wikimedia Commons. ' + TAP + ' a photo for the author and licence.</p><div class="pgrid" data-pgrid="' + esc(r.id) + '"><div class="skeleton"><i></i><i></i></div></div></section><div data-gallery="' + esc(r.id) + '"></div>',

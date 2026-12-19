@@ -100,8 +100,8 @@
   {
    "p": "biz_shop",
    "cc": "CH",
-   "kind": "thin",
-   "msg": "only 2 places pass"
+   "kind": "core-mean",
+   "msg": "city (22% of the weight) averages 45 in the top 10"
   },
   {
    "p": "biz_pharma_production",
@@ -132,18 +132,6 @@
    "cc": "CH",
    "kind": "country-lacks",
    "msg": "climate: no place in the country scores well (90th percentile 35)"
-  },
-  {
-   "p": "sun_retiree",
-   "cc": "CH",
-   "kind": "core-mean",
-   "msg": "coast (16% of the weight) averages 0 in the top 10"
-  },
-  {
-   "p": "sun_retiree",
-   "cc": "CH",
-   "kind": "country-lacks",
-   "msg": "coast: no place in the country scores well (90th percentile 0)"
   },
   {
    "p": "low_income_family",
@@ -218,22 +206,10 @@
    "msg": "cluster: 3 of the top 10 under 40: Dunkerque 0, Grande-Synthe 0, Coudekerque-Branche 0"
   },
   {
-   "p": "biz_shop",
-   "cc": "FR",
-   "kind": "thin",
-   "msg": "only 2 places pass"
-  },
-  {
    "p": "biz_clinic",
    "cc": "FR",
    "kind": "core-mean",
    "msg": "demographics (17% of the weight) averages 48 in the top 10"
-  },
-  {
-   "p": "biz_mfg_labour",
-   "cc": "FR",
-   "kind": "core-mean",
-   "msg": "focus (30% of the weight) averages 57 in the top 10"
   },
   {
    "p": "low_income_family",
@@ -290,12 +266,6 @@
    "msg": "chempark: 1 of the top 10 under 40: Gioia Tauro 0"
   },
   {
-   "p": "biz_shop",
-   "cc": "IT",
-   "kind": "thin",
-   "msg": "only 3 places pass"
-  },
-  {
    "p": "biz_energy_intensive",
    "cc": "IT",
    "kind": "core-mean",
@@ -318,12 +288,6 @@
    "cc": "UK",
    "kind": "core-weak",
    "msg": "chempark: 1 of the top 10 under 40: Sefton 32"
-  },
-  {
-   "p": "biz_shop",
-   "cc": "UK",
-   "kind": "thin",
-   "msg": "only 2 places pass"
   },
   {
    "p": "cross_border",
@@ -360,6 +324,12 @@
    "cc": "UK",
    "kind": "country-lacks",
    "msg": "climate: no place in the country scores well (90th percentile 35)"
+  },
+  {
+   "p": "biz_mfg_labour",
+   "cc": "UK",
+   "kind": "core-mean",
+   "msg": "industryjobs (45% of the weight) averages 57 in the top 10"
   },
   {
    "p": "low_income_family",
@@ -446,12 +416,6 @@
    "msg": "reach: 2 of the top 10 under 40: Amsterdam 37, Haarlem 27"
   },
   {
-   "p": "biz_shop",
-   "cc": "NL",
-   "kind": "thin",
-   "msg": "only 1 places pass"
-  },
-  {
    "p": "cross_border",
    "cc": "NL",
    "kind": "thin",
@@ -500,16 +464,10 @@
    "msg": "tax (21% of the weight) averages 60 in the top 10"
   },
   {
-   "p": "biz_shop",
-   "cc": "ES",
-   "kind": "thin",
-   "msg": "only 2 places pass"
-  },
-  {
    "p": "biz_mfg_labour",
    "cc": "ES",
-   "kind": "core-mean",
-   "msg": "focus (30% of the weight) averages 59 in the top 10"
+   "kind": "core-weak",
+   "msg": "affordability: 2 of the top 10 under 40: Cunit 34, Épila 37"
   },
   {
    "p": "single_parent",
@@ -530,5 +488,5 @@
    "msg": "only 0 places pass"
   }
  ],
- "blind": 341
+ "blind": 351
 }

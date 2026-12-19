@@ -264,7 +264,7 @@ function rowHTML(x) {
     .map(function (o) { return chipHTML(o.f.name, o.v, frk[o.f.id] && frk[o.f.id][x.id], 'factor:' + o.f.id); }).join('');
   var tl = trendLine(r);
   return '<li class="row" data-nz-card="ranking" data-id="' + esc(x.id) + '" tabindex="0" aria-current="' + (S.selected === x.id) + '">' +
-    '<span class="rk" title="Rank for this profile">' + x.rank + '</span>' +
+    '<span class="rk' + (x.rank >= 1 && x.rank <= 3 ? ' rk-medal m' + x.rank : '') + '" title="Rank for this profile">' + x.rank + '</span>' +
     '<div><div class="nm nz-place-name">' + placeEmblemHTML(r) + esc(r.name) + '</div><div class="meta">' + esc(localAreaOf(r)) + (isWorld(r.country) || inEurope(r) ? '' : ' (overseas)') + ', ' + (fin(r.popNow) ? fmtInt(r.popNow) + ' residents' : 'Population unavailable') + ', ' + (fin(x.weighted) ? fmt(x.weighted) + '% of profile weight covered' : 'Input coverage unavailable') + '' + '</div>' +
     unknownsHTML(x) + cardMetaHTML(r, x) + propertyContextHTML(r) + mustHTML(x) + '<div class="subs">' + cats + '</div><div class="subs f">' + facs + '</div>' + (tl && !x.must ? '<div class="trend">' + esc(tl) + '</div>' : '') + '</div>' +
     '<div class="right">' + scoreBadge(x.overall) + nestBars(x) + '<span class="rowacts">' + saveBtn(x.id, true) + hideBtn(x.id) + '</span></div></li>';
@@ -322,7 +322,7 @@ function renderResults0() {
   var vis = function (x) { return !hset[x.id]; };
   var nHid = (RES.view || RES.scored).filter(function (x) { return hset[x.id]; }).length;
   var picks = RES.scored.filter(vis).slice(0, 9).map(function (x) {
-    return '<div class="pick" data-nz-card="featured" role="button" tabindex="0" data-id="' + esc(x.id) + '"><div class="ph" data-photo="' + esc(x.id) + '" data-postcard="' + esc(x.id) + '" data-w="420" data-h="230"><span class="rk" title="Rank for this profile">#' + x.rank + '</span>' + scoreBadge(x.overall) + '<span class="pickacts">' + saveBtn(x.id, true) + '</span></div><div class="bd"><div class="nm nz-place-name">' + placeEmblemHTML(x.r) + '<b title="' + esc(x.r.name) + '">' + esc(x.r.name) + '</b></div><div class="small muted">' + flagImg(x.r.country, 11) + ' ' + esc(localAreaOf(x.r)) + ', ' + (fin(x.r.popNow) ? fmtInt(x.r.popNow) + ' residents' : 'Population unavailable') + '</div>' + cardMetaHTML(x.r, x) + propertyContextHTML(x.r) + snackLine(x.r) + mustHTML(x) + nestBars(x) + '<p>' + esc(cardCopy(x)) + '</p></div></div>';
+    return '<div class="pick" data-nz-card="featured" role="button" tabindex="0" data-id="' + esc(x.id) + '"><div class="ph" data-photo="' + esc(x.id) + '" data-postcard="' + esc(x.id) + '" data-w="420" data-h="230"><span class="rk' + (x.rank >= 1 && x.rank <= 3 ? ' rk-medal m' + x.rank : '') + '" title="Rank for this profile">#' + x.rank + '</span>' + scoreBadge(x.overall) + '<span class="pickacts">' + saveBtn(x.id, true) + '</span></div><div class="bd"><div class="nm nz-place-name">' + placeEmblemHTML(x.r) + '<b title="' + esc(x.r.name) + '">' + esc(x.r.name) + '</b></div><div class="small muted">' + flagImg(x.r.country, 11) + ' ' + esc(localAreaOf(x.r)) + ', ' + (fin(x.r.popNow) ? fmtInt(x.r.popNow) + ' residents' : 'Population unavailable') + '</div>' + cardMetaHTML(x.r, x) + propertyContextHTML(x.r) + snackLine(x.r) + mustHTML(x) + nestBars(x) + '<p>' + esc(cardCopy(x)) + '</p></div></div>';
   }).join('');
   var view = (RES.view || RES.scored).filter(vis);
   var shown = view.slice(0, S.shown);

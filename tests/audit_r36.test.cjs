@@ -50,7 +50,7 @@ test('focus areas: Greater New England, Pearl River Delta, Moscow-St Petersburg-
   for (const id of ['new_england', 'pearl_river', 'russia_core', 'rio_plata', 'tokyo_osaka', 'upper_rhine', 'lake_constance']) assert.match(a, new RegExp("\\['" + id + "', '"), id);
   assert.match(a, /if \(recs\.length < 50\)/);
   // map frame: nearest land masses join until 95% of residents are inside (Southeast Asia was drawn as "Philippines plus")
-  assert.match(a, /if \(cum \/ PT >= 0\.95\) break;/);
+  assert.match(a, /if \(cum \/ PT >= 0\.95 && Math\.hypot\(C\[i\]\.x - M0\.x, C\[i\]\.y - M0\.y\) > 0\.6 \* SPAN0\) break;/);   // r42: near land still joins the main frame
   // a focus area is its own frame (no insets); declared outside the inset block, whose own G array shadows the group
   assert.match(a, /const isFocus = !!\(G && G\.box\);/); assert.match(a, /const far = C\.map\(\(c, i\) => !isFocus && /);
   if (has('_site/assets/atlas-explorer/manifest.json')) {

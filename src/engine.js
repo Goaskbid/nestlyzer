@@ -62,7 +62,7 @@
     airport_km: function (r) { return (r.factorRaw || {}).geo_hub_airport_km; }, city_km: function (r) { return (r.factorRaw || {}).geo_major_city_km; },
     catch30: function (r) { return (r.factorRaw || {}).geo_catchment_30km; }, campus_km: function (r) { return (r.factorRaw || {}).student_anchor_km; },
     coast_km: function (r) { return (r.factorRaw || {}).geo_coast_km; }, pop: function (r) { return r.population; },
-    pop10: function (r) { return (r.x || {}).pop10; }, comp_s: function (r) { return (r.x || {}).comp_s; }, core: function (r) { return (r.x || {}).core; }, prime_s: function (r) { return (r.x || {}).prime_s; },   // r38: luxury high-street must-haves (wlth_s exists above)
+    pop10: function (r) { return (r.x || {}).pop10; }, comp_s: function (r) { return (r.x || {}).comp_s; }, core: function (r) { return (r.x || {}).core; },   // r38: luxury high-street must-haves (wlth_s exists above)
     // 2.12: role scores of the nearest financial centres and the cross-border measure (0-100, build_reach.py)
     fin_s: function (r) { return (r.x || {}).fin_s; }, ins_s: function (r) { return (r.x || {}).ins_s; }, fund_s: function (r) { return (r.x || {}).fund_s; },
     com_s: function (r) { return (r.x || {}).com_s; }, cry_s: function (r) { return (r.x || {}).cry_s; }, wlth_s: function (r) { return (r.x || {}).wlth_s; }, xb_s: function (r) { return (r.x || {}).xb_s; }, finany: function (r) { var x = r.x || {}; return fin(x.fin_s) ? Math.max(x.fin_s || 0, x.ins_s || 0, x.fund_s || 0, x.com_s || 0, x.cry_s || 0, x.wlth_s || 0) : null; },
@@ -244,12 +244,17 @@
     if (fin(xx.flat_pct)) out.flatland = xx.flat_pct;
     // r38: local competition (gravity model of retail trade areas, rival centres within 10 km, UK outlet counts) and crowding (residents per km² within 10 km), 0-100 within the country (build_competition.py)
     if (fin(xx.comp_s)) out.compete = xx.comp_s; if (fin(xx.crowd_s)) out.crowd = xx.crowd_s;
-    if (fin(xx.prime_s)) out.prime = xx.prime_s;
     // r40 Evidence Lab (build_evidence.py, yearly intake): real records within reach, on a saturating log scale so the first
     // few count most (a second international school matters more than a twentieth). Absent where the intake has no record.
     var lg = function (n, full) { return fin(n) ? Math.min(100, Math.round(100 * Math.log(1 + n) / Math.log(1 + full))) : null; };
     if (fin(xx.ev_sch)) out.intlschool = lg(xx.ev_sch, 6); if (fin(xx.ev_cow)) out.cowork = lg(xx.ev_cow, 8);
-    if (fin(xx.ev_hosp)) out.hospitals = lg(xx.ev_hosp, 5); if (fin(xx.ev_lux)) out.luxstores = lg(xx.ev_lux, 12);   // r39: a surveyed prime shopping street lies here, scored by its prime rent (Cushman & Wakefield 2025, build_prime_streets.py)
+    // r42: industrial workforce at work here: the share of local jobs in industry where the statistics office publishes it
+    // (Switzerland, 70%+ scores 100), else the place's manufacturing cluster from plant and employment records
+    { var sj = (r.factorRaw || {}).secondary_jobs_balance, cm = (r.factorScores || {}).cluster_biz_manufacturing;
+      var jp = (r.factorRaw || {}).jobs_per_1000_residents, ij = fin(sj) && fin(jp) && fin(r.population) ? r.population * jp / 1000 * sj / 100 : null;
+      // half the share of jobs in industry (70%+ scores 100), half the number of industrial jobs (10,000+ scores 100, log scale)
+      if (fin(sj)) out.industryjobs = Math.max(0, Math.min(100, fin(ij) ? 0.5 * sj * 1.43 + 0.5 * Math.min(100, 25 * Math.log10(Math.max(1, ij))) : sj * 1.43)); else if (fin(cm)) out.industryjobs = cm; }
+    if (fin(xx.ev_hosp)) out.hospitals = lg(xx.ev_hosp, 5); if (fin(xx.ev_lux)) out.luxstores = lg(xx.ev_lux, 12);
     if (fin(xx.chem_km)) out.chempark = lin(xx.chem_km, 3, 40);
     // financial centres by role, 0-100 within commuting distance (2.12, build_reach.py): banking, insurance, funds,
     // commodity trading and gold, crypto, private wealth
@@ -323,7 +328,9 @@
     // 1991-2020 climatology), so cool-summer coasts (Maine, Brittany) no longer pass as sun destinations
     // for "retiring abroad, sun and coast" the coast is the sea (audit: Willowick, Ohio scored 100 at 480 km from the sea).
     // The separate "coastal living" profile keeps large-lake shores on purpose (Toronto on Lake Ontario).
-    if (rkOf(this.profiles, key) === 'sun_retiree' && fin(out.coast)) { var ckm = fin((r.factorRaw || {}).geo_sea_km) ? r.factorRaw.geo_sea_km : (r.factorRaw || {}).geo_coast_km; if (fin(ckm)) out.coast = Math.max(0, Math.min(100, 100 - ckm * 2)); }
+    if (rkOf(this.profiles, key) === 'sun_retiree' && fin(out.coast)) { var ckm = fin((r.factorRaw || {}).geo_sea_km) ? r.factorRaw.geo_sea_km : (r.factorRaw || {}).geo_coast_km; if (fin(ckm)) out.coast = Math.max(0, Math.min(100, 100 - ckm * 2));
+      // r42 (owner: "switzerland sea retiring should be close to lake right? not in basel"): far from any sea, a large lake shore stands in, capped at 70 so it never beats a real sea coast
+      var lk = (r.x || {}).lake_km; if (fin(ckm) && ckm > 150 && fin(lk)) out.coast = Math.max(out.coast, 0.7 * lin(lk, 1, 15)); }
     if (rkOf(this.profiles, key) === 'sun_retiree' && r.x && SUNK[r.x.kg] != null) out.climate = r.x.kg === 'Cfa' && fin(r.lat) ? Math.max(0, Math.min(100, 100 - (Math.abs(r.lat) - 28) * 4)) : SUNK[r.x.kg];   // humid-subtropical spans Florida to Rhode Island: its winters warm with lower latitude
     if (this.evidence==='fixed' && this.cfg.semanticIntegrity) {
       var fr=r.factorScores||{};

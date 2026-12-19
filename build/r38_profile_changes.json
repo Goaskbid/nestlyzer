@@ -12,12 +12,11 @@
    "cluster": 30
   },
   "biz_shop": {
-   "prime": 50,
-   "city": 10,
-   "focus": 10,
-   "mobility": 10,
-   "safety": 10,
-   "finhub": 10
+   "city": 25,
+   "focus": 20,
+   "mobility": 20,
+   "safety": 15,
+   "finhub": 20
   }
  },
  "added_contracts": [

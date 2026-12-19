@@ -372,3 +372,28 @@ if (typeof MutationObserver === 'function' && typeof document !== 'undefined') {
   new MutationObserver(function (ms) { if (RARMS_Q) return; var hit = false; for (var i = 0; i < ms.length && !hit; i++) { var A = ms[i].addedNodes; for (var j = 0; j < A.length; j++) { var n = A[j]; if (n.nodeType === 1 && (n.classList.contains('nz-rarm') || n.classList.contains('nz-rarms') || n.querySelector('.nz-rarm'))) { hit = true; break; } } } if (!hit) return; RARMS_Q = true; setTimeout(function () { RARMS_Q = false; hydrateRegionArms(document); }, 50); })
     .observe(document.documentElement, { childList: true, subtree: true });
 }
+
+/* r42 (owner 17 Dec 2026: "when you dont have a coat of arms, use the boundaries of the places shape in the back in light grey
+   and put on top our logo"). Shown at once wherever no reviewed or openly licensed arms exist; real arms still replace it.
+   The outline is the place's confirmed municipal boundary (the same files the map uses); without one, a plain cell. */
+window.NZ_ARMS_FALLBACK = function (slot) {
+  if (!slot || slot.dataset.armsFb) return; slot.dataset.armsFb = '1';
+  var r = BYID[slot.dataset.placeEmblem], mk = document.querySelector('.brand svg.mark, svg.mark');
+  var logo = mk ? mk.outerHTML.replace(/class="[^"]*"/, 'class="nz-fb-logo"').replace(/width="\d+"/, 'width="14"').replace(/height="\d+"/, 'height="14"') : '';
+  var paint = function (path) { if (!slot.isConnected || slot.querySelector('img')) return;
+    slot.innerHTML = '<span class="nz-arms-fb" aria-hidden="true"><svg viewBox="0 0 24 28" width="22" height="26">' + (path ? '<path d="' + path + '" fill="#d9dee5" stroke="#b9c2cc" stroke-width=".6" vector-effect="non-scaling-stroke"/>' : '<path d="M12 2l9 5v12l-9 5-9-5V7z" fill="#d9dee5"/>') + '</svg>' + logo + '</span>';
+    slot.dataset.armsShown = 'fallback'; };   // emblemState stays 'unavailable' so the Wikimedia retries still run
+  paint(null);
+  if (!r || !fin(r.lat)) return;
+  var cc = r.cc || (String(r.id).split(':')[0]), oid = String(r.oid != null ? r.oid : String(r.id).split(':')[1]);
+  var src = cc === 'CH' ? geo('/data/geo/ch.topo.json?v=' + VERSION).then(function (t) { return t && t.objects && t.objects.municipalities ? { t: t, o: t.objects.municipalities } : null; })
+    : muniPrefetch(cc).then(function (t) { return t && t.objects ? { t: t, o: t.objects[Object.keys(t.objects)[0]] } : null; });
+  Promise.all([src, window.topojson ? 1 : loadScript('/vendor/topojson-client.min.js?v=' + VERSION)]).then(function (a) { var g = a[0]; if (!g || !window.topojson) return;
+    var geom = (g.o.geometries || []).filter(function (x) { return String(x.id) === oid; })[0]; if (!geom) return;
+    var f = topojson.feature(g.t, geom), rings = [], P = f.geometry; (P.type === 'Polygon' ? [P.coordinates] : P.coordinates || []).forEach(function (poly) { rings.push(poly[0]); });
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, k = Math.cos(r.lat * Math.PI / 180);
+    rings.forEach(function (ring) { ring.forEach(function (p) { var x = p[0] * k, y = -p[1]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); });
+    var s = Math.min(22 / (x1 - x0 || 1), 26 / (y1 - y0 || 1)), ox = 1 + (22 - (x1 - x0) * s) / 2, oy = 1 + (26 - (y1 - y0) * s) / 2;
+    paint(rings.map(function (ring) { return ring.map(function (p, i) { return (i ? 'L' : 'M') + ((p[0] * k - x0) * s + ox).toFixed(1) + ' ' + ((-p[1] - y0) * s + oy).toFixed(1); }).join('') + 'Z'; }).join(''));
+  }).catch(function () {});
+};

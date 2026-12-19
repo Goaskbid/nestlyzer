@@ -6,7 +6,7 @@ const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const normalize=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const title=s=>String(s).replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
 // NZX-01: the same typed schema as the app decoder (src/js/00-core.js): these columns hold string-table positions, never measurements
-const XTEXT=new Set('kg lake river port iport mport chem fin econ border metro land sea tz shore prime_n'.split(' '));
+const XTEXT=new Set('kg lake river port iport mport chem fin econ border metro land sea tz shore'.split(' '));
 // NZX-02: stored in thousands of residents by build_reach.py; shown, filtered and exported as residents
 const XSCALE={reach100k:1000,reach300k:1000};
 const XLABEL={kg:'Climate zone',lake:'Nearest large lake',river:'Nearest river',port:'Nearest port',iport:'Nearest inland terminal',mport:'Nearest major seaport',chem:'Nearest chemical site',fin:'Nearest financial centre',border:'Nearest border',metro:'Metro centre',land:'Land',sea:'Sea',tz:'Time zone',shore:'Shore'};

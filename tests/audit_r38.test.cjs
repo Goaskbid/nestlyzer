@@ -71,20 +71,15 @@ test('business profiles where firms decide often and the engine fits: luxury hig
   }
   // luxury: very selective, key needs measured everywhere
   const hs = P.biz_shop; assert.strictEqual(hs.name, 'Luxury high-street location');
-  assert.ok(hs.must.some((m) => m.k === 'prime_s' && m.op === '>=' && m.v === 1) && hs.weights.prime >= 30 && hs.unknownMust === 'exclude', 'only prime shopping streets');
-  const wtop = JSON.parse(src('data/rank/world.json')).profiles.biz_shop.top.map((x) => x[1]);
-  assert.ok(wtop.length >= 45 && wtop.slice(0, 6).includes('Westminster') && wtop.slice(0, 6).includes('Manhattan (New York)'), 'the street rank leads the world list: ' + wtop.slice(0, 6));
-  assert.ok(wtop.includes('Puxi') && wtop.includes('Annex') && wtop.includes('Pinheiros (São Paulo)'), 'districts, not whole-city entries');
-  assert.match(src('build/build_global_rank.js'), /coast: 1, prime: 1 \};   \/\/ absolute and comparable everywhere/);
-  const ps = JSON.parse(src('build/source/prime_streets_2025.json')); assert.ok(ps.rows.length >= 140, 'r39: every surveyed street'); assert.match(ps.source, /Cushman & Wakefield, Main Streets Across the World 2025/);
-  let placed = 0; for (const c of JSON.parse(src('data/meta.json')).countries) placed += (JSON.parse(src('data/x/' + c.cc + '.json')).cols.prime_s || []).filter((v) => v != null).length;
-  assert.ok(placed >= 90 && placed <= 141, 'prime streets placed ' + placed);   // r39: several streets can share a place
-  const x = JSON.parse(src('data/c/CH.json')), zi = x.rows.findIndex((r) => r[x.cols.indexOf('name')] === 'Zürich'); assert.strictEqual(JSON.parse(src('data/x/CH.json')).cols.prime_s[zi], 86, 'Bahnhofstrasse, US$1,051 (r39 rent scale)');
+  // r42 (owner 19 Dec 2026: "i really really cannot take any risks"): no commercial survey data; metropolitan gate instead
+  assert.ok(hs.must.some((m) => m.k === 'catch30' && m.op === '>=' && m.v >= 1000000) && !('prime' in hs.weights), 'metropolitan markets, no survey');
+  assert.ok(!fs.existsSync(path.join(R, 'build/source/prime_streets_2025.json')), 'the survey table is deleted');
+  for (const c of JSON.parse(src('data/meta.json')).countries) { const xc = JSON.parse(src('data/x/' + c.cc + '.json')).cols; assert.ok(!('prime_s' in xc) && !('prime_n' in xc), c.cc + ' has no survey column'); }
   // retail park: growth weighted, with competition and crowding
   assert.ok(P.biz_bigbox.weights.demographics >= 25 && P.biz_bigbox.weights.compete >= 10 && P.biz_bigbox.weights.crowd >= 5);
   // labour- vs capital-intensive manufacturing
   assert.strictEqual(P.biz_manufacturing.name, 'Capital-intensive manufacturing'); assert.strictEqual(P.biz_mfg_labour.name, 'Labour-intensive manufacturing');
-  assert.ok(P.biz_mfg_labour.weights.focus >= 30 && P.biz_mfg_labour.weights.affordability >= 10 && !P.biz_mfg_labour.weights.campus);
+  assert.ok(P.biz_mfg_labour.weights.industryjobs >= 40 && P.biz_mfg_labour.weights.affordability >= 10 && !P.biz_mfg_labour.weights.campus);
   assert.ok(P.biz_manufacturing.weights.campus >= 10 && P.biz_manufacturing.weights.cluster, 'skills and the cluster lead capital-intensive plants');
   const g = src('build/build_global_rank.js'); assert.match(g, /const TALENT = \{ biz_shop: 1, biz_manufacturing: 1,/); assert.match(g, /RETAIL_GROWTH = new Set\(\['biz_bigbox', 'biz_mfg_labour'\]\)/);
   for (const r of ['biz_fastfood', 'biz_cafe', 'biz_grocery', 'biz_bizhotel', 'biz_wholesale']) assert.ok(!cfg.bizOrder.includes(r), r + ' not offered');

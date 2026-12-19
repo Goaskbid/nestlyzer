@@ -34,10 +34,12 @@ NEW = {
     'biz_mfg_labour': dict(name='Labour-intensive manufacturing', icon='🧵', gics='Industrials and Consumer goods (assembly, apparel, food, furniture)',
         desc='Assembly, apparel, food, furniture or electronics assembly: a large, growing working-age population within 30 km, labour and land at fair cost, a motorway and markets within a day by truck.',
         intro='A large workforce at fair cost first, then freight access, growth and land.',
-        weights={'focus': 30, 'freight': 15, 'affordability': 25, 'demographics': 10, 'reach300': 10, 'safety': 10},
-        must=[M('catch30', '>=', 150000, 'at least 150,000 people within 30 km', 'people'), M('mway_km', '<=', 30, 'a motorway within 30 km', 'km'), M('dens', '<=', 2500, 'not in a dense city core (at most 2,500 residents per km²)', 'residents/km²'), M('none', '>=', 0, 'available industrial plots and permits (no open data per place)')],
-        minPop=5000, focus=INDUSTRIAL_FOCUS, anchors=['port', 'city'],
-        needs=[['A large workforce within 30 km at fair cost', ['focus']], ['Freight access: motorway, rail and port', ['freight']], ['Low land and living costs', ['affordability']], ['A growing working-age population', ['demographics']], ['Markets within a day by truck', ['reach300']]]),
+        # r42 (owner: "watchmaking in switzerland is in the valle de jou and le locle ... why is this not in the lead"): the share of
+        # jobs already in industry is the strongest evidence that skilled hands are there; a smaller catchment is enough for them
+        weights={'industryjobs': 45, 'focus': 10, 'freight': 5, 'affordability': 30, 'demographics': 5, 'safety': 5},
+        must=[M('catch30', '>=', 25000, 'at least 25,000 people within 30 km', 'people'), M('mway_km', '<=', 30, 'a motorway within 30 km', 'km'), M('dens', '<=', 2500, 'not in a dense city core (at most 2,500 residents per km²)', 'residents/km²'), M('none', '>=', 0, 'available industrial plots and permits (no open data per place)')],
+        minPop=3000, focus=INDUSTRIAL_FOCUS, anchors=['port', 'city'],
+        needs=[['An industrial workforce already at work here', ['industryjobs']], ['A large workforce within 30 km at fair cost', ['focus']], ['Freight access: motorway, rail and port', ['freight']], ['Low land and living costs', ['affordability']], ['A growing working-age population', ['demographics']], ['Markets within a day by truck', ['reach300']]]),
 }
 # the existing manufacturing profile becomes the capital-intensive one (same key, saved links keep working; the industry
 # cluster weight that build_clusters.py adds is kept)
@@ -54,12 +56,16 @@ CAPITAL = {'name': 'Capital-intensive manufacturing', 'icon': '⚙️',
 # life and safety. Mass-market growth and local competition do not decide luxury (brands cluster on the same few streets).
 # The key stays biz_shop so saved links keep working.
 LUX_FOCUS = {'n_gdp_pps_region': 3, 'geo_catchment_30km': 2, 'tertiary_jobs_share': 1, 'workplaces_per_1000_residents': 1}
+# r42 (owner 19 Dec 2026: "i really really cannot take any risks"): the prime-street survey was a commercial publication
+# whose terms do not allow republication, so it is no longer used. Until the yearly intake brings OpenStreetMap's stores of the
+# leading luxury houses (ODbL, credited), the profile is judged by the measures that exist everywhere: a metropolitan market,
+# prosperity, international visitors, a wealth centre and safe streets. It names cities, not streets.
 REVIVE = {'biz_shop': {'name': 'Luxury high-street location', 'must_add': [UNKNOWN_UNIT],
-                        'desc': 'A luxury flagship or boutique on one of the world\'s prime shopping streets: one of the 141 streets in the Cushman & Wakefield survey, scored by its prime rent, in a big, prosperous city with international visitors and safe streets.',
-                        'intro': 'Only places with a surveyed prime shopping street qualify (141 streets in 103 cities and 50 markets). Then the street\'s rent, the city, prosperity, visitors and safety.',
-                        'must': [M('prime_s', '>=', 1, "a prime shopping street in the Cushman & Wakefield survey (Main Streets Across the World 2025)", 'of 100'), UNKNOWN_UNIT], 'minPop': 0, 'unknownMust': 'exclude',   # a place without a prime street is out, not 'unknown'
-                        'weights': {'prime': 50, 'city': 10, 'focus': 10, 'mobility': 10, 'safety': 10, 'finhub': 10}, 'focus': LUX_FOCUS,
-                        'needs': [["One of the world's prime shopping streets", ['prime']], ['A big city centre', ['city']], ['A prosperous city and country', ['focus']], ['International visitors through a hub airport', ['mobility']], ['Safe streets', ['safety']], ['A business and financial centre', ['finhub']]]}}
+                        'desc': 'A luxury flagship or boutique in a big, prosperous city with international visitors, a wealth centre within reach and safe streets.',
+                        'intro': 'Only metropolitan markets of at least 1.5 million people within 30 km qualify. Then the city, prosperity, visitors, wealth and safety; where stores of the leading luxury houses are mapped, they count too.',
+                        'must': [M('catch30', '>=', 1500000, 'a metropolitan market of at least 1.5 million people within 30 km', 'people'), UNKNOWN_UNIT], 'minPop': 0,
+                        'weights': {'city': 25, 'focus': 20, 'mobility': 20, 'safety': 15, 'finhub': 20}, 'focus': LUX_FOCUS,
+                        'needs': [['A big city centre', ['city']], ['A prosperous city and country', ['focus']], ['International visitors through a hub airport', ['mobility']], ['Safe streets', ['safety']], ['A business and financial centre', ['finhub']]]}}
 
 # bespoke generator: three hidden bases, one per kind of site. They are never listed or counted; the business editor lets a
 # visitor weight every need of that kind and pick their own must-haves from MUST_OPTIONS (26-business-priority.js validates).

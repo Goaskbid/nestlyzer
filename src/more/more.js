@@ -1270,10 +1270,6 @@ function catDetailHTML(r, k) {
   } else if (k === 'portaccess') {
     var pkm2 = fin(x.mport_km) ? (fin(x.iport_km) ? Math.min(x.mport_km, x.iport_km) : x.mport_km) : x.iport_km, pnm = fin(x.iport_km) && (!fin(x.mport_km) || x.iport_km < x.mport_km) ? x.iport : x.mport;
     if (fin(pkm2)) { add('Nearest major sea or inland port' + (pnm ? ' (' + pnm + ')' : ''), trim0(fmt(pkm2, 1)) + ' km', v, 'this place', 'straight line; 100 within 2 km, 0 from 40 km; Nestlyzer port list (Method page)'); portSizeRows(pnm, add); }
-  } else if (k === 'prime') {
-    // r39: the surveyed prime street(s) in this place with their rents (Cushman & Wakefield, Main Streets Across the World 2025)
-    String(x.prime_n || '').split('; ').filter(Boolean).forEach(function (t) { var m = t.match(/^(.*) \((US\$[\d,]+) per sq ft a year, (#\d+ of \d+)\)$/); if (m) add(m[1], m[2] + ' per sq ft a year', v, 'this place', m[3] + ' surveyed streets by prime rent'); });
-    note = 'Prime rents of every surveyed shopping street (Cushman & Wakefield, Main Streets Across the World 2025): 100 for the world\'s most expensive street, about 70 at US$500, 40 at US$100 per sq ft a year.';
   } else if (k === 'chempark') {
     if (fin(x.chem_km)) add('Nearest chemical park with pipeline links' + (x.chem ? ' (' + x.chem + ')' : ''), trim0(fmt(x.chem_km, 1)) + ' km', v, 'this place', 'straight line; 100 within 3 km, 0 from 40 km; Nestlyzer list of 89 chemical parks and refinery complexes (Method page)');
     note = 'Where chemical and process industry already operates: shared pipelines, utilities, permits and suppliers.';

@@ -16,6 +16,12 @@ Nestlyzer (nestlyzer.com) combines public data and open software. Each keeps its
 - Italy: Agenzia delle Entrate – OMI quotations 2018, as republished by Comune di Milano open data (CC BY 4.0).
 - Climate: NASA POWER (US government work). Earthquakes: USGS (US government work).
 
+## Evidence Lab records (r41, r42)
+- Plants, large employers and international schools: Wikidata (CC0).
+- Coworking spaces (and, once collected, hospitals, luxury-house stores and embassies): © OpenStreetMap contributors. The files under /data/ev/ that hold these records are a derivative database and remain available under the Open Database License 1.0 (opendatacommons.org/licenses/odbl/1-0/).
+- Government debt: Eurostat gov_10dd_edpt1 for EU members (free reuse with acknowledgement, Commission Decision 2011/833/EU) and World Bank WDI GC.DOD.TOTL.GD.ZS (CC BY 4.0) elsewhere. The IMF World Economic Outlook table was removed in r42 because the IMF asks for permission for commercial reuse.
+- Prime shopping streets: removed in r42. The commercial survey they came from does not allow republication; no figure from it remains in the site or the repository.
+
 ## Text and images
 - Place excerpts: Wikipedia (CC BY-SA 4.0), shown with a link to the article and the licence.
 - Photos: Wikimedia Commons, each linked to its file page with author and licence.

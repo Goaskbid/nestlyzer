@@ -3,6 +3,33 @@
 Dated record of every release from 2.15.30-r30 on (required by AGENTS.md). Earlier history: `docs/CHANGELOG.md` and the
 release reports in `docs/`.
 
+## 2026-12-19: v2.15.30-r42
+
+Owner, 16-19 December (phone screenshots, Atlas, medals, watchmaking, Evidence Lab, press, IP review):
+
+- IP review ("I really cannot take any risks"): the Cushman & Wakefield prime-street survey and the IMF debt table are
+  removed. Their terms do not allow commercial republishing. The luxury high-street profile now rests on open data only
+  (large cities, footfall, transit, safety, financial centre, luxury-house stores in OpenStreetMap). The debt map uses the
+  World Bank (CC BY 4.0) and Eurostat for EU members, 56 countries instead of 63. NOTICE.md states that the OpenStreetMap records in
+  /data/ev/ stay available under the ODbL. Full review: docs/audit/ip_register.md, "Review in r42".
+- Retiring for sun and coast in a country far from the sea (Switzerland) now favours large lake shores, capped below a
+  real sea coast: Lake Geneva towns lead instead of Basel.
+- Labour-intensive manufacturing is led by a new criterion, the industrial workforce already at work (share and number of
+  industry jobs): Le Locle is first in Switzerland, La Chaux-de-Fonds and Le Chenit (Vallée de Joux) are in the top 15.
+- Atlas: the grey land outside the members of a view is no longer drawn; cells are clipped to the countries of the view,
+  so no straight edges and no grey strips at sea; land close to the main part (western China) stays on the main map instead of a cut-off inset, while truly remote parts (Alaska, Hawaii) keep their insets; the inset strip sits above the
+  controls; dark chips have readable contrast.
+- Phone home: globe, teaser, country picker and at least four profiles are visible without scrolling.
+- Medals return on ranking places 1 to 3 (app cards and ranking pages). Menu icons for Households, Business, Press and
+  Evidence Lab. The spider chart opens a place's overview.
+- A place without a reviewed coat of arms shows its own outline in light grey with the Nestlyzer logo. The one-click
+  widget box is smaller and always carries the logo.
+- Evidence Lab: every check now opens with a chart (the score-against-outcome scatter, or where no outcome exists yet a
+  bar chart of what the check can use); tables are folded away.
+- Atlas page says what it is for (seeing a whole country at once) and points to the map search and rankings for decisions.
+- New page /press/coverage/: independent articles about Nestlyzer (BisceglieViva, 12 December; Bisceglie24, 10
+  December), with English summaries, search and filters. Monitoring rules: docs/PRESS_MONITORING.md.
+
 ## 2026-12-14: v2.15.30-r41
 
 Owner, 14 December ("finish this before we go to cloudflare"):

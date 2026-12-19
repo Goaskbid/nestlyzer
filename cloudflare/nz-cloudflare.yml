@@ -80,6 +80,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           : > "$RUNNER_TEMP/deploy.log"
+          # Cloudflare uploads skip folders starting with a dot, so /.well-known/tdmrep.json cannot be served as a file there;
+          # the same text-and-data-mining reservation goes out as the TDMRep HTTP header on every page instead
+          for h in cf_split/*/_headers; do [ -f "$h" ] && sed -i '0,/^\/\*$/s//\/*\n  tdm-reservation: 1/' "$h"; done
           if [ "${{ vars.NZ_CLOUDFLARE_PLAN }}" = "paid" ]; then
             C=cloudflare/wrangler.jsonc; [ "${{ vars.NZ_CLOUDFLARE_DOMAIN }}" = "on" ] && C=cloudflare/wrangler.live.jsonc
             npx --yes wrangler@4.151.3 deploy --config "$C" 2>&1 | tee -a "$RUNNER_TEMP/deploy.log"; test "${PIPESTATUS[0]}" = 0
@@ -99,7 +102,8 @@ jobs:
           if [ "${{ vars.NZ_CLOUDFLARE_PLAN }}" = "paid" ]; then P=$(cd _site && find places -mindepth 2 -maxdepth 2 -type d | sort | awk 'NR % 20000 == 1' | head -5 | sed 's|$|/|'); else P="about/ insights/ method/"; fi
           sleep 20; bad=0
           for b in "${B[@]}"; do [ -n "$b" ] || continue
-            for p in / /VERSION.txt /sitemap.xml /robots.txt /.well-known/tdmrep.json $(for x in $P; do echo "/$x"; done); do
+            curl -sI "$b/" | grep -qi "^tdm-reservation: 1" && echo "TDM reservation header $b" || { echo "TDM reservation header missing $b"; bad=1; }
+            for p in / /VERSION.txt /sitemap.xml /robots.txt $(for x in $P; do echo "/$x"; done); do
               c=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "$b$p"); echo "$c $b$p"
               [ "$c" = 200 ] || bad=1; done
             c=$(curl -s -o /dev/null -w '%{http_code}' "$b/places/zz/1/"); echo "$c $b/places/zz/1/ (must be 404)"; [ "$c" = 404 ] || bad=1

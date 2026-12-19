@@ -3,17 +3,10 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const R = path.join(__dirname, '..'), src = (p) => fs.readFileSync(path.join(R, p), 'utf8'), J = (p) => JSON.parse(src(p));
 
-test('luxury high street: every street of the Cushman & Wakefield survey counts, scored by its rent', () => {
-  const S = J('build/source/prime_streets_2025.json');
-  assert.ok(S.rows.length >= 140, 'all surveyed streets, not one per market');
-  for (const st of ['Rodeo Drive (Beverly Hills)', 'Visconde de Pirajá (Ipanema)', 'Königsallee', 'Bourke Street', 'Rue du Rhône']) assert.ok(S.rows.some((r) => r[3] === st), st);
-  const rents = S.rows.map((r) => r[6]); assert.deepStrictEqual(rents, rents.slice().sort((a, b) => b - a), 'ranked by rent');
-  const placed = (cc, name) => { const x = J('data/x/' + cc + '.json'), c = J('data/c/' + cc + '.json'), iN = c.cols.indexOf('name'); const i = c.rows.findIndex((r) => r[iN] === name); return i >= 0 ? [x.cols.prime_s[i], x.strs[x.cols.prime_n[i]]] : null; };
-  const bh = placed('US', 'Beverly Hills (California)'); assert.ok(bh && bh[0] > 80 && /Rodeo Drive/.test(bh[1]), 'Rodeo Drive in Beverly Hills');
-  const rio = placed('BR', 'Rio de Janeiro'); assert.ok(rio && rio[0] > 30 && /Ipanema/.test(rio[1]), 'Ipanema in Rio');
-  const W = J('data/rank/world.json').profiles.biz_shop; assert.ok(W.ranked >= 100, 'world list holds every surveyed city');
-  for (const n of ['Beverly Hills (California)', 'Rio de Janeiro', 'Miami (Florida)']) assert.ok(W.top.some((t) => t[1] === n), n + ' in the world list');
-  assert.match(src('src/more/more.js'), /k === 'prime'/, 'the score detail names the street and its rent');
+test('r42: no third-party survey or IMF table ships (commercial reuse not allowed); debt comes from the World Bank', () => {
+  for (const f of ['build/source/prime_streets_2025.json', 'build/source/imf_weo_2026apr_gg_debt_2025.json']) assert.ok(!fs.existsSync(path.join(R, f)), f);
+  assert.doesNotMatch(src('src/more/more.js'), /k === 'prime'/); assert.doesNotMatch(src('build/build_site.mjs'), /Cushman/);
+  assert.match(J('build/source/gov_debt_wdi.json').licence, /CC BY 4\.0/); assert.match(src('NOTICE.md'), /Open Database License 1\.0/);
 });
 
 test('map pins in a Europe, World or group view show that list\'s ranks, not the home country\'s', () => {
